@@ -1,10 +1,10 @@
-// Sous-menu « Marque > Sélection » (#314) : « Sélectionner même type »
+// Menu « Sélection » (#314) : « Sélectionner même type »
 // (une seule marque sélectionnée), « Aller à la première sélection »,
 // « Sélection suivante », « Sélection précédente », « Tout désélectionner »
 const { AObjet } = await T.imp('AObjet')
 const { SelectionTool } = await T.imp('MenuSelection')
 
-const menuPath = label => ['Marque', 'Sélection', label]
+const menuPath = label => ['Sélection', label]
 const item = label => T.invoke('test:appMenu', {path: menuPath(label)})
 const choose = label => T.invoke('test:appMenu', {path: menuPath(label), click: true})
 
@@ -14,12 +14,12 @@ for ( const [type, content, top, left] of [['acc', 'C', 600, 300], ['acc', 'G7',
 }
 const [c, g7, i, f, v] = marks
 
-T.test('sous-menu « Marque > Sélection » : libellés exacts', async () => {
+T.test('menu principal « Sélection » : libellés exacts', async () => {
   for ( const label of ['Sélectionner des marques…', 'Sélectionner même type', 'Aller à la première sélection', 'Sélection suivante', 'Sélection précédente', 'Tout désélectionner'] ) {
     const it = await item(label)
     T.eq(it && it.label, label, label)
   }
-  T.eq(await T.invoke('test:appMenu', {path: ['Sélection']}).catch(() => 'absent'), 'absent', 'plus de menu « Sélection » principal')
+  T.eq(await T.invoke('test:appMenu', {path: ['Marque', 'Sélection']}).catch(() => 'absent'), 'absent', 'pas dans le menu « Marque »')
 })
 
 T.test('« Sélectionner même type » : seulement avec une seule marque sélectionnée', async () => {

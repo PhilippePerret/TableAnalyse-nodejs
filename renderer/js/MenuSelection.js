@@ -7,7 +7,7 @@ import { on } from './events.js'
 
   class SelectionTool
   -------------------
-  Classe associée au sous-menu « Marque > Sélection » (#314)
+  Classe associée au menu « Sélection » (#314)
 
   POUR AJOUTER UN OUTIL
   ---------------------
