@@ -401,12 +401,49 @@ function showInFinder(p, reveal){
 
 // Manuel d'utilisation (HTML ou ePub), ouvert par l'application du système
 function openManual(ext){
+  // PDF : fabriqué à partir du manuel HTML (#332), cf. manualPdf
+  if ( ext == 'pdf' ) {
+    return manualPdf().then(file => {
+      SMOKE ? openedUrls.push(file) : showInFinder(file)
+    }).catch(err => {
+      if ( SMOKE ) return openedUrls.push(`introuvable:${err.message}`)
+      dialog.showErrorBox(t('ui.menu.help'), err.message)
+    })
+  }
   const file = path.join(APP_FOLDER, 'Manuels', 'Manuel', `Manuel.${ext}`)
   if ( !fs.existsSync(file) ) {
     if ( SMOKE ) return openedUrls.push(`introuvable:${file}`)
     return dialog.showErrorBox(t('ui.menu.help'), t('errors.manual_not_found', {path: file}))
   }
   SMOKE ? openedUrls.push(file) : showInFinder(file)
+}
+
+/**
+ * Manuel en PDF (#332) : imprimé (A4) depuis Manuel.html par une fenêtre
+ * cachée, gardé dans les données de l'application tant que le manuel
+ * HTML ne change pas
+ * @return le chemin du PDF
+ */
+async function manualPdf(){
+  const html = path.join(APP_FOLDER, 'Manuels', 'Manuel', 'Manuel.html')
+  if ( !fs.existsSync(html) ) throw new Error(t('errors.manual_not_found', {path: html}))
+  const st = fs.statSync(html)
+  const folder = path.join(app.getPath('userData'), 'manuel')
+  const pdf = path.join(folder, `Manuel-${APP_VERSION}-${st.size}-${Math.round(st.mtimeMs)}.pdf`)
+  if ( fs.existsSync(pdf) ) return pdf
+  fs.mkdirSync(folder, {recursive: true})
+  const win = new BrowserWindow({show: false, width: 1000, height: 1400, webPreferences: {offscreen: false}})
+  try {
+    await win.loadFile(html)
+    // (images chargées)
+    await win.webContents.executeJavaScript('Promise.all(Array.from(document.images).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r })))')
+    const data = await win.webContents.printToPDF({pageSize: 'A4', printBackground: true, margins: {marginType: 'default'}})
+    fs.readdirSync(folder).filter(n => /^Manuel-.*\.pdf$/.test(n)).forEach(n => fs.rmSync(path.join(folder, n), {force: true}))
+    fs.writeFileSync(pdf, data)
+  } finally {
+    win.destroy()
+  }
+  return pdf
 }
 
 // Manuel HTML ouvert dans une fenêtre de l'application, à la section +anchor+
@@ -729,6 +766,8 @@ function registerIpc(){
     })
     handle('test:currentPath', () => current && current.path)
     handle('test:exists', ({path: p}) => fs.existsSync(p))
+    handle('test:fileHead', ({path: p, n = 8}) => fs.existsSync(p) ? fs.readFileSync(p).subarray(0, n).toString('latin1') : null)
+    handle('test:fileSize', ({path: p}) => fs.existsSync(p) ? fs.statSync(p).size : null)
     handle('test:recentLabel', ({home}) => recentLabel(home ? path.join(os.homedir(), 'Documents', 'Analyses', 'Mon-analyse') : path.join(path.sep, 'Volumes', 'Disque', 'Analyses', 'Mon-analyse')))
     // Analyses récentes (#318) : liste enregistrée remplacée par +set+
     // (puis menu reconstruit, comme au chargement) ; {saved, recent,
