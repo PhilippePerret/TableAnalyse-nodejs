@@ -311,17 +311,26 @@ T.test('changement de type (#312) : la marque quitte la réglette des accords, v
   ;[m, a1, a2].forEach(x => AObjet.remove(x))
 })
 
-T.test('réglette escamotable : visible quand la souris approche du bord', async () => {
+T.test('réglette escamotable : apparait et disparait en fondu quand la souris approche du bord (#315)', async () => {
   reset()
   setCheck('reglette_hideable', true)
   const bar = bars()[0]
-  T.eq(getComputedStyle(bar).display, 'none', 'cachée')
+  const cs = () => getComputedStyle(bar)
+  T.ok(cs().transitionProperty.includes('opacity') && parseFloat(cs().transitionDuration) > 0, 'transition d’opacité')
+  T.eq(cs().transform, 'none', 'aucun déplacement')
+  T.eq(cs().display, 'flex', 'toujours en place')
+  await T.wait(350)
+  T.eq([cs().visibility, cs().opacity], ['hidden', '0'], 'cachée')
   await T.invoke('test:realMove', {x: 600, y: 400})
-  T.eq(getComputedStyle(bar).display, 'none', 'souris loin : cachée')
+  T.eq(cs().visibility, 'hidden', 'souris loin : cachée')
   await T.invoke('test:realMove', {x: 4, y: 400})
-  T.ok(getComputedStyle(bar).display != 'none', 'souris au bord : visible')
+  T.ok(Number(cs().opacity) < 1, 'en cours d’apparition')
+  await T.wait(350)
+  T.eq([cs().visibility, cs().opacity], ['visible', '1'], 'souris au bord : visible')
   await T.invoke('test:realMove', {x: 600, y: 400})
-  T.eq(getComputedStyle(bar).display, 'none', 'souris partie : cachée')
+  await T.wait(350)
+  T.eq([cs().visibility, cs().opacity], ['hidden', '0'], 'souris partie : cachée')
+  T.eq(bar.getBoundingClientRect().left, 0, 'pas bougé')
 })
 
 T.test('préférences de la réglette enregistrées avec l’analyse', async () => {

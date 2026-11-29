@@ -12,7 +12,9 @@ div.reglette {
   user-select: none;
 }
 div.reglette::-webkit-scrollbar { display: none; }
-div.reglette.hidden { display: none; }
+/* Réglette escamotable : apparait et disparait en fondu, sans bouger (#315) */
+div.reglette { transition: opacity .25s ease, visibility .25s ease; }
+div.reglette.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 /* Peu de marge, moins encore côté bord */
 div.reglette.left   { padding: 6px 6px 6px 4px; }
 div.reglette.right  { padding: 6px 4px 6px 6px; }
