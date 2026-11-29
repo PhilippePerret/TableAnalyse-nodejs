@@ -29,11 +29,11 @@ export class Tools {
     listen(DGet('#btn_close_tools', o),         'click',  this.toggle.bind(this))
   }
 
-  /* --- MuScore Code Methods --- */
+  /* --- Code Mus (partition rapide, #328) --- */
 
   static onChooseAssistantCode(){
     /**
-     ** Méthode appelée pour assister le code muscore à utiliser
+     ** Méthode appelée pour assister le code Mus à utiliser
      ** Elle est appelée par le menu qui permet d'insérer plein de
      ** choses dans le code.
      **/
@@ -57,8 +57,8 @@ export class Tools {
 
   /**
    * Méthode appelée depuis le panneau des outils pour construire
-   * rapidement une image SVG de partition simple à partir du code
-   * fourni (application externe ScoreImage).
+   * rapidement une image SVG de partition simple à partir du code Mus
+   * fourni (main/quickScore.js : traduction en LilyPond, puis LilyPond)
    */
   static async buildScoreFromCode(){
     const muscode = this.musCodeField.value.trim()
@@ -67,8 +67,10 @@ export class Tools {
     try {
       const res = await invoke('tools:buildImage', {code: muscode})
       if ( res.ok ) {
-        message(t('messages.image_built', {name: res.image_name}))
-      } else {
+        message(t('messages.image_built', {name: res.images.join(', ')}))
+      } else if ( res.lilypond_missing ) {
+        erreur(t('ui.lilypond.missing'))
+      } else if ( !res.cancelled ) {
         erreur(res.error)
       }
     } catch(err) {

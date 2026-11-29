@@ -1,0 +1,35 @@
+# Langage Mus (partition rapide)
+
+Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » de la boite à outils (#328). Portage JavaScript du cœur de l'application ScoreImage (`ScoreSuite/ScoreImage`, Ruby), fait le 2026-11-29.
+
+## Non synchronisé avec ScoreImage
+
+**Le langage Mus de Table d'analyse N'EST PAS synchronisé avec ScoreImage.** Les deux évoluent séparément : une fonctionnalité ajoutée à ScoreImage n'arrive pas ici, et inversement. On n'ajoute ici que ce dont Table d'analyse a besoin. La référence du langage reste le manuel de ScoreImage (`ScoreImage/Manuel/Manuel_code_MUS.md`) pour ce qui a été porté.
+
+## Fichiers
+
+| Fichier | Rôle | Source Ruby |
+|---|---|---|
+| `index.js` | `musToLilypond(code, {folder, affixe})` → `[{image, ly, keep, onlyNew}]` : inclusions, découpe en blocs, une image par bloc | `Parser.rb`, `MusicScore.rb`, `Output` (noms, système) |
+| `blockcode.js` | Un bloc : options (`--…`), définitions (`nom=`), image (`->`), commandes (`START`, `STOP`) ; transformations du code (variables, voix, reprises, ornements, barres, transpositions…) | `BlockCode.rb`, `BlockCode_mus_code_module.rb` |
+| `lilypond.js` | Traduction d'une ligne en LilyPond, composition du fichier complet | `Lilypond.rb`, `grace_notes_module.rb` |
+| `system.js` | Groupes de portées (`--staves_names`) | `System_Group_Staff.rb` |
+| `transposition.js` | Armure des instruments transpositeurs | `Transposition.rb` (partie utile) |
+| `regexps.js`, `errors.js` | Expressions régulières, erreurs (`ERREUR [500]`…) | `regexp_lilypond.rb`, `constants.rb` |
+| `ruby.js` | Comportements Ruby reproduits (Hash à clés chaîne/symbole, `strip`, `split`, `gsub`…) | — |
+| `libmus/` | Bibliothèque des `INCLUDE` | `libmus/` |
+| `ly_modules/chiffrage.ly` | Module `--chiffrage` | `lib/ly_modules/` |
+| `gen_references.rb` | Script qui a produit les références (voir Tests) | — |
+
+L'image est produite par `main/quickScore.js` : LilyPond (`-dbackend=svg -dno-point-and-click -dcrop`) rogne lui-même l'image (plus d'Inkscape). LilyPond est cherché à l'endroit enregistré (préférence d'application `lilypond_command`), dans le `PATH`, puis aux endroits d'installation habituels (macOS, Windows, Linux) ; introuvable : proposition de le télécharger ou de le désigner.
+
+## Non repris
+
+- Fonctions `fn_…` (modules Ruby écrits par l'utilisateur à côté du `.mus`) : erreur claire.
+- Statistiques (`--stats`), fichier MIDI (`--midi`), options de ligne de commande, tests interactifs.
+
+## Tests
+
+`tests/unit/mus.test.mjs` : pour chacun des 192 fichiers de test de ScoreImage (`tests/fixtures/mus/`), le code LilyPond produit doit être **identique** à celui de ScoreImage (Ruby 2.7.3), enregistré dans `tests/fixtures/mus/_references_ly.json` par `gen_references.rb` (lancé sur une copie de ScoreImage, état des classes remis à zéro entre deux fichiers). 191 identiques ; le 192ᵉ utilise `fn_…`.
+
+`tests/app/partition_rapide.test.js` : de bout en bout dans l'application, avec LilyPond.

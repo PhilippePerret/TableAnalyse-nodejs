@@ -1,0 +1,24 @@
+--piano
+
+simples=
+c1\turn <c e g>\turn c_\turn <c e g>_\turn
+\relative c { % c1 %4 }
+
+# Ci-dessous, la première ligne correspond à ce qui sera utilisé pour
+# le code Lilypond tandis que la deuxième ligne (main gauche) est
+# la version résumée.
+
+altg=
+a’1\turn^\markup { \hspace #0.5 \center-column { \teeny \sharp } }
+c,1\turn#
+
+altgb=
+a’1\turn^\markup { \hspace #0.5 \center-column { \teeny \flat } }
+c,1\turnb
+
+altgn=
+a’1\turn^\markup { \hspace #0.5 \center-column { \teeny \natural } }
+c,1\turnn
+
+-> score
+simples altg altgb altgn

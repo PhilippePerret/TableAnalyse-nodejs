@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "Occorre inserire il codice nel campo."
+  no_score: "Nessuna partitura nel codice."
 
 marks:
   extract_bad_measures: "Battute non valide: «%{spec}» (es. 12, 12-13 o 1,3,5)."

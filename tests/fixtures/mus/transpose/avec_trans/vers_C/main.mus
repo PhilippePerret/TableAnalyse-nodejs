@@ -1,0 +1,18 @@
+# Test de l’utilisation de ’trans <note>’ pour transposer un fragment
+# 
+# @noter particulièrement les statistiques, qui tiennent compte de
+#        la transposition.
+
+--tune Eb
+# --tune Bb
+# --tune Fd
+
+--staves_keys G, G, G
+
+seg=
+ees f g aes bes
+
+-> score
+seg
+seg
+\trans ees { seg }

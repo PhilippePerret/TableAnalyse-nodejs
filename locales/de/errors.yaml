@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "Der Code muss im Feld angegeben werden."
+  no_score: "Keine Partitur im Code."
 
 marks:
   extract_bad_measures: "Ungültige Takte: „%{spec}“ (z. B. 12, 12-13 oder 1,3,5)."

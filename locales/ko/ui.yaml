@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "도구 상자"
     quick_score:      "빠른 악보"
-    quick_score_desc: "muscore 코드로 이미지 만들기: "
+    quick_score_desc: "Mus 코드로 이미지 만들기: "
     add:              "추가…"
     image_name:       "이미지 이름"
     tune:             "조성"
@@ -451,6 +451,12 @@ panels:
     save_type:        "저장"
   getter:
     new_item:         "새 항목"
+
+lilypond:
+  missing: "LilyPond를 찾을 수 없습니다."
+  missing_detail: "빠른 악보에는 LilyPond(무료)가 필요합니다. 다운로드하거나 위치를 지정하세요."
+  download: "LilyPond 다운로드"
+  choose: "LilyPond 선택…"
 
 dialogs:
   make_here: "이 폴더에는 아직 분석이 없습니다."

@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "Toolbox"
     quick_score:      "Quick Score"
-    quick_score_desc: "Build an image from muscore code: "
+    quick_score_desc: "Build an image from Mus code: "
     add:              "Add…"
     image_name:       "Image name"
     tune:             "Key"
@@ -451,6 +451,12 @@ panels:
     save_type:        "Save"
   getter:
     new_item:         "New item"
+
+lilypond:
+  missing: "LilyPond cannot be found."
+  missing_detail: "The quick score needs LilyPond (free). Download it, or show where it is."
+  download: "Download LilyPond"
+  choose: "Choose LilyPond…"
 
 dialogs:
   make_here: "This folder does not contain an analysis yet."

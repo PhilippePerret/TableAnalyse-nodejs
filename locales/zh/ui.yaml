@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "工具箱"
     quick_score:      "快速乐谱"
-    quick_score_desc: "由 muscore 代码生成图像："
+    quick_score_desc: "由 Mus 代码生成图像："
     add:              "添加…"
     image_name:       "图像名称"
     tune:             "调性"
@@ -451,6 +451,12 @@ panels:
     save_type:        "保存"
   getter:
     new_item:         "新项目"
+
+lilypond:
+  missing: "找不到 LilyPond。"
+  missing_detail: "快速乐谱需要 LilyPond（免费）。请下载，或指定其位置。"
+  download: "下载 LilyPond"
+  choose: "选择 LilyPond…"
 
 dialogs:
   make_here: "此文件夹中还没有分析。"

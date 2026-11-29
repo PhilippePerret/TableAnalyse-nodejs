@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "ツールボックス"
     quick_score:      "クイック楽譜"
-    quick_score_desc: "muscore コードから画像を作成："
+    quick_score_desc: "Mus コードから画像を作成："
     add:              "追加…"
     image_name:       "画像名"
     tune:             "調"
@@ -451,6 +451,12 @@ panels:
     save_type:        "保存"
   getter:
     new_item:         "新しい項目"
+
+lilypond:
+  missing: "LilyPond が見つかりません。"
+  missing_detail: "クイック楽譜には LilyPond（無料）が必要です。ダウンロードするか、場所を指定してください。"
+  download: "LilyPond をダウンロード"
+  choose: "LilyPond を選択…"
 
 dialogs:
   make_here: "このフォルダにはまだ分析がありません。"

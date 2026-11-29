@@ -12,7 +12,7 @@ const DEFAULT_PREFERENCES = {
   , last_analyse_path:  null
   , recent_analyses:    []     // analyses récentes, la plus récente en premier (#318)
   , last_dialog_folder: null
-  , score_image_command: null
+  , lilypond_command:   null   // chemin de LilyPond (partition rapide, #328) ; null : cherché
   , link_types:         {}     // types de liaison {nom: style}
   , auto_update:        true   // vérification de la version au lancement (#249)
   , help_format:        'html' // manuel ouvert par ⌘/Ctrl + Maj + M (#258)

@@ -1,0 +1,18 @@
+# Problème de 4 clés et 3 portées. Mais ça ne pose plus de problème
+# maintenant, on "remplit" les vides
+--staves_names Bois, Bois, Bois
+--staves_keys F, G, G, G
+
+basson=
+c,4 e g c c g e c
+
+clarinette=
+% e8 e e e %4
+
+flute=
+c’4. g8 e’4. c8 g’4. e8 c’2
+
+-> score
+flute
+clarinette
+basson

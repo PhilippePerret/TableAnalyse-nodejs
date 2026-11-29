@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "Il faut donner le code dans le champ."
+  no_score: "Aucune partition dans le code."
 
 marks:
   extract_bad_measures: "Mesures invalides : « %{spec} » (p.e. 12, 12-13 ou 1,3,5)."

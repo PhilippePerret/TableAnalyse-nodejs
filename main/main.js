@@ -17,7 +17,7 @@ import { AppPrefs } from './AppPrefs.js'
 import { createAnalyse, createAnalyseHere, newAnalyseError } from './createAnalyse.js'
 import { exportToHtml } from './exportHtml.js'
 import { exportToPdf, exportToSvg } from './exportPdfSvg.js'
-import { buildImageFromCode } from './scoreImage.js'
+import { buildQuickScore, setLilypondMissingForTests } from './quickScore.js'
 import { runCutter } from './cutter/runCutter.js'
 import { Partage } from './Partage.js'
 import { loadYAML } from './yaml.js'
@@ -420,6 +420,8 @@ function openManualAt(anchor){
 /* --- Version de l'application (#249) --- */
 
 // Préférences de l'application réglées dans le panneau des préférences
+// Page de téléchargement de LilyPond (partition rapide, #328)
+const LILYPOND_DOWNLOAD = 'https://lilypond.org/download.html'
 const APP_PANEL_PREFS = ['auto_update', 'help_format']
 
 // Manuel au format choisi dans les préférences (⌘/Ctrl + Maj + M, #258)
@@ -717,6 +719,8 @@ function registerIpc(){
       return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null
     })
     handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
+    // Partition rapide : LilyPond rendu introuvable (#328)
+    handle('test:noLilypond', ({on}) => setLilypondMissingForTests(!!on))
     // Dossier de l'analyse courante renommé (#320), hors de l'application
     handle('test:renameAnalyseFolder', ({name}) => {
       const to = path.join(path.dirname(current.path), name)
@@ -1116,8 +1120,31 @@ function registerIpc(){
     })
   })
 
-  handle('tools:buildImage', ({code}) => {
-    return buildImageFromCode(requireCurrent(), code)
+  // Partition rapide (#328) : LilyPond introuvable → le télécharger ou
+  // indiquer où il se trouve (puis nouvel essai)
+  handle('tools:buildImage', async ({code}) => {
+    const analyse = requireCurrent()
+    while ( true ) {
+      const res = await buildQuickScore(analyse, code)
+      if ( res.ok ) {
+        res.images.length && clipboard.writeText(res.images[0])
+        return res
+      }
+      if ( !res.lilypond_missing ) {
+        return {ok: false, error: res.error == 'no_score' ? t('errors.tools.no_score') : t('errors.score_image_failed', {output: res.error})}
+      }
+      if ( SMOKE ) return {ok: false, lilypond_missing: true}
+      const L = k => t(`ui.lilypond.${k}`)
+      const {response} = await dialog.showMessageBox(mainWindow, {
+          type: 'warning', message: L('missing'), detail: L('missing_detail')
+        , buttons: [L('download'), L('choose'), t('ui.buttons.cancel')], defaultId: 0, cancelId: 2
+      })
+      if ( response === 0 ) { openUrl(LILYPOND_DOWNLOAD) ; return {ok: false, cancelled: true} }
+      if ( response !== 1 ) return {ok: false, cancelled: true}
+      const pick = await showOpenDialog({title: L('choose'), properties: ['openFile']})
+      if ( pick.canceled || !pick.filePaths.length ) return {ok: false, cancelled: true}
+      AppPrefs.set({lilypond_command: pick.filePaths[0]})
+    }
   })
 
   /*

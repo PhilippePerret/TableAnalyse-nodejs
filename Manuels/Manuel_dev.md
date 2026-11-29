@@ -15,7 +15,8 @@ main/                 Processus principal (Node.js)
   Analyse.js          Lecture/écriture de l'analyse, backups, systèmes
   createAnalyse.js    Création d'une nouvelle analyse
   exportHtml.js       Export HTML autonome
-  scoreImage.js       Image SVG depuis du code muscore (ScoreImage)
+  quickScore.js       Partition rapide : code Mus → LilyPond (main/mus) → image SVG
+  mus/                Langage Mus (portage de ScoreImage, cf. main/mus/README.md)
   AppPrefs.js         Préférences de l'application (userData/prefs.json)
   yaml.js             YAML (schéma 1.1, compatible avec les anciens fichiers Ruby)
 renderer/             Interface (modules ES, sans jQuery)

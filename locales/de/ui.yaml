@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "Werkzeugkasten"
     quick_score:      "Schnellpartitur"
-    quick_score_desc: "Ein Bild aus muscore-Code erzeugen: "
+    quick_score_desc: "Ein Bild aus Mus-Code erzeugen: "
     add:              "Hinzufügen…"
     image_name:       "Bildname"
     tune:             "Tonart"
@@ -451,6 +451,12 @@ panels:
     save_type:        "Speichern"
   getter:
     new_item:         "Neuer Eintrag"
+
+lilypond:
+  missing: "LilyPond wurde nicht gefunden."
+  missing_detail: "Die Schnellpartitur benötigt LilyPond (kostenlos). Laden Sie es herunter oder geben Sie an, wo es sich befindet."
+  download: "LilyPond herunterladen"
+  choose: "LilyPond auswählen…"
 
 dialogs:
   make_here: "Dieser Ordner enthält noch keine Analyse."

@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "입력란에 코드를 입력해야 합니다."
+  no_score: "코드에 악보가 없습니다."
 
 marks:
   extract_bad_measures: "잘못된 마디: “%{spec}” (예: 12, 12-13 또는 1,3,5)."

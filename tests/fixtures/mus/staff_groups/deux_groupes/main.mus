@@ -1,0 +1,37 @@
+--page a0
+--staves_keys F,F,G,F,G,G,G
+--staves_names Cb.,{Piano,Piano},Cor,{Cl.,Hb.,Fl.}
+--keep
+--tune C
+--time 4/4
+
+
+cb=
+c1
+
+pianoMD=
+c8 e g c g e c e
+
+pianoMG=
+c,4 c c c
+
+cor=
+c,2 c’
+
+cl=
+c4 c’ c, c’
+
+hb=
+% e4. e8 %2
+
+fl=
+c8 e g c g e c e
+
+-> score
+fl
+hb
+cl
+cor
+pianoMD
+pianoMG
+cb

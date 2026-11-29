@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "Hay que escribir el código en el campo."
+  no_score: "No hay partitura en el código."
 
 marks:
   extract_bad_measures: "Compases no válidos: «%{spec}» (p. ej. 12, 12-13 o 1,3,5)."

@@ -1,0 +1,22 @@
+# Test permettant de tester les instruments transpositeurs.
+--staves_names Sax E_b_, Cor A., Cl.(B_b_), Fl.
+--staves_keys  G, G, G, G
+# --keep
+
+fl=
+c’4 d e f g1
+
+cl=
+c4 d e f g1
+
+cor_anglais=
+c4 d e f g1
+
+sax=
+c4 d e f g1
+
+-> score
+fl
+\trans bes { cl }
+\trans a { cor_anglais }
+\trans ees { sax }

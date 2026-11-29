@@ -31,6 +31,7 @@ creation:
 
 tools:
   code_required: "You must give the code in the field."
+  no_score: "No score in the code."
 
 marks:
   extract_bad_measures: "Invalid bars: “%{spec}” (e.g. 12, 12-13 or 1,3,5)."

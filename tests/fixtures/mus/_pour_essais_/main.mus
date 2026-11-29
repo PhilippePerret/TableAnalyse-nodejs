@@ -1,0 +1,12 @@
+# Pour essayer 
+
+# Problème :
+# Quand, en 6/8, j’ai 12 triples croches qui sont jouées, elles
+# sont toutes attachées en triple. Je voudrais qu’elles soient
+# groupées par 4 (3 x 4)
+
+--time 6/8
+--keep
+
+-> score
+% e32 f %6 f8 a c \set subdivideBeams = ##t % e,32 f %6 f8 a c \set subdivideBeams = ##f % e,32 f %6 f8 a c

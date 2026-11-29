@@ -282,7 +282,7 @@ panels:
   tools:
     title:            "Cassetta degli attrezzi"
     quick_score:      "Partitura rapida"
-    quick_score_desc: "Costruire un'immagine dal codice muscore: "
+    quick_score_desc: "Costruire un'immagine dal codice Mus: "
     add:              "Aggiungi…"
     image_name:       "Nome dell'immagine"
     tune:             "Tonalità"
@@ -451,6 +451,12 @@ panels:
     save_type:        "Salva"
   getter:
     new_item:         "Nuova voce"
+
+lilypond:
+  missing: "LilyPond non è stato trovato."
+  missing_detail: "La partitura rapida richiede LilyPond (gratuito). Scaricarlo o indicare dove si trova."
+  download: "Scarica LilyPond"
+  choose: "Scegli LilyPond…"
 
 dialogs:
   make_here: "Questa cartella non contiene ancora un'analisi."
