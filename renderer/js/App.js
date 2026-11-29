@@ -144,6 +144,7 @@ class AppClass {
     Partage.init()
     onMain('menu', this.onMenuCommand.bind(this))
     onMain('menu:variable', name => Variables.copy(name))
+    onMain('menu:openRecent', folder => Analyse.openRecent(folder))
     // Zoom de l'affichage (cf. main.js applyZoom) : les éléments
     // d'interface gardent leur taille
     onMain('window:zoom', ({zoom, userZoom}) => {

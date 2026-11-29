@@ -10,6 +10,7 @@ const DEFAULT_PREFERENCES = {
     load_last_analyse:  true
   , lang:               null   // null : langue du système (cf. i18n.js)
   , last_analyse_path:  null
+  , recent_analyses:    []     // analyses récentes, la plus récente en premier (#318)
   , last_dialog_folder: null
   , score_image_command: null
   , link_types:         {}     // types de liaison {nom: style}

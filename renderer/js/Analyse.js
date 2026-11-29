@@ -538,6 +538,15 @@ checkSystems(){
   }
 
   /**
+   * Ouverture d'une analyse récente (menu « Analyse > Analyses
+   * récentes », #318), après enregistrement de la courante
+   */
+  static async openRecent(folder){
+    if ( !(await this.saveIfModified()) ) return
+    invoke('analyse:openRecent', {folder}).catch(err => erreur(err.message))
+  }
+
+  /**
    * Recharger l'analyse courante (pour prendre en compte les
    * modifications du dossier, par exemple de nouveaux systèmes)
    */

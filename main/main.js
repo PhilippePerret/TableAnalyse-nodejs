@@ -75,9 +75,40 @@ protocol.registerSchemesAsPrivileged([{
 
 function setCurrent(folder){
   current = folder ? new Analyse(folder) : null
-  if ( current ) AppPrefs.set({last_analyse_path: current.path})
+  if ( current ) {
+    AppPrefs.set({last_analyse_path: current.path})
+    addRecentAnalyse(current.path)
+  }
   Partage.onCurrentChanged(current && current.path)
   updateMenu()
+}
+
+/* --- Analyses récentes (#318) --- */
+
+const MAX_RECENT = 10
+
+// Analyses récentes existantes, la plus récente en premier ; celles qui
+// n'existent plus sont retirées de la liste enregistrée
+function recentAnalyses(){
+  const list = Array.isArray(AppPrefs.get('recent_analyses')) ? AppPrefs.get('recent_analyses') : []
+  const existing = list.filter(p => typeof p == 'string' && Analyse.isConform(p))
+  existing.length != list.length && AppPrefs.set({recent_analyses: existing})
+  return existing
+}
+
+function addRecentAnalyse(folder){
+  const p = path.resolve(folder)
+  AppPrefs.set({recent_analyses: [p, ...recentAnalyses().filter(r => r != p)].slice(0, MAX_RECENT)})
+  Menu.getApplicationMenu() && buildMenu()
+}
+
+// Sous-menu « Analyses récentes » (chemins) ; choisie : ouverte par le
+// renderer, après enregistrement de l'analyse courante
+function recentItem(){
+  const list = recentAnalyses()
+  const item = {label: t('ui.menu.recent_analyses'), id: 'recentAnalyses'}
+  if ( !list.length ) return Object.assign(item, {enabled: false})
+  return Object.assign(item, {submenu: list.map(p => ({label: p, click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)}))})
 }
 
 // Fichier de l'analyse courante écrit : envoyé aux spectateurs (partage)
@@ -448,6 +479,7 @@ function buildMenu(){
       submenu: [
           {label: t('ui.menu.new_analyse'),     accelerator: 'CmdOrCtrl+N', click: () => sendMenuCommand('newAnalyse')}
         , {label: t('ui.menu.open_analyse'),    accelerator: 'CmdOrCtrl+O', click: () => sendMenuCommand('openAnalyse')}
+        , recentItem()
         , {label: t('ui.menu.reload_analyse'),  accelerator: 'CmdOrCtrl+R', click: () => sendMenuCommand('reloadAnalyse')}
         , {label: t('ui.menu.close_analyse'),   id: 'closeAnalyse', click: () => sendMenuCommand('closeAnalyse')}
         , {type: 'separator'}
@@ -653,6 +685,15 @@ function registerIpc(){
       return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null
     })
     handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
+    // Analyses récentes (#318) : liste enregistrée remplacée par +set+
+    // (puis menu reconstruit, comme au chargement) ; {saved, recent,
+    // current, menu : libellés du sous-menu}
+    handle('test:recentAnalyses', ({set}) => {
+      set && AppPrefs.set({recent_analyses: set})
+      set && buildMenu()
+      const item = Menu.getApplicationMenu().getMenuItemById('recentAnalyses')
+      return {saved: AppPrefs.get('recent_analyses'), current: current && current.path, enabled: item.enabled, menu: item.submenu ? item.submenu.items.map(i => i.label) : null}
+    })
     // Clic « réel » (chaîne d'entrée de Chromium : focus, mousedown,
     // mouseup, click) au point (x, y) de la fenêtre
     handle('test:realDrag', async ({x, y, dx, dy, modifiers = []}) => {
@@ -679,6 +720,12 @@ function registerIpc(){
       for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }
       click && item.click({}, mainWindow, mainWindow.webContents)
       return {label: item.label, checked: item.checked}
+    })
+    // Libellés des éléments du menu de l'application au chemin +path+
+    handle('test:appMenuLabels', ({path: labels}) => {
+      let item, menu = Menu.getApplicationMenu()
+      for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }
+      return menu.items.map(i => i.label)
     })
     handle('test:realWheel', async ({x, y, dy}) => {
       const wc = mainWindow.webContents
@@ -790,6 +837,18 @@ function registerIpc(){
 
   handle('analyse:refresh', () => {
     return requireCurrent().updateSystems()
+  })
+
+  // Analyse récente (#318)
+  handle('analyse:openRecent', async ({folder}) => {
+    if ( !Analyse.isConform(folder) ) {
+      recentAnalyses()
+      buildMenu()
+      throw new Error(t('errors.analyse_not_found', {path: folder}))
+    }
+    setCurrent(folder)
+    setTimeout(reloadWindow, 10)
+    return true
   })
 
   handle('analyse:open', async () => {

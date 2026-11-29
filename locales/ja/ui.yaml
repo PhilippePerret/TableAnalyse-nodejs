@@ -14,6 +14,7 @@ menu:
   file:             "分析"
   new_analyse:      "新規分析…"
   open_analyse:     "分析を開く…"
+  recent_analyses:  "最近の分析"
   reload_analyse:   "分析を再読み込み"
   close_analyse:    "分析を閉じる"
   save:             "保存"

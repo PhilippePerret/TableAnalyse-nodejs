@@ -14,6 +14,7 @@ menu:
   file:             "분석"
   new_analyse:      "새 분석…"
   open_analyse:     "분석 열기…"
+  recent_analyses:  "최근 분석"
   reload_analyse:   "분석 다시 불러오기"
   close_analyse:    "분석 닫기"
   save:             "저장"
