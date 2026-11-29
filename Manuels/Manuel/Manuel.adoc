@@ -3,9 +3,11 @@
 
 ////
 TODO
-- documenter : Motif : alignement et taille du texte (Aspect…)
-                + position au-dessus ou en dessous
-- documenter : distance entre système et LNM (Ligne de numéros de mesure)
+
+- documenter l'animation (fichier animation.adoc)
+- documenter Cmd+Maj+O pour ouvrir la boite à outils (voir à quoi elle sert encore)
+- documenter Cmd+Maj+M pour ouvrir le manuel
+  + préférence permettant de définir ce que doit ouvrir le raccourci (PDF/HTML/ePub)
 
 TUTORIEL : 
   * utilisation des variables
@@ -37,10 +39,6 @@ TUTORIEL : toutes les façons de créer une marque
   * copier-coller une marque ou un groupe de marques (Cmd+c)
   * Déplacement de la marque : à la souris ou aux flèches
 
-- documenter l'animation (fichier animation.adoc)
-- documenter Cmd+Maj+O pour ouvrir la boite à outils (voir à quoi elle sert encore)
-- documenter Cmd+Maj+M pour ouvrir le manuel
-  + préférence permettant de définir ce que doit ouvrir le raccourci (PDF/HTML/ePub)
 
 FONCTIONNALITÉS À PRÉSENTER DANS LE TUTORIEL
 -?utile? Problème de l'écriture "Do/" en italien/batave → documenter (dire de bien régler l'entrée des notesff) [Vidéo faite]

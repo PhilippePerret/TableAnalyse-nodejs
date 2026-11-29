@@ -50,6 +50,15 @@ Si un numéro supplémentaire a été ajouté, il suffit de le sélectionner et 
 
 Si un numéro manque, il suffit de dupliquer le numéro précédent : cliquez sur ce numéro, tenez la touche Alt appuyée et glissez le numéro à l'endroit voulu. Inutile de changer le nombre, il est automatiquement recalculé.
 
+==== Distance de la numérotation ====
+
+Vous pouvez manuellement définir la distance entre le système est sa LNM (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d'un passage, à l'aide d'un <<tags-extrait, extrait de partition>>.
+
+Pour régler cette distance :
+
+* choisissez « Distance avec la numérotation » dans le <<tags-contextual, menu contextuel du système>>,
+* Choisissez la distance à l'aide du curseur qui s'affiche en voyant l'effet en direct.
+
 
 [[systems-position]]
 === Positionnement des systèmes ===

@@ -454,6 +454,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#analyse-infos">Informations concernant l&#8217;analyse</a></li>
 <li><a href="#analyse-move-view">Se déplacer et voir</a></li>
+<li><a href="#open-analyse">Ouvrir une analyse</a></li>
+<li><a href="#animation">Animation</a></li>
 </ul>
 </li>
 <li><a href="#systems">Les systèmes</a>
@@ -849,6 +851,36 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 </div>
 </div>
+<div class="sect2">
+<h3 id="open-analyse">Ouvrir une analyse</h3>
+<div class="paragraph">
+<p>Par défaut, lorsque vous relancez l&#8217;application <strong><em>Table d’analyse</em></strong> après une première utilisation, l&#8217;application se lance avec la dernière analyse effectuée.</p>
+</div>
+<div class="paragraph">
+<p>Si vous voulez ouvrir une autre analyse, choisissez le menu « Analyse &gt; Ouvrir analyse… » et choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
+</div>
+<div class="paragraph">
+<p>Ou choisissez dans le menu « Analyse &gt; Analyses récente &gt; &#8230;&#8203; » une analyse récente que vous avez analysée. Les dix dernières, si elles existent toujours, sont listées.</p>
+</div>
+<div class="sect3">
+<h4 id="_ouvrir_le_dossier_de_lanalyse_dans_le_finder">Ouvrir le dossier de l&#8217;analyse dans le finder</h4>
+<div class="paragraph">
+<p>Pour ouvrir le dossier de l&#8217;analyse sur votre bureau, choisissez le menu « Analyse &gt; Afficher sur le bureau » ou équivalent.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="animation">Animation</h3>
+<div class="paragraph">
+<p>On peut lancer une <em>animation</em> de l&#8217;analyse, c&#8217;est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l&#8217;ordre de leur entrée dans l&#8217;analyse).</p>
+</div>
+<div class="paragraph">
+<p>Pour lancer l&#8217;analyse, on choisit le menu « Outils &gt; Lancer l&#8217;animation… ». Cela ouvre une boite de contrôle qui permet de contrôler l&#8217;animation. Vous pouvez la lancer avec le bouton Start, la Stopper, la mettre en Pause, ou rentrer dans le mode pas à pas qui vous permet de contrôler exactement le moment de faire apparaitre les marques.</p>
+</div>
+<div class="paragraph">
+<p>Vous pouvez régler la vitesse de l&#8217;animation en définissant son tempo, à l&#8217;aide du curseur ou en valeur explicite.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -935,6 +967,25 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 <div class="paragraph">
 <p>Si un numéro manque, il suffit de dupliquer le numéro précédent : cliquez sur ce numéro, tenez la touche Alt appuyée et glissez le numéro à l&#8217;endroit voulu. Inutile de changer le nombre, il est automatiquement recalculé.</p>
+</div>
+<div class="sect3">
+<h4 id="_distance_de_la_numérotation">Distance de la numérotation</h4>
+<div class="paragraph">
+<p>Vous pouvez manuellement définir la distance entre le système est sa LNM (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d&#8217;un passage, à l&#8217;aide d&#8217;un <a href="#tags-extrait">extrait de partition</a>.</p>
+</div>
+<div class="paragraph">
+<p>Pour régler cette distance :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>choisissez « Distance avec la numérotation » dans le <a href="#tags-contextual">menu contextuel du système</a>,</p>
+</li>
+<li>
+<p>Choisissez la distance à l&#8217;aide du curseur qui s&#8217;affiche en voyant l&#8217;effet en direct.</p>
+</li>
+</ul>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -2078,6 +2129,69 @@ Notez que ce réglage n&#8217;affecte en rien l&#8217;affichage sur la table d&#
 <div class="paragraph">
 <p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>documenter : Motif : alignement et taille du texte (Aspect…)
++ position au-dessus ou en dessous</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 12.5%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panneau</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Paramètre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Description</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="9"><p class="tableblock"><span class="image"><img src="images/marques/panneau-aspect-motif.png" alt="Panneau Aspect d’un motif" width="500"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Épaisseur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Épaisseur à donner au trait.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intensité</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur (nuance de gris) à donner au trait.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type de trait</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir entre un trait plein et des pointillés.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taille de police pour le motif</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement du nom du motif au-dessus ou en dessous de son cadre.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Position</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Position du nom du motif par rapport au cadre, on peut le mettre au-dessus (valeur par défaut) ou en dessous.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Le bouton « Valeur par défaut » permet de remettre dans tous les champs les valeurs par défaut.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Le bouton « Définir comme préférence » permet de définir le réglage les réglages par défaut à partir des paramètres du panneau. Attention, si vous cliquez sur ce bouton, toutes les prochaines marques « Motif » créées auront par défaut ces paramètres.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_aspect_du_motifs">Aspect du motifs</h4>
+<div class="paragraph">
+<p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#pref-motif">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
+</div>
+</div>
 <div class="sect3">
 <h4 id="_référence_au_motif_dans_les_textes">Référence au motif dans les textes</h4>
 <div class="paragraph">
@@ -2666,7 +2780,7 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Taille des marques</strong></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-motif"></a><strong>Taille des marques</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Comme son nom l&#8217;indique, cette section permet de définir la taille par défaut de toutes les marques.</em></p></td>
@@ -3075,7 +3189,7 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-29 11:54:38 +0100
+Last updated 2026-11-29 14:49:59 +0100
 </div>
 </div>
 </body>

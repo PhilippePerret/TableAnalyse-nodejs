@@ -17,14 +17,26 @@
 
 ## Notes de session
 
+- **NE JAMAIS DÉPLACER UN MENU SANS DEMANDER** (Phil furieux 2026-11-29, #314) : cf. `.claude/feedback_menus.md`.
+
+- **INTERLIGNE DES PRÉFÉRENCES FIGÉ** (Phil, 2026-11-29, #308) : 6 px entre lignes, 0,7 em au-dessus des titres. NE PLUS JAMAIS Y TOUCHER, ni à aucun espacement non demandé expressément.
+
+- **JAMAIS DE BARATIN DANS L'INTERFACE** (Phil furieux 2026-11-28, #282) : aucun texte explicatif, aide, note, description ajouté dans l'app (préférences, panneaux, menus) sans demande expresse. Libellés seuls.
+
 - **NOM DE FICHIER ≠ NOM DE L'APPLICATION** (Phil furieux 2026-11-26) : « Table Analyse » = NOMS DE FICHIERS SEULEMENT (Table Analyse.dmg/.exe/.AppImage, Table Analyse.app, Table Analyse.exe). TOUT AFFICHAGE (Dock, barre des menus, Finder, raccourcis, menu des applications, désinstallation, titres) : « Table d’analyse » et RIEN D'AUTRE.
-  JAMAIS de CFBundleName ≠ build.productName : Electron cherche « <CFBundleName> Helper.app » → l’app ne se lance plus (2026-11-26). Nom affiché = CFBundleDisplayName seul. Après tout changement de build : lancer l’app de dist/ et vérifier.
+  JAMAIS de CFBundleName ≠ build.productName : Electron cherche « <CFBundleName> Helper.app » → l’app ne se lance plus (2026-11-26). Nom affiché macOS (barre des menus) : InfoPlist.strings de chaque .lproj, écrits par `_scripts/build/afterPack.cjs` (2026-11-27). Windows : `_scripts/build/electron-builder.win.cjs` (productName affiché + executableName « Table Analyse »). Après tout changement de build : lancer l’app de dist/ et vérifier.
 
 - **OBLIGATOIRE — TESTS À CHAQUE IMPLÉMENTATION** (Phil furieux 2026-11-25, #240) : tout ce qui est implémenté ou corrigé (issue ou non) reçoit ses tests dans `tests/app/` ou `tests/unit/` (cf. Manuel_dev § Suite de tests), écrits AVANT le commit, dans le même commit. Puis `npm test` EN ENTIER. Sans attendre que Phil le demande. Les contrôles SA_SMOKE ne comptent pas. Tester aussi les EXPORTS (PDF, SVG, HTML) dès que l'affichage des marques est concerné : c'est l'export qui compte.
 
 - À LIRE en début de prochaine session : `.claude/A_LIRE_session_2026-11-11.md` (dernier compte rendu, ligne des numéros de mesure ; travail non commité).
 
 - Réponses : « Fait. » + strict minimum. Aucune explication non demandée.
+- Réponse à « ça risque quelque chose ? » : dire d'abord la conclusion (« Aucun risque » / « Risque : … »), en français courant, jamais un fait technique à interpréter. Jamais d'excuses (Phil furieux 2026-11-27). Autorisation macOS manquante (capture d'écran…) : la demander tout de suite.
+- RACCOURCIS CLAVIER : se déclenchent au RELÂCHEMENT de la touche (keyup), JAMAIS à l'appui (keydown/keypress), et sont annulés si un clic survient pendant que la touche est tenue (exigence de Phil, 2026-11-27 : déclencher à l'appui est « débile et dangereux »).
+  Implémenté (2026-11-27) : `renderer/js/KeyRelease.js` (`onRelease(e, action)`, `isCleanRelease(e)`). TOUT nouveau raccourci passe par là.
+- Thèmes de la sortie (#255) : `renderer/js/export_themes/<id>.js` (styles nommés, AUCUNE couleur pour le moment), « Classique » par défaut.
+- Raccourcis affichés dans les menus macOS : Electron convertit la touche d'après le clavier (« CmdOrCtrl+/ » → « ⌘: » en AZERTY). Vérifier par l'accessibilité (AXMenuItemCmdChar via osascript), cf. splitAcceleratorFor (#252).
+- Création de marque sur la table : TOUJOURS par SIMPLE clic (exigence de Phil, 2026-11-27), y compris avec une touche tenue (type de marque).
 - AUCUN COMMENTAIRE, JAMAIS. Après une tâche : « Fait. » et RIEN d'autre (Phil furieux 2026-11-26). Jamais « relancer l'application » ni rien d'évident.
 - Libellés exigés dans une issue : EXACTEMENT ce mot, sans rien ajouter (p.e. « américain », pas « américain (lettre) », #242).
 - Manuel : JAMAIS dire à Phil de le régénérer/actualiser (il le fait en permanence via SuperBoard, 2026-11-22).
@@ -34,7 +46,7 @@
 - Git : interdit en écriture sans autorisation expresse de Phil, SAUF commit obligatoire après chaque correction d'issue (un commit par issue, message contenant « Fixed #N » pour fermer l'issue au push).
   Modification hors issue : commit aussi, sans « Fixed » (2026-11-17).
   Gestion des issues = job de Claude, sans demander (2026-11-14) : jamais de commit d'issue sans « Fixed #N » ; issue corrigée restée ouverte → la fermer (`gh issue close N -c "Fixed by <sha>"`). Phil est le concepteur, ne touche pas au code.
-- Commande lancée par Phil lui-même (`!…`) : aucune réponse, aucun commentaire. Plus généralement (2026-11-23) : après toute chose « normale » (issue fermée par le push, vérification qui confirme l’attendu…), NE RIEN signaler — ne pas polluer l’espace de lecture.
+- Commande lancée par Phil lui-même (`!…`) : aucune réponse, aucun commentaire (même « Aucune nouvelle issue » jugé polluant, 2026-11-28 : après un push sans nouvelle issue, ne RIEN dire). Plus généralement (2026-11-23) : après toute chose « normale » (issue fermée par le push, vérification qui confirme l’attendu…), NE RIEN signaler — ne pas polluer l’espace de lecture.
 - Après une correction : « Fait. » SEUL. Même pour une grosse issue, même pour plusieurs issues (2026-11-14 : compte rendu de #115 jugé baratin).
 - Exception : signaler ce qui sort de la demande ET change ce que l'utilisateur vit (données supprimées/remplacées, confirmation ajoutée…). Jugés inutiles par Phil (2026-11-12) : placements de menus, détails d'implémentation, éléments laissés en place. Aussi (2026-11-13) : conséquences directes de ce que Phil a lui-même demandé (p.e. menu supprimé → ses éléments disparaissent).
   Aussi (2026-11-13) : la manière dont une retouche visuelle a été obtenue (p.e. flèche native remplacée par une flèche dessinée).
@@ -66,5 +78,7 @@
 9. 2026-11-15 : issues #148 à #162 traitées. Distribution : `.github/workflows/distribution.yml` (dmg universel, exe, AppImage → Release GitHub v<version>, dépôt public), `_scripts/publier.command` (incrémente la version : VERSION, package.json, package-lock.json ; commit + push ; fabrication ; version dans `site/src/lib/site.ts`). Fichiers : `Table-Analyse-<version>.<ext>`, productName `Table d’analyse` (nom affiché dans la barre des menus macOS, #205 ; jamais de caractère spécial dans les noms des fichiers téléchargeables). Fichiers servis par le site (plus par GitHub, 2026-11-26) : `_scripts/deposer-telechargements.sh <version>` (appelé par publier.command) dépose « Table Analyse.<ext> » + `version` dans `/home/icare/data/analyse_musicale/table-analyse/` (hébergement Alwaysdata de TOUS les sites de Phil : n'écrire QUE dans ce dossier), servis par `api/telecharger.php`. Application installée : « Table Analyse.app » (build.productName ; nom affiché « Table d’analyse » : CFBundleDisplayName seul, raccourci Windows). Déblocage : `xattr -dr com.apple.quarantine "/Applications/Table Analyse.app"`. Si l'hébergement Alwaysdata sature : déposer les fichiers sur le CloudFlare de Phil (R2, déjà utilisé pour la vidéo de démo). Page de téléchargement : site Astro `/Users/philippeperret/Sites/Atelier_Icare/Icare_2025/analyse_musicale/site` (`/table-analyse/`, `telechargement.php`), mise en ligne par `scripts/publier.command` du site. Suppression auto des anciennes Releases : refusée par le classifieur, en attente d'accord de Phil.
 - Rappel Phil (2026-11-16) : compte rendu de 3 points jugé blabla. Après exécution : « Fait. » SEUL, même pour plusieurs demandes. Question nécessaire = une ligne.
 - Raccourci « Scinder la fenêtre » = ⌘ + Maj + « : » (clavier français macOS), JAMAIS ⌘ + « : » ni ⌘ + Maj + « , » (Phil furieux 2026-11-18, raté deux fois). Géré dans `KeyboardEvents.js` (accélérateur natif `CmdOrCtrl+/` répond à ⌘ + « : » sur macOS AZERTY → `registerAccelerator: false`).
+- Issue #260 (saisie rapide, clavier) : décisions de Phil dans `.claude/saisie_rapide_260.md` (2026-11-27). La lire avant d'y travailler.
 - Issue #220 (partage à distance) : spécification validée dans `.claude/partage_220.md` (2026-11-23). La lire avant d'y travailler.
+- Tests d'interaction : utiliser de VRAIS événements (`test:realClick`, `test:realDrag` : sendInputEvent) ET une page DÉFILÉE. Les événements synthétiques (dispatchEvent, .click()) ont masqué #275 (Phil lassé, 2026-11-27).
 - Contrôles ponctuels (SA_SMOKE, scripts jetables) ≠ tests : ne JAMAIS les appeler « tests » ni « validations » (Phil furieux 2026-11-24, croyait à une suite de tests).

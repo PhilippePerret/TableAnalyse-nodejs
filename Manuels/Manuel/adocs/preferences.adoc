@@ -79,7 +79,7 @@ Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes pe
 | __Pas vertical de la grille__
 | Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.
 
-2+| **Taille des marques**
+2+| [[pref-motif]]**Taille des marques**
 2+| __Comme son nom l'indique, cette section permet de définir la taille par défaut de toutes les marques.__
 |
 | Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.

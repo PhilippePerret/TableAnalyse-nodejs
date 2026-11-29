@@ -3,6 +3,28 @@
 
 Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
 
+- documenter : Motif : alignement et taille du texte (Aspect…)
+                + position au-dessus ou en dessous
+   
+[cols="3,1,4"]
+|====
+| Panneau | Paramètre | Description       
+.9+| image:images/marques/panneau-aspect-motif.png[Panneau Aspect d’un motif, width=500] | |
+| Épaisseur | Épaisseur à donner au trait.
+| Intensité | Couleur (nuance de gris) à donner au trait.
+| Type de trait | Pour choisir entre un trait plein et des pointillés.
+| Texte       | Taille de police pour le motif
+| Alignement  | Alignement du nom du motif au-dessus ou en dessous de son cadre.
+| Position    | Position du nom du motif par rapport au cadre, on peut le mettre au-dessus (valeur par défaut) ou en dessous.
+2+| Le bouton « Valeur par défaut » permet de remettre dans tous les champs les valeurs par défaut.
+2+| Le bouton « Définir comme préférence » permet de définir le réglage les réglages par défaut à partir des paramètres du panneau. Attention, si vous cliquez sur ce bouton, toutes les prochaines marques « Motif » créées auront par défaut ces paramètres.
+|====
+
+==== Aspect du motifs ====
+
+On peut régler l'aspect des motifs de façon générale grâce à ses <<pref-motif, préférences>> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l'item « Aspect… »).
+
+// TODO: Développer en expliquant chaque paramètre
 
 ==== Référence au motif dans les textes ====
 

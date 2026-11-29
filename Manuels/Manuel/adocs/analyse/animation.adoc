@@ -1,0 +1,8 @@
+[[animation]]
+=== Animation ===
+
+On peut lancer une __animation__ de l'analyse, c'est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l'ordre de leur entrée dans l'analyse).
+
+Pour lancer l'analyse, on choisit le menu « Outils > Lancer l'animation… ». Cela ouvre une boite de contrôle qui permet de contrôler l'animation. Vous pouvez la lancer avec le bouton Start, la Stopper, la mettre en Pause, ou rentrer dans le mode pas à pas qui vous permet de contrôler exactement le moment de faire apparaitre les marques.
+
+Vous pouvez régler la vitesse de l'animation en définissant son tempo, à l'aide du curseur ou en valeur explicite.
