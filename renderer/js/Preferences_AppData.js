@@ -159,9 +159,9 @@ export const PreferencesAppData = {
   , reglette_aspect         :{type:'select'       ,typeV:'string'   ,default:'dark', values: () => ['light', 'dark'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
   , reglette_transparency   :{type:'inputtext'    ,typeV:'number'   ,default:70 ,unite:'%'}
   , reglette_size           :{type:'select'       ,typeV:'string'   ,default:'large', values: () => ['small', 'medium', 'large', 'xlarge'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
-  // Taux (%) d'emplois d'une valeur parmi les marques de son type pour
-  // qu'elle soit dans la réglette (#319)
-  , reglette_min_rate       :{type:'inputtext'    ,typeV:'number'   ,default:12, noValue: true, step: 0.5}
+  // Emplois (%) d'une valeur par rapport à la valeur la plus employée de
+  // son type pour qu'elle soit dans la réglette (#319)
+  , reglette_min_rate       :{type:'inputtext'    ,typeV:'number'   ,default:25, noValue: true, step: 0.5}
 }
 
 /**

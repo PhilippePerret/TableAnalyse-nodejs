@@ -75,14 +75,14 @@ export const Reglette = {
       , ...this.usedValues(type).filter(v => !pinned.has(v.content))
     ]
   },
-  // « Taux d’itérations minimales » (#319) : part (%) des marques du type
-  // ayant cette valeur pour qu'elle soit dans la réglette (épinglées :
-  // toujours)
-  get minRate(){ const r = Number(Preferences.get('reglette_min_rate')) ; return isNaN(r) ? 12 : Math.max(3, Math.min(25, r)) },
+  // « Taux d’itérations minimales » (#319) : emplois d'une valeur, en %
+  // des emplois de la valeur la plus employée de son type, pour qu'elle
+  // soit dans la réglette (épinglées : toujours)
+  get minRate(){ const r = Number(Preferences.get('reglette_min_rate')) ; return isNaN(r) ? 25 : Math.max(10, Math.min(60, r)) },
   usedValues(type){
     const values = this.usedValuesOf(type)
-    const total = values.reduce((n, v) => n + v.count, 0)
-    return values.filter(v => v.count * 100 >= this.minRate * total)
+    const max = Math.max(0, ...values.map(v => v.count))
+    return values.filter(v => v.count * 100 >= this.minRate * max)
   },
   usedValuesOf(type){
     const count = {}, last = {}
