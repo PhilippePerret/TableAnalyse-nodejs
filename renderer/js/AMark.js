@@ -1058,8 +1058,10 @@ onContextChoice(choice){
     case 'openImage':     return this.openImage()
     case 'reloadImage':   return this.showImage()
     case 'align':         return targets.forEach(m => m.alignOnSameType())
-    case 'alignHarmony':  return this.alignHorizontallyOn('har', 'no_harmony_mark')
-    case 'alignChord':    return this.alignHorizontallyOn('acc', 'no_chord_mark')
+    // Tous les accords (harmonies) de la sélection, chacun sur son
+    // harmonie (accord) (#324)
+    case 'alignHarmony':  return AMark.alignAllOn(targets.filter(m => m.type == 'acc'), 'har', 'no_harmony_mark')
+    case 'alignChord':    return AMark.alignAllOn(targets.filter(m => m.type == 'har'), 'acc', 'no_chord_mark')
     case 'link':          return Liaison.link(AObjet.selection) && AObjet.setMenusState()
     case 'unlink':        return Liaison.unlink(AObjet.selection)
     case 'alignMeasure':  return targets.filter(m => m.isBorne).forEach(m => m.placeOnMeasure())
@@ -1267,6 +1269,21 @@ alignOnSameType(){
  * même système qui lui correspond (la plus proche horizontalement, à
  * moins d'une demi-largeur de mesure environ)
  */
+/**
+ * Marques +marks+ alignées chacune sur la marque de type +type+ la plus
+ * proche (cf. alignHorizontallyOn) ; aucune trouvée : message +msgNone+
+ */
+static alignAllOn(marks, type, msgNone){
+  const done = marks.filter(m => m.alignHorizontallyOn(type, null))
+  done.length || message(t(`messages.${msgNone}`), {duration: 3000})
+  return done.length
+}
+
+/**
+ * Marque alignée sur la marque de type +type+ la plus proche (même
+ * système) ; aucune : message +msgNone+ (null : aucun message)
+ * @return true si elle a été alignée
+ */
 alignHorizontallyOn(type, msgNone){
   const TOLERANCE = 120
   const sys = Systeme.getSystemeAssociated(this)
@@ -1276,7 +1293,7 @@ alignHorizontallyOn(type, msgNone){
     const d = Math.abs(ao.left - this.left)
     if ( d < ecart ) { ecart = d ; best = ao }
   })
-  if ( !best || ecart > TOLERANCE ) return message(t(`messages.${msgNone}`), {duration: 3000})
+  if ( !best || ecart > TOLERANCE ) { msgNone && message(t(`messages.${msgNone}`), {duration: 3000}) ; return false }
   // Alignement sur le texte lui-même (sans les marges de la boite) :
   // centres alignés, ou début du texte si une marque a une ligne de
   // prolongation (son centre n'est pas celui du texte)
@@ -1287,6 +1304,7 @@ alignHorizontallyOn(type, msgNone){
     : (b.left + b.width / 2) - (a.left + a.width / 2)
   this.left = Math.round(this.left + dx / z)
   setModified()
+  return true
 }
 
 // Rectangle (écran) du texte de la marque, sans les marges de sa boite

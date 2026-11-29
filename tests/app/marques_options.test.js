@@ -49,6 +49,31 @@ T.test('alignements : même type (hauteur), sur l’accord, sur l’harmonie', a
   clean(a1, a2, h, h2)
 })
 
+T.test('plusieurs accords sélectionnés, « Aligner avec l’harmonie » : chacun sur la sienne (#324)', async () => {
+  const center = m => { const r = m.textRect ; return r.left + r.width / 2 }
+  const pairs = []
+  for ( const [x, acc, har] of [[0, 'C', 'I'], [400, 'G7', 'V'], [800, 'F', 'IV']] ) {
+    const a = await T.mark(Object.assign({type: 'acc', content: acc}, at(x + 35, -100)))
+    const h = await T.mark(Object.assign({type: 'har', content: har}, at(x, 40)))
+    pairs.push([a, h])
+  }
+  const lone = await T.mark(Object.assign({type: 'acc', content: 'Bb'}, at(1500, -100)))
+  const loneLeft = lone.left
+  AObjet.deselectAll()
+  ;[...pairs.map(p => p[0]), lone].forEach(m => AObjet.addToSelection(m))
+  pairs[1][0].onContextChoice('alignHarmony')
+  pairs.forEach(([a, h]) => T.ok(Math.abs(center(a) - center(h)) <= 1, `${a.content} centré sur ${h.content}`))
+  T.eq(lone.left, loneLeft, 'accord sans harmonie proche : non déplacé')
+  // Et l'inverse : harmonies sur leurs accords
+  pairs.forEach(([a, h]) => h.left = h.left + 40)
+  AObjet.deselectAll()
+  pairs.forEach(([a, h]) => AObjet.addToSelection(h))
+  pairs[0][1].onContextChoice('alignChord')
+  pairs.forEach(([a, h]) => T.ok(Math.abs(center(a) - center(h)) <= 1, `${h.content} centrée sous ${a.content}`))
+  AObjet.deselectAll()
+  clean(...pairs.flat(), lone)
+})
+
 T.test('bords : aperçu, confirmation, annulation, valeur par défaut', async () => {
   const c = await T.mark(Object.assign({type: 'cir'}, at(0, 100)))
   const width = () => parseFloat(getComputedStyle(c.obj).borderTopWidth)
