@@ -11,3 +11,4 @@ Vous trouverez dans cette partie la description des meilleures pratiques pour op
 
 **Bloquez le type de marque « Harmonie » et entrez tous les chiffrages des accords. Vous pouvez ponctuellement changer le type pour ajouter une modulation ou un emprunt en créant la marque et en cliquant sur le bouton « Type… » pour changer ponctuellement le type.
 
+À mesure que le nombre de marques accords ou harmonie augmente, pour ne pas les avoir toutes dans la <<reglette-method, réglette>>, vous pouvez augmenter régulièrement le nombre d'itérations minimales

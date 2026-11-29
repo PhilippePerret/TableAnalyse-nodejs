@@ -5,11 +5,14 @@ Pour dessiner un segment avec légende ou pas sur ou sous la portée. Pour indiq
 
 Quand on choisit cette marque, un nouveau panneau permet de choisir le type de segment.
 
-[cols="1,3"]
+[cols="2,6,1"]
 |====
-| Plat sur la portée | Pour une indication horizontale AU-DESSUS de la portée.
-| Plat sous la portée | Pour une indication horizontale AU-DESSOUS de la portée. 
-| Vertical trait gauche | Pour un segment vertical avec le trait À GAUCHE
-| Vertical trait droit | Pour un segment vertical avec le trait À DROITE
+| Plat sur la portée | Pour une indication horizontale AU-DESSUS de la portée. ^| `m`
+| Plat sous la portée | Pour une indication horizontale AU-DESSOUS de la portée. ^| `u`
+| Vertical trait gauche | Pour un segment vertical avec le trait À GAUCHE ^| `d`
+| Vertical trait droit | Pour un segment vertical avec le trait À DROITE ^| `b`
 |====
 
+Grâce au menu contextuel ou au menu « Marques », on peut __fermer__ (il l'est par défaut) ou __ouvrir__ le segment, c'est-à-dire supprimer la petite barre verticale à droite ou à gauche pour les segments horizontaux.
+
+NOTE: Les segments verticaux ne se ferment pas.

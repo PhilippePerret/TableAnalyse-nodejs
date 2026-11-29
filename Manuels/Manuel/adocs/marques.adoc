@@ -31,25 +31,27 @@ NOTE: Le choix entre le clic et le double-clic se fait dans les <<prefs, préfé
 
 S'ouvre ensuite le panneau des types de marques qui permet de choisir la marque à créer sur la table d'analyse. Tous les types sont décrits <<tags-types, ci-dessous>>.
 
-===== Cinq méthodes de pose =====
+===== Six méthodes de pose (__+ aujourd'hui ?…__) =====
 
-Il existe quatre méthodes de pose (pour le moment) qui permettent d'accélérer considérable l'analyse d'une pièce (ce qui fait **cinq méthodes au total pour poser les marques**). Les voici en comparaison rapide. Elles sont détaillées par la suite.
+Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq méthodes qui permettent d'accélérer considérable l'analyse d'une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.
 
 |====
-| Méthode normale | Par __copie__ | Par __touche-clic__ | Par __blocage de type__ | Par __copié-collé__ | Par __touches préparées__
+| Méthode normale | Par __réglette__ | Par __copie__ | Par __touche-clic__ | Par __blocage de type__ | Par __copié-collé__ | Par __touches préparées__
 
-6+^| **Préparation**
+7+^| **Préparation**
 
 ^| ---
+| Une marque identique doit exister.
 | Une marque identique doit exister.
 ^| ---
 | On doit bloquer le type voulu (« Marques > Bloquer le type à… > ... »).
 | Une marque identique doit exister, on la copie (Cmd/Ctrl + c).
 | On doit glisser les marques sur les touches voulues et activer le menu « Marques > Saisie > Rapide ».
 
-6+^| **Utilisation**
+7+^| **Utilisation**
 
 | On clique ou double-click (suivant <<prefs, préférences>>) sur la table à l'endroit voulu.
+^| ---
 ^| ---
 | On clique en tenant la touche du type de marque voulu (« a » pour accord, « h » pour harmonie, etc.).
 | On clique ou double-click sur la table à l'endroit voulu.
@@ -62,17 +64,20 @@ Il existe quatre méthodes de pose (pour le moment) qui permettent d'accélérer
 ^| ---
 ^| ---
 ^| ---
+^| ---
 
 | Définir le sous-type éventuel.
 ^| ---
+^| ---
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 ^| ---
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 
-6+^| **Définition de la valeur**
+7+^| **Définition de la valeur**
 
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
+| Glisser la marque de la réglette à la position sur la table
 | On Alt-click sur la marque voulue et on la déplace à l'endroit voulu.
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
@@ -80,6 +85,7 @@ Il existe quatre méthodes de pose (pour le moment) qui permettent d'accélérer
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 
 | Cliquer sur le bouton « OK »
+^| ---
 ^| ---
 |  Cliquer sur le bouton « OK »
 |  Cliquer sur le bouton « OK »
@@ -90,6 +96,7 @@ Il existe quatre méthodes de pose (pour le moment) qui permettent d'accélérer
 
 
 ****
+* <<reglette-method, Méthode __par réglette__>>,
 * <<duplique-method, Méthode __par duplication__>>,
 * <<touche-click-method, Méthode __par touche-clic__>>,
 * <<copy-paste-method, Méthode __par copier-coller__>>
@@ -110,6 +117,16 @@ Avant d'aborder les méthodes plus rapides, qui demandent un peu d'habitude et d
 * La plupart des types de marques nécessitent une valeur précise (ce n'est pas le cas des __types de note__ par exemple). Vous pouvez soit l'entrer explicitement dans le champ qui s'affiche, soit choisir une valeur déjà donnée (là aussi, par clic sur cette valeur ou appui sur la touche de raccourci correspondant).
 * Il vous reste juste à placer la marque exactement où vous le désirez, à la souris ou avec les flèches.
 
+[[reglette-method]]
+===== Méthode __par réglette__ =====
+
+C'est incontestablement la méthode la plus rapide (__pour les accords et les harmonies__) puisqu'elle ne nécessite qu'un simple clic et déplacement. Pour peu bien entendu que la marque d'accord ou d'harmonie existe déjà et s'affiche dans la liste visible.
+
+* Assurez-vous que la réglette soit activée dans les <<pref-reglette, préférences>>,
+* cliquez sur la marque voulue et glissez-la à l'endroit voulu.
+* c'est tout !
+
+Pour le réglage de la réglette, voyez ses <<pref-reglette, préférences propres>>.
 
 [[duplique-method]]
 ===== Méthode __par duplication__ =====

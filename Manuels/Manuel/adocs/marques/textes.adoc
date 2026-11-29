@@ -46,6 +46,8 @@ __(il est fort que depuis l'établissement de ce manuel, les types de texte aien
 
 Utiliser des signes '= titre =' pour définir les titres. Les titres peuvent aller jusqu'à 3 niveaux, suivant le nombre de signe '= '.
 
+Il est impératif de **fermer la marque de titre. '= titre' sera considéré comme le texte « titre » précédé du signe égal. Seul '= titre =' sera considéré comme un titre.
+
 NOTE: La taille de ces titres se règle dans les préférences, comme tous les autres aspects.
 
 ===== Italiques et gras =====

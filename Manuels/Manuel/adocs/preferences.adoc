@@ -84,14 +84,37 @@ Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes pe
 |
 | Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.
 
+2+| **Valeurs des marques**
+|
+|
+
+2+| [[pref-reglette]]**Réglette des accords et harmonies**
+| __Réglette des accords__
+| Menu pour choisir la position de la réglette des accords. Si « Ne pas afficher » est choisi, la réglette n'est pas affichée
+| __Réglette des harmonies__
+| Menu pour choisir la position de la réglette des harmonies. Si la valeur est la même que pour les accords, accords et harmonies sont mis dans la même réglette. Si « Ne pas afficher » est choisi, la réglette n'est pas affichée
+| __Réglette escamotable__
+| Si cochée, la réglette se masque dès qu'on ne la survole plus et apparait dès que la souris approche du bord où elle est placée (gauche, bas ou droite).
+| __Aspect__
+| Pour avoir une réglette sombre (bien visible) ou claire (discrète).
+| __Transparence__
+| Pour régler la transparence de la réglette.
+| __Taille des marques__
+| Réglage de la taille des marques sur la réglette. __Notez qu'il s'agit bien de la taille des marques sur la réglette seulement, pas sur l'analyse. Pour l'analyse, voir le paramètres ci-dessus, dans « Taille des marques ».__
+| __Itérations minimales__
+| Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu'on puisse la trouver dans la réglette. Par exemple, si la valeur est 4 (valeur par défaut), une marque devra être répétée au moins 4 fois, à l'identique, pour apparaitre sur la réglette. Astuce : le mieux est d'augmenter ce chiffre à mesure que l'analyse se développe pour garder un nombre raisonnable de marques.
+
 2+| **Forme**
 2+| __Préférences concernant la forme, la structure de la pièce et sa construction sur la table d'analyse ainsi que l'aspect des marques au cours de la partition.
 
-| __Hauteur des marques de parties (au-dessus du système)__
+| __Hauteur des marques de parties__
 | Définit à quelle hauteur les marques de __Parties__ vont s'afficher par défaut. Si ce sont des portions type « cadres », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
-
-| __Hauteur des marques de section (au-dessus du système)__
+| __Hauteur des marques de section__
 | Définit à quelle hauteur les marques de __Section__ vont s'afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
+| __Hauteur des marques de segment__
+| Définit à quelle hauteur des marques de __Segment__ vont s'afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
+| __Construction de la forme__
+| Détermine si la forme doit être construite avant l'analyse ou après. Notez qu'une fois construite, elle se construit toujours au même endroit ensuite. Pour la construire ailleurs, il faut détruire la construction présente.
 
 2+| Mise en page
 2+| __Préférence concernant l'aspect des titres sur la table et lors de l'exportation en PDF ou en SVG.
