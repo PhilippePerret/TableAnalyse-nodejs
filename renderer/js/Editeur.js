@@ -97,13 +97,12 @@ export class Editeur {
   }
 
   get isLongText(){
-    if ( this.owner.data.type ) {
-      console.debug("Je prends le owner.data.type")
-      return this.owner.data.type == 'txt' && this.owner.data.subtype == 'long'
-    } else {
-      console.debug("Je recherche le owner._amark_type")
-      return this.owner._amark_type == 'txt' && this.owner._amark_subtype == 'long'
-    }
+    const o = this.owner
+    // Création (AMark_Editor) : type et sous-type choisis, même si le
+    // type a été donné d'avance (type bloqué, lettre tenue, #331)
+    if ( o instanceof AMark_Editor ) return o.amark_type == 'txt' && o.amark_subtype == 'long'
+    if ( o.data.type ) return o.data.type == 'txt' && o.data.subtype == 'long'
+    return o._amark_type == 'txt' && o._amark_subtype == 'long'
   }
 
   // Titre (p.e. « Nom de l'accord ») : dans l'entête du panneau (#262)
