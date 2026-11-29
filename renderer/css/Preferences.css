@@ -16,7 +16,8 @@ section#preferences-panel {
   justify-content: start;
   width: max-content;
   column-gap: 72px;
-  row-gap: 20px;
+  /* Interligne fixé par Phil (#308) : NE PLUS TOUCHER */
+  row-gap: 6px;
   align-items: center;
 }
 /* Marges : on respire (gauche un peu moindre que droite) */
@@ -40,7 +41,7 @@ section#preferences-panel > div.panneau-foot button.btn-defaults {
 }
 section#preferences-panel > div.pref-group {
   grid-column: 1 / -1;
-  margin-top: 1.8em;
+  margin-top: .7em; /* fixé par Phil (#308) : NE PLUS TOUCHER */
   margin-bottom: 4px;
   padding-bottom: 8px;
   border-bottom: 1px solid #d6d6d6;
