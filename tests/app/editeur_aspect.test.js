@@ -24,7 +24,7 @@ T.test('aspect du panneau de valeur', async () => {
     T.ok(pane.getBoundingClientRect().top >= e.textField.getBoundingClientRect().bottom, 'sous le champ')
     T.eq(getComputedStyle(e.suggestList).display, 'grid', 'en grille')
     const foot = o.querySelector(':scope > div.panneau-foot')
-    T.eq(Array.from(foot.querySelectorAll('button')).map(b => b.className.split(' ')[0]), ['cancel', 'ok'], '« Renoncer » puis « OK »')
+    T.eq(Array.from(foot.querySelectorAll('button')).filter(b => getComputedStyle(b).display != 'none').map(b => b.className.split(' ')[0]), ['cancel', 'ok'], '« Renoncer » puis « OK » (« Éditer code Mus » caché hors image Mus, #330)')
     // Numéros des valeurs lisibles (#266)
     const num = e.suggestList.querySelector('div.suggestion span.letter')
     const cs = getComputedStyle(num)
