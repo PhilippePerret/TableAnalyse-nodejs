@@ -12,5 +12,17 @@ T.test('boite à outils : partition rapide seule', async () => {
     }
     T.no(/écartement|export/i.test(o.textContent), 'aucun texte d’écartement ni d’export')
     T.ok(o.querySelector('#music_score_code') && o.querySelector('#btn_build_score'), 'partition rapide')
+    // Bande du titre comme celle des autres panneaux (Préférences) : en
+    // haut du panneau, même hauteur
+    const { PreferencesPanel } = await T.imp('PreferencesPanel')
+    PreferencesPanel.toggle() ; await T.wait(150)
+    const band = p => { const h = p.querySelector('.panneau-head') ; return [Math.round(h.getBoundingClientRect().top - p.getBoundingClientRect().top), h.offsetHeight] }
+    const prefs = document.querySelector('#preferences-panel')
+    T.eq(band(o), band(prefs), 'bande du titre : même position et même hauteur que les Préférences')
+    for ( const id of ['panneau_outils', 'preferences-panel'] ) {
+      const p = document.getElementById(id), h = p.querySelector('.panneau-head')
+      T.ok(h.getBoundingClientRect().top - p.getBoundingClientRect().top <= 2, `${id} : bande collée en haut`)
+    }
+    PreferencesPanel.toggle()
   } finally { Tools.toggle() }
 })

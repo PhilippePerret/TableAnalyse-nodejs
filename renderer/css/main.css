@@ -225,7 +225,8 @@ div#panneau_infos > div > input[type="text"] {
 }
 
 
-div#panneau_outils > div {
+/* (pas la bande du titre ni le pied de page du panneau) */
+div#panneau_outils > div:not(.panneau-head):not(.panneau-foot) {
   margin-top: 1em;
 }
 /* Code Mus de la partition rapide : taille des textes des panneaux, et
