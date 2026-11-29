@@ -583,6 +583,15 @@ prefs:
   notation_input:         {label: "코드 음이름 입력"}
   note_char:              {label: "음 앞의 기호 (텍스트)"}
   harmony_values:         {label: "화성 기본값"}
+  reglette_show:          {label: "코드/화성 막대 표시"}
+  reglette_position:      {label: "표시 막대 위치"}
+  reglette_hideable:      {label: "숨길 수 있는 코드/화성 막대"}
+  reglette_aspect:        {label: "막대 모양"}
+  reglette_transparency:  {label: "막대 투명도"}
+  reglette_size:          {label: "막대 안 표시 크기"}
+  reglette_split:         {label: "코드와 화성 분리"}
+  reglette_position_acc:  {label: "코드 위치"}
+  reglette_position_har:  {label: "화성 위치"}
 
 prefs_layout:
   title:  "제목"
@@ -640,6 +649,16 @@ prefs_current:
   height: "현재 높이"
   scroll: "현재 스크롤"
 
+reglette:
+  left: "왼쪽"
+  right: "오른쪽"
+  bottom: "아래"
+  light: "밝게"
+  dark: "어둡게"
+  small: "작게"
+  medium: "중간"
+  large: "크게"
+
 prefs_groups:
   animation:              "애니메이션"
   notation:               "코드 표기법"
@@ -649,7 +668,7 @@ prefs_groups:
   measures:               "마디 번호"
   grid:                   "격자와 정렬"
   marks:                  "표시 크기"
-  mark_values:            "표시 값"
+  mark_values:            "표시"
   lines:                  "선"
   colors:                 "색"
   window:                 "열 때 윈도우"

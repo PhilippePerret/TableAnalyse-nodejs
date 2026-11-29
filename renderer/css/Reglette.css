@@ -1,0 +1,61 @@
+/* Réglette des accords et des harmonies (#309, cf. Reglette.js) */
+div.reglette {
+  position: fixed;
+  z-index: 4500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+  box-shadow: 0 0 6px rgba(0,0,0,.18);
+  user-select: none;
+}
+div.reglette::-webkit-scrollbar { display: none; }
+div.reglette.hidden { display: none; }
+/* Peu de marge, moins encore côté bord */
+div.reglette.left   { padding: 4px 4px 4px 2px; }
+div.reglette.right  { padding: 4px 2px 4px 4px; }
+div.reglette.bottom { flex-direction: row; justify-content: center; padding: 4px 4px 2px 4px; }
+div.reglette.light { background: rgba(248,248,248,var(--rg-alpha, .9)); }
+div.reglette.dark  { background: rgba(45,45,48,var(--rg-alpha, .9)); }
+
+div.reglette div.rg-tile,
+div.rg-tile.rg-ghost {
+  flex: none;
+  width: var(--rg-size, 36px);
+  height: var(--rg-size, 36px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: calc(var(--rg-size, 36px) / 6.5);
+  font-size: var(--rg-font, 15px);
+  background: #fff;
+  border: 1px solid #c8c8c8;
+  color: #444;
+  cursor: grab;
+}
+div.reglette.dark div.rg-tile,
+div.rg-tile.rg-ghost.dark { background: #5a5a5e; border-color: #77777c; color: #f2f2f2; }
+div.reglette div.rg-tile span.rg-value,
+div.rg-tile.rg-ghost span.rg-value { display: inline-block; transform-origin: center; font-size: var(--rg-font, 15px); }
+
+/* Délimiteur accords / harmonies : noir (claire), blanc (sombre) */
+div.reglette div.rg-sep { flex: none; width: var(--rg-size, 36px); height: 0; border-top: 1px solid #000; margin: 2px 0; }
+div.reglette.bottom div.rg-sep { width: 0; height: var(--rg-size, 36px); border-top: none; border-left: 1px solid #000; margin: 0 2px; }
+div.reglette.dark div.rg-sep { border-color: #fff; }
+
+/* Marque glissée de la réglette vers la table */
+div.rg-tile.rg-ghost {
+  position: fixed;
+  z-index: 9500;
+  pointer-events: none;
+  cursor: copy;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+@media print { div.reglette, div.rg-ghost { display: none !important; } }
+html.mirror div.reglette { display: none !important; }

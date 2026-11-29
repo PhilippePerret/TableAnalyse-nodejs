@@ -5,6 +5,7 @@ import { AnalyseSaver } from './AnalyseSaver.js'
 import { Preferences, pref } from './Preferences.js'
 import { PreferencesPanel } from './PreferencesPanel.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
+import { Reglette } from './Reglette.js'
 import { IS_MIRROR } from './api.js'
 import { Manuel } from './Manuel.js'
 import { Tools } from './Tools.js'
@@ -54,6 +55,8 @@ class AppClass {
       PreferencesPanel.afterLoadingAnalyse()
       // Saisie rapide : clavier de l'analyse (#260)
       data.partage || IS_MIRROR || QuickKeyboard.init()
+      // Réglette des accords et des harmonies (#309)
+      data.partage || IS_MIRROR || Reglette.init()
       // « Animer l’animation à l’ouverture » : animation lancée une fois
       // les systèmes affichés
       pref('animate') && !data.partage && once('systems:loaded', () => setTimeout(() => Animation.start(), 300))

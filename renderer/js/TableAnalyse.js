@@ -12,6 +12,7 @@ import { FormeBuilder } from './FormeBuilder.js'
 import { t } from './i18n.js'
 import { HeldLetter } from './HeldLetter.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
+import { Reglette } from './Reglette.js'
 
 export class TableAnalyse {
 
@@ -204,6 +205,8 @@ export class TableAnalyse {
     HeldLetter.observe()
     // Saisie rapide (#260) : classe des marques (pas d'import croisé)
     QuickKeyboard.markClass = AMark
+    // Réglette des accords et des harmonies (#309)
+    Reglette.markClass = AMark
   }
 
   static get obj(){

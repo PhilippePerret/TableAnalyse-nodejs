@@ -583,6 +583,15 @@ prefs:
   notation_input:         {label: "Entrada de las notas de los acordes"}
   note_char:              {label: "Signo antes de una nota (texto)"}
   harmony_values:         {label: "Valores predeterminados de las armonías"}
+  reglette_show:          {label: "Mostrar la regleta de acordes/armonías"}
+  reglette_position:      {label: "Posición de la regleta de marcas"}
+  reglette_hideable:      {label: "Regleta de acordes/armonías ocultable"}
+  reglette_aspect:        {label: "Aspecto de la regleta"}
+  reglette_transparency:  {label: "Transparencia de la regleta"}
+  reglette_size:          {label: "Tamaño de las marcas en la regleta"}
+  reglette_split:         {label: "Separar acorde y armonía"}
+  reglette_position_acc:  {label: "Posición de los acordes"}
+  reglette_position_har:  {label: "Posición de las armonías"}
 
 prefs_layout:
   title:  "Título"
@@ -640,6 +649,16 @@ prefs_current:
   height: "Altura actual"
   scroll: "Desplazamiento actual"
 
+reglette:
+  left: "a la izquierda"
+  right: "a la derecha"
+  bottom: "abajo"
+  light: "clara"
+  dark: "oscura"
+  small: "pequeña"
+  medium: "mediana"
+  large: "grande"
+
 prefs_groups:
   animation:              "Animación"
   notation:               "Notación de los acordes"
@@ -649,7 +668,7 @@ prefs_groups:
   measures:               "Números de compás"
   grid:                   "Cuadrícula y alineación"
   marks:                  "Tamaño de las marcas"
-  mark_values:            "Valores de las marcas"
+  mark_values:            "Marcas"
   lines:                  "Trazos"
   colors:                 "Colores"
   window:                 "Ventana al abrir"

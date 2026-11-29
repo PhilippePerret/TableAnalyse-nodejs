@@ -583,6 +583,15 @@ prefs:
   notation_input:         {label: "和弦音名输入"}
   note_char:              {label: "音符前的符号（文本）"}
   harmony_values:         {label: "和声的默认值"}
+  reglette_show:          {label: "显示和弦/和声标尺"}
+  reglette_position:      {label: "标记标尺的位置"}
+  reglette_hideable:      {label: "可隐藏的和弦/和声标尺"}
+  reglette_aspect:        {label: "标尺外观"}
+  reglette_transparency:  {label: "标尺透明度"}
+  reglette_size:          {label: "标尺中标记的大小"}
+  reglette_split:         {label: "分开和弦与和声"}
+  reglette_position_acc:  {label: "和弦的位置"}
+  reglette_position_har:  {label: "和声的位置"}
 
 prefs_layout:
   title:  "标题"
@@ -640,6 +649,16 @@ prefs_current:
   height: "当前高度"
   scroll: "当前滚动位置"
 
+reglette:
+  left: "左侧"
+  right: "右侧"
+  bottom: "底部"
+  light: "浅色"
+  dark: "深色"
+  small: "小"
+  medium: "中"
+  large: "大"
+
 prefs_groups:
   animation:              "动画"
   notation:               "和弦记法"
@@ -649,7 +668,7 @@ prefs_groups:
   measures:               "小节号"
   grid:                   "网格与对齐"
   marks:                  "标记大小"
-  mark_values:            "标记的值"
+  mark_values:            "标记"
   lines:                  "线条"
   colors:                 "颜色"
   window:                 "打开时的窗口"

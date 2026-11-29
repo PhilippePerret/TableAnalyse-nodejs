@@ -1,5 +1,5 @@
 // Harmonies : valeurs proposées fixes, définies par la préférence
-// « Valeurs par défaut des harmonies » (section « Valeurs des marques »),
+// « Valeurs par défaut des harmonies » (section « Marques »),
 // au lieu des valeurs déjà utilisées (#307)
 const { AMark } = await T.imp('AMark')
 const { AMark_Editor } = await T.imp('AMark_Editor')
@@ -19,13 +19,13 @@ const editor = type => {
   return ed.editorOfAMarkContent
 }
 
-T.test('préférences : section « Valeurs des marques » après « Taille des marques », valeur par défaut', async () => {
+T.test('préférences : section « Marques » après « Taille des marques », valeur par défaut', async () => {
   const titles = [...panel().querySelectorAll('div.pref-group')].map(d => d.textContent)
   const i = titles.indexOf('Taille des marques')
-  T.eq(titles[i + 1], 'Valeurs des marques', 'section suivante')
+  T.eq(titles[i + 1], 'Marques', 'section suivante')
   const lab = panel().querySelector('label[for="pref-harmony_values"]')
   T.eq(lab && lab.textContent, 'Valeurs par défaut des harmonies', 'libellé')
-  const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Valeurs des marques')
+  const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Marques')
   T.eq(group.nextElementSibling.querySelector('label').getAttribute('for'), 'pref-harmony_values', 'champ dans la section')
   T.eq(field().value, DEFAUT, 'champ')
   T.eq(Preferences.get('harmony_values'), DEFAUT, 'préférence')

@@ -24,6 +24,7 @@ import { invoke } from './api.js'
 import { AObjet } from './AObjet.js'
 import { setModified } from './Current.js'
 import { Aspect } from './Aspect.js'
+import { Reglette } from './Reglette.js'
 
 // Groupes du panneau (titres : ui.prefs_groups.<id>)
 // Traits (tableau de la section « Traits ») : [nom, préférence d'épaisseur]
@@ -47,7 +48,7 @@ const MARKS_KEYS = [
 const RANGES = {
     systeme_width: [200, 4000], window_width: [400, 5000], window_height: [300, 3000]
   , last_scroll: [0, 50000], animation_tempo: [10, 240], top_first_system: [0, 2000]
-  , measure_line_offset: [0, 2000]
+  , measure_line_offset: [0, 2000], reglette_transparency: [0, 100]
 }
 const rangeOf = dp => RANGES[dp.id] || (dp.id.startsWith('intensity_') ? [0, 100] : [0, Math.max(10, Math.ceil(Number(dp.default || 0) * 3))])
 // Valeurs courantes (boutons des préférences de la fenêtre, #248)
@@ -56,6 +57,8 @@ const CURRENT_VALUES = {
   , height: () => window.outerHeight
   , scroll: () => Math.round(window.scrollY)
 }
+// Réglette des accords et des harmonies (#309)
+const REGLETTE_KEYS = ['reglette_show', 'reglette_position', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_split', 'reglette_position_acc', 'reglette_position_har']
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'mark_creation_click', 'theme', 'auto_update', 'help_format']}
   , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
@@ -63,7 +66,7 @@ const PREFS_GROUPS = [
   , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure']}
   , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
   , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
-  , {id: 'mark_values', keys: ['harmony_values']}
+  , {id: 'mark_values', keys: ['harmony_values', ...REGLETTE_KEYS]}
   , {id: 'form',     keys: ['form_height_1', 'form_height_2', 'form_height_3', 'form_position']}
   , {id: 'layout',   keys: [1, 2, 3].flatMap(n => ['font', 'size', 'before', 'after'].map(k => `layout_title_${n}_${k}`))}
   , {id: 'lines',    keys: LINES_KEYS.flatMap(([, k]) => [k, BORDER_INTENSITY[k]])}
@@ -169,6 +172,44 @@ onChange_adjust_same_mark(){
     e.style.pointerEvents = cb.checked ? '' : 'none'
   })
 }
+// Réglette des accords et des harmonies (#309) : préférence enregistrée
+// (avant l'enregistrement commun, cf. prepareOnChangeMethods), réglette
+// refaite
+reglettePref(key, rebuild = true){
+  const field = DGet(`#pref-${key}`)
+  field && field.tagName == 'SELECT' && Preferences.saveData(key, field.value)
+  rebuild ? Reglette.update() : Reglette.restyle()
+  this.onChange_reglette_split()
+}
+onChange_reglette_show(){ this.reglettePref('reglette_show') }
+onChange_reglette_position(){ this.reglettePref('reglette_position') }
+onChange_reglette_hideable(){ this.reglettePref('reglette_hideable') }
+onChange_reglette_aspect(){ this.reglettePref('reglette_aspect', false) }
+onChange_reglette_transparency(){ this.reglettePref('reglette_transparency', false) }
+onChange_reglette_size(){ this.reglettePref('reglette_size', false) }
+onChange_reglette_position_acc(){ this.reglettePref('reglette_position_acc') }
+onChange_reglette_position_har(){ this.reglettePref('reglette_position_har') }
+// « Séparer accord et harmonie » : débloque « Position des accords » et
+// « Position des harmonies », bloque « Position de la réglette des
+// marques »
+onChange_reglette_split(e){
+  e && Reglette.update()
+  const split = !!Preferences.get('reglette_split')
+  this.setPrefEnabled('reglette_position', !split)
+  this.setPrefEnabled('reglette_position_acc', split)
+  this.setPrefEnabled('reglette_position_har', split)
+}
+setPrefEnabled(key, enabled){
+  const field = DGet(`#pref-${key}`)
+  if ( !field ) return
+  field.disabled = !enabled
+  const row = field.closest('.div-data')
+  row.classList.toggle('pref-disabled', !enabled)
+  ;[row, ...row.children].forEach(e => {
+    e.style.opacity = enabled ? '' : '0.4'
+    e.style.pointerEvents = enabled ? '' : 'none'
+  })
+}
 onChange_notation_display(){
   Preferences.saveData('notation_display', Preferences.getValueOf('notation_display'))
   this.updateStylesInHead()
@@ -205,6 +246,7 @@ afterLoadingAnalyse(){
   Aspect.apply()
   this.prepareOnChangeMethods()
   this.onChange_adjust_same_mark()
+  this.onChange_reglette_split()
   // Accords qui se chevauchent, une fois les systèmes affichés
   once('systems:loaded', () => Verifications.schedule())
   Verifications.schedule()
@@ -450,6 +492,8 @@ resetToDefaults(){
   this.updateStylesInHead()
   Current.analyse && Current.analyse.updateModeColor()
   this.onChange_adjust_same_mark()
+  this.onChange_reglette_split()
+  Reglette.update()
 }
 
 // Enregistrement des préférences de l'analyse, puis fermeture

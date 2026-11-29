@@ -25,5 +25,7 @@ T.test('« Ajuster en hauteur » en premier dans la section de l’alignement', 
 
 T.test('section « Taille des marques »', async () => {
   T.ok(groups().some(e => e.textContent == 'Taille des marques'), 'titre de la section')
-  T.no(groups().some(e => e.textContent == 'Marques'), 'plus de section « Marques »')
+  // Section « Marques » juste après (#309)
+  const titles = groups().map(e => e.textContent)
+  T.eq(titles[titles.indexOf('Taille des marques') + 1], 'Marques', 'section « Marques » ensuite')
 })

@@ -583,6 +583,15 @@ prefs:
   notation_input:         {label: "Entrée des notes des accords"}
   note_char:              {label: "Signe avant une note (texte)"}
   harmony_values:         {label: "Valeurs par défaut des harmonies"}
+  reglette_show:          {label: "Afficher la réglette des accords/harmonies"}
+  reglette_position:      {label: "Position de la réglette des marques"}
+  reglette_hideable:      {label: "Réglette des accords/harmonies escamotable"}
+  reglette_aspect:        {label: "Aspect de la réglette"}
+  reglette_transparency:  {label: "Transparence de la réglette"}
+  reglette_size:          {label: "Taille des marques dans la réglette"}
+  reglette_split:         {label: "Séparer accord et harmonie"}
+  reglette_position_acc:  {label: "Position des accords"}
+  reglette_position_har:  {label: "Position des harmonies"}
 
 prefs_layout:
   title:  "Titre"
@@ -640,6 +649,16 @@ prefs_current:
   height: "Hauteur actuelle"
   scroll: "Scroll courant"
 
+reglette:
+  left: "à gauche"
+  right: "à droite"
+  bottom: "en bas"
+  light: "claire"
+  dark: "sombre"
+  small: "petite"
+  medium: "moyenne"
+  large: "grosse"
+
 prefs_groups:
   animation:              "Animation"
   notation:               "Notation des accords"
@@ -649,7 +668,7 @@ prefs_groups:
   measures:               "Numéros de mesure"
   grid:                   "Grille et alignement"
   marks:                  "Taille des marques"
-  mark_values:            "Valeurs des marques"
+  mark_values:            "Marques"
   lines:                  "Traits"
   colors:                 "Couleurs"
   window:                 "Fenêtre à l’ouverture"

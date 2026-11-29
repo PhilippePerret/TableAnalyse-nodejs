@@ -583,6 +583,15 @@ prefs:
   notation_input:         {label: "Chord note input"}
   note_char:              {label: "Sign before a note (text)"}
   harmony_values:         {label: "Default harmony values"}
+  reglette_show:          {label: "Show the chord/harmony strip"}
+  reglette_position:      {label: "Position of the marks strip"}
+  reglette_hideable:      {label: "Retractable chord/harmony strip"}
+  reglette_aspect:        {label: "Strip appearance"}
+  reglette_transparency:  {label: "Strip transparency"}
+  reglette_size:          {label: "Size of the marks in the strip"}
+  reglette_split:         {label: "Separate chord and harmony"}
+  reglette_position_acc:  {label: "Position of chords"}
+  reglette_position_har:  {label: "Position of harmonies"}
 
 prefs_layout:
   title:  "Title"
@@ -640,6 +649,16 @@ prefs_current:
   height: "Current height"
   scroll: "Current scroll"
 
+reglette:
+  left: "left"
+  right: "right"
+  bottom: "bottom"
+  light: "light"
+  dark: "dark"
+  small: "small"
+  medium: "medium"
+  large: "large"
+
 prefs_groups:
   animation:              "Animation"
   notation:               "Chord notation"
@@ -649,7 +668,7 @@ prefs_groups:
   measures:               "Measure numbers"
   grid:                   "Grid and alignment"
   marks:                  "Size of marks"
-  mark_values:            "Mark values"
+  mark_values:            "Marks"
   lines:                  "Lines"
   colors:                 "Colors"
   window:                 "Window at opening"

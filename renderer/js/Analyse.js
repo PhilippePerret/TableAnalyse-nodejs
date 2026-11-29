@@ -28,6 +28,7 @@ import { Variables } from './Variables.js'
 import { History } from './History.js'
 import { supize, plainSup } from './lib/exposants.js'
 import { Verifications } from './Verifications.js'
+import { emit } from './events.js'
 
 // Marge (px) à droite des systèmes dans la fenêtre (barre de défilement)
 const SYSTEMS_MARGIN = 40
@@ -59,6 +60,8 @@ export class Analyse {
     this.loading || History.schedule()
     // Accords qui se chevauchent (cf. Verifications.js)
     this.loading || Verifications.schedule()
+    // Réglette des accords et des harmonies (cf. Reglette.js)
+    this.loading || emit('analyse:modified')
   }
 
   // Sauvegarde automatique, quelques secondes après la dernière
