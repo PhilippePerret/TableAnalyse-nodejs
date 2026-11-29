@@ -114,6 +114,25 @@ T.test('glisser une marque de la réglette sur la table (page défilée) : dupli
   window.scrollTo({top: 0, behavior: 'instant'})
 })
 
+T.test('marques au milieu de la hauteur de la réglette (#317)', async () => {
+  reset()
+  for ( const side of ['left', 'right'] ) {
+    setSelect('reglette_position_acc', side) ; setSelect('reglette_position_har', side)
+    const bar = bars()[0], r = bar.getBoundingClientRect()
+    const tiles = [...bar.querySelectorAll('div.rg-tile')]
+    const top = tiles[0].getBoundingClientRect().top, bottom = tiles[tiles.length - 1].getBoundingClientRect().bottom
+    T.ok(Math.abs((top - r.top) - (r.bottom - bottom)) <= 2, `${side} : même espace au-dessus et au-dessous`)
+  }
+  // Trop de marques : la première reste visible (en haut)
+  const many = []
+  for ( let i = 0 ; i < 40 ; ++i ) many.push(await T.mark({type: 'acc', content: `X${i}`, top: 2000, left: 100 + i * 10}))
+  await T.until(() => tilesOf(bars()[0]).includes('X39'), 'toutes affichées')
+  const bar = bars()[0]
+  T.ok(bar.querySelector('div.rg-tile').getBoundingClientRect().top >= bar.getBoundingClientRect().top, 'débordement : première visible')
+  many.forEach(m => AObjet.remove(m))
+  reset()
+})
+
 T.test('taille des marques : 36, 40, 44, 48', async () => {
   reset()
   for ( const [v, n] of [['small', 36], ['medium', 40], ['xlarge', 48], ['large', 44]] ) {
