@@ -291,15 +291,6 @@ panels:
     barres:           "Afficher les barres"
     no_stem:          "Ne pas afficher les hampes"
     build:            "Construire"
-    distribute:       "Répartir les systèmes"
-    inter_system:     "Écart entre les systèmes : "
-    inter_system_desc: "(si l'écart n'est pas précisé, ce sera la valeur définie en préférence qui sera appliquée, qui vaut "
-    export_title:     "Export de l'image de l'analyse"
-    systems:          "Systèmes "
-    systems_desc:     "Systèmes à produire. Laisser vide pour tous"
-    one_per_system:   "Une image par système"
-    export_image:     "Produire l'image (statique)"
-    export_svg:       "Produire l'image SVG (non fonctionnel)"
   prefs:
     title:            "Préférences"
   manual:

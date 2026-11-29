@@ -291,15 +291,6 @@ panels:
     barres:           "Mostra le stanghette"
     no_stem:          "Non mostrare i gambi"
     build:            "Costruisci"
-    distribute:       "Distribuisci i sistemi"
-    inter_system:     "Spazio tra i sistemi: "
-    inter_system_desc: "(se lo spazio non è indicato, si applica il valore definito nelle preferenze, che vale "
-    export_title:     "Esportazione dell'immagine dell'analisi"
-    systems:          "Sistemi "
-    systems_desc:     "Sistemi da produrre. Lasciare vuoto per tutti"
-    one_per_system:   "Un'immagine per sistema"
-    export_image:     "Produci l'immagine (statica)"
-    export_svg:       "Produci l'immagine SVG (non funzionante)"
   prefs:
     title:            "Preferenze"
   manual:

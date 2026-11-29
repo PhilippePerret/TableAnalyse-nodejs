@@ -291,15 +291,6 @@ panels:
     barres:           "Show bar lines"
     no_stem:          "Hide stems"
     build:            "Build"
-    distribute:       "Distribute the Systems"
-    inter_system:     "Space between systems: "
-    inter_system_desc: "(if no space is given, the value set in the preferences is used, which is "
-    export_title:     "Export the Analysis Image"
-    systems:          "Systems "
-    systems_desc:     "Systems to produce. Leave empty for all"
-    one_per_system:   "One image per system"
-    export_image:     "Produce the image (static)"
-    export_svg:       "Produce the SVG image (not functional)"
   prefs:
     title:            "Preferences"
   manual:

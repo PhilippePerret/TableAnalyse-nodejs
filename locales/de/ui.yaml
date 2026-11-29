@@ -291,15 +291,6 @@ panels:
     barres:           "Taktstriche anzeigen"
     no_stem:          "Hälse nicht anzeigen"
     build:            "Erzeugen"
-    distribute:       "Systeme verteilen"
-    inter_system:     "Abstand zwischen den Systemen: "
-    inter_system_desc: "(ohne Angabe gilt der in den Einstellungen festgelegte Wert, nämlich "
-    export_title:     "Bild der Analyse exportieren"
-    systems:          "Systeme "
-    systems_desc:     "Zu erzeugende Systeme. Leer lassen für alle"
-    one_per_system:   "Ein Bild pro System"
-    export_image:     "Bild erzeugen (statisch)"
-    export_svg:       "SVG-Bild erzeugen (nicht funktionsfähig)"
   prefs:
     title:            "Einstellungen"
   manual:

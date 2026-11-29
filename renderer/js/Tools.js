@@ -3,10 +3,7 @@ import { isBool } from './lib/common.js'
 import { message, erreur } from './lib/Message.js'
 import { invoke } from './api.js'
 import { Panneau } from './Panneau.js'
-import { Preferences } from './Preferences.js'
 import { Current } from './Current.js'
-import { Systeme } from './Systeme.js'
-import { Analyse } from './Analyse.js'
 import { onKeyDownUniversel } from './KeyboardEvents.js'
 import { t } from './i18n.js'
 
@@ -22,13 +19,6 @@ export class Tools {
   }
 
   /**
-   * Opérations à faire à l'ouverture du panneau des outils
-   */
-  static onOpen(){
-    DGet('#value_ecart_preferences').innerHTML = Preferences.get('distance_systemes')
-  }
-
-  /**
    * Observation des boutons du panneau (appelée à la préparation de
    * l'interface)
    */
@@ -36,9 +26,6 @@ export class Tools {
     const o = this.panneau.obj
     listen(this.menuAssistantCode,              'change', this.onChooseAssistantCode.bind(this))
     listen(DGet('#btn_build_score', o),         'click',  this.buildScoreFromCode.bind(this))
-    listen(DGet('#btn_distribute_systems', o),  'click',  () => this.distributeSystem(DGet('#tool_inter_system').value))
-    listen(DGet('#btn_export_image', o),        'click',  Analyse.exportImage.bind(Analyse))
-    listen(DGet('#btn_export_svg', o),          'click',  Analyse.exportToSvg.bind(Analyse))
     listen(DGet('#btn_close_tools', o),         'click',  this.toggle.bind(this))
   }
 
@@ -87,23 +74,5 @@ export class Tools {
     } catch(err) {
       erreur(err.message)
     }
-  }
-
-  /**
-   * Méthode permettant de répartir les systèmes de façon
-   * uniforme.
-   * Utilisé au tout départ pour écarter les systèmes.
-   * Utilisé ensuite pour maintenant un certain écart tout en
-   * déplacement tous les éléments du système.
-   */
-  static distributeSystem(ecart){
-    ecart = ecart || Preferences.get('distance_systemes')
-    ecart = parseInt(ecart,10)
-    var current_top = Preferences.get('top_first_system')
-    Systeme.each(sys => {
-      sys.top = current_top
-      current_top += sys.full_height + ecart
-    })
-    message(t('messages.think_to_save'))
   }
 }

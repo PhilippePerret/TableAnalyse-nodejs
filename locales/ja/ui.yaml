@@ -291,15 +291,6 @@ panels:
     barres:           "小節線を表示"
     no_stem:          "符幹を表示しない"
     build:            "作成"
-    distribute:       "段を配置"
-    inter_system:     "段の間隔："
-    inter_system_desc: "（間隔を指定しない場合は環境設定の値が使われます。その値は "
-    export_title:     "分析画像の書き出し"
-    systems:          "段 "
-    systems_desc:     "作成する段。空欄ですべて"
-    one_per_system:   "段ごとに 1 枚の画像"
-    export_image:     "画像を作成（静止画）"
-    export_svg:       "SVG 画像を作成（未対応）"
   prefs:
     title:            "環境設定"
   manual:

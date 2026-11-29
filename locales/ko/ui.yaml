@@ -291,15 +291,6 @@ panels:
     barres:           "마디선 보기"
     no_stem:          "기둥 숨기기"
     build:            "만들기"
-    distribute:       "단 분배"
-    inter_system:     "단 사이 간격: "
-    inter_system_desc: "(간격을 지정하지 않으면 환경설정에 정의된 값이 적용되며, 그 값은 "
-    export_title:     "분석 이미지 내보내기"
-    systems:          "단 "
-    systems_desc:     "만들 단. 모두는 비워 두기"
-    one_per_system:   "단마다 이미지 한 장"
-    export_image:     "이미지 만들기(정지)"
-    export_svg:       "SVG 이미지 만들기(작동 안 함)"
   prefs:
     title:            "환경설정"
   manual:

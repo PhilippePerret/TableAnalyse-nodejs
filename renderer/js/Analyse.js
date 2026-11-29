@@ -737,60 +737,6 @@ static async exportCurrentToHtml(){
   }
 }
 
-  static exportImage(){
-    if ( ! this.current ) {
-      return erreur(t('errors.need_choose_analyse'))
-    }
-    erreur(t('errors.image_export_todo'))
-  }
-
-  /**
-   * Pour produire l'image SVG (ou les images) de l'analyse
-   * OBSOLÈTE (pas réussi à le faire fonctionner correctement)
-   */
-  static exportToSvg(){
-    if ( ! this.current ) {
-      return erreur(t('errors.need_analyse_first'))
-    }
-    erreur(t('errors.svg_export_todo'))
-  }
-
-  /**
-   * @return Les données par système (table avec l'identifiant-index
-   *         du système en clé), c'est-à-dire leur position ainsi
-   *          que les données utiles de tous leurs éléments associés
-   * 
-   * Note : ces données servent pour l'exportation de l'image (qui 
-   * sera construite ave RMagick côté serveur).
-   * 
-   */
-  static getSystemesData(){
-    const systemesData = {}
-    Systeme.each(sys => {
-      if ( sys.height < 100 ) {
-        delete sys._height
-      }
-      // console.log("sys.height = %i", sys.height, sys.obj.offsetHeight)
-      const dsystem = {id: sys.index, real_top:sys.real_top, top: sys.top, height:sys.height, width:sys.width, full_height:sys.full_height, marks: []}
-      // Tous les objets du système
-      sys.objets.forEach( ao => {
-        const dao = {
-          content:ao.content, 
-          type:ao.type, 
-          top:ao.top, 
-          left:ao.left, 
-          width:ao.width, 
-          height:ao.height,
-          prolong: ao.prolong
-        }
-        dsystem.marks.push(dao)
-      })
-      Object.assign(systemesData, {[sys.index]: dsystem})
-    })
-    return systemesData;
-  }
-
-
   /**
    * @return true si les données pour l'analyse sont valides
    * Pour une création, c'est seulement une première vérification. 

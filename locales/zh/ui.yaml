@@ -291,15 +291,6 @@ panels:
     barres:           "显示小节线"
     no_stem:          "不显示符干"
     build:            "生成"
-    distribute:       "分布声部组"
-    inter_system:     "声部组间距："
-    inter_system_desc: "（若未指定间距，则使用偏好设置中的值，即 "
-    export_title:     "导出分析图像"
-    systems:          "声部组 "
-    systems_desc:     "要生成的声部组。留空表示全部"
-    one_per_system:   "每个声部组一张图像"
-    export_image:     "生成图像（静态）"
-    export_svg:       "生成 SVG 图像（不可用）"
   prefs:
     title:            "偏好设置"
   manual:

@@ -291,15 +291,6 @@ panels:
     barres:           "Mostrar las barras de compás"
     no_stem:          "No mostrar las plicas"
     build:            "Construir"
-    distribute:       "Distribuir los sistemas"
-    inter_system:     "Separación entre sistemas: "
-    inter_system_desc: "(si no se indica la separación, se aplica el valor definido en las preferencias, que es "
-    export_title:     "Exportación de la imagen del análisis"
-    systems:          "Sistemas "
-    systems_desc:     "Sistemas que producir. Dejar vacío para todos"
-    one_per_system:   "Una imagen por sistema"
-    export_image:     "Producir la imagen (estática)"
-    export_svg:       "Producir la imagen SVG (no funcional)"
   prefs:
     title:            "Preferencias"
   manual:
