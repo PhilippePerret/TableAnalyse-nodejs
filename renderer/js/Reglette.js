@@ -226,8 +226,17 @@ export const Reglette = {
         i && bar.obj.appendChild(DCreate('DIV', {class: 'rg-sep'}))
         this.valuesOf(type).forEach(v => bar.obj.appendChild(this.buildTile(type, v)))
       })
+      // Aucun accord ni harmonie : pas de réglette (#326)
+      const empty = !bar.obj.querySelector('div.rg-tile')
+      bar.obj.classList.toggle('empty', empty)
+      // (délimiteur seul, sans valeurs d'un côté : retiré)
+      bar.obj.querySelectorAll('div.rg-sep').forEach(sep => {
+        const prev = sep.previousElementSibling, next = sep.nextElementSibling
+        ;(!prev || !next) && sep.remove()
+      })
       this.fitTiles(bar)
     })
+    this.layout()
   },
 
   buildTile(type, {content, data, pinned}){
