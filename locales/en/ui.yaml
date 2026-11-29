@@ -160,6 +160,11 @@ selection_menu:
   group:            "Group Selected Items"
   ungroup:          "Ungroup Selected Items"
   select_all:       "Select Marks…"
+  same_type:        "Select same type"
+  goto_first:       "Go to first selection"
+  goto_next:        "Next selection"
+  goto_previous:    "Previous selection"
+  deselect_all:     "Deselect all"
 
 borders_menu:
   remove_left:      "Remove Left Border"

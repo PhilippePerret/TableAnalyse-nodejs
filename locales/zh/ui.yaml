@@ -160,6 +160,11 @@ selection_menu:
   group:            "组合所选元素"
   ungroup:          "取消组合所选元素"
   select_all:       "选择标记…"
+  same_type:        "选择相同类型"
+  goto_first:       "转到第一个选择"
+  goto_next:        "下一个选择"
+  goto_previous:    "上一个选择"
+  deselect_all:     "全部取消选择"
 
 borders_menu:
   remove_left:      "去除左边框"

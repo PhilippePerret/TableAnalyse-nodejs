@@ -27,7 +27,7 @@ const MENUS = [
   , {id: 'text_align_menu', label: 'align_text', parent: 'amark_menu'}
   , {id: 'adjust_menu',     label: 'adjust',    parent: 'amark_menu'}
   , {id: 'borders_tool',    label: 'borders',   parent: 'amark_menu'}
-  , {id: 'selection_tool',  label: 'selection'}
+  , {id: 'selection_tool',  label: 'selection', parent: 'amark_menu'}
 ]
 
 class MenusBarClass {

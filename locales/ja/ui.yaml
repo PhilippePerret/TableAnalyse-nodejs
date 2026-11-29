@@ -160,6 +160,11 @@ selection_menu:
   group:            "選択した要素をグループ化"
   ungroup:          "選択した要素のグループを解除"
   select_all:       "マークを選択…"
+  same_type:        "同じ種類を選択"
+  goto_first:       "最初の選択へ移動"
+  goto_next:        "次の選択"
+  goto_previous:    "前の選択"
+  deselect_all:     "すべて選択解除"
 
 borders_menu:
   remove_left:      "左の枠線を削除"

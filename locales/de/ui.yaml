@@ -160,6 +160,11 @@ selection_menu:
   group:            "Ausgewählte Elemente gruppieren"
   ungroup:          "Gruppierung der Auswahl aufheben"
   select_all:       "Markierungen auswählen…"
+  same_type:        "Gleichen Typ auswählen"
+  goto_first:       "Zur ersten Auswahl"
+  goto_next:        "Nächste Auswahl"
+  goto_previous:    "Vorherige Auswahl"
+  deselect_all:     "Alles abwählen"
 
 borders_menu:
   remove_left:      "Linken Rand entfernen"

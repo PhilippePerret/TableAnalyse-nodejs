@@ -160,6 +160,11 @@ selection_menu:
   group:            "선택한 요소 그룹화"
   ungroup:          "선택한 요소 그룹 해제"
   select_all:       "표시 선택…"
+  same_type:        "같은 유형 선택"
+  goto_first:       "첫 번째 선택으로 이동"
+  goto_next:        "다음 선택"
+  goto_previous:    "이전 선택"
+  deselect_all:     "모두 선택 해제"
 
 borders_menu:
   remove_left:      "왼쪽 테두리 제거"
