@@ -1,0 +1,7 @@
+[[toolbox]]
+== La Boite à outils ==
+
+La boite à outils, dans cette version, ne permet que de générer des images de partition, à partir du langage Mus (prononcer « Musse » ou « Muse ») et Lilypond (prononcer « Lyliponde » 😃).
+
+// TODO: Mettre le lien vers le manuel de ScoreImage dans cette phrase :
+Pour le langage Mus, consulter le mode d'emploi joint avec cette application.

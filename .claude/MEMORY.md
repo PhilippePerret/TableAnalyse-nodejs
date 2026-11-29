@@ -79,6 +79,7 @@
 - Rappel Phil (2026-11-16) : compte rendu de 3 points jugé blabla. Après exécution : « Fait. » SEUL, même pour plusieurs demandes. Question nécessaire = une ligne.
 - Raccourci « Scinder la fenêtre » = ⌘ + Maj + « : » (clavier français macOS), JAMAIS ⌘ + « : » ni ⌘ + Maj + « , » (Phil furieux 2026-11-18, raté deux fois). Géré dans `KeyboardEvents.js` (accélérateur natif `CmdOrCtrl+/` répond à ⌘ + « : » sur macOS AZERTY → `registerAccelerator: false`).
 - Issue #260 (saisie rapide, clavier) : décisions de Phil dans `.claude/saisie_rapide_260.md` (2026-11-27). La lire avant d'y travailler.
+- Issue #328 (partition rapide, langage Mus porté en JavaScript) : décisions dans `.claude/partition_rapide_328.md` (2026-11-29). La lire avant d'y travailler.
 - Issue #220 (partage à distance) : spécification validée dans `.claude/partage_220.md` (2026-11-23). La lire avant d'y travailler.
 - Tests d'interaction : utiliser de VRAIS événements (`test:realClick`, `test:realDrag` : sendInputEvent) ET une page DÉFILÉE. Les événements synthétiques (dispatchEvent, .click()) ont masqué #275 (Phil lassé, 2026-11-27).
 - Contrôles ponctuels (SA_SMOKE, scripts jetables) ≠ tests : ne JAMAIS les appeler « tests » ni « validations » (Phil furieux 2026-11-24, croyait à une suite de tests).

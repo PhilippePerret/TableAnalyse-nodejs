@@ -449,6 +449,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_pose_des_premières_marques">Pose des premières marques</a></li>
 </ul>
 </li>
+<li><a href="#help">Aide</a></li>
 <li><a href="#analyse">Qu&#8217;est-ce qu&#8217;une analyse ?</a></li>
 <li><a href="#analyse-create">Création d&#8217;une analyse</a>
 <ul class="sectlevel2">
@@ -504,6 +505,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#form-building">Construction de la forme</a></li>
 </ul>
 </li>
+<li><a href="#toolbox">La Boite à outils</a></li>
 <li><a href="#best-practices">Meilleures pratiques</a></li>
 <li><a href="#partage">Partage</a>
 <ul class="sectlevel2">
@@ -512,6 +514,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </li>
 <li><a href="#shortcuts">Raccourcis-clavier</a></li>
+<li><a href="#_annexes">Annexes</a>
+<ul class="sectlevel2">
+<li><a href="#_code_mus">Code Mus</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -667,6 +674,17 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <div class="paragraph">
 <p>Bonne découverte et bonnes analyses !</p>
 </div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="help">Aide</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Vous pouvez ouvrir le manuel à l&#8217;aide du raccourci Cmd + Maj + m (Control + Maj + m sous Windows) ou en activant le menu « Analyse &gt; Aide &gt; Manuel ».</p>
+</div>
+<div class="paragraph">
+<p>Le manuel à ouvrir (HTML, PDF ou ePub) peut être défini dans les <a href="#prefs">préférences</a>.</p>
 </div>
 </div>
 </div>
@@ -2129,14 +2147,6 @@ Notez que ce réglage n&#8217;affecte en rien l&#8217;affichage sur la table d&#
 <div class="paragraph">
 <p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>documenter : Motif : alignement et taille du texte (Aspect…)
-+ position au-dessus ou en dessous</p>
-</li>
-</ul>
-</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 37.5%;">
@@ -2266,7 +2276,73 @@ Les segments verticaux ne se ferment pas.
 <div class="sect3">
 <h4 id="tags-image">Image</h4>
 <div class="paragraph">
-<p>Pour insérer une image quelconque dans l&#8217;analyse de la partition.</p>
+<p>Pour insérer une image quelconque dans l&#8217;analyse de la partition. Il suffit pour ça de placer l&#8217;image dans le dossier <code>images</code> de l&#8217;analyse et de renseigner le champ avec le nom du fichier :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>créez l&#8217;image voulue ou la récupérer,</p>
+</li>
+<li>
+<p>placez-la dans le dossier <code>images</code> de l&#8217;analyse (le créer au besoin),</p>
+</li>
+<li>
+<p>cliquez (ou double-cliquez) à l&#8217;endroit où la mettre,</p>
+</li>
+<li>
+<p>mettez le <strong>nom du fichier</strong> dans le champ d&#8217;édition,</p>
+</li>
+<li>
+<p>cliquez sur OK.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>L&#8217;image se pose alors sur la table d&#8217;analyse.</p>
+</div>
+<div class="sect4">
+<h5 id="_construction_dune_image_de_partition">Construction d&#8217;une image de partition</h5>
+<div class="paragraph">
+<p>On peut aussi, grâce au langage Mus développé par le concepteur de l&#8217;application <strong><em>Table d’Analyse</em></strong>, écrire un bout de partition de façon très simple, avec de simples lettres comme notes, pour produire grâce à Lilypond une portion de musique tout à fait professionnelle.</p>
+</div>
+<div class="paragraph">
+<p>Pour ce faire :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez le menu « Outils &gt; Boite à outils » ou jouez Cmd + Maj + o (Ctrl sous Windows),</p>
+</li>
+<li>
+<p>tapez le code Mus dans le champ adéquat (vous pouvez consulter le <a href="../Mus/Manuel_code_MUS.pdf" target="_blank" rel="noopener">Mode d&#8217;emploi du langage Mus</a>),</p>
+</li>
+<li>
+<p>cliquez sur le bouton « Contruire ».</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>L&#8217;image (ou les images) est construite et posée sur la table d&#8217;analyse. Si elle n&#8217;est pas conforme à ce que vous désiriez, éditez-la :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>double-cliquez sur l&#8217;image,</p>
+</li>
+<li>
+<p>dans le panneau qui s&#8217;ouvre, cliquez sur « Éditer le code Mus »,</p>
+</li>
+<li>
+<p>modifiez le code de l&#8217;image,</p>
+</li>
+<li>
+<p>cliquez à nouveau sur le bouton « Constuire »</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>L&#8217;image s&#8217;actualise selon vos modifications.</p>
+</div>
 </div>
 </div>
 </div>
@@ -3103,6 +3179,17 @@ Il est possible que cette distinction change avec le temps pour permettre de don
 </div>
 </div>
 <div class="sect1">
+<h2 id="toolbox">La Boite à outils</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>La boite à outils, dans cette version, ne permet que de générer des images de partition, à partir du langage Mus (prononcer « Musse » ou « Muse ») et Lilypond (prononcer « Lyliponde » 😃).</p>
+</div>
+<div class="paragraph">
+<p>Pour le langage Mus, consulter le mode d&#8217;emploi joint avec cette application.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="best-practices">Meilleures pratiques</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -3186,10 +3273,21 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </table>
 </div>
 </div>
+<div class="sect1">
+<h2 id="_annexes">Annexes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_code_mus">Code Mus</h3>
+<div class="paragraph">
+<p>Cliquez sur <a href="../Mus/Manuel_code_MUS.pdf" target="_blank" rel="noopener">Mode d&#8217;emploi du langage Mus</a> pour charger le mode d&#8217;emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <a href="#toolbox">la boite à outils</a>.</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-29 14:49:59 +0100
+Last updated 2026-11-29 19:52:31 +0100
 </div>
 </div>
 </body>

@@ -1,5 +1,32 @@
 [[tags-image]]
 ==== Image ====
 
-Pour insérer une image quelconque dans l'analyse de la partition.
+Pour insérer une image quelconque dans l'analyse de la partition. Il suffit pour ça de placer l'image dans le dossier `images` de l'analyse et de renseigner le champ avec le nom du fichier :
+
+* créez l'image voulue ou la récupérer,
+* placez-la dans le dossier `images` de l'analyse (le créer au besoin),
+* cliquez (ou double-cliquez) à l'endroit où la mettre,
+* mettez le **nom du fichier** dans le champ d'édition,
+* cliquez sur OK.
+
+L'image se pose alors sur la table d'analyse.
+
+===== Construction d'une image de partition =====
+
+On peut aussi, grâce au langage Mus développé par le concepteur de l'application **__Table d’Analyse__**, écrire un bout de partition de façon très simple, avec de simples lettres comme notes, pour produire grâce à Lilypond une portion de musique tout à fait professionnelle.
+
+Pour ce faire : 
+
+* activez le menu « Outils > Boite à outils » ou jouez Cmd + Maj + o (Ctrl sous Windows),
+* tapez le code Mus dans le champ adéquat (vous pouvez consulter le link:../Mus/Manuel_code_MUS.pdf[Mode d'emploi du langage Mus^]), 
+* cliquez sur le bouton « Contruire ».
+
+L'image (ou les images) est construite et posée sur la table d'analyse. Si elle n'est pas conforme à ce que vous désiriez, éditez-la : 
+
+* double-cliquez sur l'image,
+* dans le panneau qui s'ouvre, cliquez sur « Éditer le code Mus »,
+* modifiez le code de l'image,
+* cliquez à nouveau sur le bouton « Constuire »
+
+L'image s'actualise selon vos modifications.
 

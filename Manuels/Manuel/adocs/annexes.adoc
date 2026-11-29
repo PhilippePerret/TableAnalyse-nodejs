@@ -1,0 +1,5 @@
+== Annexes ==
+
+=== Code Mus ===
+
+Cliquez sur link:../Mus/Manuel_code_MUS.pdf[Mode d'emploi du langage Mus^] pour charger le mode d'emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <<toolbox, la boite à outils>>.

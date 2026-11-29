@@ -2,9 +2,6 @@
 === Motifs ===
 
 Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
-
-- documenter : Motif : alignement et taille du texte (Aspect…)
-                + position au-dessus ou en dessous
    
 [cols="3,1,4"]
 |====
