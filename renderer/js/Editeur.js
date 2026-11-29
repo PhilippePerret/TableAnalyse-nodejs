@@ -7,6 +7,7 @@ import { addPanelHead } from './Panneau.js'
 import { AMark_Editor } from './AMark_Editor.js'
 import { AMARQUES_TYPES, typeHasSubtype } from './Constants.js'
 import { supize, plainSup } from './lib/exposants.js'
+import { emit } from './events.js'
 /**
  * Classe Editeur
  * --------------
@@ -62,6 +63,7 @@ export class Editeur {
     message  && (this.titre = message)
     this.data.suggestions && this.setSuggestions(this.data.suggestions())
     this.setVariableField()
+    this.btnMus.classList.toggle('hidden', !this.hasMusCode)
     this.obj.classList.remove('hidden')
     console.debug("editeur", this)
     this.obj.classList[this.isLongText ? 'add' : 'remove']('longtext')
@@ -74,6 +76,18 @@ export class Editeur {
     }
     fieldText.focus()
     fieldText.select()
+  }
+
+  // Marque image avec son code Mus (cf. Tools.placeImages, #330)
+  get hasMusCode(){
+    const o = this.owner
+    return !!(o && o.type == 'img' && o.data && o.data.mus)
+  }
+  // « Éditer code Mus » : éditeur fermé, code dans la boite à outils
+  onClickEditMus(e){
+    e && stopEvent(e)
+    this.onClickCancel()
+    emit('mus:edit', {mark: this.owner})
   }
 
   // Fermer l'éditeur
@@ -188,6 +202,10 @@ export class Editeur {
     o.appendChild(DCreate('DIV', {class:'body', inner:[DCreate('DIV', {class:'fields', inner:[this.suggestMenu, this.textField, this.textarea, this.variablesHint, this.variableRow]}), this.suggestPane]}))
     const divBoutons = DCreate('DIV', {class:'buttons'})
     // « Renoncer » hors de l'ordre des tabulations ; OK le dernier
+    // Image construite depuis du code Mus (boite à outils, #330) : son
+    // code, à éditer dans la boite à outils
+    this.btnMus = DCreate('BUTTON', {text:t('ui.buttons.edit_mus'), class:'edit-mus hidden', tabindex:'-1'})
+    divBoutons.appendChild(this.btnMus)
     divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.renounce'), class:'cancel btn-close', tabindex:'-1'}))
     divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.ok'), class:'ok btn-default'}))
     o.appendChild(divBoutons)
@@ -212,6 +230,7 @@ export class Editeur {
   observe(){
     listen(this.btnOK,      'click', this.onClickOK.bind(this))
     listen(this.btnCancel,  'click', this.onClickCancel.bind(this))
+    listen(this.btnMus,     'click', this.onClickEditMus.bind(this))
     this.btnType && listen(this.btnType, 'click', this.onClickType.bind(this))
     listen(this.obj,        'click', e => e.stopPropagation())
     listen(this.obj,        'dblclick', e => {return stopEvent(e)})

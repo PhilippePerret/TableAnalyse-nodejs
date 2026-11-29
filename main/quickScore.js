@@ -73,7 +73,7 @@ const safeName = n => String(n).replace(/[\/\\:*?"<>|]/g, '-').trim() || 'score'
  * images de l'analyse +analyse+
  * @return {ok: true, images: [noms]} ou {ok: false, error, lilypond_missing?}
  */
-export async function buildQuickScore(analyse, code){
+export async function buildQuickScore(analyse, code, {keepName} = {}){
   const lilypond = findLilypond()
   if ( !lilypond ) return {ok: false, lilypond_missing: true}
   let scores
@@ -83,6 +83,9 @@ export async function buildQuickScore(analyse, code){
     return {ok: false, error: err.message}
   }
   if ( !scores.length ) return {ok: false, error: 'no_score'}
+  // Code d'une image reconstruite (#330) : même nom (seule image, ou
+  // aucune de ce nom : la première)
+  if ( keepName && (scores.length == 1 || !scores.some(s => safeName(s.image) == keepName)) ) scores[0].image = keepName
   fs.mkdirSync(analyse.imagesFolder, {recursive: true})
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'tba-mus-'))
   const images = [], sizes = []

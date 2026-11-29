@@ -1122,10 +1122,10 @@ function registerIpc(){
 
   // Partition rapide (#328) : LilyPond introuvable → le télécharger ou
   // indiquer où il se trouve (puis nouvel essai)
-  handle('tools:buildImage', async ({code}) => {
+  handle('tools:buildImage', async ({code, keepName}) => {
     const analyse = requireCurrent()
     while ( true ) {
-      const res = await buildQuickScore(analyse, code)
+      const res = await buildQuickScore(analyse, code, {keepName})
       if ( res.ok ) {
         res.images.length && clipboard.writeText(res.images[0])
         return res

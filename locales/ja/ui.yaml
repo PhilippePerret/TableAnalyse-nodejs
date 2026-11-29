@@ -215,6 +215,7 @@ system_menu:
     linux:          "ファイルマネージャーに表示"
 
 buttons:
+  edit_mus:         "Mus コードを編集"
   close:            "閉じる"
   save:             "保存"
   choose:           "選択…"

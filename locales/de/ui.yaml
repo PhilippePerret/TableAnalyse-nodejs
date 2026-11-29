@@ -215,6 +215,7 @@ system_menu:
     linux:          "Im Dateimanager zeigen"
 
 buttons:
+  edit_mus:         "Mus-Code bearbeiten"
   close:            "Schließen"
   save:             "Sichern"
   choose:           "Wählen…"

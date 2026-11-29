@@ -215,6 +215,7 @@ system_menu:
     linux:          "在文件管理器中显示"
 
 buttons:
+  edit_mus:         "编辑 Mus 代码"
   close:            "关闭"
   save:             "保存"
   choose:           "选择…"

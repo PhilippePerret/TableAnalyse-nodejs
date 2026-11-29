@@ -215,6 +215,7 @@ system_menu:
     linux:          "Afficher dans le gestionnaire de fichiers"
 
 buttons:
+  edit_mus:         "Éditer code Mus"
   close:            "Fermer"
   save:             "Enregistrer"
   choose:           "Choisir…"

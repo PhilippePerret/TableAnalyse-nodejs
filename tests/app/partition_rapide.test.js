@@ -8,11 +8,12 @@ const imgMark = name => AObjet.items.find(m => m.type == 'img' && m.content == n
 
 const msg = () => document.querySelector('#message')
 const msgText = () => msg() ? msg().textContent : ''
+const { Message } = await T.imp('lib/Message')
 const build = async (code) => {
   document.querySelector('textarea#music_score_code').value = code
-  const before = msgText()
+  Message.hideMessage() // (message précédent effacé)
   document.querySelector('#btn_build_score').click()
-  await T.until(() => msgText() && msgText() != before, 'message affiché', 60000)
+  await T.until(() => /\.svg|ERREUR|LilyPond|Problème/.test(msgText()), 'message affiché', 60000)
   return msgText()
 }
 const svgOf = name => T.readFile(`images/${name}`)
@@ -57,6 +58,52 @@ T.test('plusieurs images, piano, --keep', async () => {
     T.ok(deux.top >= un.top + un.obj.offsetHeight, 'l’une sous l’autre')
     ;[un, deux].forEach(x => x && AObjet.remove(x))
   } finally { Tools.toggle() }
+})
+
+T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite sous le même nom, actualisée (#330)', async () => {
+  const { AnalyseSaver } = await T.imp('AnalyseSaver')
+  Tools.toggle() ; await T.wait(150)
+  const code1 = '-> pr-mus\nc4 d e f'
+  await build(code1)
+  Tools.toggle()
+  const m = imgMark('pr-mus.svg')
+  T.eq(m && m.data.mus, code1, 'code gardé par la marque')
+  await AnalyseSaver.save()
+  T.includes(await T.readFile('analyse_tags.yaml'), 'pr-mus', 'enregistré avec l’analyse')
+  T.includes(await T.readFile('analyse_tags.yaml'), 'mus:', 'code enregistré')
+  const svg1 = await T.readFile('images/pr-mus.svg')
+  // Édition de la marque : bouton « Éditer code Mus »
+  m.edit()
+  await T.wait(100)
+  const btn = m.editor.obj.querySelector('button.edit-mus')
+  T.ok(btn && !btn.classList.contains('hidden'), 'bouton visible')
+  T.eq(btn && btn.textContent, 'Éditer code Mus', 'libellé')
+  btn.click()
+  await T.wait(150)
+  T.ok(m.editor.obj.classList.contains('hidden'), 'éditeur fermé')
+  T.no(document.querySelector('#panneau_outils').classList.contains('hidden'), 'boite à outils ouverte')
+  T.eq(document.querySelector('textarea#music_score_code').value, code1, 'code dans le champ')
+  // Reconstruction (autre nom dans le code : le nom de l'image est gardé)
+  const count = AObjet.items.filter(x => x.type == 'img').length
+  const code2 = '-> autre-nom\ng4 a b c d e f g'
+  const txt = await build(code2)
+  T.includes(txt, 'pr-mus.svg', 'même nom')
+  T.eq(AObjet.items.filter(x => x.type == 'img').length, count, 'aucune nouvelle marque')
+  T.no((await T.listFiles('images')).includes('autre-nom.svg'), 'pas d’autre image')
+  T.eq(m.data.mus, code2, 'nouveau code gardé')
+  T.ok(svg1 != await T.readFile('images/pr-mus.svg'), 'image reconstruite')
+  T.ok(/\?v=\d+/.test(m.img.src), 'image actualisée sur la table')
+  await T.until(() => m.img.complete && m.img.naturalWidth > 0, 'nouvelle image chargée')
+  // Construction suivante : plus en édition
+  T.no(Tools.editingMark, 'édition terminée')
+  Tools.toggle()
+  // Image sans code Mus : pas de bouton
+  const autre = await T.mark({type: 'img', content: 'pr-mus.svg', top: 900, left: 300})
+  delete autre.data.mus
+  autre.edit() ; await T.wait(100)
+  T.ok(autre.editor.obj.querySelector('button.edit-mus').classList.contains('hidden'), 'image sans code : bouton caché')
+  autre.editor.onClickCancel()
+  ;[m, autre].forEach(x => AObjet.remove(x))
 })
 
 T.test('champ du code Mus : taille des textes des panneaux', async () => {
