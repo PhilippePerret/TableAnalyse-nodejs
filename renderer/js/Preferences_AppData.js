@@ -112,6 +112,11 @@ export const PreferencesAppData = {
   , form_build_measures     :{type:'checkbox'     ,typeV:'boolean'  ,default:true   ,hidden:true}
   , form_build_keys         :{type:'checkbox'     ,typeV:'boolean'  ,default:true   ,hidden:true}
   , form_built              :{type:'checkbox'     ,typeV:'boolean'  ,default:false  ,hidden:true}
+  // Place de la forme construite (#316) : haut, hauteur (px de la table),
+  // position (before/after) choisie à sa construction
+  , form_top                :{type:'inputtext'    ,typeV:'number'   ,default:''     ,hidden:true}
+  , form_height             :{type:'inputtext'    ,typeV:'number'   ,default:''     ,hidden:true}
+  , form_place              :{type:'inputtext'    ,typeV:'string'   ,default:''     ,hidden:true}
   , show_form_names         :{type:'checkbox'     ,typeV:'boolean'  ,default:false  ,hidden:true}
     // Erreurs de vérification retirées à la main (JSON, cf. Verifications.js)
   , checks_dismissed        :{type:'inputtext'    ,typeV:'string'   ,default:''     ,hidden:true}

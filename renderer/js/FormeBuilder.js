@@ -3,7 +3,8 @@ import { message } from './lib/Message.js'
 import { px } from './handies.js'
 import { AObjet } from './AObjet.js'
 import { Systeme } from './Systeme.js'
-import { pref } from './Preferences.js'
+import { pref, Preferences } from './Preferences.js'
+import { setModified } from './Current.js'
 import { Forme } from './Forme.js'
 import { UI } from './UI.js'
 import { TYPES_FORME } from './Constants.js'
@@ -287,10 +288,39 @@ export class FormeBuilder {
   }
 
   /**
-   * Place la forme après la partition, ou avant : la partition est
-   * alors descendue si la place manque
+   * Place la forme. Première construction : après la partition, ou
+   * avant (la partition est alors descendue si la place manque). Ensuite
+   * (#316) : toujours au même endroit (préférences form_top,
+   * form_height, form_place), l'espace avec ce qui précède gardé, et ce
+   * qui suit décalé de la différence de hauteur (espace gardé aussi).
    */
   static place(o){
+    const num = k => { const v = pref(k) ; return '' === v || null == v || isNaN(Number(v)) ? null : Number(v) }
+    const storedTop = num('form_top'), storedH = num('form_height')
+    const same = pref('form_place') == o.dataset.position && null !== storedTop && null !== storedH
+    same ? this.placeAt(o, storedTop, storedH) : this.placeFirst(o)
+    Preferences.saveData('form_top', o.offsetTop)
+    Preferences.saveData('form_height', o.offsetHeight)
+    Preferences.saveData('form_place', o.dataset.position)
+    UI.TableAnalyse.style.height = px(Math.max(UI.TableAnalyse.offsetHeight, o.offsetTop + o.offsetHeight + GAP))
+  }
+
+  // Forme placée en +top+ ; ce qui était sous l'ancienne (hauteur
+  // +oldHeight+) décalé de la différence de hauteur
+  static placeAt(o, top, oldHeight){
+    o.style.top = px(top)
+    const delta = o.offsetHeight - oldHeight
+    if ( !delta ) return
+    const limit = top + oldHeight
+    AObjet.items.forEach(ao => {
+      if ( typeof ao.top != 'number' || (ao.data && ao.data.line) ) return
+      ao.top >= limit && (ao.top = ao.top + delta)
+    })
+    Systeme.all.forEach(sys => sys.top >= limit && sys.positionne(sys.top + delta, true))
+    setModified()
+  }
+
+  static placeFirst(o){
     const {top, bottom} = this.tableExtent(o)
     if ( o.dataset.position == 'before' ) {
       const y = Number(pref('top_first_system')) || 300
@@ -303,7 +333,14 @@ export class FormeBuilder {
     } else {
       o.style.top = px(bottom + GAP)
     }
-    UI.TableAnalyse.style.height = px(Math.max(UI.TableAnalyse.offsetHeight, o.offsetTop + o.offsetHeight + GAP))
+  }
+
+  // Forme remontée de +shift+ (« Supprimer les blancs »)
+  static shiftStored(shift){
+    const o = DGet('#form-diagram')
+    o && (o.style.top = px(o.offsetTop - shift))
+    const top = o ? o.offsetTop : Number(pref('form_top'))
+    isNaN(top) || Preferences.saveData('form_top', top)
   }
 
   // Étendue verticale (px de la table) de tout ce qui est sur la table,

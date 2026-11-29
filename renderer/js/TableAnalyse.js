@@ -1,4 +1,4 @@
-import { DCreate, listen, unlisten } from './dom.js'
+import { DCreate, DGet, listen, unlisten } from './dom.js'
 import { px } from './handies.js'
 import { AObjet } from './AObjet.js'
 import { Systeme } from './Systeme.js'
@@ -53,6 +53,9 @@ export class TableAnalyse {
       if ( !(ao instanceof AMark) || !ao.obj || !ao.obj.offsetParent || ao.data.line ) return
       items.push({mark: ao, top: ao.top, bottom: ao.top + ao.obj.offsetHeight})
     })
+    // Forme construite (#316) : comme une marque
+    const form = DGet('#form-diagram')
+    form && items.push({form, top: form.offsetTop, bottom: form.offsetTop + form.offsetHeight})
     items.sort((a, b) => a.top - b.top)
     let cursor = null, shift = 0
     items.forEach(it => {
@@ -63,6 +66,7 @@ export class TableAnalyse {
     if ( shift == 0 ) return message(t('messages.no_blank_to_remove'))
     items.forEach(it => it.shift && it.mark && (it.mark.top = it.mark.top - it.shift))
     items.forEach(it => it.shift && it.sys && it.sys.positionne(it.sys.top - it.shift, true))
+    items.forEach(it => it.shift && it.form && FormeBuilder.shiftStored(it.shift))
     pref('form_built') && FormeBuilder.build()
     this.setHeight()
     setModified()
