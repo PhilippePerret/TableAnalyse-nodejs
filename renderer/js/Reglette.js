@@ -72,12 +72,18 @@ export const Reglette = {
     const pinned = new Set(pins.map(p => p.content))
     return [
         ...pins.map(p => ({content: p.content, data: p.data, pinned: true}))
-      , ...this.usedValuesOf(type).filter(v => !pinned.has(v.content) && v.count >= this.minIterations)
+      , ...this.usedValues(type).filter(v => !pinned.has(v.content))
     ]
   },
-  // « Itérations minimales » (#313) : nombre de marques de même valeur
-  // pour qu'elle soit dans la réglette (épinglées : toujours)
-  get minIterations(){ return Math.max(1, Number(Preferences.get('reglette_min_iterations')) || 1) },
+  // « Taux d’itérations minimales » (#319) : part (%) des marques du type
+  // ayant cette valeur pour qu'elle soit dans la réglette (épinglées :
+  // toujours)
+  get minRate(){ const r = Number(Preferences.get('reglette_min_rate')) ; return isNaN(r) ? 12 : Math.max(3, Math.min(25, r)) },
+  usedValues(type){
+    const values = this.usedValuesOf(type)
+    const total = values.reduce((n, v) => n + v.count, 0)
+    return values.filter(v => v.count * 100 >= this.minRate * total)
+  },
   usedValuesOf(type){
     const count = {}, last = {}
     AObjet.items.forEach(m => {

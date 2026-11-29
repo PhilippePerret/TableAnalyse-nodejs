@@ -48,7 +48,7 @@ const MARKS_KEYS = [
 const RANGES = {
     systeme_width: [200, 4000], window_width: [400, 5000], window_height: [300, 3000]
   , last_scroll: [0, 50000], animation_tempo: [10, 240], top_first_system: [0, 2000]
-  , measure_line_offset: [0, 2000], reglette_transparency: [0, 100], reglette_min_iterations: [1, 50]
+  , measure_line_offset: [0, 2000], reglette_transparency: [0, 100], reglette_min_rate: [3, 25]
 }
 const rangeOf = dp => RANGES[dp.id] || (dp.id.startsWith('intensity_') ? [0, 100] : [0, Math.max(10, Math.ceil(Number(dp.default || 0) * 3))])
 // Valeurs courantes (boutons des préférences de la fenêtre, #248)
@@ -58,7 +58,7 @@ const CURRENT_VALUES = {
   , scroll: () => Math.round(window.scrollY)
 }
 // Réglette des accords et des harmonies (#309)
-const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_min_iterations']
+const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_min_rate']
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'mark_creation_click', 'theme', 'auto_update', 'help_format']}
   , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
@@ -187,7 +187,7 @@ onChange_reglette_hideable(){ this.reglettePref('reglette_hideable') }
 onChange_reglette_aspect(){ this.reglettePref('reglette_aspect', false) }
 onChange_reglette_transparency(){ this.reglettePref('reglette_transparency', false) }
 onChange_reglette_size(){ this.reglettePref('reglette_size', false) }
-onChange_reglette_min_iterations(){ this.reglettePref('reglette_min_iterations', false) }
+onChange_reglette_min_rate(){ this.reglettePref('reglette_min_rate', false) }
 onChange_notation_display(){
   Preferences.saveData('notation_display', Preferences.getValueOf('notation_display'))
   this.updateStylesInHead()
@@ -611,7 +611,9 @@ buildChoixPressoirs(params){
  */
 buildNumberControl(params, field){
   const [min, max] = rangeOf(params)
-  const slider = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: '1'})
+  // Pas (1 par défaut ; p.e. 0,5 pour le taux de la réglette, #319)
+  const stepSize = Number(params.step) || 1
+  const slider = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(stepSize)})
   const minus  = DCreate('BUTTON', {class: 'pref-step', text: '<'})
   const plus   = DCreate('BUTTON', {class: 'pref-step', text: '>'})
   const syncSlider = () => { const n = Number(field.value) ; '' !== field.value && !isNaN(n) && (slider.value = String(n)) }
@@ -638,7 +640,13 @@ buildNumberControl(params, field){
   listen(field,  'change', () => set(field.value, true))
   listen(slider, 'input',  () => set(slider.value, false))
   listen(slider, 'change', () => set(slider.value, true))
-  const step = d => (e) => { stopEvent(e) ; set(Math.round(Number(field.value) || 0) + d, true) }
+  const step = d => (e) => {
+    stopEvent(e)
+    const v = Math.round((Number(field.value) || 0) / stepSize) * stepSize + d * stepSize
+    const r = Math.round(v * 1000) / 1000
+    // (pas propre : bornes du curseur respectées)
+    set(params.step ? Math.max(min, Math.min(max, r)) : r, true)
+  }
   listen(minus, 'click', step(-1))
   listen(plus,  'click', step(+1))
   return DCreate('SPAN', {class: 'pref-slider', inner: [minus, slider, plus]})
@@ -654,6 +662,8 @@ buildInputText(params){
   // 0 est une valeur (seules les valeurs absentes prennent le défaut)
   const value = (undefined === params.value || null === params.value || '' === params.value) ? params.default : params.value
   const field = DCreate('INPUT', {type:'text', id:domId, value: value})
+  // Sans valeur affichée (p.e. taux de la réglette, #319) : curseur seul
+  params.noValue && (field.style.display = 'none')
   // Champ et bouton éventuel dans une même cellule (cf. Preferences.css)
   const cell = DCreate('SPAN', {class:'pref-field', inner: [field]})
   // Couleur : sélecteur de couleur avant le champ (#306)

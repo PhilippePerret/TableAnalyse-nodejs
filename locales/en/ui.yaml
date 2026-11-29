@@ -593,7 +593,7 @@ prefs:
   reglette_aspect:        {label: "Appearance"}
   reglette_transparency:  {label: "Transparency"}
   reglette_size:          {label: "Size of the marks"}
-  reglette_min_iterations: {label: "Minimum iterations"}
+  reglette_min_rate:      {label: "Minimum iteration rate"}
   reglette_position_acc:  {label: "Chord strip"}
   reglette_position_har:  {label: "Harmony strip"}
 

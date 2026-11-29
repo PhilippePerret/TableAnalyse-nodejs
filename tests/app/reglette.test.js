@@ -19,14 +19,17 @@ const newIds = () => { const before = new Set(AObjet.items.map(m => m.id)) ; ret
 const expected = type => {
   const count = {}
   AObjet.items.filter(m => m.type == type && String(m.content ?? '').trim()).forEach(m => { const c = String(m.content).trim() ; count[c] = (count[c] || 0) + 1 })
-  return Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b, undefined, {numeric: true}))
+  // (taux d'itérations minimales, #319)
+  const total = Object.values(count).reduce((a, b) => a + b, 0)
+  const rate = Number(Preferences.get('reglette_min_rate'))
+  return Object.keys(count).filter(c => count[c] * 100 >= rate * total).sort((a, b) => count[b] - count[a] || a.localeCompare(b, undefined, {numeric: true}))
 }
 const reset = () => {
   setCheck('reglette_hideable', false)
   setSelect('reglette_position_acc', 'left') ; setSelect('reglette_position_har', 'left')
   setSelect('reglette_aspect', 'dark') ; setSelect('reglette_size', 'large')
   setNumber('reglette_transparency', 70)
-  setNumber('reglette_min_iterations', 1)
+  setNumber('reglette_min_rate', 3)
 }
 
 const made = []
@@ -42,9 +45,13 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   for ( let e = group.nextElementSibling ; e && !e.classList.contains('pref-group') ; e = e.nextElementSibling ) {
     const l = e.querySelector('label') ; l && labels.push(l.textContent)
   }
-  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques', 'Itérations minimales'], 'libellés')
-  const it = document.querySelector('#pref-reglette_min_iterations').closest('.div-data')
-  T.eq([...it.querySelectorAll('button.pref-step')].map(b => b.textContent), ['<', '>'], 'itérations : boutons < et >')
+  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques', 'Taux d’itérations minimales'], 'libellés')
+  const it = document.querySelector('#pref-reglette_min_rate').closest('.div-data')
+  T.eq([...it.querySelectorAll('button.pref-step')].map(b => b.textContent), ['<', '>'], 'taux : boutons < et >')
+  const range = it.querySelector('input[type="range"]')
+  T.eq([range.min, range.max, range.step], ['3', '25', '0.5'], 'curseur de 3 à 25 %, pas de 0,5')
+  T.eq(getComputedStyle(document.querySelector('#pref-reglette_min_rate')).display, 'none', 'aucune valeur affichée')
+  T.no(it.querySelector('span.pref-unit'), 'aucune unité affichée')
   const opts = key => [...document.querySelectorAll(`#pref-${key} option`)].map(o => o.textContent)
   T.eq(opts('reglette_position_acc'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des accords')
   T.eq(opts('reglette_position_har'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des harmonies')
@@ -56,12 +63,12 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   const { t } = await T.imp('i18n')
   T.eq(t('ui.reglette.select_all'), 'Sélectionner tous', 'item du menu contextuel (#310)')
   // Valeurs par défaut
-  T.eq(['reglette_position_acc', 'reglette_position_har', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_hideable', 'reglette_min_iterations'].map(k => Preferences.get(k)),
-    ['left', 'left', 'dark', 70, 'large', false, 4], 'valeurs par défaut')
+  T.eq(['reglette_position_acc', 'reglette_position_har', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_hideable', 'reglette_min_rate'].map(k => Preferences.get(k)),
+    ['left', 'left', 'dark', 70, 'large', false, 12], 'valeurs par défaut')
 })
 
 T.test('par défaut : une réglette sombre à gauche, sous la bande supérieure, carrés de 44 px, plus utilisées en premier', async () => {
-  setNumber('reglette_min_iterations', 1)
+  setNumber('reglette_min_rate', 3)
   T.eq(bars().length, 1, 'une réglette')
   const bar = bars()[0], r = bar.getBoundingClientRect()
   T.eq(r.left, 0, 'à gauche')
@@ -126,10 +133,11 @@ T.test('marques au milieu de la hauteur de la réglette (#317)', async () => {
   // Trop de marques : la première reste visible (en haut)
   const many = []
   for ( let i = 0 ; i < 40 ; ++i ) many.push(await T.mark({type: 'acc', content: `X${i}`, top: 2000, left: 100 + i * 10}))
+  many.forEach(m => Reglette.pin('acc', m.content, m.data))
   await T.until(() => tilesOf(bars()[0]).includes('X39'), 'toutes affichées')
   const bar = bars()[0]
   T.ok(bar.querySelector('div.rg-tile').getBoundingClientRect().top >= bar.getBoundingClientRect().top, 'débordement : première visible')
-  many.forEach(m => AObjet.remove(m))
+  many.forEach(m => { Reglette.unpin('acc', m.content) ; AObjet.remove(m) })
   reset()
 })
 
@@ -277,24 +285,43 @@ T.test('épinglées enregistrées avec l’analyse (ordre), gardées sans marque
   Reglette.unpin('acc', 'Bb7') ; Reglette.unpin('acc', 'G7')
 })
 
-T.test('itérations minimales (#313) : valeur affichée seulement si utilisée au moins N fois ; épinglées toujours', async () => {
+T.test('taux d’itérations minimales (#319) : part des marques du type ; épinglées toujours ; effet immédiat', async () => {
   reset()
-  const count = (type, c) => AObjet.items.filter(m => m.type == type && String(m.content ?? '').trim() == c).length
-  for ( const n of [2, 3, 4] ) {
-    setNumber('reglette_min_iterations', n)
-    const want = [...expected('acc').filter(c => count('acc', c) >= n), ...expected('har').filter(c => count('har', c) >= n)]
-    T.eq(tilesOf(bars()[0]), want, `au moins ${n} fois`)
+  const n = AObjet.items.filter(m => m.type == 'acc' && String(m.content ?? '').trim()).length
+  const count = c => AObjet.items.filter(m => m.type == 'acc' && String(m.content ?? '').trim() == c).length
+  for ( const rate of [3, 12, 25] ) {
+    setNumber('reglette_min_rate', rate)
+    const accs = [...bars()[0].querySelectorAll('div.rg-tile.rg-acc')].map(t => t.title)
+    T.eq(accs, expected('acc'), `taux ${rate} %`)
+    T.ok(accs.every(c => count(c) * 100 >= rate * n), `taux ${rate} % : seulement les valeurs assez présentes`)
   }
-  setNumber('reglette_min_iterations', 3)
-  T.ok(tilesOf(bars()[0]).includes('G7') && !tilesOf(bars()[0]).includes('Dm7'), 'G7 (3) oui, Dm7 (2) non')
-  Reglette.pin('acc', 'Dm7', made.find(m => m.content == 'Dm7').data)
-  T.eq(tilesOf(bars()[0])[0], 'Dm7', 'épinglée affichée malgré tout')
-  Reglette.unpin('acc', 'Dm7')
-  // Bouton « > » : effet immédiat
-  const it = document.querySelector('#pref-reglette_min_iterations').closest('.div-data')
-  ;[...it.querySelectorAll('button.pref-step')].find(b => b.textContent == '>').click()
-  T.eq(Preferences.get('reglette_min_iterations'), 4, 'valeur 4')
-  T.no(tilesOf(bars()[0]).includes('G7'), 'G7 (3) retirée')
+  // Exemple : 3 G7 parmi n accords
+  const pct = 300 / n
+  setNumber('reglette_min_rate', Math.floor(pct * 2) / 2)
+  T.ok(tilesOf(bars()[0]).includes('G7'), `G7 (${pct.toFixed(1)} %) affiché au taux juste inférieur`)
+  setNumber('reglette_min_rate', Math.min(25, Math.floor(pct * 2) / 2 + 0.5))
+  pct < 25 && T.no(tilesOf(bars()[0]).includes('G7'), 'G7 retiré au taux supérieur')
+  Reglette.pin('acc', 'G7', made.find(m => m.content == 'G7').data)
+  T.eq(tilesOf(bars()[0])[0], 'G7', 'épinglée affichée malgré tout')
+  Reglette.unpin('acc', 'G7')
+  // Boutons « < » et « > » : pas de 0,5, bornes 3 et 25, effet immédiat
+  const it = document.querySelector('#pref-reglette_min_rate').closest('.div-data')
+  const btn = c => [...it.querySelectorAll('button.pref-step')].find(b => b.textContent == c)
+  setNumber('reglette_min_rate', 12)
+  btn('>').click()
+  T.eq(Preferences.get('reglette_min_rate'), 12.5, '> : 12,5')
+  btn('<').click() ; btn('<').click()
+  T.eq(Preferences.get('reglette_min_rate'), 11.5, '< < : 11,5')
+  setNumber('reglette_min_rate', 25) ; btn('>').click()
+  T.eq(Preferences.get('reglette_min_rate'), 25, 'maximum 25')
+  setNumber('reglette_min_rate', 3) ; btn('<').click()
+  T.eq(Preferences.get('reglette_min_rate'), 3, 'minimum 3')
+  // Curseur glissé : effet immédiat
+  const range = it.querySelector('input[type="range"]')
+  range.value = '25' ; range.dispatchEvent(new Event('input'))
+  T.eq(Preferences.get('reglette_min_rate'), 25, 'curseur : 25')
+  T.eq([...bars()[0].querySelectorAll('div.rg-tile.rg-acc')].map(t => t.title), expected('acc'), 'curseur : réglette aussitôt à jour')
+  reset()
 })
 
 T.test('changement de type (#312) : la marque quitte la réglette des accords, va dans celle des harmonies', async () => {

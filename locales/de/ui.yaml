@@ -593,7 +593,7 @@ prefs:
   reglette_aspect:        {label: "Aussehen"}
   reglette_transparency:  {label: "Transparenz"}
   reglette_size:          {label: "Größe der Markierungen"}
-  reglette_min_iterations: {label: "Mindestanzahl der Wiederholungen"}
+  reglette_min_rate:      {label: "Mindestanteil der Wiederholungen"}
   reglette_position_acc:  {label: "Akkordleiste"}
   reglette_position_har:  {label: "Harmonieleiste"}
 
