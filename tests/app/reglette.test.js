@@ -141,6 +141,27 @@ T.test('marques au milieu de la hauteur de la réglette (#317)', async () => {
   reset()
 })
 
+T.test('glisser depuis la réglette : jamais de trait de prolongation (#322)', async () => {
+  reset()
+  // Dernier accord posé avec cette valeur : étiré (trait de prolongation)
+  const a = await T.mark({type: 'acc', content: 'Ep7', top: 1500, left: 300})
+  const b = await T.mark({type: 'acc', content: 'Ep7', top: 1500, left: 700})
+  b.stretchTo(b.naturalWidth + 300, true)
+  T.ok(b.hasProlongLine && b.prolong, 'original étiré')
+  await T.until(() => tilesOf(bars()[0]).includes('Ep7'), 'valeur dans la réglette')
+  for ( const [dx, dy] of [[900, 300], [400, 50], [1200, 600]] ) {
+    const t = bars()[0].querySelector('div.rg-tile[title="Ep7"]').getBoundingClientRect()
+    const x = Math.round(t.left + t.width / 2), y = Math.round(t.top + t.height / 2)
+    const found = newIds()
+    await T.invoke('test:realDrag', {x, y, dx, dy})
+    const n = found()
+    T.eq(n.length, 1, `copie (${dx}, ${dy})`)
+    T.ok(n[0] && !n[0].hasProlongLine && !n[0].prolong && !n[0].data.width, `sans trait de prolongation (${dx}, ${dy})`)
+    n.forEach(m => AObjet.remove(m))
+  }
+  ;[a, b].forEach(m => AObjet.remove(m))
+})
+
 T.test('taille des marques : 36, 40, 44, 48', async () => {
   reset()
   for ( const [v, n] of [['small', 36], ['medium', 40], ['xlarge', 48], ['large', 44]] ) {

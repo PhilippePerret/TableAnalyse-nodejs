@@ -99,11 +99,11 @@ export const Reglette = {
       .map(content => ({content, count: count[content], data: this.dataFromMark(last[content])}))
   },
 
-  // Données d'une marque pour sa copie : toutes, sauf son identité et sa
-  // place
+  // Données d'une marque pour sa copie : toutes, sauf son identité, sa
+  // place et son étirement (trait de prolongation, largeur, #322)
   dataFromMark(mark){
     const data = structuredClone(mark.data)
-    ;['id', 'top', 'left', 'groups', 'start', 'locked'].forEach(k => delete data[k])
+    ;['id', 'top', 'left', 'groups', 'start', 'locked', 'prolong', 'width'].forEach(k => delete data[k])
     return data
   },
 
