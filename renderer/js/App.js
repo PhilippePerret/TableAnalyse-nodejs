@@ -145,6 +145,8 @@ class AppClass {
     onMain('menu', this.onMenuCommand.bind(this))
     onMain('menu:variable', name => Variables.copy(name))
     onMain('menu:openRecent', folder => Analyse.openRecent(folder))
+    // Dossier de l'analyse renommé (#320) : nouveau chemin, infos à jour
+    onMain('analyse:moved', ({path, infos}) => Analyse.current && Analyse.current.onMoved(path, infos))
     // Zoom de l'affichage (cf. main.js applyZoom) : les éléments
     // d'interface gardent leur taille
     onMain('window:zoom', ({zoom, userZoom}) => {

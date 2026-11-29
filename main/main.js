@@ -130,6 +130,28 @@ function findStartAnalyse(){
 
 function requireCurrent(){
   if ( !current ) throw new Error(t('errors.no_analyse_open'))
+  locateCurrent()
+  return current
+}
+
+/**
+ * Dossier de l'analyse courante renommé pendant qu'elle est ouverte
+ * (#320) : retrouvé à côté, il devient le chemin de l'analyse partout
+ * (infos, dernière analyse, analyses récentes, partage, renderer) ;
+ * introuvable : erreur
+ */
+function locateCurrent(){
+  if ( !current || fs.existsSync(current.path) ) return current
+  const moved = current.findMoved()
+  if ( !moved ) throw new Error(t('errors.analyse_folder_missing', {path: current.path}))
+  const old = current.path
+  current.path = moved
+  current.fixLocation()
+  AppPrefs.set({last_analyse_path: moved})
+  // (l'ancien chemin a pu déjà être retiré de la liste : disparu)
+  addRecentAnalyse(moved)
+  Partage.onCurrentMoved(old, moved)
+  mainWindow && mainWindow.webContents.send('analyse:moved', {path: moved, infos: current.infos})
   return current
 }
 
@@ -143,6 +165,7 @@ function resolveRequestPath(url){
   let root, rel
   if ( pathname.startsWith('/analyse/') ) {
     if ( !current ) return null
+    try { locateCurrent() } catch(err) {}
     root = current.path ; rel = pathname.substring('/analyse/'.length)
   } else if ( pathname.startsWith('/assets/') ) {
     root = ASSETS_FOLDER ; rel = pathname.substring('/assets/'.length)
@@ -685,6 +708,14 @@ function registerIpc(){
       return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null
     })
     handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
+    // Dossier de l'analyse courante renommé (#320), hors de l'application
+    handle('test:renameAnalyseFolder', ({name}) => {
+      const to = path.join(path.dirname(current.path), name)
+      fs.renameSync(current.path, to)
+      return {from: current.path, to}
+    })
+    handle('test:currentPath', () => current && current.path)
+    handle('test:exists', ({path: p}) => fs.existsSync(p))
     // Analyses récentes (#318) : liste enregistrée remplacée par +set+
     // (puis menu reconstruit, comme au chargement) ; {saved, recent,
     // current, menu : libellés du sous-menu}
@@ -806,7 +837,8 @@ function registerIpc(){
   handle('analyse:saveInfos', ({infos}) => {
     const analyse = requireCurrent()
     if ( Partage.spectator ) return
-    analyse.infos = Object.assign({}, infos, {updated_at: Math.round(Date.now() / 1000)})
+    // (dossier et identifiant : ceux de l'emplacement réel, #320)
+    analyse.infos = Object.assign({}, infos, {updated_at: Math.round(Date.now() / 1000), folder: path.dirname(analyse.path), analyse_id: path.basename(analyse.path)})
     analyse.saveInfos()
     written()
   })

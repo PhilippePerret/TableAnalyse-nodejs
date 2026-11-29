@@ -324,6 +324,12 @@ class PartageClass {
     setTimeout(() => this.closeIfIdle(), 300)
   }
 
+  // Dossier de l'analyse courante renommé (#320) : le partage le suit
+  onCurrentMoved(old, folder){
+    this.sharing && this.sharing.folder == old && (this.sharing.folder = folder)
+    this.pendingStart && this.pendingStart.folder == old && (this.pendingStart.folder = folder)
+  }
+
   // Analyse courante changée : son partage s'arrête
   onCurrentChanged(folder){
     if ( this.sharing && this.sharing.folder != folder ) this.stop()

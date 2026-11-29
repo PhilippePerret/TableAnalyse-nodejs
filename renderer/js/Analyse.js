@@ -496,6 +496,13 @@ checkSystems(){
     return this._path || (this._path = this.data.path)
   }
 
+  // Dossier renommé (#320) : nouveau chemin, dossier et identifiant
+  onMoved(path, infos){
+    this._path = path
+    this.data.path = path
+    Object.assign(this.data.infos, {folder: infos.folder, analyse_id: infos.analyse_id})
+  }
+
   // Chemin +p+ relatif au dossier de l'analyse (« ./export/… »)
   relativePath(p){
     const root = String(this.path || '').replace(/[\\/]+$/, '')

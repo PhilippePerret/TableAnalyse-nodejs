@@ -55,6 +55,7 @@ unknown_adjust: "Die Anpassung '%{adjust}' kann ich nicht verarbeiten."
 panel_id_required: "%{owner} muss die ID des Bereichs festlegen (<owner>.panneauId)"
 manual_not_found: "Handbuch nicht gefunden: %{path}"
 analyse_not_found: "Analyse nicht gefunden: %{path}"
+analyse_folder_missing: "Analyseordner nicht gefunden (umbenannt oder verschoben): %{path}"
 liaison_type_name: "Der Verbindungstyp braucht einen Namen."
 
 # Partage à distance (cf. main/Partage.js)

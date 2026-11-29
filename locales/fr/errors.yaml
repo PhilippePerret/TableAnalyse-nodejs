@@ -55,6 +55,7 @@ unknown_adjust: "Je ne sais pas traiter l'ajustement '%{adjust}'."
 panel_id_required: "%{owner} faut définir l'ID du panneau (<owner>.panneauId)"
 manual_not_found: "Manuel introuvable : %{path}"
 analyse_not_found: "Analyse introuvable : %{path}"
+analyse_folder_missing: "Dossier de l'analyse introuvable (renommé ou déplacé) : %{path}"
 liaison_type_name: "Il faut donner un nom au type de liaison."
 
 # Partage à distance (cf. main/Partage.js)

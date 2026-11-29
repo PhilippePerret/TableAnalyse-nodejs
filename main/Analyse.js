@@ -43,6 +43,46 @@ export class Analyse {
 
   constructor(folder){
     this.path = folder
+    this.rememberIdentity()
+  }
+
+  // Identité du dossier (pour le retrouver s'il est renommé, #320)
+  rememberIdentity(){
+    try { const st = fs.statSync(this.path) ; this.ino = st.ino ; this.dev = st.dev } catch(err) {}
+  }
+
+  /**
+   * Infos (dossier, identifiant) conformes à l'emplacement réel du
+   * dossier de l'analyse (renommé ou déplacé, #320) : corrigées et
+   * enregistrées. @return true si elles ont été corrigées
+   */
+  fixLocation(){
+    if ( !fs.existsSync(this.infosPath) ) return false
+    const folder = path.dirname(this.path), id = path.basename(this.path)
+    const infos = this.infos
+    if ( infos.folder == folder && infos.analyse_id == id ) return false
+    this.infos = Object.assign({}, infos, {folder, analyse_id: id})
+    this.saveInfos()
+    return true
+  }
+
+  /**
+   * Dossier de l'analyse introuvable à son chemin : cherché, d'après
+   * son identité, à côté (dossier renommé, #320)
+   * @return le nouveau chemin, ou null
+   */
+  findMoved(){
+    if ( fs.existsSync(this.path) || undefined === this.ino ) return null
+    const parent = path.dirname(this.path)
+    if ( !fs.existsSync(parent) ) return null
+    for ( const name of fs.readdirSync(parent) ) {
+      const p = path.join(parent, name)
+      try {
+        const st = fs.statSync(p)
+        if ( st.isDirectory() && st.ino === this.ino && st.dev === this.dev ) return p
+      } catch(err) {}
+    }
+    return null
   }
 
   get name(){ return path.basename(this.path) }
@@ -134,6 +174,8 @@ export class Analyse {
    * Données envoyées au renderer pour afficher l'analyse
    */
   allDataForClient(){
+    // Emplacement réel dans les infos (dossier renommé ou déplacé, #320)
+    this.fixLocation()
     return {
         infos:              this.infos
       , preferences:        this.preferences

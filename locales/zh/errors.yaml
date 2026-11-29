@@ -55,6 +55,7 @@ unknown_adjust: "无法处理调整 '%{adjust}'。"
 panel_id_required: "%{owner} 必须定义面板的 ID（<owner>.panneauId）"
 manual_not_found: "找不到手册：%{path}"
 analyse_not_found: "找不到分析：%{path}"
+analyse_folder_missing: "找不到分析文件夹（已重命名或移动）：%{path}"
 liaison_type_name: "连线类型需要名称。"
 
 # Partage à distance (cf. main/Partage.js)
