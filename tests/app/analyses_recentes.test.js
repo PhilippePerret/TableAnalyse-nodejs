@@ -8,7 +8,8 @@ T.test('analyse ouverte dans la liste, menu après « Ouvrir analyse… »', asy
   const r = await T.invoke('test:recentAnalyses', {})
   T.ok(r.current, 'analyse courante')
   T.eq(r.saved[0], r.current, 'en tête de la liste')
-  T.eq(r.menu && r.menu[0], r.current, 'chemin dans le menu')
+  const label = cur => { const sep = cur.includes('\\') ? '\\' : '/' ; const parts = cur.split(sep) ; return `${parts.pop()}  ${parts.join(sep)}` }
+  T.eq(r.menu && r.menu[0], label(r.current), 'menu : « <nom>  <dossier> »')
   const it = await T.invoke('test:appMenu', {path: ['Analyse', 'Analyses récentes']})
   T.eq(it.label, 'Analyses récentes', 'libellé')
   const tree = await T.invoke('test:appMenuLabels', {path: ['Analyse']})
@@ -19,10 +20,15 @@ T.test('analyses qui n’existent plus retirées (liste vérifiée au chargement
   const cur = (await T.invoke('test:recentAnalyses', {})).current
   const r = await T.invoke('test:recentAnalyses', {set: ['/dossier/inexistant/A', cur, '/dossier/inexistant/B']})
   T.eq(r.saved, [cur], 'liste enregistrée nettoyée')
-  T.eq(r.menu, [cur], 'menu')
+  T.eq(r.menu && r.menu.length, 1, 'menu')
   const r2 = await T.invoke('test:recentAnalyses', {set: []})
   T.eq([r2.enabled, r2.menu], [false, null], 'liste vide : menu inactif')
   await T.invoke('test:recentAnalyses', {set: [cur]})
+})
+
+T.test('libellé : « ~ » pour le dossier de l’utilisateur', async () => {
+  T.eq(await T.invoke('test:recentLabel', {home: true}), 'Mon-analyse  ~/Documents/Analyses', 'sous le dossier de l’utilisateur')
+  T.eq(await T.invoke('test:recentLabel', {home: false}), 'Mon-analyse  /Volumes/Disque/Analyses', 'ailleurs : chemin entier')
 })
 
 T.test('analyse récente introuvable : erreur, retirée', async () => {

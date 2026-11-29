@@ -108,7 +108,16 @@ function recentItem(){
   const list = recentAnalyses()
   const item = {label: t('ui.menu.recent_analyses'), id: 'recentAnalyses'}
   if ( !list.length ) return Object.assign(item, {enabled: false})
-  return Object.assign(item, {submenu: list.map(p => ({label: p, click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)}))})
+  return Object.assign(item, {submenu: list.map(p => ({label: recentLabel(p), click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)}))})
+}
+
+// « <nom du dossier>  <dossier parent> », le dossier de l'utilisateur
+// remplacé par « ~ »
+function recentLabel(p){
+  const home = os.homedir()
+  let dir = path.dirname(p)
+  if ( dir == home || dir.startsWith(home + path.sep) ) dir = '~' + dir.slice(home.length)
+  return `${path.basename(p)}  ${dir}`
 }
 
 // Fichier de l'analyse courante écrit : envoyé aux spectateurs (partage)
@@ -716,6 +725,7 @@ function registerIpc(){
     })
     handle('test:currentPath', () => current && current.path)
     handle('test:exists', ({path: p}) => fs.existsSync(p))
+    handle('test:recentLabel', ({home}) => recentLabel(home ? path.join(os.homedir(), 'Documents', 'Analyses', 'Mon-analyse') : path.join(path.sep, 'Volumes', 'Disque', 'Analyses', 'Mon-analyse')))
     // Analyses récentes (#318) : liste enregistrée remplacée par +set+
     // (puis menu reconstruit, comme au chargement) ; {saved, recent,
     // current, menu : libellés du sous-menu}
