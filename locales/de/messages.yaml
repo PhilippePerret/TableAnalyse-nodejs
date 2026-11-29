@@ -4,10 +4,6 @@
 
 no_systems: "Diese Analyse enthält kein System.<br><br>Für die Analyse werden die Systeme der Partitur benötigt: Menü „Werkzeuge“ > „Partitur zerschneiden…“."
 cutting_score: "Partitur wird zerschnitten und nummeriert…"
-after_cut:
-  darwin: "Gehen Sie jedes System durch, um zu sehen, ob Teile „wegradiert“ werden müssen (Seitenzahlen, Noten oder Angaben eines anderen Systems usw.), und entfernen Sie sie mit einem Grafikprogramm (zum Beispiel Vorschau). Sie können sie auch entfernen, indem Sie die Systeme von Hand neu zuschneiden."
-  win32: "Gehen Sie jedes System durch, um zu sehen, ob Teile „wegradiert“ werden müssen (Seitenzahlen, Noten oder Angaben eines anderen Systems usw.), und entfernen Sie sie mit einem Grafikprogramm (zum Beispiel Paint). Sie können sie auch entfernen, indem Sie die Systeme von Hand neu zuschneiden."
-  linux: "Gehen Sie jedes System durch, um zu sehen, ob Teile „wegradiert“ werden müssen (Seitenzahlen, Noten oder Angaben eines anderen Systems usw.), und entfernen Sie sie mit einem Grafikprogramm (zum Beispiel GIMP). Sie können sie auch entfernen, indem Sie die Systeme von Hand neu zuschneiden."
 numbering_score: "Partitur wird nummeriert…"
 exporting_html: "Die Analyse wird als HTML exportiert. Bitte warten…"
 exported_html: "Die Analyse wurde exportiert nach %{path}"

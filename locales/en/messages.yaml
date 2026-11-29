@@ -4,10 +4,6 @@
 
 no_systems: "This analysis contains no system.<br><br>The systems of the score are needed to start the analysis: “Tools” menu > “Cut the Score…”."
 cutting_score: "Cutting and numbering the score…"
-after_cut:
-  darwin: "Review each system to see whether there are parts to “erase” (page numbers, notes or markings from another system, etc.) and erase them with a graphics tool (for example Preview). You can also remove them by recutting the systems manually."
-  win32: "Review each system to see whether there are parts to “erase” (page numbers, notes or markings from another system, etc.) and erase them with a graphics tool (for example Paint). You can also remove them by recutting the systems manually."
-  linux: "Review each system to see whether there are parts to “erase” (page numbers, notes or markings from another system, etc.) and erase them with a graphics tool (for example GIMP). You can also remove them by recutting the systems manually."
 numbering_score: "Numbering the score…"
 exporting_html: "Exporting the analysis to HTML. Please wait…"
 exported_html: "The analysis has been exported to %{path}"

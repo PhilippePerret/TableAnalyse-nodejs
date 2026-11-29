@@ -4,10 +4,6 @@
 
 no_systems: "Questa analisi non contiene alcun sistema.<br><br>Servono i sistemi della partitura per iniziare l'analisi: menu «Strumenti» > «Taglia la partitura…»."
 cutting_score: "Taglio e numerazione della partitura…"
-after_cut:
-  darwin: "Esaminate ogni sistema per vedere se ci sono parti da «cancellare» (numeri di pagina, note o indicazioni di un altro sistema, ecc.) e cancellatele con uno strumento grafico (per esempio Anteprima). Potete anche eliminarle ritagliando i sistemi a mano."
-  win32: "Esaminate ogni sistema per vedere se ci sono parti da «cancellare» (numeri di pagina, note o indicazioni di un altro sistema, ecc.) e cancellatele con uno strumento grafico (per esempio Paint). Potete anche eliminarle ritagliando i sistemi a mano."
-  linux: "Esaminate ogni sistema per vedere se ci sono parti da «cancellare» (numeri di pagina, note o indicazioni di un altro sistema, ecc.) e cancellatele con uno strumento grafico (per esempio GIMP). Potete anche eliminarle ritagliando i sistemi a mano."
 numbering_score: "Numerazione della partitura…"
 exporting_html: "Esportazione dell'analisi in HTML. Attendere…"
 exported_html: "L'analisi è stata esportata in %{path}"

@@ -4,10 +4,6 @@
 
 no_systems: "Este análisis no contiene ningún sistema.<br><br>Se necesitan los sistemas de la partitura para empezar el análisis: menú «Herramientas» > «Recortar la partitura…»."
 cutting_score: "Recorte y numeración de la partitura…"
-after_cut:
-  darwin: "Revise cada sistema para ver si hay partes que «borrar» (números de página, notas o indicaciones de otro sistema, etc.) y bórrelas con una herramienta gráfica (por ejemplo Vista Previa). También puede eliminarlas recortando los sistemas a mano."
-  win32: "Revise cada sistema para ver si hay partes que «borrar» (números de página, notas o indicaciones de otro sistema, etc.) y bórrelas con una herramienta gráfica (por ejemplo Paint). También puede eliminarlas recortando los sistemas a mano."
-  linux: "Revise cada sistema para ver si hay partes que «borrar» (números de página, notas o indicaciones de otro sistema, etc.) y bórrelas con una herramienta gráfica (por ejemplo GIMP). También puede eliminarlas recortando los sistemas a mano."
 numbering_score: "Numeración de la partitura…"
 exporting_html: "Exportando el análisis en HTML. Espere, por favor…"
 exported_html: "El análisis se ha exportado a %{path}"

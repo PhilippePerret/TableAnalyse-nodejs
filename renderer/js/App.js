@@ -67,11 +67,8 @@ class AppClass {
         Systeme.spaceAfterMeasureLines()
         AnalyseSaver.save()
       }))
-      if ( data.just_cut ) {
-        message(t('messages.after_cut'), {keep: true})
-      } else if ( !data.systems_in_folder.length ) {
-        message(t('messages.no_systems'), {keep: true})
-      }
+      const msg = this.openingMessage(data)
+      msg && message(t(msg), {keep: true})
     } else {
       this.showWatermark()
     }
@@ -87,6 +84,16 @@ class AppClass {
     titre.addEventListener('animationend', () => lien.classList.add('visible'))
     lien.addEventListener('click', () => invoke('app:openManual', {anchor: 'prise-en-main'}).catch(err => erreur(err.message)))
     document.body.appendChild(DCreate('DIV', {id: 'filigrane', inner: [titre, lien]}))
+  }
+
+  /**
+   * Message à l'ouverture de l'analyse (données +data+) : aucun après sa
+   * création (découpe de la partition, #325) ; sans système, comment
+   * les obtenir
+   */
+  openingMessage(data){
+    if ( data.just_cut ) return null
+    return data.systems_in_folder.length ? null : 'messages.no_systems'
   }
 
   /**
