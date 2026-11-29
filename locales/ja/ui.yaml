@@ -658,6 +658,8 @@ reglette:
   xlarge: "特大"
   none: "表示しない"
   select_all: "すべて選択"
+  pin: "固定"
+  pinned: "固定済み"
 
 prefs_groups:
   animation:              "アニメーション"

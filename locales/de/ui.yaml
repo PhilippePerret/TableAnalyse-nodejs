@@ -658,6 +658,8 @@ reglette:
   xlarge: "sehr groß"
   none: "Nicht anzeigen"
   select_all: "Alle auswählen"
+  pin: "Anheften"
+  pinned: "Angeheftet"
 
 prefs_groups:
   animation:              "Animation"

@@ -658,6 +658,8 @@ reglette:
   xlarge: "特大"
   none: "不显示"
   select_all: "全选"
+  pin: "固定"
+  pinned: "已固定"
 
 prefs_groups:
   animation:              "动画"

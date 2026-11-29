@@ -1,6 +1,6 @@
 import { DCreate, listen } from './dom.js'
 import { px, escapeLt } from './handies.js'
-import { Current } from './Current.js'
+import { Current, setModified } from './Current.js'
 import { Preferences } from './Preferences.js'
 import { AObjet } from './AObjet.js'
 import { AMARQUES_TYPES } from './Constants.js'
@@ -19,7 +19,9 @@ import { t } from './i18n.js'
  * même réglette (même position : séparés par un délimiteur) ou dans
  * deux. Réglette escamotable : affichée seulement quand la souris
  * approche de son bord. Menu contextuel d'une marque : « Sélectionner
- * tous » (#310). Préférences : section « Réglette des accords et
+ * tous » (#310), « Épingler » / « Épinglée » (#311 : marque fixée en
+ * tête, sous les marques déjà épinglées ; marques épinglées classées en
+ * les glissant les unes sur les autres ; enregistrées avec l'analyse). Préférences : section « Réglette des accords et
  * harmonies » (reglette_*).
  */
 
@@ -59,11 +61,20 @@ export const Reglette = {
   },
 
   /**
-   * Valeurs de la réglette pour le type +type+ : [{content, data}], les
-   * plus utilisées en premier (puis ordre alphabétique) ; +data+ :
-   * données de la dernière marque posée avec cette valeur
+   * Valeurs de la réglette pour le type +type+ : [{content, data,
+   * pinned}], les épinglées en premier (dans leur ordre), puis les plus
+   * utilisées (puis ordre alphabétique) ; +data+ : données de la dernière
+   * marque posée avec cette valeur
    */
   valuesOf(type){
+    const pins = this.pinsOf(type)
+    const pinned = new Set(pins.map(p => p.content))
+    return [
+        ...pins.map(p => ({content: p.content, data: p.data, pinned: true}))
+      , ...this.usedValuesOf(type).filter(v => !pinned.has(v.content))
+    ]
+  },
+  usedValuesOf(type){
     const count = {}, last = {}
     AObjet.items.forEach(m => {
       if ( m.type != type || !m.data ) return
@@ -84,6 +95,38 @@ export const Reglette = {
     const data = structuredClone(mark.data)
     ;['id', 'top', 'left', 'groups', 'start', 'locked'].forEach(k => delete data[k])
     return data
+  },
+
+  /* --- Marques épinglées (#311) --- */
+
+  get pins(){
+    const v = Preferences.get('reglette_pins')
+    return v && typeof v == 'object' ? v : {}
+  },
+  pinsOf(type){ return Array.isArray(this.pins[type]) ? this.pins[type] : [] },
+  isPinned(type, content){ return this.pinsOf(type).some(p => p.content == content) },
+  savePins(type, list){
+    Preferences.saveData('reglette_pins', Object.assign({}, this.pins, {[type]: list}))
+    setModified()
+    this.refresh()
+  },
+  // Épinglée : sous les marques déjà épinglées
+  pin(type, content, data){
+    if ( this.isPinned(type, content) ) return
+    this.savePins(type, [...this.pinsOf(type), {content, data: structuredClone(data)}])
+  },
+  // Désépinglée : retour à sa place (classement)
+  unpin(type, content){
+    this.savePins(type, this.pinsOf(type).filter(p => p.content != content))
+  },
+  // Marque épinglée +content+ déplacée au rang +index+ des épinglées
+  movePin(type, content, index){
+    const list = this.pinsOf(type).slice()
+    const from = list.findIndex(p => p.content == content)
+    if ( from < 0 ) return
+    const [item] = list.splice(from, 1)
+    list.splice(Math.max(0, Math.min(index, list.length)), 0, item)
+    this.savePins(type, list)
   },
 
   /* --- Affichage --- */
@@ -150,8 +193,9 @@ export const Reglette = {
     })
   },
 
-  buildTile(type, {content, data}){
-    const tile = DCreate('DIV', {class: `rg-tile rg-${type}`, title: content})
+  buildTile(type, {content, data, pinned}){
+    const tile = DCreate('DIV', {class: `rg-tile rg-${type}${pinned ? ' pinned' : ''}`, title: content})
+    tile.rgPinned = !!pinned
     tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: escapeLt(content)}))
     tile.rgData = data
     tile.rgType = type
@@ -223,9 +267,24 @@ export const Reglette = {
     e.preventDefault()
     const tile = e.target.closest('div.rg-tile')
     if ( !tile ) return
-    invoke('menu:popup', {items: [{label: t('ui.reglette.select_all'), value: 'select_all'}]})
-      .then(choice => choice == 'select_all' && this.selectAll(tile.rgType, tile.title))
+    const type = tile.rgType, content = tile.title
+    invoke('menu:popup', {items: this.contextItems(type, content)})
+      .then(choice => this.onContextChoice(choice, type, content, tile.rgData))
       .catch(err => console.error(err))
+  },
+  contextItems(type, content){
+    const pinned = this.isPinned(type, content)
+    return [
+        {label: t('ui.reglette.select_all'), value: 'select_all'}
+      , pinned ? {label: t('ui.reglette.pinned'), value: 'unpin', checked: true} : {label: t('ui.reglette.pin'), value: 'pin'}
+    ]
+  },
+  onContextChoice(choice, type, content, data){
+    switch(choice){
+      case 'select_all': return this.selectAll(type, content)
+      case 'pin':        return this.pin(type, content, data)
+      case 'unpin':      return this.unpin(type, content)
+    }
   },
 
   // « Sélectionner tous » : tout désélectionné, puis les marques de même
@@ -266,11 +325,30 @@ export const Reglette = {
       const swallow = (ce) => { ce.stopPropagation() ; ce.preventDefault() }
       window.addEventListener('click', swallow, true)
       setTimeout(() => window.removeEventListener('click', swallow, true), 0)
-      drag.moved && this.dropAt(ev, drag.data)
+      if ( !drag.moved ) return
+      // Marque épinglée lâchée sur une autre épinglée du même type :
+      // déplacée à sa place (#311)
+      if ( tile.rgPinned && this.dropOnPinned(tile, ev.clientX, ev.clientY) ) return
+      this.dropAt(ev, drag.data)
     }
     move(e)
     window.addEventListener('mousemove', move, true)
     window.addEventListener('mouseup', up, true)
+  },
+
+  // Marque épinglée +tile+ lâchée au point (x, y) : sur une épinglée du
+  // même type, elle prend sa place (avant ou après selon la moitié)
+  dropOnPinned(tile, x, y){
+    const type = tile.rgType
+    const tiles = this.bars.flatMap(b => [...b.obj.querySelectorAll('div.rg-tile.pinned')]).filter(t => t.rgType == type)
+    const target = tiles.find(t => { const r = t.getBoundingClientRect() ; return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom })
+    if ( !target || target === tile ) return false
+    const r = target.getBoundingClientRect()
+    const vertical = !target.parentNode.classList.contains('bottom')
+    const after = vertical ? y > r.top + r.height / 2 : x > r.left + r.width / 2
+    const contents = tiles.map(t => t.title).filter(c => c != tile.title)
+    this.movePin(type, tile.title, contents.indexOf(target.title) + (after ? 1 : 0))
+    return true
   },
 
   // Point (x, y) de la fenêtre sur une réglette ou sur la bande

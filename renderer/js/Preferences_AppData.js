@@ -79,6 +79,8 @@ export const PreferencesAppData = {
   , export_theme            :{type:'inputtext'    ,typeV:'string'   ,default:'classique',hidden:true} // (#255, cf. export_themes)
   // Saisie rapide : marque de chaque touche du clavier {lettre: données} (#260)
   , quick_keys              :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}
+  // Marques épinglées de la réglette, dans leur ordre (#311) : {acc: [{content, data}], har: […]}
+  , reglette_pins           :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}
 
   // --- Window ---
   , window_width            :{type:'inputtext'    ,typeV:'number'   ,default:null ,current:'width'}

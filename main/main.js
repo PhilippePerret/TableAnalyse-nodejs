@@ -1083,6 +1083,8 @@ function registerIpc(){
     return new Promise(resolve => {
       const menu = Menu.buildFromTemplate(items.map(item => item.type == 'separator' ? item : {
           label: item.label, enabled: item.enabled !== false, click: () => resolve(item.value)
+          // Item coché (p.e. « Épinglée », réglette, #311)
+        , ...(undefined === item.checked ? {} : {type: 'checkbox', checked: !!item.checked})
       }))
       // La fermeture du menu peut précéder le clic sur un de ses items
       menu.popup({window: mainWindow, callback: () => setTimeout(() => resolve(null), 200)})

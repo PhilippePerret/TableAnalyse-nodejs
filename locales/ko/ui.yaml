@@ -658,6 +658,8 @@ reglette:
   xlarge: "아주 크게"
   none: "표시 안 함"
   select_all: "모두 선택"
+  pin: "고정"
+  pinned: "고정됨"
 
 prefs_groups:
   animation:              "애니메이션"
