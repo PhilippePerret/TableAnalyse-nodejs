@@ -28,6 +28,7 @@ import { t } from './i18n.js'
 import { Aspect } from './Aspect.js'
 import { Variables } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
+import { emit } from './events.js'
 
 
 /**
@@ -1548,8 +1549,11 @@ changeType(type, subtype){
   // concernent que lui)
   if ( type != this.type && [type, this.type].includes('ext') ) return erreur(t('errors.marks.extract_type'))
   const wasMotif = this.type == 'mot'
+  const typeIni = this.type
   this.type    = type
   this.subtype = subtype
+  // Réglette des accords et des harmonies (#312)
+  typeIni != type && emit('mark:typeChanged', {mark: this, from: typeIni, to: type})
   if ( !this.obj ) return
   this.rebuild()
   // Motif à variable devenu autre chose (ou l'inverse) : textes actualisés

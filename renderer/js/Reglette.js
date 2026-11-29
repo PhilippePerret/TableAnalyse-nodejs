@@ -57,6 +57,7 @@ export const Reglette = {
     listen(window, 'mousemove', this.onWindowMouseMove.bind(this))
     listen(window, 'resize', () => this.layout())
     on('systems:loaded', () => this.refresh())
+    on('mark:typeChanged', this.onTypeChanged.bind(this))
     this.update()
   },
 
@@ -71,9 +72,12 @@ export const Reglette = {
     const pinned = new Set(pins.map(p => p.content))
     return [
         ...pins.map(p => ({content: p.content, data: p.data, pinned: true}))
-      , ...this.usedValuesOf(type).filter(v => !pinned.has(v.content))
+      , ...this.usedValuesOf(type).filter(v => !pinned.has(v.content) && v.count >= this.minIterations)
     ]
   },
+  // « Itérations minimales » (#313) : nombre de marques de même valeur
+  // pour qu'elle soit dans la réglette (épinglées : toujours)
+  get minIterations(){ return Math.max(1, Number(Preferences.get('reglette_min_iterations')) || 1) },
   usedValuesOf(type){
     const count = {}, last = {}
     AObjet.items.forEach(m => {
@@ -86,7 +90,7 @@ export const Reglette = {
     const alpha = (a, b) => a.localeCompare(b, undefined, {numeric: true})
     return Object.keys(count)
       .sort((a, b) => count[b] - count[a] || alpha(a, b))
-      .map(content => ({content, data: this.dataFromMark(last[content])}))
+      .map(content => ({content, count: count[content], data: this.dataFromMark(last[content])}))
   },
 
   // Données d'une marque pour sa copie : toutes, sauf son identité et sa
@@ -127,6 +131,26 @@ export const Reglette = {
     const [item] = list.splice(from, 1)
     list.splice(Math.max(0, Math.min(index, list.length)), 0, item)
     this.savePins(type, list)
+  },
+
+  /**
+   * Type d'une marque changé (#312) : épinglée sous l'ancien type sans
+   * plus aucune marque de ce type avec cette valeur → épinglée sous le
+   * nouveau (accord, harmonie) ou retirée
+   */
+  onTypeChanged({mark, from, to}){
+    const content = String(mark.content ?? '').trim()
+    if ( TYPES.includes(from) && this.isPinned(from, content) ) {
+      const still = AObjet.items.some(m => m !== mark && m.type == from && String(m.content ?? '').trim() == content)
+      if ( !still ) {
+        const pins = Object.assign({}, this.pins, {[from]: this.pinsOf(from).filter(p => p.content != content)})
+        if ( TYPES.includes(to) && !pins[to]?.some?.(p => p.content == content) ) {
+          pins[to] = [...(Array.isArray(pins[to]) ? pins[to] : []), {content, data: this.dataFromMark(mark)}]
+        }
+        Preferences.saveData('reglette_pins', pins)
+      }
+    }
+    this.refresh()
   },
 
   /* --- Affichage --- */

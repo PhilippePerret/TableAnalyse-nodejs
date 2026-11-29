@@ -26,6 +26,7 @@ const reset = () => {
   setSelect('reglette_position_acc', 'left') ; setSelect('reglette_position_har', 'left')
   setSelect('reglette_aspect', 'dark') ; setSelect('reglette_size', 'large')
   setNumber('reglette_transparency', 70)
+  setNumber('reglette_min_iterations', 1)
 }
 
 const made = []
@@ -41,7 +42,9 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   for ( let e = group.nextElementSibling ; e && !e.classList.contains('pref-group') ; e = e.nextElementSibling ) {
     const l = e.querySelector('label') ; l && labels.push(l.textContent)
   }
-  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques'], 'libellés')
+  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques', 'Itérations minimales'], 'libellés')
+  const it = document.querySelector('#pref-reglette_min_iterations').closest('.div-data')
+  T.eq([...it.querySelectorAll('button.pref-step')].map(b => b.textContent), ['<', '>'], 'itérations : boutons < et >')
   const opts = key => [...document.querySelectorAll(`#pref-${key} option`)].map(o => o.textContent)
   T.eq(opts('reglette_position_acc'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des accords')
   T.eq(opts('reglette_position_har'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des harmonies')
@@ -53,11 +56,12 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   const { t } = await T.imp('i18n')
   T.eq(t('ui.reglette.select_all'), 'Sélectionner tous', 'item du menu contextuel (#310)')
   // Valeurs par défaut
-  T.eq(['reglette_position_acc', 'reglette_position_har', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_hideable'].map(k => Preferences.get(k)),
-    ['left', 'left', 'dark', 70, 'large', false], 'valeurs par défaut')
+  T.eq(['reglette_position_acc', 'reglette_position_har', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_hideable', 'reglette_min_iterations'].map(k => Preferences.get(k)),
+    ['left', 'left', 'dark', 70, 'large', false, 4], 'valeurs par défaut')
 })
 
 T.test('par défaut : une réglette sombre à gauche, sous la bande supérieure, carrés de 44 px, plus utilisées en premier', async () => {
+  setNumber('reglette_min_iterations', 1)
   T.eq(bars().length, 1, 'une réglette')
   const bar = bars()[0], r = bar.getBoundingClientRect()
   T.eq(r.left, 0, 'à gauche')
@@ -252,6 +256,59 @@ T.test('épinglées enregistrées avec l’analyse (ordre), gardées sans marque
   Preferences.setValuesSaved({reglette_pins: JSON.parse(JSON.stringify(saved))}) ; Reglette.refresh()
   T.eq(tilesOf(bars()[0]).slice(0, 2), ['Bb7', 'G7'], 'relues dans leur ordre')
   Reglette.unpin('acc', 'Bb7') ; Reglette.unpin('acc', 'G7')
+})
+
+T.test('itérations minimales (#313) : valeur affichée seulement si utilisée au moins N fois ; épinglées toujours', async () => {
+  reset()
+  const count = (type, c) => AObjet.items.filter(m => m.type == type && String(m.content ?? '').trim() == c).length
+  for ( const n of [2, 3, 4] ) {
+    setNumber('reglette_min_iterations', n)
+    const want = [...expected('acc').filter(c => count('acc', c) >= n), ...expected('har').filter(c => count('har', c) >= n)]
+    T.eq(tilesOf(bars()[0]), want, `au moins ${n} fois`)
+  }
+  setNumber('reglette_min_iterations', 3)
+  T.ok(tilesOf(bars()[0]).includes('G7') && !tilesOf(bars()[0]).includes('Dm7'), 'G7 (3) oui, Dm7 (2) non')
+  Reglette.pin('acc', 'Dm7', made.find(m => m.content == 'Dm7').data)
+  T.eq(tilesOf(bars()[0])[0], 'Dm7', 'épinglée affichée malgré tout')
+  Reglette.unpin('acc', 'Dm7')
+  // Bouton « > » : effet immédiat
+  const it = document.querySelector('#pref-reglette_min_iterations').closest('.div-data')
+  ;[...it.querySelectorAll('button.pref-step')].find(b => b.textContent == '>').click()
+  T.eq(Preferences.get('reglette_min_iterations'), 4, 'valeur 4')
+  T.no(tilesOf(bars()[0]).includes('G7'), 'G7 (3) retirée')
+})
+
+T.test('changement de type (#312) : la marque quitte la réglette des accords, va dans celle des harmonies', async () => {
+  reset()
+  setSelect('reglette_position_har', 'right')
+  const acc = () => tilesOf(bars().find(b => b.dataset.types == 'acc'))
+  const har = () => tilesOf(bars().find(b => b.dataset.types == 'har'))
+  const m = await T.mark({type: 'acc', content: 'Zq', top: 1400, left: 300})
+  await T.until(() => acc().includes('Zq'), 'accord affiché')
+  m.changeType('har')
+  await T.until(() => !acc().includes('Zq') && har().includes('Zq'), 'passée dans les harmonies')
+  m.changeType('txt')
+  await T.until(() => !acc().includes('Zq') && !har().includes('Zq'), 'autre type : sortie de la réglette')
+  m.changeType('acc')
+  await T.until(() => acc().includes('Zq'), 'de nouveau accord')
+  // Épinglée : l'épinglage suit la marque
+  Reglette.pin('acc', 'Zq', m.data)
+  m.changeType('har')
+  await T.until(() => !acc().includes('Zq') && har()[0] == 'Zq', 'épinglée : passée en tête des harmonies')
+  T.ok(Reglette.isPinned('har', 'Zq') && !Reglette.isPinned('acc', 'Zq'), 'épinglage déplacé')
+  m.changeType('txt')
+  await T.until(() => !har().includes('Zq'), 'épinglée, autre type : retirée')
+  T.no(Reglette.isPinned('har', 'Zq'), 'plus épinglée')
+  // Autre accord de même valeur restant : l'épinglage reste
+  const a1 = await T.mark({type: 'acc', content: 'Wq', top: 1400, left: 500})
+  const a2 = await T.mark({type: 'acc', content: 'Wq', top: 1400, left: 700})
+  Reglette.pin('acc', 'Wq', a1.data)
+  a1.changeType('har')
+  await T.wait(300)
+  T.ok(Reglette.isPinned('acc', 'Wq'), 'reste épinglée (autre accord Wq)')
+  T.ok(har().includes('Wq'), 'et l’harmonie Wq affichée')
+  Reglette.unpin('acc', 'Wq')
+  ;[m, a1, a2].forEach(x => AObjet.remove(x))
 })
 
 T.test('réglette escamotable : visible quand la souris approche du bord', async () => {
