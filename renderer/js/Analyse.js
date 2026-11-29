@@ -28,10 +28,21 @@ import { Variables } from './Variables.js'
 import { History } from './History.js'
 import { supize, plainSup } from './lib/exposants.js'
 import { Verifications } from './Verifications.js'
+import { Aspect } from './Aspect.js'
 import { emit } from './events.js'
 
 // Marge (px) à droite des systèmes dans la fenêtre (barre de défilement)
 const SYSTEMS_MARGIN = 40
+
+// Nuance de gris (hexadécimal sans « # ») de la couleur +hex+ (luminance,
+// #321)
+export function grayHex(hex){
+  const m = String(hex || '').replace(/^#/, '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i)
+  if ( !m ) return hex
+  const [r, g, b] = m.slice(1).map(h => parseInt(h, 16))
+  const y = Math.round(0.299 * r + 0.587 * g + 0.114 * b).toString(16).padStart(2, '0').toUpperCase()
+  return y + y + y
+}
 
 export class Analyse {
 
@@ -45,6 +56,8 @@ export class Analyse {
 
   constructor(data){
     this.data = data;
+    // Mode couleur (menu Options) ; sinon noir et blanc (#321)
+    this.colorMode = false
   }
 
   get modified(){ return this._modified }
@@ -159,11 +172,8 @@ export class Analyse {
 * blanc de l'affichage de l'analyse.
 */
 toggleModeColor(modeON){
-  if ( modeON && not(DGet('style#mode_couleur')) ) {
-    this.buildStyleTagForModeColor()
-  }
-  const tag = DGet('style#mode_couleur')
-  tag && (tag.disabled = !modeON)
+  this.colorMode = !!modeON
+  this.updateModeColor()
 }
 /**
 * Construire la balise <style> pour le mode couleur
@@ -177,14 +187,24 @@ buildStyleTagForModeColor(){
 * reste actif ou non
 */
 updateModeColor(){
+  DGet('style#mode_couleur') || this.buildStyleTagForModeColor()
   const tag = DGet('style#mode_couleur')
-  tag && (tag.textContent = this.stylesForModeColor())
+  tag.disabled = false
+  tag.textContent = this.stylesForModeColor()
+  tag.dataset.mode = this.colorMode ? 'color' : 'gray'
 }
-stylesForModeColor(){
+/**
+ * Styles des couleurs des préférences : exactes en mode couleur (ou si
+ * +colors+ est vrai) ; en noir et blanc, leurs nuances de gris (#321),
+ * sauf dans un aspect gris (qui a les siennes)
+ */
+stylesForModeColor(colors = this.colorMode){
   var styles = []
+  if ( !colors && Aspect.isGray ) return ''
   Object.values(PreferencesAppData).forEach(dp =>{
     if ( dp.typeV != 'color' ) return
     var color = Preferences.get(dp.id)
+    colors || (color = grayHex(color))
     styles.push(`${dp.selectors} {border-color:#${color}!important;color:#${color}!important;}`)
   })
   return "\n/* Ce code est produit automatiquement en fonction des préférences */\n" + 

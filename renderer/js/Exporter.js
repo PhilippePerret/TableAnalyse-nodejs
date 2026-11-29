@@ -871,8 +871,9 @@ ${inner}
     })
     // Couleurs : celles du mode couleur (export en couleur) ou les gris
     // des pseudo-éléments (export sans couleur, cf. toGray)
-    const colorTag = DGet('style#mode_couleur')
-    const colorCss = this.colors && colorTag && !colorTag.disabled ? colorTag.textContent : ''
+    // (couleurs exactes des préférences, même si l'écran est en noir et
+    // blanc, #321)
+    const colorCss = this.colors && Analyse.current ? Analyse.current.stylesForModeColor(true) : ''
     const styles = `<style type="text/css">\n${PreferencesPanel.buildSelectorsInHead()}\n${colorCss}\n${this.grayCss || ''}\n</style>`
     return {code_html: styles + pages.join('\n'), width: width + 2 * crop, height: height + 2 * crop}
   }

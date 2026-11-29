@@ -207,6 +207,7 @@ onChange_theme(){
   }
   Preferences.set('theme', theme)
   Aspect.apply()
+  Current.analyse && Current.analyse.updateModeColor()
   /*
   |  Actualisation des codes en dur pour l'analyse courante
   */
@@ -224,6 +225,8 @@ afterLoadingAnalyse(){
   Aspect.apply()
   this.prepareOnChangeMethods()
   this.onChange_adjust_same_mark()
+  // Couleurs des préférences (en gris hors mode couleur, #321)
+  Current.analyse && Current.analyse.updateModeColor()
   // Accords qui se chevauchent, une fois les systèmes affichés
   once('systems:loaded', () => Verifications.schedule())
   Verifications.schedule()
