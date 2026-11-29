@@ -1,7 +1,44 @@
 [[tags-text]]
 === Textes ===
 
-Pour insérer un texte quelconque dans l'analyse de la partition.
+Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut être de la taille (taille de police) que l'on veut et être court ou long. Un long discours d'analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l'analyse.
+
+==== Placement d'un texte ====
+
+Pour placer un texte :
+
+Il existe trois méthode pour placer <<techniques-pose-marques, plus ou moins rapidement une marque. Pour les textes, ce sera : 
+
+|====
+| Méthode rapide | Méthode accélérée | Méthode lente
+
+| 
+| __(Le menu « Marques > Bloquer le type à… > Texte » doit être activé)__
+|
+
+| Pressez la touche « t » et cliquez à l'endroit où le texte doit être placé.
+| Cliquez à l'endroit voulu.
+| Cliquez à l'endroit voulu.
+
+|
+| 
+| Tapez « t »
+
+| Choissiez le type de texte 
+| Choissiez le type de texte 
+| Choissiez le type de texte 
+
+| Tapez le texte et cliquez « OK ».
+| Tapez le texte et cliquez « OK ».
+| Tapez le texte et cliquez « OK ».
+
+|====
+
+[[tags-texte-types]]
+==== Les types de texte ====
+
+__(il est fort que depuis l'établissement de ce manuel, les types de texte aient changé. Mais vous pourrez très vite les comprendre en comprenant ceux présentés ici.)__
+
 
 ==== Mises en forme ====
 
@@ -19,7 +56,7 @@ Pour mettre en gras une portion de texte, entourez-le de deux astérisques. `**e
 
 ===== Exposant =====
 
-Vous marquez les exposants en les entourant de `^`. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d'écrire le code ++#`1^er^`#
+Vous marquez les exposants en les entourant de `^`. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d'écrire le code `1\^er^`, qui produira `1^er^`.
 
 ==== Utilisation des variables ====
 
@@ -38,7 +75,11 @@ Vous marquez les exposants en les entourant de `^`. Par exemple, pour écrire «
 | Pour écrire le nom de l'analyste dans le texte.
 
 2+| **Variables personnalisées**
+2+| Les variables personnalisées sont définies par exemple pour les motifs, dans le champ `variable`. Intéressant sur dans deux utilisations : 
+
+* lorsque le nom du motif est long
+* lorsque le nom du motif risque de changer et que vous ne voulez pas avoir à le modifier partout où il a été utilisé.
 
 |====
-// + {<variable-motif>}
-- obtenir le code grâce au menu "Outils > Variables" qui met dans le presse-papier
+
+Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l'on veut.

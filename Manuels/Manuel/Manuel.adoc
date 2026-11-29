@@ -11,6 +11,10 @@ TODO
 
 TUTORIEL : 
   * utilisation des variables
+    - comment on les définit
+    - l'intérêt quand le nom d'un motif devra bouger
+    - l'intérêt quand le nom du motif est compliqué
+    - liste de toutes les marques dont on peut définir la valeur en variable
   * Nettoyage des systèmes
   
 TUTORIEL : Définition de la forme
@@ -25,13 +29,14 @@ TUTORIEL : écriture des textes
   * réglage ponctuel de la taille (p.e. motif), menu "Aspect…"
     
 TUTORIEL : toutes les façons de créer une marque
-  * méthode normal, mais avec simple ou double click
+  * les SIX méthodes détaillées
   * blocage d'un type en particulier
   * production marque quelconque avec ALT/OPTION quand blocage
-  * lettre + click pour mettre direct la marque du type voulu (noter que là, c'est toujours click simple, même si double-click est réglé pour créer — ça n'est pas un bug mais un choix : le click simple peut être confondu avec la volonté de désélectionner ou fermer un panneau, lettre+click ne peut pas être confondu)
+  * lettre + clic : toujours click simple, même si double-click est défini dans préférence
   * glisser une marque avec ALT/OPTION
   * + tenue de la lettre Maj pour créer sur la même horizontale ou verticale
   * copier-coller une marque ou un groupe de marques (Cmd+c)
+  * Déplacement de la marque : à la souris ou aux flèches
 
 - documenter l'animation (fichier animation.adoc)
 - documenter Cmd+Maj+O pour ouvrir la boite à outils (voir à quoi elle sert encore)
