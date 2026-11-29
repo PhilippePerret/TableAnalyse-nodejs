@@ -112,6 +112,20 @@ T.test('« __italiques__ » : en italiques, sans les « __ » (#327)', async () 
   const html = mark.obj.querySelector('span.content').innerHTML
   T.includes(html, '<i>une</i>', 'ligne 1') ; T.includes(html, '<i>deux</i>', 'ligne 2')
   AObjet.remove(mark)
+  // Exports (PDF, SVG) : en italiques aussi
+  const { Stage } = await T.imp('Exporter')
+  const ex = create('txt', 'size3', 'Exp __penché__ fin').mark
+  const opts = {mode: 'book', width: 210, height: 297, margin: 10, gap: 20}
+  const st = new Stage() ; await st.build() ; st.respace(opts)
+  const pdf = await st.pdfData(st.layout(opts)) ; st.remove()
+  T.includes(pdf.code_html, '<i>penché</i>', 'export PDF : italiques')
+  T.no(pdf.code_html.includes('__penché__'), 'export PDF : sans « __ »')
+  const st2 = new Stage() ; await st2.build() ; st2.respace(opts)
+  const svg = (await st2.svgPages(st2.layout(opts))).join('\n') ; st2.remove()
+  T.ok(/font-style="italic"[^>]*>penché</.test(svg), 'export SVG : italiques')
+  T.ok(/[^c]>Exp</.test(svg) && !/font-style="italic"[^>]*>Exp</.test(svg), 'export SVG : reste du texte droit')
+  T.no(svg.includes('__penché__'), 'export SVG : sans « __ »')
+  AObjet.remove(ex)
 })
 
 T.test('segments (4 dispositions) et cercle', async () => {
