@@ -94,6 +94,26 @@ T.test('textes (4 tailles, long, index, mise en forme)', async () => {
   AObjet.remove(mark)
 })
 
+T.test('« __italiques__ » : en italiques, sans les « __ » (#327)', async () => {
+  for ( const [typed, want] of [
+      ['__italiques__', '<i>italiques</i>']
+    , ['Un __mot__ et __deux mots__', 'Un <i>mot</i> et <i>deux mots</i>']
+    , ['**gras** et __ital__', '<b>gras</b> et <i>ital</i>']
+  ] ) {
+    const {mark} = create('txt', 'size3', typed)
+    const html = mark.obj.querySelector('span.content').innerHTML
+    T.includes(html, want, typed)
+    T.no(html.includes('__') || html.includes('<u>'), `${typed} : ni « __ » ni souligné`)
+    AObjet.remove(mark)
+  }
+  // Sur plusieurs lignes
+  const {mark} = create('txt', 'size3', 'ligne __une__')
+  mark.content = 'ligne __une__\nligne __deux__' ; mark.contentSpan && (mark.contentSpan.innerHTML = mark.formated_content)
+  const html = mark.obj.querySelector('span.content').innerHTML
+  T.includes(html, '<i>une</i>', 'ligne 1') ; T.includes(html, '<i>deux</i>', 'ligne 2')
+  AObjet.remove(mark)
+})
+
 T.test('segments (4 dispositions) et cercle', async () => {
   for ( const seg of C.TYPES_SEGMENT ) {
     const {mark} = create('seg', seg.value, 'légende')

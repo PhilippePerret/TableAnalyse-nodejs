@@ -603,7 +603,9 @@ markdownize(str){
     const m = line.match(/^\s*(={1,3})\s+(.+?)\s+\1\s*$/)
     return m ? {title: true, html: `<span class="txt-title t${m[1].length}">${m[2]}</span>`} : {title: false, html: line}
   }
+  // « __italiques__ » (cf. manuel, #327), avant « _souligné_ »
   const inline = (line) => line.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+          .replace(/__(.+?)__/g, '<i>$1</i>')
           .replace(/\*(.+?)\*/g, '<i>$1</i>')
           .replace(/\b_(.+?)_\b/g, '<u>$1</u>')
           .replace(/¡(.+?)¡/g,'<span class="smaller">$1</span>')
