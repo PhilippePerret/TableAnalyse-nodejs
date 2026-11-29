@@ -3,6 +3,8 @@ import { not } from './lib/common.js'
 import { MenusTool } from './MenusTool.js'
 import { AObjet } from './AObjet.js'
 import { on } from './events.js'
+import { Cancel } from './CancelManager.js'
+import { t } from './i18n.js'
 /**
 
   Class AlignMenu
@@ -38,7 +40,9 @@ export class AlignMenu extends MenusTool {
         if ( undefined !== aob.old_align_left ) aob.left = aob.old_align_left
         if ( undefined !== aob.old_align_top  ) aob.top  = aob.old_align_top
       })
-      // Pour ne pas pouvoir annuler deux fois
+      // Pour ne pas pouvoir annuler deux fois (ni par ⌘Z)
+      Cancel.items = Cancel.items.filter(it => !it.alignCancel)
+      Cancel.defineZMenu && Cancel.defineZMenu()
       return this.setStateCancelMenu(false)
     }
     if ( align == 'measure' || align == 'form_height' ) {
@@ -49,7 +53,11 @@ export class AlignMenu extends MenusTool {
       })
       return this.setStateCancelMenu(true)
     }
-    const box = sel.map(aob => ({aob, left: aob.left, top: aob.top, width: aob.width, height: aob.height}))
+    // Tailles réelles, affichées (et non celles mémorisées, qui peuvent
+    // être périmées, #323)
+    const box = sel.map(aob => ({aob, left: aob.left, top: aob.top, width: aob.obj ? aob.obj.offsetWidth : aob.width, height: aob.obj ? aob.obj.offsetHeight : aob.height}))
+    // Une seule annulation (⌘Z) pour tout l'alignement (#323)
+    const nCancel = Cancel.items.length
     const minLeft   = Math.min(...box.map(b => b.left))
     const maxRight  = Math.max(...box.map(b => b.left + b.width))
     const minTop    = Math.min(...box.map(b => b.top))
@@ -66,6 +74,8 @@ export class AlignMenu extends MenusTool {
         case 'hcenter': b.aob.left = Math.round((minLeft + maxRight - b.width) / 2) ; break
       }
     })
+    Cancel.items.splice(nCancel)
+    Cancel.z({name: t('ui.align_menu.cancel'), alignCancel: true, method: () => this.onActivate(null, 'cancel')})
     this.setStateCancelMenu(true)
   }
 
