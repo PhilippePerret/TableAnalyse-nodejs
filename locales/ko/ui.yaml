@@ -587,6 +587,7 @@ prefs:
   reglette_aspect:        {label: "모양"}
   reglette_transparency:  {label: "투명도"}
   reglette_size:          {label: "표시 크기"}
+  reglette_min_iterations: {label: "최소 반복 횟수"}
   reglette_position_acc:  {label: "코드 막대"}
   reglette_position_har:  {label: "화성 막대"}
 

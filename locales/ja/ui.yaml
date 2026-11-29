@@ -587,6 +587,7 @@ prefs:
   reglette_aspect:        {label: "外観"}
   reglette_transparency:  {label: "透明度"}
   reglette_size:          {label: "マークのサイズ"}
+  reglette_min_iterations: {label: "最小出現回数"}
   reglette_position_acc:  {label: "コードのバー"}
   reglette_position_har:  {label: "和声のバー"}
 

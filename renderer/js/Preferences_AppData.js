@@ -154,6 +154,7 @@ export const PreferencesAppData = {
   , reglette_aspect         :{type:'select'       ,typeV:'string'   ,default:'dark', values: () => ['light', 'dark'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
   , reglette_transparency   :{type:'inputtext'    ,typeV:'number'   ,default:70 ,unite:'%'}
   , reglette_size           :{type:'select'       ,typeV:'string'   ,default:'large', values: () => ['small', 'medium', 'large', 'xlarge'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
+  , reglette_min_iterations:{type:'inputtext'    ,typeV:'number'   ,default:4}
 }
 
 /**

@@ -587,6 +587,7 @@ prefs:
   reglette_aspect:        {label: "Aspect"}
   reglette_transparency:  {label: "Transparence"}
   reglette_size:          {label: "Taille des marques"}
+  reglette_min_iterations: {label: "Itérations minimales"}
   reglette_position_acc:  {label: "Réglette des accords"}
   reglette_position_har:  {label: "Réglette des harmonies"}
 
