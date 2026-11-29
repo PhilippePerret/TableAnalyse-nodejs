@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "Anzeige der Akkordnoten"}
   notation_input:         {label: "Eingabe der Akkordnoten"}
   note_char:              {label: "Zeichen vor einer Note (Text)"}
+  harmony_values:         {label: "Standardwerte der Harmonien"}
 
 prefs_layout:
   title:  "Titel"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "Taktnummern"
   grid:                   "Raster und Ausrichtung"
   marks:                  "Größe der Markierungen"
+  mark_values:            "Werte der Markierungen"
   lines:                  "Linien"
   colors:                 "Farben"
   window:                 "Fenster beim Öffnen"

@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "Visualizzazione delle note degli accordi"}
   notation_input:         {label: "Inserimento delle note degli accordi"}
   note_char:              {label: "Segno prima di una nota (testo)"}
+  harmony_values:         {label: "Valori predefiniti delle armonie"}
 
 prefs_layout:
   title:  "Titolo"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "Numeri di battuta"
   grid:                   "Griglia e allineamento"
   marks:                  "Dimensione dei segni"
+  mark_values:            "Valori dei segni"
   lines:                  "Linee"
   colors:                 "Colori"
   window:                 "Finestra all'apertura"

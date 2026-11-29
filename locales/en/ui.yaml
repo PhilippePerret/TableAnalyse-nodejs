@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "Chord note display"}
   notation_input:         {label: "Chord note input"}
   note_char:              {label: "Sign before a note (text)"}
+  harmony_values:         {label: "Default harmony values"}
 
 prefs_layout:
   title:  "Title"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "Measure numbers"
   grid:                   "Grid and alignment"
   marks:                  "Size of marks"
+  mark_values:            "Mark values"
   lines:                  "Lines"
   colors:                 "Colors"
   window:                 "Window at opening"

@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "Visualización de las notas de los acordes"}
   notation_input:         {label: "Entrada de las notas de los acordes"}
   note_char:              {label: "Signo antes de una nota (texto)"}
+  harmony_values:         {label: "Valores predeterminados de las armonías"}
 
 prefs_layout:
   title:  "Título"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "Números de compás"
   grid:                   "Cuadrícula y alineación"
   marks:                  "Tamaño de las marcas"
+  mark_values:            "Valores de las marcas"
   lines:                  "Trazos"
   colors:                 "Colores"
   window:                 "Ventana al abrir"

@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "Affichage des notes des accords"}
   notation_input:         {label: "Entrée des notes des accords"}
   note_char:              {label: "Signe avant une note (texte)"}
+  harmony_values:         {label: "Valeurs par défaut des harmonies"}
 
 prefs_layout:
   title:  "Titre"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "Numéros de mesure"
   grid:                   "Grille et alignement"
   marks:                  "Taille des marques"
+  mark_values:            "Valeurs des marques"
   lines:                  "Traits"
   colors:                 "Couleurs"
   window:                 "Fenêtre à l’ouverture"

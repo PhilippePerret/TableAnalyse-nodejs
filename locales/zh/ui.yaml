@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "和弦音名显示"}
   notation_input:         {label: "和弦音名输入"}
   note_char:              {label: "音符前的符号（文本）"}
+  harmony_values:         {label: "和声的默认值"}
 
 prefs_layout:
   title:  "标题"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "小节号"
   grid:                   "网格与对齐"
   marks:                  "标记大小"
+  mark_values:            "标记的值"
   lines:                  "线条"
   colors:                 "颜色"
   window:                 "打开时的窗口"

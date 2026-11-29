@@ -60,6 +60,7 @@ section#preferences-panel span.pref-unit { font-size: 14px; color: #777; min-wid
 section#preferences-panel div.type-valeur > select { width: auto; justify-self: start; }
 section#preferences-panel div.type-valeur input[type="text"] { width: 50px; text-align: center; }
 section#preferences-panel div.type-valeur input[id$="_font"] { width: 120px; text-align: left; }
+section#preferences-panel div.type-valeur input#pref-harmony_values { width: 360px; text-align: left; }
 section#preferences-panel div.type-valeur input[id^="pref-color_"] { width: 80px; }
 section#preferences-panel input.pref-color { width: 34px; height: 28px; padding: 0 2px; border: 1px solid #c8c8c8; border-radius: 6px; background: white; cursor: pointer; }
 /* Vraie case à cocher (#306) */

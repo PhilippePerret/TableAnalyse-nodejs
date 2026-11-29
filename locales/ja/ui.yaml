@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "コードの音名の表示"}
   notation_input:         {label: "コードの音名の入力"}
   note_char:              {label: "音名の前の記号（テキスト）"}
+  harmony_values:         {label: "和声の既定値"}
 
 prefs_layout:
   title:  "見出し"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "小節番号"
   grid:                   "グリッドと整列"
   marks:                  "マークのサイズ"
+  mark_values:            "マークの値"
   lines:                  "線"
   colors:                 "色"
   window:                 "開いたときのウインドウ"

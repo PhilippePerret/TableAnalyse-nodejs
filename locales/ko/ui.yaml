@@ -582,6 +582,7 @@ prefs:
   notation_display:       {label: "코드 음이름 표시"}
   notation_input:         {label: "코드 음이름 입력"}
   note_char:              {label: "음 앞의 기호 (텍스트)"}
+  harmony_values:         {label: "화성 기본값"}
 
 prefs_layout:
   title:  "제목"
@@ -648,6 +649,7 @@ prefs_groups:
   measures:               "마디 번호"
   grid:                   "격자와 정렬"
   marks:                  "표시 크기"
+  mark_values:            "표시 값"
   lines:                  "선"
   colors:                 "색"
   window:                 "열 때 윈도우"

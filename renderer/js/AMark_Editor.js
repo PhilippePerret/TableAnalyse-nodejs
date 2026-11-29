@@ -10,6 +10,7 @@ import { Editeur } from './Editeur.js'
 import { contentForField, contentFromField, suggestionForField } from './Notation.js'
 import { AMARQUES_TYPES, CADENCES, TYPES_NOTES, TYPES_CADRE, TYPES_SEGMENT, TYPES_FORME, TYPES_PHILHARMONIEFONT } from './Constants.js'
 import { AObjet } from './AObjet.js'
+import { Preferences } from './Preferences.js'
 import { Forme } from './Forme.js'
 import { t } from './i18n.js'
 import { Variables } from './Variables.js'
@@ -509,6 +510,8 @@ static suggestionsFor(type, subtype){
   const mode = AMark_Editor.suggestMode
   if ( mode == 'none' ) return null
   if ( [type, subtype].some(v => NO_SUGGESTIONS.includes(v)) ) return null
+  // Harmonies : valeurs fixes des préférences (#307)
+  if ( type == 'har' ) return AMark_Editor.suggestionData(type, mode, Preferences.get('harmony_values').split(/\s+/).filter(v => v))
   let marks = AObjet.select(ao => ao.type == type && (undefined === subtype || ao.subtype == subtype))
   const inScoreOrder = [type, subtype].some(v => SUGGESTIONS_IN_SCORE_ORDER.includes(v))
   inScoreOrder && (marks = Forme.sorted(marks))
@@ -521,8 +524,11 @@ static suggestionsFor(type, subtype){
     contents.forEach(v => count[v] = (count[v] || 0) + 1)
     values.sort((a, b) => count[b] - count[a] || alpha(a, b))
   } else if ( !inScoreOrder ) values.sort(alpha)
+  return AMark_Editor.suggestionData(type, mode, values)
+}
+static suggestionData(type, mode, values){
   // Valeurs affichées comme sur la table (police PhilNote)
-  return {mode, values, philnote: TYPES_PHILHARMONIEFONT.includes(type), digits: !NO_DIGIT_CHOICE.includes(type)
+  return {mode, values: [...new Set(values)], philnote: TYPES_PHILHARMONIEFONT.includes(type), digits: !NO_DIGIT_CHOICE.includes(type)
     // Accords : texte du menu dans la notation d'entrée ; valeur choisie
     // mise dans le champ sous une forme qui redonne la valeur enregistrée
     , menuText: v => contentForField(type, v)

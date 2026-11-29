@@ -142,6 +142,8 @@ export const PreferencesAppData = {
     ]}
   // Caractère précédant une note dans les textes (« _A », #250)
   , note_char               :{type:'select'       ,typeV:'string'   ,default:'_', values: NOTE_CHARS.map(c => ({name: `${c} (${c}F)`, value: c}))}
+  // Valeurs proposées pour les harmonies, séparées par une espace (#307)
+  , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,default:'I I46 I* V V7 V* V** IV II II* II7 VII V/V VII/V'}
 }
 
 /**
