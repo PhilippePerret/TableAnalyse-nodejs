@@ -88,7 +88,7 @@ export const Reglette = {
     const count = {}, last = {}
     AObjet.items.forEach(m => {
       if ( m.type != type || !m.data ) return
-      const c = String(m.content ?? '').trim()
+      const c = this.valueOf(m)
       if ( !c ) return
       count[c] = (count[c] || 0) + 1
       last[c] = m
@@ -99,11 +99,18 @@ export const Reglette = {
       .map(content => ({content, count: count[content], data: this.dataFromMark(last[content])}))
   },
 
+  // Valeur d'une marque pour la réglette : sans « -- » (ou « — ») final,
+  // qui demande un trait de prolongation (#322)
+  valueOf(mark){
+    return String(mark.content ?? '').trim().replace(/\s*[-—–]+$/, '').trim()
+  },
+
   // Données d'une marque pour sa copie : toutes, sauf son identité, sa
   // place et son étirement (trait de prolongation, largeur, #322)
   dataFromMark(mark){
     const data = structuredClone(mark.data)
     ;['id', 'top', 'left', 'groups', 'start', 'locked', 'prolong', 'width'].forEach(k => delete data[k])
+    data.content = this.valueOf(mark)
     return data
   },
 
@@ -145,9 +152,9 @@ export const Reglette = {
    * nouveau (accord, harmonie) ou retirée
    */
   onTypeChanged({mark, from, to}){
-    const content = String(mark.content ?? '').trim()
+    const content = this.valueOf(mark)
     if ( TYPES.includes(from) && this.isPinned(from, content) ) {
-      const still = AObjet.items.some(m => m !== mark && m.type == from && String(m.content ?? '').trim() == content)
+      const still = AObjet.items.some(m => m !== mark && m.type == from && this.valueOf(m) == content)
       if ( !still ) {
         const pins = Object.assign({}, this.pins, {[from]: this.pinsOf(from).filter(p => p.content != content)})
         if ( TYPES.includes(to) && !pins[to]?.some?.(p => p.content == content) ) {
@@ -322,7 +329,7 @@ export const Reglette = {
   selectAll(type, content){
     AObjet.deselectAll()
     AObjet.items
-      .filter(m => m.type == type && m.obj && String(m.content ?? '').trim() == content)
+      .filter(m => m.type == type && m.obj && this.valueOf(m) == content)
       .forEach(m => AObjet.addToSelection(m))
   },
 

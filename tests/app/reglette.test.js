@@ -160,6 +160,15 @@ T.test('glisser depuis la réglette : jamais de trait de prolongation (#322)', a
     n.forEach(m => AObjet.remove(m))
   }
   ;[a, b].forEach(m => AObjet.remove(m))
+  // Valeur enregistrée avec « -- » ou « — » final : retiré
+  const c = await T.mark({type: 'har', content: 'IVq--', top: 1500, left: 300})
+  const d = await T.mark({type: 'har', content: 'IVq—', top: 1500, left: 600})
+  c.data.content = 'IVq--' ; c._content = 'IVq--' ; d.data.content = 'IVq—' ; d._content = 'IVq—'
+  Reglette.refresh()
+  T.ok(tilesOf(bars()[0]).includes('IVq'), 'valeur sans tirets')
+  T.no(tilesOf(bars()[0]).some(v => /[-—]$/.test(v)), 'aucune valeur avec tirets')
+  T.eq(bars()[0].querySelector('div.rg-tile[title="IVq"]').rgData.content, 'IVq', 'copie sans tirets')
+  ;[c, d].forEach(m => AObjet.remove(m))
 })
 
 T.test('taille des marques : 36, 40, 44, 48', async () => {
