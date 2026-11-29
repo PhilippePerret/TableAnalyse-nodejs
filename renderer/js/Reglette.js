@@ -5,6 +5,8 @@ import { Preferences } from './Preferences.js'
 import { AObjet } from './AObjet.js'
 import { AMARQUES_TYPES } from './Constants.js'
 import { on } from './events.js'
+import { invoke } from './api.js'
+import { t } from './i18n.js'
 
 /**
  * Reglette — réglette des accords et des harmonies (#309, cf.
@@ -14,13 +16,15 @@ import { on } from './events.js'
  * harmonies déjà posés, les plus utilisés en premier, actualisée à
  * chaque modification de l'analyse. Une marque prise et glissée sur la
  * table y est dupliquée (sans touche). Accords et harmonies dans une
- * même réglette (séparés par un délimiteur) ou dans deux. Réglette
- * escamotable : affichée seulement quand la souris approche de son bord.
- * Préférences : section « Marques » (reglette_*).
+ * même réglette (même position : séparés par un délimiteur) ou dans
+ * deux. Réglette escamotable : affichée seulement quand la souris
+ * approche de son bord. Menu contextuel d'une marque : « Sélectionner
+ * tous » (#310). Préférences : section « Réglette des accords et
+ * harmonies » (reglette_*).
  */
 
 // Taille (px) des carrés selon la préférence reglette_size
-export const REGLETTE_SIZES = {small: 36, medium: 40, large: 44}
+export const REGLETTE_SIZES = {small: 36, medium: 40, large: 44, xlarge: 48}
 const TYPES = ['acc', 'har']
 // Distance (px) du bord de la fenêtre à partir de laquelle une réglette
 // escamotable apparait
@@ -34,15 +38,13 @@ export const Reglette = {
   markClass: null,
   bars: [],
 
-  get active(){ return !!Current.analyse && !!Preferences.get('reglette_show') },
-  get split(){ return !!Preferences.get('reglette_split') },
-  get size(){ return REGLETTE_SIZES[Preferences.get('reglette_size')] || REGLETTE_SIZES.small },
+  get size(){ return REGLETTE_SIZES[Preferences.get('reglette_size')] || REGLETTE_SIZES.large },
   get dark(){ return Preferences.get('reglette_aspect') == 'dark' },
   get hideable(){ return !!Preferences.get('reglette_hideable') },
+  // Position de la réglette du type +type+ ('none' : pas affichée)
   sideOf(type){
-    const key = this.split ? `reglette_position_${type}` : 'reglette_position'
-    const side = Preferences.get(key)
-    return ['left', 'right', 'bottom'].includes(side) ? side : 'right'
+    const side = Preferences.get(`reglette_position_${type}`)
+    return ['left', 'right', 'bottom', 'none'].includes(side) ? side : 'left'
   },
 
   init(){
@@ -90,10 +92,15 @@ export const Reglette = {
   update(){
     this.bars.forEach(b => b.obj.remove())
     this.bars = []
-    if ( !this.active ) return
-    const groups = this.split
-      ? TYPES.map(type => ({side: this.sideOf(type), types: [type]}))
-      : [{side: this.sideOf('acc'), types: TYPES}]
+    if ( !Current.analyse ) return
+    // Même position : une seule réglette
+    const groups = []
+    TYPES.forEach(type => {
+      const side = this.sideOf(type)
+      if ( side == 'none' ) return
+      const g = groups.find(g => g.side == side)
+      g ? g.types.push(type) : groups.push({side, types: [type]})
+    })
     this.bars = groups.map(g => this.buildBar(g))
     this.refresh()
     this.layout()
@@ -104,6 +111,7 @@ export const Reglette = {
     o.dataset.types = types.join(' ')
     ;['click', 'dblclick', 'mousedown', 'contextmenu'].forEach(type => listen(o, type, e => e.stopPropagation()))
     listen(o, 'mousedown', this.onMouseDown.bind(this))
+    listen(o, 'contextmenu', this.onContextMenu.bind(this))
     document.body.appendChild(o)
     const bar = {obj: o, side, types, shown: !this.hideable}
     this.applyStyle(bar)
@@ -146,6 +154,7 @@ export const Reglette = {
     const tile = DCreate('DIV', {class: `rg-tile rg-${type}`, title: content})
     tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: escapeLt(content)}))
     tile.rgData = data
+    tile.rgType = type
     return tile
   },
 
@@ -206,6 +215,26 @@ export const Reglette = {
       const near = bar.side == 'left' ? e.clientX <= EDGE : bar.side == 'right' ? e.clientX >= w - EDGE : e.clientY >= h - EDGE
       near && e.clientY > TITLEBAR && this.setShown(bar, true)
     })
+  },
+
+  /* --- Menu contextuel d'une marque (#310) --- */
+
+  onContextMenu(e){
+    e.preventDefault()
+    const tile = e.target.closest('div.rg-tile')
+    if ( !tile ) return
+    invoke('menu:popup', {items: [{label: t('ui.reglette.select_all'), value: 'select_all'}]})
+      .then(choice => choice == 'select_all' && this.selectAll(tile.rgType, tile.title))
+      .catch(err => console.error(err))
+  },
+
+  // « Sélectionner tous » : tout désélectionné, puis les marques de même
+  // type et de même valeur sélectionnées
+  selectAll(type, content){
+    AObjet.deselectAll()
+    AObjet.items
+      .filter(m => m.type == type && m.obj && String(m.content ?? '').trim() == content)
+      .forEach(m => AObjet.addToSelection(m))
   },
 
   /* --- Duplication par glisser --- */

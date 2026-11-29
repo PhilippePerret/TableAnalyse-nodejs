@@ -1,8 +1,9 @@
 // Réglette des accords et des harmonies (#309, cf. .claude/reglette_309.md) :
-// préférences (section « Marques »), valeurs les plus utilisées en premier,
-// actualisation, duplication par glisser (événements réels, page
-// défilée), taille, aspect, transparence, séparation, position,
-// escamotage
+// préférences (section « Réglette des accords et harmonies »), valeurs les
+// plus utilisées en premier, actualisation, duplication par glisser
+// (événements réels, page défilée), taille, aspect, transparence,
+// positions (même position : une réglette), escamotage ; menu
+// contextuel « Sélectionner tous » (#310)
 const { AObjet } = await T.imp('AObjet')
 const { Preferences } = await T.imp('Preferences')
 const { Reglette } = await T.imp('Reglette')
@@ -21,9 +22,10 @@ const expected = type => {
   return Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b, undefined, {numeric: true}))
 }
 const reset = () => {
-  setCheck('reglette_show', true) ; setCheck('reglette_hideable', false) ; setCheck('reglette_split', false)
-  setSelect('reglette_position', 'right') ; setSelect('reglette_aspect', 'light') ; setSelect('reglette_size', 'small')
-  setNumber('reglette_transparency', 10)
+  setCheck('reglette_hideable', false)
+  setSelect('reglette_position_acc', 'left') ; setSelect('reglette_position_har', 'left')
+  setSelect('reglette_aspect', 'dark') ; setSelect('reglette_size', 'large')
+  setNumber('reglette_transparency', 70)
 }
 
 const made = []
@@ -31,43 +33,49 @@ for ( const [c, n] of [['G7', 3], ['Dm7', 2]] ) for ( let i = 0 ; i < n ; ++i ) 
 for ( const [c, n] of [['V/V', 3], ['II7', 2]] ) for ( let i = 0 ; i < n ; ++i ) made.push(await T.mark({type: 'har', content: c, top: 800, left: 200 + made.length * 60}))
 await T.wait(300)
 
-T.test('préférences : section « Marques » (après « Taille des marques »), libellés et choix exacts', async () => {
+T.test('préférences : section « Réglette des accords et harmonies » (après « Marques »), libellés et choix exacts', async () => {
   const titles = [...panel().querySelectorAll('div.pref-group')].map(d => d.textContent)
-  T.eq(titles[titles.indexOf('Taille des marques') + 1], 'Marques', 'section')
-  const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Marques')
+  T.eq(titles[titles.indexOf('Marques') + 1], 'Réglette des accords et harmonies', 'section')
+  const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Réglette des accords et harmonies')
   const labels = []
   for ( let e = group.nextElementSibling ; e && !e.classList.contains('pref-group') ; e = e.nextElementSibling ) {
     const l = e.querySelector('label') ; l && labels.push(l.textContent)
   }
-  T.eq(labels, ['Valeurs par défaut des harmonies', 'Afficher la réglette des accords/harmonies', 'Position de la réglette des marques',
-    'Réglette des accords/harmonies escamotable', 'Aspect de la réglette', 'Transparence de la réglette', 'Taille des marques dans la réglette',
-    'Séparer accord et harmonie', 'Position des accords', 'Position des harmonies'], 'libellés')
+  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques'], 'libellés')
   const opts = key => [...document.querySelectorAll(`#pref-${key} option`)].map(o => o.textContent)
-  T.eq(opts('reglette_position'), ['à gauche', 'à droite', 'en bas'], 'positions')
-  T.eq(opts('reglette_position_acc'), ['à gauche', 'à droite', 'en bas'], 'positions des accords')
-  T.eq(opts('reglette_position_har'), ['à gauche', 'à droite', 'en bas'], 'positions des harmonies')
+  T.eq(opts('reglette_position_acc'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des accords')
+  T.eq(opts('reglette_position_har'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des harmonies')
   T.eq(opts('reglette_aspect'), ['claire', 'sombre'], 'aspects')
-  T.eq(opts('reglette_size'), ['petite', 'moyenne', 'grosse'], 'tailles')
+  T.eq(opts('reglette_size'), ['petite', 'moyenne', 'grosse', 'très grosse'], 'tailles')
   T.ok(document.querySelector('#pref-reglette_transparency').closest('.div-data').querySelector('input[type="range"]'), 'curseur de transparence')
+  T.eq(['reglette_show', 'reglette_position', 'reglette_split'].map(k => document.querySelector(`#pref-${k}`)), [null, null, null], 'anciennes préférences supprimées')
   T.eq(panel().querySelectorAll('div.description').length, 0, 'aucun texte explicatif')
+  const { t } = await T.imp('i18n')
+  T.eq(t('ui.reglette.select_all'), 'Sélectionner tous', 'item du menu contextuel (#310)')
+  // Valeurs par défaut
+  T.eq(['reglette_position_acc', 'reglette_position_har', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_hideable'].map(k => Preferences.get(k)),
+    ['left', 'left', 'dark', 70, 'large', false], 'valeurs par défaut')
 })
 
-T.test('par défaut : une réglette à droite, sous la bande supérieure, carrés de 36 px, plus utilisées en premier', async () => {
-  reset()
+T.test('par défaut : une réglette sombre à gauche, sous la bande supérieure, carrés de 44 px, plus utilisées en premier', async () => {
   T.eq(bars().length, 1, 'une réglette')
   const bar = bars()[0], r = bar.getBoundingClientRect()
-  T.ok(Math.abs(r.right - document.documentElement.clientWidth) <= 1, 'à droite')
+  T.eq(r.left, 0, 'à gauche')
+  T.ok(bar.classList.contains('dark'), 'sombre')
+  T.eq(getComputedStyle(bar).backgroundColor, 'rgba(45, 45, 48, 0.3)', 'transparence 70 %')
   const tb = document.querySelector('#titlebar').getBoundingClientRect()
   T.ok(r.top >= tb.bottom, 'sous la bande supérieure')
   const tile = bar.querySelector('div.rg-tile').getBoundingClientRect()
-  T.eq([tile.width, tile.height], [36, 36], 'carré de 36 px')
-  T.ok(tile.right - tile.left > 0 && r.right - tile.right <= 3, 'peu de marge côté bord')
+  T.eq([tile.width, tile.height], [44, 44], 'carré de 44 px')
+  T.eq([tile.left - r.left, r.right - tile.right], [4, 6], 'marges : 4 px côté bord, 6 px côté table')
   T.eq(tilesOf(bar), [...expected('acc'), ...expected('har')], 'accords puis harmonies, plus utilisés en premier')
   T.eq(tilesOf(bar).slice(0, 1), ['G7'], 'G7 en tête')
   T.ok(!tilesOf(bar).includes('VII/V'), 'harmonies : valeurs posées, pas celles des préférences')
   T.eq(bar.querySelectorAll('div.rg-sep').length, 1, 'délimiteur')
-  T.eq(getComputedStyle(bar.querySelector('div.rg-sep')).borderTopColor, 'rgb(0, 0, 0)', 'délimiteur noir')
-  T.ok(tilesOf(bar).every(v => bar.querySelector(`div.rg-tile[title="${v}"]`)), 'carrés')
+  T.eq(getComputedStyle(bar.querySelector('div.rg-sep')).borderTopColor, 'rgb(255, 255, 255)', 'délimiteur blanc (sombre)')
+  setSelect('reglette_aspect', 'light')
+  T.eq(getComputedStyle(bars()[0].querySelector('div.rg-sep')).borderTopColor, 'rgb(0, 0, 0)', 'délimiteur noir (claire)')
+  reset()
 })
 
 T.test('actualisation : marque posée, marque supprimée', async () => {
@@ -102,35 +110,26 @@ T.test('glisser une marque de la réglette sur la table (page défilée) : dupli
   window.scrollTo({top: 0, behavior: 'instant'})
 })
 
-T.test('taille des marques dans la réglette : 36, 40, 44', async () => {
+T.test('taille des marques : 36, 40, 44, 48', async () => {
   reset()
-  for ( const [v, n] of [['medium', 40], ['large', 44], ['small', 36]] ) {
+  for ( const [v, n] of [['small', 36], ['medium', 40], ['xlarge', 48], ['large', 44]] ) {
     setSelect('reglette_size', v)
     const r = bars()[0].querySelector('div.rg-tile').getBoundingClientRect()
     T.eq([r.width, r.height], [n, n], `taille ${v}`)
   }
 })
 
-T.test('aspect sombre : délimiteur blanc ; transparence réglable', async () => {
+T.test('transparence réglable', async () => {
   reset()
-  setSelect('reglette_aspect', 'dark')
-  const bar = bars()[0]
-  T.ok(bar.classList.contains('dark'), 'sombre')
-  T.eq(getComputedStyle(bar.querySelector('div.rg-sep')).borderTopColor, 'rgb(255, 255, 255)', 'délimiteur blanc')
-  T.eq(getComputedStyle(bar).backgroundColor, 'rgba(45, 45, 48, 0.9)', 'un peu de transparence par défaut')
   setNumber('reglette_transparency', 40)
-  T.eq(getComputedStyle(bars()[0]).backgroundColor, 'rgba(45, 45, 48, 0.6)', 'transparence 40 %')
+  T.eq(getComputedStyle(bars()[0]).backgroundColor, 'rgba(45, 45, 48, 0.6)', 'sombre, 40 %')
   setSelect('reglette_aspect', 'light')
-  T.eq(getComputedStyle(bars()[0]).backgroundColor, 'rgba(248, 248, 248, 0.6)', 'claire')
+  T.eq(getComputedStyle(bars()[0]).backgroundColor, 'rgba(248, 248, 248, 0.6)', 'claire, 40 %')
 })
 
-T.test('séparer accord et harmonie : deux réglettes, positions propres', async () => {
+T.test('positions différentes : deux réglettes ; Ne pas afficher', async () => {
   reset()
-  const disabled = key => document.querySelector(`#pref-${key}`).disabled
-  T.eq([disabled('reglette_position'), disabled('reglette_position_acc'), disabled('reglette_position_har')], [false, true, true], 'non séparées')
-  setCheck('reglette_split', true)
-  T.eq([disabled('reglette_position'), disabled('reglette_position_acc'), disabled('reglette_position_har')], [true, false, false], 'séparées')
-  setSelect('reglette_position_acc', 'left') ; setSelect('reglette_position_har', 'right')
+  setSelect('reglette_position_har', 'right')
   T.eq(bars().length, 2, 'deux réglettes')
   const acc = bars().find(b => b.dataset.types == 'acc'), har = bars().find(b => b.dataset.types == 'har')
   T.eq(acc.getBoundingClientRect().left, 0, 'accords à gauche')
@@ -142,18 +141,37 @@ T.test('séparer accord et harmonie : deux réglettes, positions propres', async
   const hb = bars().find(b => b.dataset.types == 'har').getBoundingClientRect()
   T.ok(hb.width > hb.height && Math.abs(hb.bottom - window.innerHeight) <= 1, 'harmonies en bas')
   T.ok(bars().find(b => b.dataset.types == 'acc').getBoundingClientRect().bottom <= hb.top + 1, 'accords au-dessus de la réglette du bas')
-  setCheck('reglette_split', false)
-  T.eq(bars().length, 1, 'de nouveau une seule')
+  setSelect('reglette_position_acc', 'bottom')
+  T.eq(bars().length, 1, 'même position : une seule réglette')
+  T.eq(bars()[0].dataset.types, 'acc har', 'accords et harmonies')
+  T.eq(getComputedStyle(bars()[0].querySelector('div.rg-sep')).borderLeftColor, 'rgb(255, 255, 255)', 'délimiteur vertical')
+  setSelect('reglette_position_har', 'none')
+  T.eq(bars().map(b => b.dataset.types), ['acc'], 'harmonies non affichées')
+  setSelect('reglette_position_acc', 'none')
+  T.eq(bars().length, 0, 'aucune réglette')
+  setSelect('reglette_position_acc', 'right') ; setSelect('reglette_position_har', 'right')
+  T.ok(Math.abs(bars()[0].getBoundingClientRect().right - document.documentElement.clientWidth) <= 1, 'les deux à droite')
+  const r = bars()[0].getBoundingClientRect(), tile = bars()[0].querySelector('div.rg-tile').getBoundingClientRect()
+  T.eq([tile.left - r.left, r.right - tile.right], [6, 4], 'à droite : 4 px côté bord')
 })
 
-T.test('position de la réglette des marques : à gauche, en bas', async () => {
+T.test('menu contextuel « Sélectionner tous » : marques de même type et même valeur (#310)', async () => {
   reset()
-  setSelect('reglette_position', 'left')
-  T.eq(bars()[0].getBoundingClientRect().left, 0, 'à gauche')
-  setSelect('reglette_position', 'bottom')
-  const r = bars()[0].getBoundingClientRect()
-  T.ok(r.width > r.height && Math.abs(r.bottom - window.innerHeight) <= 1, 'en bas')
-  T.eq(getComputedStyle(bars()[0].querySelector('div.rg-sep')).borderLeftColor, 'rgb(0, 0, 0)', 'délimiteur vertical noir')
+  const intrus = await T.mark({type: 'har', content: 'G7', top: 1200, left: 300})
+  const autre = made.find(m => m.content == 'Dm7')
+  AObjet.deselectAll() ; AObjet.addToSelection(autre)
+  Reglette.selectAll('acc', 'G7')
+  const sel = (AObjet.selection || []).slice()
+  T.eq(sel.length, made.filter(m => m.type == 'acc' && m.content == 'G7').length + AObjet.items.filter(m => m.type == 'acc' && m.content == 'G7' && !made.includes(m)).length, 'tous les accords G7')
+  T.ok(sel.every(m => m.type == 'acc' && m.content == 'G7'), 'seulement eux')
+  T.no(sel.includes(intrus), 'pas l’harmonie G7 (autre type)')
+  T.no(sel.includes(autre), 'sélection précédente retirée')
+  T.ok(sel.every(m => m.isSelected), 'sélectionnés sur la table')
+  // Menu contextuel de la marque de la réglette
+  const tile = bars()[0].querySelector('div.rg-tile[title="V/V"]')
+  T.eq(tile && tile.rgType, 'har', 'type de la marque de la réglette')
+  AObjet.deselectAll()
+  AObjet.remove(intrus)
 })
 
 T.test('réglette escamotable : visible quand la souris approche du bord', async () => {
@@ -161,34 +179,25 @@ T.test('réglette escamotable : visible quand la souris approche du bord', async
   setCheck('reglette_hideable', true)
   const bar = bars()[0]
   T.eq(getComputedStyle(bar).display, 'none', 'cachée')
-  const w = document.documentElement.clientWidth
   await T.invoke('test:realMove', {x: 600, y: 400})
   T.eq(getComputedStyle(bar).display, 'none', 'souris loin : cachée')
-  await T.invoke('test:realMove', {x: w - 4, y: 400})
+  await T.invoke('test:realMove', {x: 4, y: 400})
   T.ok(getComputedStyle(bar).display != 'none', 'souris au bord : visible')
   await T.invoke('test:realMove', {x: 600, y: 400})
   T.eq(getComputedStyle(bar).display, 'none', 'souris partie : cachée')
 })
 
-T.test('afficher la réglette décoché : aucune réglette', async () => {
-  reset()
-  setCheck('reglette_show', false)
-  T.eq(bars().length, 0, 'aucune')
-  setCheck('reglette_show', true)
-  T.eq(bars().length, 1, 'de nouveau')
-})
-
 T.test('préférences de la réglette enregistrées avec l’analyse', async () => {
   reset()
-  setSelect('reglette_size', 'large') ; setSelect('reglette_aspect', 'dark') ; setCheck('reglette_split', true)
+  setSelect('reglette_size', 'xlarge') ; setSelect('reglette_aspect', 'light') ; setSelect('reglette_position_har', 'right')
   const { Current } = await T.imp('Current')
   Current.analyse.savePreferences()
   await T.wait(400)
   const yaml = await T.readFile('preferences.yaml')
   T.includes(yaml, 'reglette_size', 'taille')
-  T.includes(yaml, 'large', 'valeur de la taille')
+  T.includes(yaml, 'xlarge', 'valeur de la taille')
   T.includes(yaml, 'reglette_aspect', 'aspect')
-  T.includes(yaml, 'reglette_split', 'séparation')
+  T.includes(yaml, 'reglette_position_har', 'position des harmonies')
   reset()
   made.forEach(m => AObjet.remove(m))
 })

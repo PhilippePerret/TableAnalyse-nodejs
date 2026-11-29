@@ -583,15 +583,12 @@ prefs:
   notation_input:         {label: "Inserimento delle note degli accordi"}
   note_char:              {label: "Segno prima di una nota (testo)"}
   harmony_values:         {label: "Valori predefiniti delle armonie"}
-  reglette_show:          {label: "Mostra la barra degli accordi/armonie"}
-  reglette_position:      {label: "Posizione della barra dei segni"}
-  reglette_hideable:      {label: "Barra degli accordi/armonie a scomparsa"}
-  reglette_aspect:        {label: "Aspetto della barra"}
-  reglette_transparency:  {label: "Trasparenza della barra"}
-  reglette_size:          {label: "Dimensione dei segni nella barra"}
-  reglette_split:         {label: "Separare accordo e armonia"}
-  reglette_position_acc:  {label: "Posizione degli accordi"}
-  reglette_position_har:  {label: "Posizione delle armonie"}
+  reglette_hideable:      {label: "Barra a scomparsa"}
+  reglette_aspect:        {label: "Aspetto"}
+  reglette_transparency:  {label: "Trasparenza"}
+  reglette_size:          {label: "Dimensione dei segni"}
+  reglette_position_acc:  {label: "Barra degli accordi"}
+  reglette_position_har:  {label: "Barra delle armonie"}
 
 prefs_layout:
   title:  "Titolo"
@@ -658,6 +655,9 @@ reglette:
   small: "piccola"
   medium: "media"
   large: "grande"
+  xlarge: "molto grande"
+  none: "Non mostrare"
+  select_all: "Seleziona tutti"
 
 prefs_groups:
   animation:              "Animazione"
@@ -669,6 +669,7 @@ prefs_groups:
   grid:                   "Griglia e allineamento"
   marks:                  "Dimensione dei segni"
   mark_values:            "Segni"
+  reglette:               "Barra degli accordi e armonie"
   lines:                  "Linee"
   colors:                 "Colori"
   window:                 "Finestra all'apertura"

@@ -583,15 +583,12 @@ prefs:
   notation_input:         {label: "Eingabe der Akkordnoten"}
   note_char:              {label: "Zeichen vor einer Note (Text)"}
   harmony_values:         {label: "Standardwerte der Harmonien"}
-  reglette_show:          {label: "Leiste der Akkorde/Harmonien anzeigen"}
-  reglette_position:      {label: "Position der Markierungsleiste"}
-  reglette_hideable:      {label: "Einklappbare Akkord-/Harmonieleiste"}
-  reglette_aspect:        {label: "Aussehen der Leiste"}
-  reglette_transparency:  {label: "Transparenz der Leiste"}
-  reglette_size:          {label: "Größe der Markierungen in der Leiste"}
-  reglette_split:         {label: "Akkord und Harmonie trennen"}
-  reglette_position_acc:  {label: "Position der Akkorde"}
-  reglette_position_har:  {label: "Position der Harmonien"}
+  reglette_hideable:      {label: "Einklappbare Leiste"}
+  reglette_aspect:        {label: "Aussehen"}
+  reglette_transparency:  {label: "Transparenz"}
+  reglette_size:          {label: "Größe der Markierungen"}
+  reglette_position_acc:  {label: "Akkordleiste"}
+  reglette_position_har:  {label: "Harmonieleiste"}
 
 prefs_layout:
   title:  "Titel"
@@ -658,6 +655,9 @@ reglette:
   small: "klein"
   medium: "mittel"
   large: "groß"
+  xlarge: "sehr groß"
+  none: "Nicht anzeigen"
+  select_all: "Alle auswählen"
 
 prefs_groups:
   animation:              "Animation"
@@ -669,6 +669,7 @@ prefs_groups:
   grid:                   "Raster und Ausrichtung"
   marks:                  "Größe der Markierungen"
   mark_values:            "Markierungen"
+  reglette:               "Leiste der Akkorde und Harmonien"
   lines:                  "Linien"
   colors:                 "Farben"
   window:                 "Fenster beim Öffnen"

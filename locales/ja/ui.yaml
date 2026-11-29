@@ -583,15 +583,12 @@ prefs:
   notation_input:         {label: "コードの音名の入力"}
   note_char:              {label: "音名の前の記号（テキスト）"}
   harmony_values:         {label: "和声の既定値"}
-  reglette_show:          {label: "コード/和声のバーを表示"}
-  reglette_position:      {label: "マークのバーの位置"}
-  reglette_hideable:      {label: "コード/和声のバーを自動的に隠す"}
-  reglette_aspect:        {label: "バーの外観"}
-  reglette_transparency:  {label: "バーの透明度"}
-  reglette_size:          {label: "バー内のマークのサイズ"}
-  reglette_split:         {label: "コードと和声を分ける"}
-  reglette_position_acc:  {label: "コードの位置"}
-  reglette_position_har:  {label: "和声の位置"}
+  reglette_hideable:      {label: "自動的に隠すバー"}
+  reglette_aspect:        {label: "外観"}
+  reglette_transparency:  {label: "透明度"}
+  reglette_size:          {label: "マークのサイズ"}
+  reglette_position_acc:  {label: "コードのバー"}
+  reglette_position_har:  {label: "和声のバー"}
 
 prefs_layout:
   title:  "見出し"
@@ -658,6 +655,9 @@ reglette:
   small: "小"
   medium: "中"
   large: "大"
+  xlarge: "特大"
+  none: "表示しない"
+  select_all: "すべて選択"
 
 prefs_groups:
   animation:              "アニメーション"
@@ -669,6 +669,7 @@ prefs_groups:
   grid:                   "グリッドと整列"
   marks:                  "マークのサイズ"
   mark_values:            "マーク"
+  reglette:               "コードと和声のバー"
   lines:                  "線"
   colors:                 "色"
   window:                 "開いたときのウインドウ"

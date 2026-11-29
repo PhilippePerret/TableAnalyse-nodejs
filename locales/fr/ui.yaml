@@ -583,15 +583,12 @@ prefs:
   notation_input:         {label: "Entrée des notes des accords"}
   note_char:              {label: "Signe avant une note (texte)"}
   harmony_values:         {label: "Valeurs par défaut des harmonies"}
-  reglette_show:          {label: "Afficher la réglette des accords/harmonies"}
-  reglette_position:      {label: "Position de la réglette des marques"}
-  reglette_hideable:      {label: "Réglette des accords/harmonies escamotable"}
-  reglette_aspect:        {label: "Aspect de la réglette"}
-  reglette_transparency:  {label: "Transparence de la réglette"}
-  reglette_size:          {label: "Taille des marques dans la réglette"}
-  reglette_split:         {label: "Séparer accord et harmonie"}
-  reglette_position_acc:  {label: "Position des accords"}
-  reglette_position_har:  {label: "Position des harmonies"}
+  reglette_hideable:      {label: "Réglette escamotable"}
+  reglette_aspect:        {label: "Aspect"}
+  reglette_transparency:  {label: "Transparence"}
+  reglette_size:          {label: "Taille des marques"}
+  reglette_position_acc:  {label: "Réglette des accords"}
+  reglette_position_har:  {label: "Réglette des harmonies"}
 
 prefs_layout:
   title:  "Titre"
@@ -658,6 +655,9 @@ reglette:
   small: "petite"
   medium: "moyenne"
   large: "grosse"
+  xlarge: "très grosse"
+  none: "Ne pas afficher"
+  select_all: "Sélectionner tous"
 
 prefs_groups:
   animation:              "Animation"
@@ -669,6 +669,7 @@ prefs_groups:
   grid:                   "Grille et alignement"
   marks:                  "Taille des marques"
   mark_values:            "Marques"
+  reglette:               "Réglette des accords et harmonies"
   lines:                  "Traits"
   colors:                 "Couleurs"
   window:                 "Fenêtre à l’ouverture"

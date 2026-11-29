@@ -583,15 +583,12 @@ prefs:
   notation_input:         {label: "Entrada de las notas de los acordes"}
   note_char:              {label: "Signo antes de una nota (texto)"}
   harmony_values:         {label: "Valores predeterminados de las armonías"}
-  reglette_show:          {label: "Mostrar la regleta de acordes/armonías"}
-  reglette_position:      {label: "Posición de la regleta de marcas"}
-  reglette_hideable:      {label: "Regleta de acordes/armonías ocultable"}
-  reglette_aspect:        {label: "Aspecto de la regleta"}
-  reglette_transparency:  {label: "Transparencia de la regleta"}
-  reglette_size:          {label: "Tamaño de las marcas en la regleta"}
-  reglette_split:         {label: "Separar acorde y armonía"}
-  reglette_position_acc:  {label: "Posición de los acordes"}
-  reglette_position_har:  {label: "Posición de las armonías"}
+  reglette_hideable:      {label: "Regleta ocultable"}
+  reglette_aspect:        {label: "Aspecto"}
+  reglette_transparency:  {label: "Transparencia"}
+  reglette_size:          {label: "Tamaño de las marcas"}
+  reglette_position_acc:  {label: "Regleta de acordes"}
+  reglette_position_har:  {label: "Regleta de armonías"}
 
 prefs_layout:
   title:  "Título"
@@ -658,6 +655,9 @@ reglette:
   small: "pequeña"
   medium: "mediana"
   large: "grande"
+  xlarge: "muy grande"
+  none: "No mostrar"
+  select_all: "Seleccionar todas"
 
 prefs_groups:
   animation:              "Animación"
@@ -669,6 +669,7 @@ prefs_groups:
   grid:                   "Cuadrícula y alineación"
   marks:                  "Tamaño de las marcas"
   mark_values:            "Marcas"
+  reglette:               "Regleta de acordes y armonías"
   lines:                  "Trazos"
   colors:                 "Colores"
   window:                 "Ventana al abrir"

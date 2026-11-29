@@ -144,16 +144,14 @@ export const PreferencesAppData = {
   , note_char               :{type:'select'       ,typeV:'string'   ,default:'_', values: NOTE_CHARS.map(c => ({name: `${c} (${c}F)`, value: c}))}
   // Valeurs proposées pour les harmonies, séparées par une espace (#307)
   , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,default:'I I46 I* V V7 V* V** IV II II* II7 VII V/V VII/V'}
-  // Réglette des accords et des harmonies (#309, cf. Reglette.js)
-  , reglette_show           :{type:'checkbox'     ,typeV:'boolean'  ,default:true}
-  , reglette_position       :{type:'select'       ,typeV:'string'   ,default:'right', values: () => [{name: t('ui.reglette.left'), value: 'left'}, {name: t('ui.reglette.right'), value: 'right'}, {name: t('ui.reglette.bottom'), value: 'bottom'}]}
+  // Réglette des accords et des harmonies (#309, cf. Reglette.js) : même
+  // position (sauf « none ») = une seule réglette
+  , reglette_position_acc   :{type:'select'       ,typeV:'string'   ,default:'left', values: () => ['left', 'right', 'bottom', 'none'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
+  , reglette_position_har   :{type:'select'       ,typeV:'string'   ,default:'left', values: () => ['left', 'right', 'bottom', 'none'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
   , reglette_hideable       :{type:'checkbox'     ,typeV:'boolean'  ,default:false}
-  , reglette_aspect         :{type:'select'       ,typeV:'string'   ,default:'light', values: () => [{name: t('ui.reglette.light'), value: 'light'}, {name: t('ui.reglette.dark'), value: 'dark'}]}
-  , reglette_transparency   :{type:'inputtext'    ,typeV:'number'   ,default:10 ,unite:'%'}
-  , reglette_size           :{type:'select'       ,typeV:'string'   ,default:'small', values: () => [{name: t('ui.reglette.small'), value: 'small'}, {name: t('ui.reglette.medium'), value: 'medium'}, {name: t('ui.reglette.large'), value: 'large'}]}
-  , reglette_split          :{type:'checkbox'     ,typeV:'boolean'  ,default:false}
-  , reglette_position_acc   :{type:'select'       ,typeV:'string'   ,default:'left', values: () => [{name: t('ui.reglette.left'), value: 'left'}, {name: t('ui.reglette.right'), value: 'right'}, {name: t('ui.reglette.bottom'), value: 'bottom'}]}
-  , reglette_position_har   :{type:'select'       ,typeV:'string'   ,default:'right', values: () => [{name: t('ui.reglette.left'), value: 'left'}, {name: t('ui.reglette.right'), value: 'right'}, {name: t('ui.reglette.bottom'), value: 'bottom'}]}
+  , reglette_aspect         :{type:'select'       ,typeV:'string'   ,default:'dark', values: () => ['light', 'dark'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
+  , reglette_transparency   :{type:'inputtext'    ,typeV:'number'   ,default:70 ,unite:'%'}
+  , reglette_size           :{type:'select'       ,typeV:'string'   ,default:'large', values: () => ['small', 'medium', 'large', 'xlarge'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
 }
 
 /**

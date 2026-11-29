@@ -58,7 +58,7 @@ const CURRENT_VALUES = {
   , scroll: () => Math.round(window.scrollY)
 }
 // Réglette des accords et des harmonies (#309)
-const REGLETTE_KEYS = ['reglette_show', 'reglette_position', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_split', 'reglette_position_acc', 'reglette_position_har']
+const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size']
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'mark_creation_click', 'theme', 'auto_update', 'help_format']}
   , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
@@ -66,7 +66,8 @@ const PREFS_GROUPS = [
   , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure']}
   , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
   , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
-  , {id: 'mark_values', keys: ['harmony_values', ...REGLETTE_KEYS]}
+  , {id: 'mark_values', keys: ['harmony_values']}
+  , {id: 'reglette', keys: REGLETTE_KEYS}
   , {id: 'form',     keys: ['form_height_1', 'form_height_2', 'form_height_3', 'form_position']}
   , {id: 'layout',   keys: [1, 2, 3].flatMap(n => ['font', 'size', 'before', 'after'].map(k => `layout_title_${n}_${k}`))}
   , {id: 'lines',    keys: LINES_KEYS.flatMap(([, k]) => [k, BORDER_INTENSITY[k]])}
@@ -179,37 +180,13 @@ reglettePref(key, rebuild = true){
   const field = DGet(`#pref-${key}`)
   field && field.tagName == 'SELECT' && Preferences.saveData(key, field.value)
   rebuild ? Reglette.update() : Reglette.restyle()
-  this.onChange_reglette_split()
 }
-onChange_reglette_show(){ this.reglettePref('reglette_show') }
-onChange_reglette_position(){ this.reglettePref('reglette_position') }
+onChange_reglette_position_acc(){ this.reglettePref('reglette_position_acc') }
+onChange_reglette_position_har(){ this.reglettePref('reglette_position_har') }
 onChange_reglette_hideable(){ this.reglettePref('reglette_hideable') }
 onChange_reglette_aspect(){ this.reglettePref('reglette_aspect', false) }
 onChange_reglette_transparency(){ this.reglettePref('reglette_transparency', false) }
 onChange_reglette_size(){ this.reglettePref('reglette_size', false) }
-onChange_reglette_position_acc(){ this.reglettePref('reglette_position_acc') }
-onChange_reglette_position_har(){ this.reglettePref('reglette_position_har') }
-// « Séparer accord et harmonie » : débloque « Position des accords » et
-// « Position des harmonies », bloque « Position de la réglette des
-// marques »
-onChange_reglette_split(e){
-  e && Reglette.update()
-  const split = !!Preferences.get('reglette_split')
-  this.setPrefEnabled('reglette_position', !split)
-  this.setPrefEnabled('reglette_position_acc', split)
-  this.setPrefEnabled('reglette_position_har', split)
-}
-setPrefEnabled(key, enabled){
-  const field = DGet(`#pref-${key}`)
-  if ( !field ) return
-  field.disabled = !enabled
-  const row = field.closest('.div-data')
-  row.classList.toggle('pref-disabled', !enabled)
-  ;[row, ...row.children].forEach(e => {
-    e.style.opacity = enabled ? '' : '0.4'
-    e.style.pointerEvents = enabled ? '' : 'none'
-  })
-}
 onChange_notation_display(){
   Preferences.saveData('notation_display', Preferences.getValueOf('notation_display'))
   this.updateStylesInHead()
@@ -246,7 +223,6 @@ afterLoadingAnalyse(){
   Aspect.apply()
   this.prepareOnChangeMethods()
   this.onChange_adjust_same_mark()
-  this.onChange_reglette_split()
   // Accords qui se chevauchent, une fois les systèmes affichés
   once('systems:loaded', () => Verifications.schedule())
   Verifications.schedule()
@@ -492,7 +468,6 @@ resetToDefaults(){
   this.updateStylesInHead()
   Current.analyse && Current.analyse.updateModeColor()
   this.onChange_adjust_same_mark()
-  this.onChange_reglette_split()
   Reglette.update()
 }
 

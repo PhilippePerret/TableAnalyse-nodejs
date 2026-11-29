@@ -5,7 +5,7 @@ div.reglette {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   overflow: auto;
   scrollbar-width: none;
   box-shadow: 0 0 6px rgba(0,0,0,.18);
@@ -14,9 +14,9 @@ div.reglette {
 div.reglette::-webkit-scrollbar { display: none; }
 div.reglette.hidden { display: none; }
 /* Peu de marge, moins encore côté bord */
-div.reglette.left   { padding: 4px 4px 4px 2px; }
-div.reglette.right  { padding: 4px 2px 4px 4px; }
-div.reglette.bottom { flex-direction: row; justify-content: center; padding: 4px 4px 2px 4px; }
+div.reglette.left   { padding: 6px 6px 6px 4px; }
+div.reglette.right  { padding: 6px 4px 6px 6px; }
+div.reglette.bottom { flex-direction: row; justify-content: center; padding: 6px 6px 4px 6px; }
 div.reglette.light { background: rgba(248,248,248,var(--rg-alpha, .9)); }
 div.reglette.dark  { background: rgba(45,45,48,var(--rg-alpha, .9)); }
 
