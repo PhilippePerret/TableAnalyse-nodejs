@@ -228,6 +228,16 @@ div#panneau_infos > div > input[type="text"] {
 div#panneau_outils > div {
   margin-top: 1em;
 }
+/* Code Mus de la partition rapide : taille des textes des panneaux, et
+   non celle des petits champs (14px, cf. themes.css) */
+div#panneau_outils textarea#music_score_code {
+  width: 100%;
+  height: 180px;
+  box-sizing: border-box;
+  font-size: 18px;
+  background-color: black;
+  color: white;
+}
 /* Masquées par défaut (menus « Options » et « Marque ») */
 body:not(.show-coordinates) div#coordonnates { display: none; }
 div#coordonnates {

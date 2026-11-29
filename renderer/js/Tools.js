@@ -6,6 +6,9 @@ import { Panneau } from './Panneau.js'
 import { Current } from './Current.js'
 import { onKeyDownUniversel } from './KeyboardEvents.js'
 import { t } from './i18n.js'
+import { AObjet } from './AObjet.js'
+import { AMark } from './AMark.js'
+import { mmPerTablePx } from './Exporter.js'
 
 export class Tools {
 
@@ -60,6 +63,27 @@ export class Tools {
    * rapidement une image SVG de partition simple à partir du code Mus
    * fourni (main/quickScore.js : traduction en LilyPond, puis LilyPond)
    */
+  /**
+   * Images produites posées tout de suite sur la table (marques image,
+   * redimensionnables), à leur taille d'impression, les unes sous les
+   * autres, en haut à gauche de la partie visible de la table
+   */
+  static placeImages(images, sizes){
+    const k = 1 / mmPerTablePx()
+    let top = Math.round(window.scrollY + 120)
+    const left = Math.round(window.scrollX + 150)
+    AObjet.deselectAll()
+    images.forEach((name, i) => {
+      const size = sizes[i] || {}
+      const params = {type: 'img', content: name, top, left}
+      size.width && (params.width = Math.round(size.width * k))
+      const mark = AMark.createNew(null, params)
+      if ( !mark ) return
+      AObjet.addToSelection(mark)
+      top += Math.round((size.height || 30) * k) + 40
+    })
+  }
+
   static async buildScoreFromCode(){
     const muscode = this.musCodeField.value.trim()
     if ( !muscode ) return erreur(t('errors.tools.code_required'))
@@ -67,6 +91,7 @@ export class Tools {
     try {
       const res = await invoke('tools:buildImage', {code: muscode})
       if ( res.ok ) {
+        this.placeImages(res.images, res.sizes || [])
         message(t('messages.image_built', {name: res.images.join(', ')}))
       } else if ( res.lilypond_missing ) {
         erreur(t('ui.lilypond.missing'))

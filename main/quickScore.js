@@ -85,12 +85,12 @@ export async function buildQuickScore(analyse, code){
   if ( !scores.length ) return {ok: false, error: 'no_score'}
   fs.mkdirSync(analyse.imagesFolder, {recursive: true})
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'tba-mus-'))
-  const images = []
+  const images = [], sizes = []
   try {
     for ( const score of scores ) {
       const name = safeName(score.image)
       const final = path.join(analyse.imagesFolder, `${name}.svg`)
-      if ( score.onlyNew && fs.existsSync(final) ) { images.push(`${name}.svg`) ; continue }
+      if ( score.onlyNew && fs.existsSync(final) ) { images.push(`${name}.svg`) ; sizes.push(svgSizeMm(final)) ; continue }
       const ly = path.join(work, `${name}.ly`)
       fs.writeFileSync(ly, score.ly)
       const {output} = await run(lilypond, ['--loglevel=ERROR', '-dbackend=svg', '-dno-point-and-click', '-dcrop', '-o', name, `${name}.ly`], work)
@@ -99,9 +99,17 @@ export async function buildQuickScore(analyse, code){
       fs.copyFileSync(cropped, final)
       score.keep && fs.copyFileSync(ly, path.join(analyse.imagesFolder, `${name}.ly`))
       images.push(`${name}.svg`)
+      sizes.push(svgSizeMm(final))
     }
   } finally {
     fs.rmSync(work, {recursive: true, force: true})
   }
-  return {ok: true, images}
+  return {ok: true, images, sizes}
+}
+
+// Taille (mm) d'une image SVG produite par LilyPond : {width, height}
+function svgSizeMm(file){
+  const head = fs.readFileSync(file, 'utf8').slice(0, 600)
+  const mm = attr => { const m = head.match(new RegExp(`${attr}="([0-9.]+)mm"`)) ; return m ? parseFloat(m[1]) : null }
+  return {width: mm('width'), height: mm('height')}
 }
