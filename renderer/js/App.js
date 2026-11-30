@@ -9,6 +9,7 @@ import { Reglette } from './Reglette.js'
 import { IS_MIRROR } from './api.js'
 import { Manuel } from './Manuel.js'
 import { Tools } from './Tools.js'
+import { QuickScore } from './QuickScore.js'
 import { Forme } from './Forme.js'
 import { Exporter } from './Exporter.js'
 import { Animation } from './Animation.js'
@@ -113,6 +114,7 @@ class AppClass {
       case 'history':       return History.show()
       case 'export':        return Exporter.ask()
       case 'toolsPanel':    return Tools.toggle()
+      case 'quickScore':    return QuickScore.toggle()
       case 'gotoMeasure':   return Forme.gotoMeasure()
       case 'showForm':      return Forme.show(true)
       case 'hideForm':      return Forme.show(false)

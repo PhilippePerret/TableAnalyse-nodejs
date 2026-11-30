@@ -1,55 +1,166 @@
-// Partition rapide de la boite à outils (#328) : code Mus traduit en
-// LilyPond dans l'application (sans ScoreImage ni Ruby), image produite
-// par LilyPond (rognée par lui-même) dans le dossier images de l'analyse
-const { Tools } = await T.imp('Tools')
+// Partition rapide (#328, outil autonome depuis #333) : code Mus traduit
+// en LilyPond dans l'application (sans ScoreImage ni Ruby), image
+// produite par LilyPond (rognée par lui-même) dans le dossier images de
+// l'analyse
+const { QuickScore } = await T.imp('QuickScore')
 const { AObjet } = await T.imp('AObjet')
 const { mmPerTablePx } = await T.imp('Exporter')
 const imgMark = name => AObjet.items.find(m => m.type == 'img' && m.content == name)
 
+const panel = () => document.querySelector('#panneau_partition_rapide')
+const isOpen = () => !panel().classList.contains('hidden')
+const open = async () => { isOpen() || QuickScore.toggle() ; await T.wait(150) }
+const close = () => { isOpen() && QuickScore.toggle() }
 const msg = () => document.querySelector('#message')
-const msgText = () => msg() ? msg().textContent : ''
+const msgText = () => msg() && !msg().classList.contains('hidden') ? msg().textContent : ''
 const { Message } = await T.imp('lib/Message')
-const build = async (code) => {
-  document.querySelector('textarea#music_score_code').value = code
+const field = () => document.querySelector('textarea#music_score_code')
+// Construction : panneau fermé (réussite) ou message d'erreur
+const build = async (code, how = 'click') => {
+  field().value = code
   Message.hideMessage() // (message précédent effacé)
-  document.querySelector('#btn_build_score').click()
-  await T.until(() => /\.svg|ERREUR|LilyPond|Problème/.test(msgText()), 'message affiché', 60000)
+  if ( how == 'click' ) {
+    document.querySelector('#btn_build_score').click()
+  } else {
+    field().focus()
+    for ( const type of ['keydown', 'keyup'] ) {
+      field().dispatchEvent(new KeyboardEvent(type, {bubbles: true, cancelable: true, key: 'Enter', code: 'Enter', metaKey: true}))
+    }
+  }
+  await T.until(() => !isOpen() || /ERREUR|LilyPond|Problème/.test(msgText()), 'construction terminée', 60000)
   return msgText()
 }
 const svgOf = name => T.readFile(`images/${name}`)
 
-T.test('image construite à partir du code Mus, rognée, dans le dossier images', async () => {
-  Tools.toggle() ; await T.wait(150)
+T.test('menu « Outils > Partition rapide… » (⌘/Ctrl + Maj + p) ; « Demander la main » : ⌘/Ctrl + Maj + s (#333)', async () => {
+  close()
+  const item = await T.invoke('test:appMenu', {path: ['Outils', 'Partition rapide…']})
+  T.eq(item.label, 'Partition rapide…', 'menu')
+  T.eq(item.accelerator, 'CmdOrCtrl+Shift+P', 'raccourci')
+  const ask = await T.invoke('test:appMenu', {path: ['Outils', 'Partage', 'Demander la main…']})
+  T.eq(ask.accelerator, 'CmdOrCtrl+Shift+S', 'demander la main')
+  await T.invoke('test:appMenu', {path: ['Outils', 'Partition rapide…'], click: true})
+  await T.until(isOpen, 'panneau ouvert par le menu')
+  T.no(document.querySelector('#panneau_outils').contains(field()), 'hors de la boite à outils')
+  close()
+})
+
+T.test('panneau : titre, libellé, « ? », menu « Ajouter… », boutons du bas (#333)', async () => {
+  await open()
+  try {
+    const p = panel()
+    T.eq(p.querySelector('.panneau-title').textContent, 'Partition rapide', 'titre')
+    const ta = field().getBoundingClientRect()
+    const label = p.querySelector('span.qs-label')
+    T.ok(label && label.textContent.startsWith('Code MUS à construire'), 'libellé')
+    const help = p.querySelector('button.aide')
+    T.eq(help && help.textContent, '?', 'point d’interrogation')
+    T.ok(label.getBoundingClientRect().bottom <= ta.top, 'libellé au-dessus du champ')
+    const before = (await T.invoke('test:openedUrls')).length
+    help.click()
+    await T.until(async () => (await T.invoke('test:openedUrls')).length == before + 1, 'manuel ouvert')
+    T.ok((await T.invoke('test:openedUrls')).pop().endsWith('Manuel.html#partition-rapide'), 'section « Partition rapide » du manuel')
+    const sel = p.querySelector('select#assistant_muscode').getBoundingClientRect()
+    T.ok(sel.bottom <= ta.top, '« Ajouter… » au-dessus du champ')
+    T.ok(Math.abs(sel.right - ta.right) <= 2, '« Ajouter… » à droite')
+    T.eq(p.querySelector('select#assistant_muscode').options[0].textContent, 'Ajouter…', 'libellé du menu')
+    const foot = p.querySelector(':scope > div.panneau-foot')
+    const fermer = foot.querySelector('#btn_quick_score_close'), construire = foot.querySelector('#btn_build_score')
+    T.eq(fermer && fermer.textContent, 'Fermer', 'Fermer dans le pied de page')
+    T.eq(construire && construire.textContent, 'Construire', 'Construire dans le pied de page')
+    T.eq(foot.querySelectorAll('button').length, 2, 'aucun autre bouton')
+    const rf = fermer.getBoundingClientRect(), rc = construire.getBoundingClientRect()
+    T.ok(Math.abs(rf.top - rc.top) <= 2, 'même ligne')
+    T.ok(rf.left - p.getBoundingClientRect().left < 40, 'Fermer à gauche')
+    T.ok(rc.left > rf.right, 'Construire à droite de Fermer')
+    T.eq(getComputedStyle(construire).backgroundColor, 'rgb(58, 146, 94)', 'Construire en vert')
+    T.ok(p.getBoundingClientRect().width < 560, `panneau moins large (${p.getBoundingClientRect().width})`)
+    fermer.click()
+    T.no(isOpen(), 'Fermer ferme le panneau')
+  } finally { close() }
+})
+
+T.test('aperçu : case « Aperçu », cadre fixe à côté du code, rien d’autre (#333)', async () => {
+  await open()
+  const box = document.querySelector('#quick_score_preview')
+  const cb = document.querySelector('#cb_quick_score_preview')
+  try {
+    T.ok(cb && cb.closest('label').textContent.includes('Aperçu'), 'case « Aperçu »')
+    T.ok(box.offsetParent === null, 'case non cochée : aperçu fermé')
+    const before = await T.listFiles('images')
+    field().value = '-> pr-apercu\nc4 d e f g a b c'
+    cb.click()
+    T.ok(box.offsetParent !== null, 'case cochée : aperçu ouvert')
+    await T.until(() => box.querySelector('img') && box.querySelector('img').complete && box.querySelector('img').naturalWidth > 0, 'aperçu affiché', 30000)
+    const r = box.getBoundingClientRect(), ta = field().getBoundingClientRect()
+    T.ok(r.left >= ta.right, 'à côté du code')
+    T.eq([Math.round(r.width), Math.round(r.height)], [420, 300], 'dimension fixe')
+    T.eq([getComputedStyle(box).overflowX, getComputedStyle(box).overflowY], ['auto', 'auto'], 'ascenseurs dans les deux sens')
+    T.eq(Array.from(box.children).map(c => c.tagName), ['IMG'], 'ne contient que l’aperçu')
+    const w1 = box.querySelector('img').offsetWidth
+    T.ok(w1 > 10, 'image visible')
+    // Changement du code : aperçu actualisé
+    const src1 = box.querySelector('img').src
+    field().value = '-> pr-apercu\nc4 d e f g a b c d e f g a b c d e f g a b c'
+    field().dispatchEvent(new Event('input', {bubbles: true}))
+    await T.until(() => box.querySelector('img') && box.querySelector('img').src != src1, 'aperçu actualisé', 30000)
+    // Partition longue : ascenseur horizontal
+    field().value = '-> pr-apercu\n' + 'c4 d e f g a b c '.repeat(30)
+    field().dispatchEvent(new Event('input', {bubbles: true}))
+    await T.until(() => box.scrollWidth > box.clientWidth, 'partition longue : défilement horizontal', 30000)
+    T.eq(await T.listFiles('images'), before, 'rien dans le dossier images')
+    cb.click()
+    T.ok(box.offsetParent === null, 'case décochée : aperçu fermé')
+  } finally {
+    cb.checked && cb.click()
+    close()
+  }
+})
+
+T.test('image construite, panneau fermé sans message, au milieu de la fenêtre (#333)', async () => {
+  await open()
   try {
     const txt = await build('--time 3/4\n-> pr-essai\nc4 d e f g a')
-    T.includes(txt, 'pr-essai.svg', 'message de réussite')
-    T.includes(txt, 'posée(s) sur la table', 'message : posée sur la table')
+    T.no(isOpen(), 'panneau fermé')
+    T.eq(txt, '', 'aucun message')
     T.ok((await T.listFiles('images')).includes('pr-essai.svg'), 'image dans le dossier images')
     const svg = await svgOf('pr-essai.svg')
     T.ok(svg && svg.startsWith('<svg'), 'SVG')
     const w = parseFloat((svg.match(/width="([0-9.]+)mm"/) || [])[1])
     T.ok(w > 5 && w < 150, `rognée (largeur ${w} mm, page A0 sinon)`)
     T.no((await T.listFiles('images')).some(f => /\.ly$/.test(f)), 'pas de fichier .ly sans --keep')
-    // Posée tout de suite sur la table, à sa taille d'impression,
-    // visible, sélectionnée, redimensionnable
+    // Posée tout de suite sur la table, à sa taille d'impression, au
+    // milieu de la fenêtre, sélectionnée, redimensionnable
     const m = imgMark('pr-essai.svg')
     T.ok(m && m.obj, 'marque image sur la table')
+    await T.until(() => m.obj.querySelector('img.content').complete, 'image chargée')
     T.ok(Math.abs(m.obj.querySelector('img.content').offsetWidth - w / mmPerTablePx()) <= 2, `image à sa largeur d’impression (${m.obj.querySelector('img.content').offsetWidth} px)`)
     const r = m.obj.getBoundingClientRect()
-    T.ok(r.top >= 0 && r.top < window.innerHeight && r.left >= 0 && r.left < window.innerWidth, 'dans la partie visible')
+    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2
+    T.ok(Math.abs(cx - window.innerWidth / 2) <= 30, `centrée horizontalement (${Math.round(cx)} / ${window.innerWidth / 2})`)
+    T.ok(Math.abs(cy - window.innerHeight / 2) <= 30, `centrée verticalement (${Math.round(cy)} / ${window.innerHeight / 2})`)
     T.ok(m.isSelected, 'sélectionnée')
     T.ok(m.obj.querySelector('.ui-resizable-handle, .ui-resizable-se') || m.obj.classList.contains('ui-resizable'), 'redimensionnable')
-    T.ok(m.obj.querySelector('img.content').complete, 'image chargée')
     AObjet.remove(m)
-  } finally { Tools.toggle() }
+  } finally { close() }
+})
+
+T.test('⌘ + Entrée : Construire, panneau fermé (#333)', async () => {
+  await open()
+  try {
+    const txt = await build('-> pr-cmd-entree\nc4 d e', 'cmd-enter')
+    T.no(isOpen(), 'panneau fermé')
+    T.eq(txt, '', 'aucun message')
+    const m = imgMark('pr-cmd-entree.svg')
+    T.ok(m, 'image posée')
+    m && AObjet.remove(m)
+  } finally { close() }
 })
 
 T.test('plusieurs images, piano, --keep', async () => {
-  Tools.toggle() ; await T.wait(150)
+  await open()
   try {
-    const txt = await build('--piano\n--keep\n-> pr-un\nc d e f\nc,1\n\n-> pr-deux\ng a b c\ng,1')
-    T.includes(txt, 'pr-un.svg', 'première')
-    T.includes(txt, 'pr-deux.svg', 'seconde')
+    await build('--piano\n--keep\n-> pr-un\nc d e f\nc,1\n\n-> pr-deux\ng a b c\ng,1')
     const files = await T.listFiles('images')
     T.ok(['pr-un.svg', 'pr-deux.svg', 'pr-un.ly', 'pr-deux.ly'].every(f => files.includes(f)), 'images et code LilyPond (--keep)')
     T.includes(await T.readFile('images/pr-un.ly'), '\\new PianoStaff', 'système de piano')
@@ -57,15 +168,14 @@ T.test('plusieurs images, piano, --keep', async () => {
     T.ok(un && deux, 'les deux sur la table')
     T.ok(deux.top >= un.top + un.obj.offsetHeight, 'l’une sous l’autre')
     ;[un, deux].forEach(x => x && AObjet.remove(x))
-  } finally { Tools.toggle() }
+  } finally { close() }
 })
 
 T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite sous le même nom, actualisée (#330)', async () => {
   const { AnalyseSaver } = await T.imp('AnalyseSaver')
-  Tools.toggle() ; await T.wait(150)
+  await open()
   const code1 = '-> pr-mus\nc4 d e f'
   await build(code1)
-  Tools.toggle()
   const m = imgMark('pr-mus.svg')
   T.eq(m && m.data.mus, code1, 'code gardé par la marque')
   await AnalyseSaver.save()
@@ -81,13 +191,12 @@ T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite so
   btn.click()
   await T.wait(150)
   T.ok(m.editor.obj.classList.contains('hidden'), 'éditeur fermé')
-  T.no(document.querySelector('#panneau_outils').classList.contains('hidden'), 'boite à outils ouverte')
-  T.eq(document.querySelector('textarea#music_score_code').value, code1, 'code dans le champ')
+  T.ok(isOpen(), 'partition rapide ouverte')
+  T.eq(field().value, code1, 'code dans le champ')
   // Reconstruction (autre nom dans le code : le nom de l'image est gardé)
   const count = AObjet.items.filter(x => x.type == 'img').length
   const code2 = '-> autre-nom\ng4 a b c d e f g'
-  const txt = await build(code2)
-  T.includes(txt, 'pr-mus.svg', 'même nom')
+  await build(code2)
   T.eq(AObjet.items.filter(x => x.type == 'img').length, count, 'aucune nouvelle marque')
   T.no((await T.listFiles('images')).includes('autre-nom.svg'), 'pas d’autre image')
   T.eq(m.data.mus, code2, 'nouveau code gardé')
@@ -95,8 +204,7 @@ T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite so
   T.ok(/\?v=\d+/.test(m.img.src), 'image actualisée sur la table')
   await T.until(() => m.img.complete && m.img.naturalWidth > 0, 'nouvelle image chargée')
   // Construction suivante : plus en édition
-  T.no(Tools.editingMark, 'édition terminée')
-  Tools.toggle()
+  T.no(QuickScore.editingMark, 'édition terminée')
   // Image sans code Mus : pas de bouton
   const autre = await T.mark({type: 'img', content: 'pr-mus.svg', top: 900, left: 300})
   delete autre.data.mus
@@ -107,27 +215,27 @@ T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite so
 })
 
 T.test('champ du code Mus : taille des textes des panneaux', async () => {
-  const ta = document.querySelector('textarea#music_score_code')
-  T.eq(getComputedStyle(ta).fontSize, '18px', 'police')
+  T.eq(getComputedStyle(field()).fontSize, '18px', 'police')
 })
 
-T.test('erreur du code Mus : message clair', async () => {
-  Tools.toggle() ; await T.wait(150)
+T.test('erreur du code Mus : message, panneau ouvert', async () => {
+  await open()
   try {
     const txt = await build('--staves_names {Piano,Piano\n--staves_keys G,F\n-> pr-err\nc d e\nc d e')
     T.includes(txt, 'ERREUR [501]', 'groupe non fermé')
-  } finally { Tools.toggle() }
+    T.ok(isOpen(), 'panneau resté ouvert')
+  } finally { close() }
 })
 
 T.test('LilyPond introuvable : message', async () => {
   await T.invoke('test:noLilypond', {on: true})
-  Tools.toggle() ; await T.wait(150)
+  await open()
   try {
     const txt = await build('-> pr-sans\nc d e')
     T.includes(txt, 'LilyPond est introuvable', 'message')
     T.no((await T.listFiles('images')).includes('pr-sans.svg'), 'pas d’image')
   } finally {
-    Tools.toggle()
+    close()
     await T.invoke('test:noLilypond', {on: false})
   }
 })

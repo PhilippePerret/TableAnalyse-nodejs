@@ -52,6 +52,7 @@ menu:
   variable:         "Variable"
   no_variable:      "No variable"
   tools:            "Toolbox…"
+  quick_score:      "Quick Score…"
   animate:          "Start Animation"
   help:             "Help"
   help_manual:      "Manual"
@@ -282,8 +283,10 @@ panels:
     required:         "Required information"
   tools:
     title:            "Toolbox"
-    quick_score:      "Quick Score"
-    quick_score_desc: "Build an image from Mus code: "
+  quick_score:
+    title:            "Quick Score"
+    code_label:       "MUS code to build"
+    preview:          "Preview"
     add:              "Add…"
     image_name:       "Image name"
     tune:             "Key"

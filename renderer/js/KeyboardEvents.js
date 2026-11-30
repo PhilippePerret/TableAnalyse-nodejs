@@ -8,6 +8,7 @@ import { AMark } from './AMark.js'
 import { Analyse } from './Analyse.js'
 import { AnalyseSaver } from './AnalyseSaver.js'
 import { Tools } from './Tools.js'
+import { QuickScore } from './QuickScore.js'
 import { MarksClipboard } from './MarksClipboard.js'
 import { Groups } from './Groups.js'
 import { Split } from './Split.js'
@@ -164,6 +165,11 @@ export function onKeyDownUniversel(e){
   if ( cmdKey(e) ) {
     switch(e.key.toLowerCase()) {
       case 's':
+        // Partage : demander la main, ⌘/Ctrl + Maj + s (#333)
+        if ( e.shiftKey ) {
+          if ( e.altKey ) return null
+          return onRelease(e, () => invoke('partage:ask').catch(err => console.error(err)))
+        }
         return onRelease(e, () => Analyse.current && AnalyseSaver.save())
       case 'z':
         // Dans un champ : annulation de la saisie (celle du système)
@@ -174,9 +180,9 @@ export function onKeyDownUniversel(e){
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => invoke('app:openManualPref').catch(err => console.error(err)))
       case 'p':
-        // Partage : demander la main, ⌘/Ctrl + Maj + P (#258)
+        // Partition rapide : ⌘/Ctrl + Maj + p (#333)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => invoke('partage:ask').catch(err => console.error(err)))
+        return onRelease(e, () => QuickScore.toggle())
       case 'o':
         // Boite à outils : ⌘/Ctrl + Maj + O (#257)
         if ( !e.shiftKey || e.altKey ) return null

@@ -91,27 +91,38 @@
     BOITE À OUTILS
 
     -->
-  <div id="panneau_outils" class="panneau hidden">
+  <div id="panneau_outils" class="panneau hidden"></div>
 
-    <div>
-      <span><b data-i18n="ui.panels.tools.quick_score"></b><br><span data-i18n="ui.panels.tools.quick_score_desc"></span></span>
-      <textarea id="music_score_code"></textarea>
-      <div class="right">
-        <select id="assistant_muscode">
-          <option value="" data-i18n="ui.panels.tools.add"></option>
-          <option value="-> NOM_IMAGE" data-i18n="ui.panels.tools.image_name"></option>
-          <option value="--tune F # ou G, UT3, ..." data-i18n="ui.panels.tools.tune"></option>
-          <option value="--time 3/4" data-i18n="ui.panels.tools.time"></option>
-          <option value="--proximity 5 # (moyenne)" data-i18n="ui.panels.tools.proximity"></option>
-          <option value="--barres" data-i18n="ui.panels.tools.barres"></option>
-          <option value="--no_stem" data-i18n="ui.panels.tools.no_stem"></option>
-        </select>
-        <button id="btn_build_score" data-i18n="ui.panels.tools.build"></button>
+  <!-- 
+
+    PARTITION RAPIDE (#333)
+
+    -->
+  <div id="panneau_partition_rapide" class="panneau hidden">
+
+    <div class="qs-body">
+      <div class="qs-code">
+        <div class="qs-code-head">
+          <span class="qs-label"><span data-i18n="ui.panels.quick_score.code_label"></span><button class="aide" id="btn_quick_score_help">?</button></span>
+          <select id="assistant_muscode">
+            <option value="" data-i18n="ui.panels.quick_score.add"></option>
+            <option value="-> NOM_IMAGE" data-i18n="ui.panels.quick_score.image_name"></option>
+            <option value="--tune F # ou G, UT3, ..." data-i18n="ui.panels.quick_score.tune"></option>
+            <option value="--time 3/4" data-i18n="ui.panels.quick_score.time"></option>
+            <option value="--proximity 5 # (moyenne)" data-i18n="ui.panels.quick_score.proximity"></option>
+            <option value="--barres" data-i18n="ui.panels.quick_score.barres"></option>
+            <option value="--no_stem" data-i18n="ui.panels.quick_score.no_stem"></option>
+          </select>
+        </div>
+        <textarea id="music_score_code"></textarea>
       </div>
+      <div id="quick_score_preview" class="hidden"></div>
     </div>
 
     <div class="buttons">
-      <button id="btn_close_tools" data-i18n="ui.buttons.close"></button>
+      <button id="btn_quick_score_close" data-i18n="ui.buttons.close"></button>
+      <label class="qs-preview-cb"><input type="checkbox" id="cb_quick_score_preview"><span data-i18n="ui.panels.quick_score.preview"></span></label>
+      <button id="btn_build_score" class="btn-default" data-i18n="ui.panels.quick_score.build"></button>
     </div>
 
   </div>

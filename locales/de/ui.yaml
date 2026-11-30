@@ -52,6 +52,7 @@ menu:
   variable:         "Variable"
   no_variable:      "Keine Variable"
   tools:            "Werkzeugkasten…"
+  quick_score:      "Schnellpartitur…"
   animate:          "Animation starten"
   help:             "Hilfe"
   help_manual:      "Handbuch"
@@ -282,8 +283,10 @@ panels:
     required:         "Erforderliche Angaben"
   tools:
     title:            "Werkzeugkasten"
-    quick_score:      "Schnellpartitur"
-    quick_score_desc: "Ein Bild aus Mus-Code erzeugen: "
+  quick_score:
+    title:            "Schnellpartitur"
+    code_label:       "Zu erstellender MUS-Code"
+    preview:          "Vorschau"
     add:              "Hinzufügen…"
     image_name:       "Bildname"
     tune:             "Tonart"

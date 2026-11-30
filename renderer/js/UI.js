@@ -9,6 +9,7 @@ import { TableAnalyse } from './TableAnalyse.js'
 import { Analyse } from './Analyse.js'
 import { Preferences } from './Preferences.js'
 import { Tools } from './Tools.js'
+import { QuickScore } from './QuickScore.js'
 import { Mouse } from './Mouse.js'
 import { SelectionTool } from './MenuSelection.js'
 import { BordersTool } from './MenuBords.js'
@@ -60,6 +61,7 @@ export class UIClass {
     // Les panneaux de l'interface
     Analyse.panneau_infos.init()
     Tools.init()
+    QuickScore.init()
 
     // Le menu du pied de page
     SelectionTool.init()

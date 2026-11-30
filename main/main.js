@@ -17,7 +17,7 @@ import { AppPrefs } from './AppPrefs.js'
 import { createAnalyse, createAnalyseHere, newAnalyseError } from './createAnalyse.js'
 import { exportToHtml } from './exportHtml.js'
 import { exportToPdf, exportToSvg } from './exportPdfSvg.js'
-import { buildQuickScore, setLilypondMissingForTests } from './quickScore.js'
+import { buildQuickScore, previewQuickScore, setLilypondMissingForTests } from './quickScore.js'
 import { runCutter } from './cutter/runCutter.js'
 import { Partage } from './Partage.js'
 import { loadYAML } from './yaml.js'
@@ -450,6 +450,7 @@ async function manualPdf(){
 function openManualAt(anchor){
   const file = path.join(APP_FOLDER, 'Manuels', 'Manuel', 'Manuel.html')
   if ( !fs.existsSync(file) ) throw new Error(t('errors.manual_not_found', {path: file}))
+  if ( SMOKE ) return openedUrls.push(`${file}#${anchor}`)
   const win = new BrowserWindow({width: 1000, height: 900, title: t('ui.menu.help'), icon: path.join(ASSETS_FOLDER, 'icons', 'icon.png')})
   win.loadFile(file, {hash: anchor})
 }
@@ -621,6 +622,7 @@ function buildMenu(){
       label: t('ui.menu.tools_menu'),
       submenu: [
           {label: t('ui.menu.tools'),           accelerator: 'CmdOrCtrl+Shift+O', registerAccelerator: false, click: byClick(() => sendMenuCommand('toolsPanel'))}
+        , {label: t('ui.menu.quick_score'),     accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, click: byClick(() => sendMenuCommand('quickScore'))}
         , {label: t('ui.menu.animate'),         click: () => sendMenuCommand('animate')}
         , {label: t('ui.menu.variable'),        submenu: variablesSubmenu()}
         , {label: t('ui.menu.partage'),         submenu: [
@@ -628,7 +630,7 @@ function buildMenu(){
             , {label: t('ui.menu.partage_stop'),   enabled: !!Partage.sharing, click: () => Partage.stop()}
             , {label: t('ui.menu.partage_takeback'), enabled: !!(Partage.sharing && Partage.sharing.given), click: () => Partage.takeback()}
             , {type: 'separator'}
-            , {label: t('ui.menu.partage_ask'),    accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, enabled: !!(Partage.following && Partage.following.ready && !Partage.following.control), click: () => Partage.ask()}
+            , {label: t('ui.menu.partage_ask'),    accelerator: 'CmdOrCtrl+Shift+S', registerAccelerator: false, enabled: !!(Partage.following && Partage.following.ready && !Partage.following.control), click: () => Partage.ask()}
             , {type: 'separator'}
             , {label: t('ui.menu.partage_join'),   click: () => sendMenuCommand('partageJoin')}
           ]}
@@ -803,7 +805,7 @@ function registerIpc(){
       let item, menu = Menu.getApplicationMenu()
       for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }
       click && item.click({}, mainWindow, mainWindow.webContents)
-      return {label: item.label, checked: item.checked}
+      return {label: item.label, checked: item.checked, accelerator: item.accelerator}
     })
     // Libellés des éléments du menu de l'application au chemin +path+
     handle('test:appMenuLabels', ({path: labels}) => {
@@ -1158,6 +1160,9 @@ function registerIpc(){
       return Object.assign(loadYAML(path.join(folder, n), {}) || {}, {name: path.basename(n, '.yaml')})
     })
   })
+
+  // Aperçu de la partition rapide (#333) : jamais de boite de dialogue
+  handle('tools:previewImage', ({code}) => previewQuickScore(current, code))
 
   // Partition rapide (#328) : LilyPond introuvable → le télécharger ou
   // indiquer où il se trouve (puis nouvel essai)

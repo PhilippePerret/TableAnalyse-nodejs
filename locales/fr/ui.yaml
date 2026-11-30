@@ -52,6 +52,7 @@ menu:
   variable:         "Variable"
   no_variable:      "Aucune variable"
   tools:            "Boite à outils…"
+  quick_score:      "Partition rapide…"
   animate:          "Lancer l’animation"
   help:             "Aide"
   help_manual:      "Manuel"
@@ -282,8 +283,10 @@ panels:
     required:         "Informations requises"
   tools:
     title:            "Boite à outils"
-    quick_score:      "Partition rapide"
-    quick_score_desc: "Construire une image à partir du code Mus : "
+  quick_score:
+    title:            "Partition rapide"
+    code_label:       "Code MUS à construire"
+    preview:          "Aperçu"
     add:              "Ajouter…"
     image_name:       "Nom de l'image"
     tune:             "Tonalité"

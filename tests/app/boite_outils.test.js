@@ -1,17 +1,14 @@
-// Boite à outils (#328) : plus d'écartement des systèmes ni d'export de
-// l'image de l'analyse ; partition rapide seule
+// Boite à outils : vide depuis que la partition rapide en est sortie
+// (#333)
 const { Tools } = await T.imp('Tools')
 
-T.test('boite à outils : partition rapide seule', async () => {
+T.test('boite à outils : vide (partition rapide sortie, #333)', async () => {
   Tools.toggle() ; await T.wait(150)
   const o = document.querySelector('#panneau_outils')
   try {
     T.ok(o && !o.classList.contains('hidden'), 'ouverte sans erreur')
-    for ( const id of ['btn_distribute_systems', 'tool_inter_system', 'value_ecart_preferences', 'systems_to_export', 'export_one_image_per_system', 'btn_export_image', 'btn_export_svg'] ) {
-      T.no(document.getElementById(id), `${id} supprimé`)
-    }
-    T.no(/écartement|export/i.test(o.textContent), 'aucun texte d’écartement ni d’export')
-    T.ok(o.querySelector('#music_score_code') && o.querySelector('#btn_build_score'), 'partition rapide')
+    T.no(o.querySelector('#music_score_code, #btn_build_score, #assistant_muscode'), 'plus de partition rapide')
+    T.eq(o.querySelector('.panneau-title').textContent, 'Boite à outils', 'titre')
     // Bande du titre comme celle des autres panneaux (Préférences) : en
     // haut du panneau, même hauteur
     const { PreferencesPanel } = await T.imp('PreferencesPanel')

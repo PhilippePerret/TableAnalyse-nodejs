@@ -225,20 +225,69 @@ div#panneau_infos > div > input[type="text"] {
 }
 
 
-/* (pas la bande du titre ni le pied de page du panneau) */
-div#panneau_outils > div:not(.panneau-head):not(.panneau-foot) {
-  margin-top: 1em;
+/* Partition rapide (#333) : code à gauche, aperçu (case « Aperçu »)
+   à droite, dans un cadre de taille fixe */
+div#panneau_partition_rapide { width: auto; left: calc(50% - 260px); }
+div#panneau_partition_rapide div.qs-body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 1.2em;
 }
-/* Code Mus de la partition rapide : taille des textes des panneaux, et
-   non celle des petits champs (14px, cf. themes.css) */
-div#panneau_outils textarea#music_score_code {
+div#panneau_partition_rapide div.qs-code { width: 440px; }
+div#panneau_partition_rapide div.qs-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+div#panneau_partition_rapide span.qs-label { display: inline-flex; align-items: center; white-space: nowrap; }
+div#panneau_partition_rapide select#assistant_muscode { width: auto; min-width: 0; margin-top: 0; }
+/* Lien vers le manuel (cf. SuperBoard) */
+div#panneau_partition_rapide button.aide {
+  all: unset;
+  font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8em;
+  display: inline-block;
+  margin-left: 0.8em;
+  border: 1px solid;
+  border-radius: 1em;
+  width: 1.5em;
+  text-align: center;
+  cursor: pointer;
+  background-color: cadetblue;
+  color: white;
+  opacity: 0.6;
+}
+div#panneau_partition_rapide button.aide:hover { opacity: 1; }
+/* Code Mus : taille des textes des panneaux, et non celle des petits
+   champs (14px, cf. themes.css) */
+div#panneau_partition_rapide textarea#music_score_code {
   width: 100%;
-  height: 180px;
+  height: 260px;
   box-sizing: border-box;
   font-size: 18px;
   background-color: black;
   color: white;
 }
+div#panneau_partition_rapide div#quick_score_preview {
+  flex: none;
+  width: 420px;
+  height: 300px;
+  overflow: auto;
+  box-sizing: border-box;
+  margin-top: 38px;
+  padding: 10px;
+  border: 1px solid #d8d8d8;
+  background-color: white;
+}
+div#panneau_partition_rapide div#quick_score_preview.hidden { display: none; }
+div#panneau_partition_rapide div#quick_score_preview img { display: block; max-width: none; margin-bottom: 14px; }
+div#panneau_partition_rapide div.panneau-foot { display: flex; align-items: center; gap: 18px; }
+div#panneau_partition_rapide div.panneau-foot::after { content: none; }
+div#panneau_partition_rapide div.panneau-foot button#btn_quick_score_close { margin-right: auto; }
+div#panneau_partition_rapide label.qs-preview-cb { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
 /* Masquées par défaut (menus « Options » et « Marque ») */
 body:not(.show-coordinates) div#coordonnates { display: none; }
 div#coordonnates {

@@ -116,3 +116,35 @@ function svgSizeMm(file){
   const mm = attr => { const m = head.match(new RegExp(`${attr}="([0-9.]+)mm"`)) ; return m ? parseFloat(m[1]) : null }
   return {width: mm('width'), height: mm('height')}
 }
+
+/**
+ * Aperçu de la partition rapide (#333) : images SVG du code Mus +code+,
+ * produites dans un dossier temporaire (rien dans le dossier de
+ * l'analyse +analyse+, qui sert seulement aux INCLUDE)
+ * @return {ok: true, svgs: [code SVG]} ou {ok: false, error?, lilypond_missing?}
+ */
+export async function previewQuickScore(analyse, code){
+  const lilypond = findLilypond()
+  if ( !lilypond ) return {ok: false, lilypond_missing: true}
+  let scores
+  try {
+    scores = musToLilypond(code, {folder: analyse ? analyse.path : os.tmpdir()})
+  } catch(err) {
+    return {ok: false, error: err.message}
+  }
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'tba-mus-preview-'))
+  const svgs = []
+  try {
+    for ( const [i, score] of scores.entries() ) {
+      const name = `apercu-${i}`
+      fs.writeFileSync(path.join(work, `${name}.ly`), score.ly)
+      const {output} = await run(lilypond, ['--loglevel=ERROR', '-dbackend=svg', '-dno-point-and-click', '-dcrop', '-o', name, `${name}.ly`], work)
+      const cropped = path.join(work, `${name}.cropped.svg`)
+      if ( !fs.existsSync(cropped) ) return {ok: false, error: output.trim() || 'lilypond'}
+      svgs.push(fs.readFileSync(cropped, 'utf8'))
+    }
+  } finally {
+    fs.rmSync(work, {recursive: true, force: true})
+  }
+  return {ok: true, svgs}
+}

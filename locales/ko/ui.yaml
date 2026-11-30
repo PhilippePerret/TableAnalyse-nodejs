@@ -52,6 +52,7 @@ menu:
   variable:         "변수"
   no_variable:      "변수 없음"
   tools:            "도구 상자…"
+  quick_score:      "빠른 악보…"
   animate:          "애니메이션 시작"
   help:             "도움말"
   help_manual:      "설명서"
@@ -282,8 +283,10 @@ panels:
     required:         "필수 정보"
   tools:
     title:            "도구 상자"
-    quick_score:      "빠른 악보"
-    quick_score_desc: "Mus 코드로 이미지 만들기: "
+  quick_score:
+    title:            "빠른 악보"
+    code_label:       "생성할 MUS 코드"
+    preview:          "미리 보기"
     add:              "추가…"
     image_name:       "이미지 이름"
     tune:             "조성"

@@ -52,6 +52,7 @@ menu:
   variable:         "変数"
   no_variable:      "変数なし"
   tools:            "ツールボックス…"
+  quick_score:      "クイック楽譜…"
   animate:          "アニメーションを開始"
   help:             "ヘルプ"
   help_manual:      "マニュアル"
@@ -282,8 +283,10 @@ panels:
     required:         "必須情報"
   tools:
     title:            "ツールボックス"
-    quick_score:      "クイック楽譜"
-    quick_score_desc: "Mus コードから画像を作成："
+  quick_score:
+    title:            "クイック楽譜"
+    code_label:       "生成する MUS コード"
+    preview:          "プレビュー"
     add:              "追加…"
     image_name:       "画像名"
     tune:             "調"

@@ -156,7 +156,7 @@ T.test('boite à outils : ⌘ + Maj + O, plus Maj + O (#257)', async () => {
   }
 })
 
-T.test('manuel : ⌘ + Maj + M (format des préférences), plus Maj + M ; demander la main : ⌘ + Maj + P (#258)', async () => {
+T.test('manuel : ⌘ + Maj + M (format des préférences), plus Maj + M ; demander la main : ⌘ + Maj + s (#258, #333)', async () => {
   const { Manuel } = await T.imp('Manuel')
   const { Preferences } = await T.imp('Preferences')
   const orig = Manuel.toggle
@@ -187,15 +187,44 @@ T.test('manuel : ⌘ + Maj + M (format des préférences), plus Maj + M ; demand
     await T.until(async () => (await opened()).length == before + 2, 'manuel ePub ouvert')
     T.ok((await opened()).pop().endsWith('Manuel.epub'), 'manuel ePub')
     Preferences.saveData('help_format', 'html')
-    // ⌘ + Maj + P : demander la main (au relâchement)
-    const down = new KeyboardEvent('keydown', {bubbles: true, cancelable: true, key: 'p', code: 'KeyP', shiftKey: true, metaKey: true})
-    document.body.dispatchEvent(down)
-    T.ok(down.defaultPrevented && hasPendingShortcut(), '⌘ + Maj + P : raccourci en attente')
-    kev('keyup', 'p', {code: 'KeyP', shiftKey: true, metaKey: true}, document.body)
-    T.no(hasPendingShortcut(), 'joué au relâchement')
+    // ⌘ + Maj + s : demander la main (au relâchement), sans enregistrer
+    const { AnalyseSaver } = await T.imp('AnalyseSaver')
+    const origSave = AnalyseSaver.save
+    let saved = 0
+    AnalyseSaver.save = function(){ saved++ }
+    try {
+      const down = new KeyboardEvent('keydown', {bubbles: true, cancelable: true, key: 'S', code: 'KeyS', shiftKey: true, metaKey: true})
+      document.body.dispatchEvent(down)
+      T.ok(down.defaultPrevented && hasPendingShortcut(), '⌘ + Maj + s : raccourci en attente')
+      kev('keyup', 'S', {code: 'KeyS', shiftKey: true, metaKey: true}, document.body)
+      T.no(hasPendingShortcut(), 'joué au relâchement')
+      T.eq(saved, 0, '⌘ + Maj + s : pas d’enregistrement')
+      kev('keydown', 's', {code: 'KeyS', metaKey: true}, document.body)
+      kev('keyup', 's', {code: 'KeyS', metaKey: true}, document.body)
+      T.eq(saved, 1, '⌘ + s : enregistrement')
+    } finally { AnalyseSaver.save = origSave }
     T.eq(n, 0, 'manuel interne jamais basculé')
   } finally {
     Manuel.toggle = orig
+    cancelPendingShortcut()
+  }
+})
+
+T.test('partition rapide : ⌘ + Maj + p (#333)', async () => {
+  const { QuickScore } = await T.imp('QuickScore')
+  const orig = QuickScore.toggle
+  let n = 0
+  QuickScore.toggle = function(){ n++ }
+  try {
+    kev('keydown', 'P', {code: 'KeyP', shiftKey: true, metaKey: true}, document.body)
+    T.eq(n, 0, 'touches pressées : rien encore')
+    kev('keyup', 'P', {code: 'KeyP', shiftKey: true, metaKey: true}, document.body)
+    T.eq(n, 1, 'relâchées : partition rapide')
+    kev('keydown', 'p', {code: 'KeyP', metaKey: true}, document.body)
+    kev('keyup', 'p', {code: 'KeyP', metaKey: true}, document.body)
+    T.eq(n, 1, '⌘ + p (sans Maj) : rien')
+  } finally {
+    QuickScore.toggle = orig
     cancelPendingShortcut()
   }
 })

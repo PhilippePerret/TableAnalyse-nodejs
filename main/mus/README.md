@@ -1,6 +1,6 @@
 # Langage Mus (partition rapide)
 
-Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » de la boite à outils (#328). Portage JavaScript du cœur de l'application ScoreImage (`ScoreSuite/ScoreImage`, Ruby), fait le 2026-11-29.
+Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » (#328, menu « Outils > Partition rapide… », #333). Portage JavaScript du cœur de l'application ScoreImage (`ScoreSuite/ScoreImage`, Ruby), fait le 2026-11-29.
 
 ## Non synchronisé avec ScoreImage
 

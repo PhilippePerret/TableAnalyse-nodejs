@@ -11,7 +11,6 @@ exporting_pdf: "분석을 PDF로 내보내는 중입니다. 잠시 기다리십�
 exported_pdf: "분석을 %{path}(으)로 내보냈습니다"
 exporting_svg: "분석을 SVG로 내보내는 중입니다. 잠시 기다리십시오…"
 exported_svg: "분석을 %{path} 폴더로 내보냈습니다(페이지마다 SVG 파일 하나)"
-image_built: "이미지 %{name}을(를) 만들어 테이블에 놓았습니다."
 think_to_save: "분석을 저장하는 것을 잊지 마십시오."
 systems_unlocked: "<p>기본적으로 모든 분석 표시와 다른 단이 이동을 따릅니다.</p><p>단 하나만 이동하려면 ⌥ 키를 누른 채로 있으십시오.</p><p>그 단과 뒤따르는 단만 이동하려면 ⌥와 ⇧를 누른 채로 있으십시오.</p>"
 systems_position_adjusted: "단의 위치를 조정했습니다. 새 데이터를 저장하십시오."

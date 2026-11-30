@@ -52,6 +52,7 @@ menu:
   variable:         "变量"
   no_variable:      "没有变量"
   tools:            "工具箱…"
+  quick_score:      "快速乐谱…"
   animate:          "开始动画"
   help:             "帮助"
   help_manual:      "手册"
@@ -282,8 +283,10 @@ panels:
     required:         "必填信息"
   tools:
     title:            "工具箱"
-    quick_score:      "快速乐谱"
-    quick_score_desc: "由 Mus 代码生成图像："
+  quick_score:
+    title:            "快速乐谱"
+    code_label:       "要生成的 MUS 代码"
+    preview:          "预览"
     add:              "添加…"
     image_name:       "图像名称"
     tune:             "调性"

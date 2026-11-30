@@ -78,7 +78,7 @@ export class Editeur {
     fieldText.select()
   }
 
-  // Marque image avec son code Mus (cf. Tools.placeImages, #330)
+  // Marque image avec son code Mus (cf. QuickScore.placeImages, #330)
   get hasMusCode(){
     const o = this.owner
     return !!(o && o.type == 'img' && o.data && o.data.mus)
