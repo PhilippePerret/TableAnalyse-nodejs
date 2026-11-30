@@ -7,6 +7,7 @@ TODO
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
   * utilisation de la réglette des marques d'accord et d'harmonie
+    - placement de la réglette en bas, et déplacée sur les systèmes
   * blocage d'un type en particulier
   * production marque quelconque avec ALT/OPTION quand blocage
   * lettre + clic : toujours click simple, même si double-click est défini dans préférence

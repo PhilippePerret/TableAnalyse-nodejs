@@ -26,6 +26,4 @@
 [[analyse-theme]]
 ==== Choix du thème ====
 
-L'analyse peut avoir plusieurs aspects, en fonction de son thème.
-
-// TODO
+L'analyse peut avoir plusieurs aspects, en fonction de son thème. Le mieux, pour les voir, est d'exporter votre analyse selon tous les thèmes et de constater l'effet.
