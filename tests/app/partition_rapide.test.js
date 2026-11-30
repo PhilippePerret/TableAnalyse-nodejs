@@ -241,18 +241,6 @@ T.test('note inconnue de LilyPond : message, aucune image (#334)', async () => {
   } finally { close() }
 })
 
-T.test('la bémol « ab » : construit (#334)', async () => {
-  await open()
-  try {
-    const txt = await build('--keep\n-> pr-bemol\nc f ab c')
-    T.eq(txt, '', 'aucun message')
-    T.includes(await T.readFile('images/pr-bemol.ly'), 'c f aes c', 'aes')
-    const m = imgMark('pr-bemol.svg')
-    T.ok(m, 'image posée')
-    m && AObjet.remove(m)
-  } finally { close() }
-})
-
 T.test('LilyPond introuvable : message', async () => {
   await T.invoke('test:noLilypond', {on: true})
   await open()

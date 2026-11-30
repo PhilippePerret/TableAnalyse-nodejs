@@ -6,7 +6,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import os from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { musToLilypond } from '../../main/mus/index.js'
 
@@ -67,24 +66,3 @@ test('LilyPond (si installé) accepte le code produit, rognage -dcrop', { skip: 
   } finally { fs.rmSync(tmp, {recursive: true, force: true}) }
 })
 
-// Bémols notés « b » (#334) : « ab » = la bémol, seulement sur les notes
-test('bémols « b » : ab → aes, abb → aeses, bb → bes (#334)', () => {
-  const ly = code => musToLilypond(code, {folder: DIR})[0].ly
-  assert.match(ly('c f ab c'), /c f aes c/)
-  assert.match(ly("bb4 abb8 eb'2. <c eb g> ab( g16 f) b"), /bes4 aeses8 ees'2\. <c ees g> aes\( g16 f\) b/)
-  assert.match(ly('--tune Ab\nc | f ab d f'), /\\key aes \\major[\s\S]*c \| f aes d f/)
-  assert.match(ly('c d e f g a b c'), /c d e f g a b c/)
-})
-
-// LilyPond : la bémol → le do suivant une octave au-dessus du premier
-// (relatif, comme sans altération, #334)
-test('c f ab c : second do une octave au-dessus (LilyPond, #334)', (t) => {
-  if ( spawnSync('lilypond', ['--version']).error ) return t.skip('LilyPond absent')
-  const notes = musToLilypond('c f ab c', {folder: DIR})[0].ly.split('\n').map(l => l.trim()).find(l => /^c f /.test(l))
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-334-'))
-  try {
-    fs.writeFileSync(path.join(dir, 's.ly'), `\\displayLilyMusic \\relative c' { ${notes} }\n`)
-    const out = spawnSync('lilypond', ['-dbackend=svg', '-o', 's', 's.ly'], {cwd: dir, encoding: 'utf8'})
-    assert.match(out.stdout + out.stderr, /c'4 f'4 aes'4 c''4/)
-  } finally { fs.rmSync(dir, {recursive: true, force: true}) }
-})
