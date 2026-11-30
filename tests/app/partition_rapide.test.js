@@ -159,6 +159,18 @@ T.test('image construite, panneau fermé sans message, au milieu de la fenêtre 
   } finally { close() }
 })
 
+T.test('nom de l’image « copié » ; presse-papier réel jamais touché par les tests', async () => {
+  const real = await T.invoke('test:realClipboard')
+  await open()
+  try {
+    await build('-> pr-presse\nc4 d e')
+    T.eq(await T.invoke('test:clipboard'), 'pr-presse.svg', 'nom de l’image copié')
+    T.eq(await T.invoke('test:realClipboard'), real, 'presse-papier réel inchangé')
+    const m = imgMark('pr-presse.svg')
+    m && AObjet.remove(m)
+  } finally { close() }
+})
+
 T.test('⌘ + Entrée : Construire, panneau fermé (#333)', async () => {
   await open()
   try {

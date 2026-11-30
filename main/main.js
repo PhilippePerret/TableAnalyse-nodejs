@@ -389,6 +389,14 @@ function byClick(fn){
   return (item, win, event) => (event && event.triggeredByAccelerator) || fn()
 }
 
+// Presse-papier : jamais touché par les tests (lancement de contrôle),
+// qui lisent le texte « copié » par test:clipboard
+let smokeClipboard = ''
+function writeClipboard(text){
+  if ( SMOKE ) { smokeClipboard = String(text) ; return }
+  clipboard.writeText(String(text))
+}
+
 function sendMenuCommand(command){
   mainWindow && mainWindow.webContents.send('menu', command)
 }
@@ -835,6 +843,8 @@ function registerIpc(){
     handle('test:pressAndHold', () => process.platform == 'darwin' ? systemPreferences.getUserDefault('ApplePressAndHoldEnabled', 'boolean') : null)
     handle('test:latestVersion', ({version}) => forceLatestVersion(version))
     handle('test:openedUrls', () => openedUrls)
+    handle('test:clipboard', () => smokeClipboard)
+    handle('test:realClipboard', () => clipboard.readText())
     handle('test:listFiles', ({rel}) => {
       const p = path.join(requireCurrent().path, rel || '')
       return fs.existsSync(p) ? fs.readdirSync(p) : null
@@ -1171,7 +1181,7 @@ function registerIpc(){
     while ( true ) {
       const res = await buildQuickScore(analyse, code, {keepName})
       if ( res.ok ) {
-        res.images.length && clipboard.writeText(res.images[0])
+        res.images.length && writeClipboard(res.images[0])
         return res
       }
       if ( !res.lilypond_missing ) {
@@ -1291,7 +1301,7 @@ function registerIpc(){
     buildMenu()
   })
 
-  handle('clipboard:write', ({text}) => clipboard.writeText(String(text)))
+  handle('clipboard:write', ({text}) => writeClipboard(String(text)))
 
   handle('menu:setDynamic', ({menus}) => {
     dynamicMenus = menus || []
