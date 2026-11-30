@@ -15,8 +15,10 @@ div.reglette::-webkit-scrollbar { display: none; }
 /* Réglette escamotable : apparait et disparait en fondu, sans bouger (#315) */
 div.reglette { transition: opacity .25s ease, visibility .25s ease; }
 div.reglette.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-/* Aucun accord ni harmonie : pas de réglette (#326) */
-div.reglette.empty { display: none; }
+/* Aucun accord ni harmonie : réglette affichée quand même, à sa taille
+   (#345) */
+div.reglette.left, div.reglette.right { min-width: var(--rg-size, 36px); }
+div.reglette.bottom { min-height: var(--rg-size, 36px); }
 /* Peu de marge, moins encore côté bord */
 /* Marques au milieu de la hauteur (#317), en haut si elles débordent */
 div.reglette.left, div.reglette.right { justify-content: safe center; }
