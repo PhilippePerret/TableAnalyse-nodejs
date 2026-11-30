@@ -50,6 +50,8 @@ include::adocs/prise-en-main.adoc[]
 
 include::adocs/aide.adoc[]
 
+include::adocs/all-features.adoc[]
+
 include::adocs/analyse/_main.adoc[]
 
 include::adocs/systemes.adoc[]
@@ -60,11 +62,9 @@ include::adocs/accords.adoc[]
 
 include::adocs/preferences.adoc[]
 
-include::adocs/affichage.adoc[]
-
 include::adocs/forme.adoc[]
 
-include::adocs/boite-a-outils.adoc[]
+include::adocs/boite-a-outils/_main.adoc[]
 
 include::adocs/best-practices.adoc[]
 

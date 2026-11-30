@@ -17,6 +17,10 @@
 
 ## Notes de session
 
+- **ÉCRITURE MUS INTOUCHABLE** (Phil furieux 2026-11-30, #334) : respecter EXACTEMENT la syntaxe Mus de ScoreImage (bémol des notes = « aes », pas « ab »). JAMAIS changer la syntaxe sans demander. Bug Mus signalé : d'abord vérifier si le code de Phil respecte la syntaxe et le LUI DIRE avant de corriger.
+
+- **RACCOURCIS : LETTRE EN MINUSCULE** quand Maj est indiquée (Phil furieux 2026-11-30) : « ⌘ + Maj + s », JAMAIS « ⌘ + Maj + S » (la majuscule rendrait « Maj » inutile). Respecter la casse donnée par Phil.
+
 - **NE JAMAIS DÉPLACER UN MENU SANS DEMANDER** (Phil furieux 2026-11-29, #314) : cf. `.claude/feedback_menus.md`.
 
 - **INTERLIGNE DES PRÉFÉRENCES FIGÉ** (Phil, 2026-11-29, #308) : 6 px entre lignes, 0,7 em au-dessus des titres. NE PLUS JAMAIS Y TOUCHER, ni à aucun espacement non demandé expressément.
@@ -69,7 +73,7 @@
 
 1. Issue #3 (sélection rectangle) — ancienne app, non traitée.
 2. Export image statique / SVG : non implémentés (ne l'étaient pas non plus en Ruby).
-3. « Partition rapide » (boite à outils) : dépend de la commande externe ScoreImage (`score-image`, configurable via `score_image_command` dans `prefs.json` des données utilisateur).
+3. « Partition rapide » : outil autonome (`renderer/js/QuickScore.js`, #333), aperçu dans le panneau.
 4. PRIORITÉ (exigence de Phil, 2026-11-24) : suite de tests SÉRIEUSE couvrant toute l'app, relancée en entier après chaque changement (app professionnelle ; aujourd'hui seuls des contrôles ponctuels SA_SMOKE). À faire juste après la notation batave/italienne (commit 19aadc1). Tests dans les deux notations.
 5. Tutoriel (`Manuels/Tutoriel_ScoreAnalyse.md`) à mettre à jour.
 6. 2026-11-13 : #24 à #28, #30 à #36 commitées et poussées. #23 (transparence menus natifs) : capture d'écran attendue de Phil. #29 (langues) faite le 2026-11-13 (8 langues, menu « Langue »). Manuel (Manuels/Manuel) à traduire quand il sera presque achevé (choix de Phil). Export PDF/SVG : `renderer/js/Exporter.js`, `main/exportPdfSvg.js` (SVG testé seulement avec marques texte).

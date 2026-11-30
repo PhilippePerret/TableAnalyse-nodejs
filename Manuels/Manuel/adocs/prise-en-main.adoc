@@ -35,7 +35,7 @@ Un petit __nettoyage__ peut être requis parfois, pour supprimer des systèmes d
 
 Vous êtes prêt ou prête, à présent, à **procéder à l'analyse de la pièce**.
 
-Cette analyse consiste principalement à **poser des « <<tags, marques>>** au-dessus et au-dessous des systèmes qui ont été répartis, à <<prefs-systems-distance, distance suffisante>> sur la table d'analyse.
+Ce que nous appelons « analyse », ici, consiste principalement à **poser des « <<tags, marques>>** au-dessus et au-dessous des systèmes qui ont été répartis, à <<prefs-systems-distance, distance suffisante>> sur la table d'analyse. Mais ces marques permettent aussi de poser tes <<tags-text, textes beaucoup plus longs>>. Elles permettent, en d'autres termes, de réaliser une analyse complète sans sortir de l'application.
 
 === Pose des premières marques ===
 
@@ -49,13 +49,13 @@ Avant de poser vos premières marques, vous devriez choisir dans les préférenc
 Vous pouvez essayer de poser vos premières marques :
 
 * cliquez à l'endroit voulu, au-dessus de la partition => le panneau du type de marque s'ouvre,
-* taper « a » ou choisissez le menu « Accord » => un panneau pour donner le nom de l'accord s'ouvre,
-* taper l'accord en majuscule et sa nature, par exemple « Am75- »,
-* taper Entrée.
+* tapez « a » ou choisissez le menu « Accord » => un panneau pour donner le nom de l'accord s'ouvre,
+* si vous êtes en notation batave, tapez l'accord en majuscule et sa nature, par exemple « Am75- » (en notation italienne, tapez `Lam75-`),
+* tapez Entrée.
 
 La marque d'accord se place à l'endroit voulu. Vous pouvez la déplacer à l'aide de la souris.
 
-* Cliquez sous la partition,
+* Cliquez sous la partition (pour produire une nouvelle marque),
 * tapez « h » ou cliquez sur le menu « Harmonie »,
 * indiquez l'harmonie, par exemple « II** » (2^e^ renversement de l'accord de 2^e^ degré),
 * cliquez sur Entrée ou pressez le bouton « OK » (ou équivalent).

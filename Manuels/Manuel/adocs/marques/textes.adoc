@@ -1,9 +1,9 @@
 [[tags-text]]
-=== Textes ===
+==== Textes ====
 
 Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut être de la taille (taille de police) que l'on veut et être court ou long. Un long discours d'analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l'analyse.
 
-==== Placement d'un texte ====
+===== Placement d'un texte =====
 
 Pour placer un texte :
 
@@ -35,14 +35,14 @@ Il existe trois méthode pour placer <<techniques-pose-marques, plus ou moins ra
 |====
 
 [[tags-texte-types]]
-==== Les types de texte ====
+===== Les types de texte =====
 
 __(il est fort que depuis l'établissement de ce manuel, les types de texte aient changé. Mais vous pourrez très vite les comprendre en comprenant ceux présentés ici.)__
 
 
-==== Mises en forme ====
+===== Mises en forme =====
 
-===== Titres =====
+====== Titres ======
 
 Utiliser des signes '= titre =' pour définir les titres. Les titres peuvent aller jusqu'à 3 niveaux, suivant le nombre de signe '= '.
 
@@ -50,17 +50,17 @@ Il est impératif de **fermer la marque de titre. '= titre' sera considéré com
 
 NOTE: La taille de ces titres se règle dans les préférences, comme tous les autres aspects.
 
-===== Italiques et gras =====
+====== Italiques et gras ======
 
 Pour mettre en italiques une portion de texte, entourez-le de deux traits plats. `__en italiques__` deviendra __en italiques__.
 
 Pour mettre en gras une portion de texte, entourez-le de deux astérisques. `**en gras**` deviendra **en gras**.
 
-===== Exposant =====
+====== Exposant ======
 
 Vous marquez les exposants en les entourant de `^`. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d'écrire le code `1\^er^`, qui produira `1^er^`.
 
-==== Utilisation des variables ====
+===== Utilisation des variables =====
 
 |====
 2+| **Variables générales**

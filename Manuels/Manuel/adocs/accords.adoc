@@ -1,11 +1,13 @@
 [[chords]]
 == Les Accords ==
 
+////
 ****
 * <<chord-writing, Écriture valide des accords>>
 * <<chords-input, Entrée des accords>>
 * <<chords-output, Affichage des accords>>
 ****
+////
 
 __(ce qui est valide ici pour les __accords__ l'est aussi pour les simples __notes__).__
 

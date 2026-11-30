@@ -450,13 +450,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </li>
 <li><a href="#help">Aide</a></li>
-<li><a href="#analyse">Qu&#8217;est-ce qu&#8217;une analyse ?</a></li>
-<li><a href="#analyse-create">Création d&#8217;une analyse</a>
+<li><a href="#all-features">Aperçu de toutes les fonctionnalités</a></li>
+<li><a href="#analyse">Analyse</a>
 <ul class="sectlevel2">
-<li><a href="#analyse-infos">Informations concernant l&#8217;analyse</a></li>
-<li><a href="#analyse-move-view">Se déplacer et voir</a></li>
+<li><a href="#analyse-definition">Qu&#8217;est-ce qu&#8217;une analyse ?</a></li>
+<li><a href="#analyse-create">Création d&#8217;une analyse</a></li>
+<li><a href="#analyse-infos">Informations de l&#8217;analyse</a></li>
 <li><a href="#open-analyse">Ouvrir une analyse</a></li>
-<li><a href="#animation">Animation</a></li>
+<li><a href="#analyse-move-view">Se déplacer et voir l&#8217;analyse</a></li>
+<li><a href="#analyse-export">Exporter l&#8217;analyse</a></li>
+<li><a href="#animation">Animation de l&#8217;analyse</a></li>
 </ul>
 </li>
 <li><a href="#systems">Les systèmes</a>
@@ -465,17 +468,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#systems-preparation">Nettoyage des systèmes</a></li>
 <li><a href="#systems-check-numeros">Contrôle de la numérotation</a></li>
 <li><a href="#systems-position">Positionnement des systèmes</a></li>
-<li><a href="#systems-default-positions">Positions par défaut des systèmes</a></li>
-<li><a href="#systems-move-manu">Déplacement manuel des systèmes</a></li>
 </ul>
 </li>
 <li><a href="#tags">Marques</a>
 <ul class="sectlevel2">
 <li><a href="#tags-handing">Manipulation des marques</a></li>
 <li><a href="#tags-types">Les types de marques</a></li>
-<li><a href="#tags-motifs">Motifs</a></li>
-<li><a href="#tags-text">Textes</a></li>
-<li><a href="#tags-extrait">Extrait de partition</a></li>
 <li><a href="#tags-bords">Épaisseur des bords/traits</a></li>
 <li><a href="#tags-link">Trait de liaison entre deux marques</a></li>
 <li><a href="#tags-overlap">Chevauchement des marques</a></li>
@@ -493,11 +491,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#prefs-systems">Les préférences pour les systèmes</a></li>
 </ul>
 </li>
-<li><a href="#display">Affichage</a>
-<ul class="sectlevel2">
-<li><a href="#_vue_scindée">Vue scindée</a></li>
-</ul>
-</li>
 <li><a href="#form">Forme de la pièce</a></li>
 <li><a href="#form-definition">Définition de la forme</a>
 <ul class="sectlevel2">
@@ -505,7 +498,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#form-building">Construction de la forme</a></li>
 </ul>
 </li>
-<li><a href="#toolbox">La Boite à outils</a></li>
+<li><a href="#toolbox">La Boite à outils</a>
+<ul class="sectlevel2">
+<li><a href="#partition-rapide">Partition rapide (Mus)</a></li>
+</ul>
+</li>
 <li><a href="#best-practices">Meilleures pratiques</a></li>
 <li><a href="#partage">Partage</a>
 <ul class="sectlevel2">
@@ -516,6 +513,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#shortcuts">Raccourcis-clavier</a></li>
 <li><a href="#_annexes">Annexes</a>
 <ul class="sectlevel2">
+<li><a href="#bug-issue">Signalement d&#8217;erreur</a></li>
 <li><a href="#_code_mus">Code Mus</a></li>
 </ul>
 </li>
@@ -603,7 +601,7 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <p>Vous êtes prêt ou prête, à présent, à <strong>procéder à l&#8217;analyse de la pièce</strong>.</p>
 </div>
 <div class="paragraph">
-<p>Cette analyse consiste principalement à <strong>poser des « <a href="#tags">marques</a></strong> au-dessus et au-dessous des systèmes qui ont été répartis, à <a href="#prefs-systems-distance">distance suffisante</a> sur la table d&#8217;analyse.</p>
+<p>Ce que nous appelons « analyse », ici, consiste principalement à <strong>poser des « <a href="#tags">marques</a></strong> au-dessus et au-dessous des systèmes qui ont été répartis, à <a href="#prefs-systems-distance">distance suffisante</a> sur la table d&#8217;analyse. Mais ces marques permettent aussi de poser tes <a href="#tags-text">textes beaucoup plus longs</a>. Elles permettent, en d&#8217;autres termes, de réaliser une analyse complète sans sortir de l&#8217;application.</p>
 </div>
 </div>
 <div class="sect2">
@@ -636,13 +634,13 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <p>cliquez à l&#8217;endroit voulu, au-dessus de la partition &#8658; le panneau du type de marque s&#8217;ouvre,</p>
 </li>
 <li>
-<p>taper « a » ou choisissez le menu « Accord » &#8658; un panneau pour donner le nom de l&#8217;accord s&#8217;ouvre,</p>
+<p>tapez « a » ou choisissez le menu « Accord » &#8658; un panneau pour donner le nom de l&#8217;accord s&#8217;ouvre,</p>
 </li>
 <li>
-<p>taper l&#8217;accord en majuscule et sa nature, par exemple « Am75- »,</p>
+<p>si vous êtes en notation batave, tapez l&#8217;accord en majuscule et sa nature, par exemple « Am75- » (en notation italienne, tapez <code>Lam75-</code>),</p>
 </li>
 <li>
-<p>taper Entrée.</p>
+<p>tapez Entrée.</p>
 </li>
 </ul>
 </div>
@@ -652,7 +650,7 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <div class="ulist">
 <ul>
 <li>
-<p>Cliquez sous la partition,</p>
+<p>Cliquez sous la partition (pour produire une nouvelle marque),</p>
 </li>
 <li>
 <p>tapez « h » ou cliquez sur le menu « Harmonie »,</p>
@@ -684,13 +682,129 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <p>Vous pouvez ouvrir le manuel à l&#8217;aide du raccourci Cmd + Maj + m (Control + Maj + m sous Windows) ou en activant le menu « Analyse &gt; Aide &gt; Manuel ».</p>
 </div>
 <div class="paragraph">
-<p>Le manuel à ouvrir (HTML, PDF ou ePub) peut être défini dans les <a href="#prefs">préférences</a>.</p>
+<p>Le manuel à ouvrir — HTML, PDF ou ePub — peut être défini dans les <a href="#prefs">préférences</a>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="analyse">Qu&#8217;est-ce qu&#8217;une analyse ?</h2>
+<h2 id="all-features">Aperçu de toutes les fonctionnalités</h2>
 <div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 12.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Fonctionnalité</th>
+<th class="tableblock halign-left valign-top">Détail</th>
+<th class="tableblock halign-left valign-top">Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#prefs">Réglage de tous les aspects</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans le panneau des préférences, on trouve un réglage par défaut d&#8217;à peu près tous les paramètres de l&#8217;analyse, depuis la taille des numéros de mesure jusqu&#8217;à l&#8217;épaisse d&#8217;un cadre contenant un motif, en passant par la couleur des accords. Si un réglage utilse manque, n&#8217;hésitez pas à <a href="#bug-issue">le signaler</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#score-preparation">Découpage automatique de la partition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La partition fournie (en PDF) est découpée afin de séparer chaque système, pour les écarter et permettre d&#8217;ajouter les marques de l&#8217;analyse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#systems-preparation">Nettoyage des systèmes</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une édition de chaque système permet de les <em>nettoyer</em>, c&#8217;est-à-dire d&#8217;enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#score-numerotation">Numérotation des mesures</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La numérotation des mesures se fait de façon <strong>automatique</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>POSE DES <em>MARQUES D&#8217;ANALYSE</em></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C&#8217;est le « gros » du travail de l&#8217;application et de l&#8217;analyste. Les <a href="#tags">marques</a> permettent de procéder à l&#8217;analyse, à commencer par les accords, les chiffrages harmoniques et les analyses mélodiques, permettent ensuite de tirer des extraits, marquer la structure, commenter l&#8217;analyse dans tous les sens.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="17"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chord">Accord</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chiffrage">Harmonie</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chiffrage harmonique de l&#8217;accord courant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-modulation">Modulation</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tonalité de départ ou modulations au cours de la pièce.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-emprunt">Emprunt</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Emprunt tonal au cours de la pièce.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadence">Cadence</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cadence de tout type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadre">Cadre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour dessiner un cadre (sans nom)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-types">Type de note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour désigner la nature des notes de tout type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-form">Forme</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir la forme de la pièce (Partie, Section, Segment).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-motifs">Motif</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre en exergue des motifs dans des cadres nommés.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-degree">Degré</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour indiquer le degré d&#8217;une note.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-segment">Segment</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour placer un segment, nommé, permettant de définir marquer une portion de partition. Utilisé par exemple pour indiquer les marches harmoniques</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-image">Image</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour placer une image quelconque.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-text">Texte</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour écrire un texte, de différentes taille, sur la table.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-pedal">Pédale</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indication d&#8217;une pédale, avec son degré harmonique.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-circle">Cercle</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un cercle permettant d&#8217;entourer quelque chose, une note, souvent.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Éléments de mise en page pour l&#8217;exportation, comme des sauts de page, des titres, des délimitations.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour créer un extrait de la partition courante.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Export</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Outil pour exporter l&#8217;analyse, dans deux formats pour le moment, PDF et SVG.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="analyse">Analyse</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="analyse-definition">Qu&#8217;est-ce qu&#8217;une analyse ?</h3>
 <div class="paragraph">
 <p>La définition de ce qu&#8217;est une <em>analyse musicale</em> peut varier en fonction des écoles (de pensée), en fonction des cursus (scolaires ou univertaires), en fonction des musiciens et des pédagogues.</p>
 </div>
@@ -698,13 +812,23 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <p>Pour l&#8217;application <strong><em>Table d&#8217;analyse</em></strong>, l'<em>analyse</em> est un terme générique qui accepte toutes les définitions. Chacun peut s&#8217;approprier l&#8217;application et l&#8217;utiliser à sa guise.</p>
 </div>
 <div class="paragraph">
-<p>Une pratique assez commune comprendre le chiffrage de la partition (indication des <a href="#tags-chord">accords</a> et de <a href="#tags-chiffrage">leur fonction</a>) ainsi que l'<a href="#form">établissement de la forme</a>. La <em>Table d&#8217;analyse</em> permet de le faire avec aisance et facilité.</p>
+<p>Une pratique assez commune implique le chiffrage de la partition (indication des <a href="#tags-chord">accords</a> et de <a href="#tags-chiffrage">leur fonction</a>) ainsi que l'<a href="#form">établissement de la forme</a>. La <em>Table d&#8217;analyse</em> permet de le faire avec une grande aisance, une grande rapidité et une tout aussi grande facilité.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Tout a été fait et est encore fait pour accélérer au maximum les procédures de pose des marques, l&#8217;essentiel de l&#8217;utilisation de l&#8217;application.
+</td>
+</tr>
+</table>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="analyse-create">Création d&#8217;une analyse</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="analyse-create">Création d&#8217;une analyse</h3>
 <div class="paragraph">
 <p>Pour créer une nouvelle analyse, il vous suffit de posséder sa partition en PDF.</p>
 </div>
@@ -758,8 +882,9 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="paragraph">
 <p><strong><em>Table d&#8217;analyse</em></strong> procède alors au <a href="#score-preparation">découpage de la partition</a> que vous pouvez affiner au besoin (suivre le lien précédent) et à la répartition des systèmes sur la table (vous pouvez bien sûr <a href="#systems-position">ajuster la position des systèmes</a>).</p>
 </div>
+</div>
 <div class="sect2">
-<h3 id="analyse-infos">Informations concernant l&#8217;analyse</h3>
+<h3 id="analyse-infos">Informations de l&#8217;analyse</h3>
 <div class="paragraph">
 <p>Après la <a href="#analyse-create">création de l&#8217;analyse</a>, vous pouvez définir ces informations en activant le menu « Analyse &gt; Information » ou en jouant le raccourci Cmd + Maj + i (Ctrl + Maj + i sous Windows) :</p>
 </div>
@@ -801,12 +926,57 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 </table>
 </div>
 <div class="sect2">
-<h3 id="analyse-move-view">Se déplacer et voir</h3>
+<h3 id="open-analyse">Ouvrir une analyse</h3>
+<div class="paragraph">
+<p>Par défaut, lorsque vous relancez l&#8217;application <strong><em>Table d’analyse</em></strong> après une première utilisation, l&#8217;application se lance avec la dernière analyse effectuée.</p>
+</div>
+<div class="paragraph">
+<p>Si vous voulez ouvrir une autre analyse, choisissez le menu « Analyse &gt; Ouvrir analyse… » et choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
+</div>
+<div class="paragraph">
+<p>Ou choisissez dans le menu « Analyse &gt; Analyses récente &gt; &#8230;&#8203; » une analyse récente que vous avez analysée. Les dix dernières, si elles existent toujours, sont listées.</p>
+</div>
+<div class="sect3">
+<h4 id="_ouvrir_le_dossier_de_lanalyse_dans_le_finder">Ouvrir le dossier de l&#8217;analyse dans le finder</h4>
+<div class="paragraph">
+<p>Pour ouvrir le dossier de l&#8217;analyse sur votre bureau, choisissez le menu « Analyse &gt; Afficher sur le bureau » ou équivalent.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="analyse-move-view">Se déplacer et voir l&#8217;analyse</h3>
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#scroll-fenetre">Scroll par raccourci clavier</a></p>
+</li>
+<li>
+<p><a href="#fenetre-divisee">Diviser la fenêtre</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#move-to-measure">Se rendre à une mesure précise</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="#analyse-zoom">Zoom de fenêtre</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="scroll-fenetre">Scroll par raccourci clavier</h4>
 <div class="paragraph">
 <p>Pour scroller la fenêtre, on peut utiliser l&#8217;ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad, ou encore utiliser le raccourci-clavier Cmd + ↑/↓. Ajouter la touche Majuscule pour augmenter l&#8217;intensité du scroll.</p>
 </div>
+</div>
 <div class="sect3">
-<h4 id="_diviser_la_fenêtre">Diviser la fenêtre</h4>
+<h4 id="fenetre-divisee">Diviser la fenêtre</h4>
 <div class="paragraph">
 <p>C&#8217;est une des fonctionnalités les plus pratiques de la table d&#8217;analyse, qui fait oublier qu&#8217;on n&#8217;utilise pas des feuilles de papier. Elle permet de <em>splitter</em> (diviser) la fenêtre pour voir en même temps deux parties différentes de la partition. Idéal pour comparer l&#8217;exposition et la réexposition ou voir l&#8217;exploitation d&#8217;un motif mélodique.</p>
 </div>
@@ -830,7 +1000,31 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="title">Note</div>
 </td>
 <td class="content">
+Utilisez la barre séparant les deux vues pour définir leur taille.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
 À dessein et par mesure de sécurité, aucune édition n&#8217;est possible dans la partie haute de la fenêtre. C&#8217;est dans la partie basse, la plus petite, que continue de se faire l&#8217;édition.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+On trouve aussi ce menu dans le menu principal « Fenêtre ».
 </td>
 </tr>
 </table>
@@ -849,19 +1043,95 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_se_rendre_à_une_mesure_précise">Se rendre à une mesure précise</h4>
+<h4 id="move-to-measure">Se rendre à une mesure précise</h4>
 <div class="ulist">
 <ul>
 <li>
 <p>jouez Alt/Option + g (« go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
 </li>
 <li>
-<p>tapez le numéro de mesure à rejoindre.
-=== Export de l&#8217;analyse ===</p>
+<p>tapez le numéro de mesure à rejoindre.</p>
 </li>
 </ul>
 </div>
 </div>
+<div class="sect3">
+<h4 id="analyse-zoom">Zoom de fenêtre</h4>
+<div class="paragraph">
+<p>Par défaut, la fenêtre affiche la partition sur la table d&#8217;analyse.</p>
+</div>
+<div class="paragraph">
+<p>On peut modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : utiliser les raccourcis Cmd+"" ou Cmd"-" (avec la touche Control sous Windows)</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="analyse-export">Exporter l&#8217;analyse</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Panneau</th>
+<th class="tableblock halign-left valign-top">Paramètre</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="12"><p class="tableblock"><span class="image"><img src="images/exportation/panneau-exportation.png" alt="Panneau d&#8217;exportation de l&#8217;analyse" width="600"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Format</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Format du fichier final, entre PDF et SVG pour le moment</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type de document</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Thème</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aspect général de l&#8217;analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Export en couleur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S&#8217;explique de soi-même. Les couleurs sont réglées dans les <a href="#prefs">préférences</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Format de page</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut exporter en page unique (style PDF continu) ou avec un format défini (A4, A5, etc.)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mesures exportées</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unité utilisée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unité pour la définition de la taille qui suit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Format du papier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-explicatif. Pour une taille personnalisée, c&#8217;est l&#8217;unité ci-dessus qui sera utilisée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Orientation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c&#8217;est marge haute et basse, puis marge droite et gauche (<code>haute/basse droite/gauche</code>, séparateur = espace, rien d&#8217;autre), si QUATRE valeurs, c&#8217;est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d&#8217;une montre (<code>haute gauche basse droite</code>), toujours dans l&#8217;unité choisie plus haut.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Espace blanc maximal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En exportant l&#8217;analyse, l&#8217;application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mémorisation des réglages</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut consigner ces réglages pour qu&#8217;ils soient affichés par défaut chaque fois qu&#8217;on doit exporter.</p></td>
+</tr>
+</tbody>
+</table>
 <div class="sect3">
 <h4 id="analyse-theme">Choix du thème</h4>
 <div class="paragraph">
@@ -870,25 +1140,7 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 </div>
 <div class="sect2">
-<h3 id="open-analyse">Ouvrir une analyse</h3>
-<div class="paragraph">
-<p>Par défaut, lorsque vous relancez l&#8217;application <strong><em>Table d’analyse</em></strong> après une première utilisation, l&#8217;application se lance avec la dernière analyse effectuée.</p>
-</div>
-<div class="paragraph">
-<p>Si vous voulez ouvrir une autre analyse, choisissez le menu « Analyse &gt; Ouvrir analyse… » et choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
-</div>
-<div class="paragraph">
-<p>Ou choisissez dans le menu « Analyse &gt; Analyses récente &gt; &#8230;&#8203; » une analyse récente que vous avez analysée. Les dix dernières, si elles existent toujours, sont listées.</p>
-</div>
-<div class="sect3">
-<h4 id="_ouvrir_le_dossier_de_lanalyse_dans_le_finder">Ouvrir le dossier de l&#8217;analyse dans le finder</h4>
-<div class="paragraph">
-<p>Pour ouvrir le dossier de l&#8217;analyse sur votre bureau, choisissez le menu « Analyse &gt; Afficher sur le bureau » ou équivalent.</p>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="animation">Animation</h3>
+<h3 id="animation">Animation de l&#8217;analyse</h3>
 <div class="paragraph">
 <p>On peut lancer une <em>animation</em> de l&#8217;analyse, c&#8217;est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l&#8217;ordre de leur entrée dans l&#8217;analyse).</p>
 </div>
@@ -919,15 +1171,24 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </li>
 </ul>
 </div>
+<div class="sect3">
+<h4 id="score-numerotation">Numérotation des mesures</h4>
 <div class="paragraph">
-<p>Précisez, pour la numérotation des mesures, si la pièce commence par une anacrouse (pas de numérotation pour la première mesure) ou non (numérotation de la première mesure) et lancez la découpe.</p>
+<p>La numérotation se fait de façon automatique après le découpage des systèmes. Elle peut parfois échouer sur certaines mesures, donc il convient de toujours vérifier cette numérotation avant de commencer.</p>
 </div>
 <div class="paragraph">
-<p>Une fois les systèmes découpé (numérotés et affichés), vous pouvez les nettoyer (<a href="#systems-preparation">cf. ci-dessous</a>) pour retirer toutes les marques inutiles.</p>
+<p>TIPS: Pour vérifier rapidement, allez en bout de partition et comparez le numéro généré par l&#8217;application et celui indiqué sur la partition. En cas de divergence, re montez jusqu&#8217;à trouver le premier système où les numéros étaient encore synchronisés. C&#8217;est ce système qui contient une erreur.</p>
+</div>
+<div class="paragraph">
+<p>En donnant la partition, précisez toujours, pour que la numérotation des mesures soit bonne, si la pièce commence par une anacrouse (pas de numérotation pour la première mesure) ou non (numérotation de la première mesure).</p>
+</div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="systems-preparation">Nettoyage des systèmes</h3>
+<div class="paragraph">
+<p>Une fois les systèmes découpés (numérotés et affichés), vous pouvez les nettoyer (<a href="#systems-preparation">cf. ci-dessous</a>) pour retirer toutes les marques inutiles.</p>
+</div>
 <div class="paragraph">
 <p>La <em>préparation des systèmes</em> consiste surtout, après le découpage de la partition, à les « nettoyer » :</p>
 </div>
@@ -1014,9 +1275,8 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <div class="paragraph">
 <p>Vous pouvez aussi, individuellement, les <a href="#systems-move-manu">déplacement manuellement</a>.</p>
 </div>
-</div>
-<div class="sect2">
-<h3 id="systems-default-positions">Positions par défaut des systèmes</h3>
+<div class="sect3">
+<h4 id="systems-default-positions">Positions par défaut des systèmes</h4>
 <div class="paragraph">
 <p>Les valeurs par défaut des systèmes se règlent dans les préférences.</p>
 </div>
@@ -1066,8 +1326,8 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </tbody>
 </table>
 </div>
-<div class="sect2">
-<h3 id="systems-move-manu">Déplacement manuel des systèmes</h3>
+<div class="sect3">
+<h4 id="systems-move-manu">Déplacement manuel des systèmes</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1109,6 +1369,7 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </tr>
 </tbody>
 </table>
+</div>
 </div>
 </div>
 </div>
@@ -2141,9 +2402,8 @@ Notez que ce réglage n&#8217;affecte en rien l&#8217;affichage sur la table d&#
 <p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord (à bien préciser).</p>
 </div>
 </div>
-</div>
-<div class="sect2">
-<h3 id="tags-motifs">Motifs</h3>
+<div class="sect3">
+<h4 id="tags-motifs">Motifs</h4>
 <div class="paragraph">
 <p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p>
 </div>
@@ -2196,14 +2456,14 @@ Notez que ce réglage n&#8217;affecte en rien l&#8217;affichage sur la table d&#
 </tr>
 </tbody>
 </table>
-<div class="sect3">
-<h4 id="_aspect_du_motifs">Aspect du motifs</h4>
+<div class="sect4">
+<h5 id="_aspect_du_motifs">Aspect du motifs</h5>
 <div class="paragraph">
 <p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#pref-motif">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_référence_au_motif_dans_les_textes">Référence au motif dans les textes</h4>
+<div class="sect4">
+<h5 id="_référence_au_motif_dans_les_textes">Référence au motif dans les textes</h5>
 <div class="paragraph">
 <p>En définissant un nom de variable pour le motif (plus simple que son nom), on peut l&#8217;utiliser dans les textes avec <code>{&lt;variable}</code>. Cela permet de simplifier le nom à utiliser mais, plus profondément, ça permet surtout d&#8217;avoir un nom « stable » (la variable, paradoxalement) et de motifier le nom du motif en le changeant partout dans les textes.</p>
 </div>
@@ -2218,6 +2478,7 @@ L&#8217;immense avantage d&#8217;utiliser une variable consiste en la possibilit
 </td>
 </tr>
 </table>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -2345,14 +2606,13 @@ Les segments verticaux ne se ferment pas.
 </div>
 </div>
 </div>
-</div>
-<div class="sect2">
-<h3 id="tags-text">Textes</h3>
+<div class="sect3">
+<h4 id="tags-text">Textes</h4>
 <div class="paragraph">
 <p>Pour insérer un texte quelconque dans l&#8217;analyse de la partition. Ce texte peut être de la taille (taille de police) que l&#8217;on veut et être court ou long. Un long discours d&#8217;analyse peut être rédigé, qui sera <a href="#analyse-export">exporté</a> en même temps que l&#8217;analyse.</p>
 </div>
-<div class="sect3">
-<h4 id="_placement_dun_texte">Placement d&#8217;un texte</h4>
+<div class="sect4">
+<h5 id="_placement_dun_texte">Placement d&#8217;un texte</h5>
 <div class="paragraph">
 <p>Pour placer un texte :</p>
 </div>
@@ -2401,16 +2661,16 @@ Les segments verticaux ne se ferment pas.
 </tbody>
 </table>
 </div>
-<div class="sect3">
-<h4 id="tags-texte-types">Les types de texte</h4>
+<div class="sect4">
+<h5 id="tags-texte-types">Les types de texte</h5>
 <div class="paragraph">
 <p><em>(il est fort que depuis l&#8217;établissement de ce manuel, les types de texte aient changé. Mais vous pourrez très vite les comprendre en comprenant ceux présentés ici.)</em></p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_mises_en_forme">Mises en forme</h4>
 <div class="sect4">
-<h5 id="_titres">Titres</h5>
+<h5 id="_mises_en_forme">Mises en forme</h5>
+<div class="sect5">
+<h6 id="_titres">Titres</h6>
 <div class="paragraph">
 <p>Utiliser des signes '= titre =' pour définir les titres. Les titres peuvent aller jusqu&#8217;à 3 niveaux, suivant le nombre de signe '= '.</p>
 </div>
@@ -2430,8 +2690,8 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 </table>
 </div>
 </div>
-<div class="sect4">
-<h5 id="_italiques_et_gras">Italiques et gras</h5>
+<div class="sect5">
+<h6 id="_italiques_et_gras">Italiques et gras</h6>
 <div class="paragraph">
 <p>Pour mettre en italiques une portion de texte, entourez-le de deux traits plats. <code><em>en italiques</em></code> deviendra <em>en italiques</em>.</p>
 </div>
@@ -2439,15 +2699,15 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 <p>Pour mettre en gras une portion de texte, entourez-le de deux astérisques. <code><strong>en gras</strong></code> deviendra <strong>en gras</strong>.</p>
 </div>
 </div>
-<div class="sect4">
-<h5 id="_exposant">Exposant</h5>
+<div class="sect5">
+<h6 id="_exposant">Exposant</h6>
 <div class="paragraph">
 <p>Vous marquez les exposants en les entourant de <code>^</code>. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d&#8217;écrire le code <code>1^er^</code>, qui produira <code>1<sup>er</sup></code>.</p>
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_utilisation_des_variables">Utilisation des variables</h4>
+<div class="sect4">
+<h5 id="_utilisation_des_variables">Utilisation des variables</h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 50%;">
@@ -2485,6 +2745,7 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 </table>
 <div class="paragraph">
 <p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -2560,9 +2821,8 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 </tbody>
 </table>
 </div>
-</div>
-<div class="sect2">
-<h3 id="tags-extrait">Extrait de partition</h3>
+<div class="sect3">
+<h4 id="tags-extrait">Extrait de partition</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2580,6 +2840,7 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 </ul>
 </div>
 <hr>
+</div>
 </div>
 <div class="sect2">
 <h3 id="tags-bords">Épaisseur des bords/traits</h3>
@@ -2622,23 +2883,6 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <div class="sect1">
 <h2 id="chords">Les Accords</h2>
 <div class="sectionbody">
-<div class="sidebarblock">
-<div class="content">
-<div class="ulist">
-<ul>
-<li>
-<p><a href="#chord-writing">Écriture valide des accords</a></p>
-</li>
-<li>
-<p><a href="#chords-input">Entrée des accords</a></p>
-</li>
-<li>
-<p><a href="#chords-output">Affichage des accords</a></p>
-</li>
-</ul>
-</div>
-</div>
-</div>
 <div class="paragraph">
 <p><em>(ce qui est valide ici pour les </em>accords<em> l&#8217;est aussi pour les simples </em>notes<em>).</em></p>
 </div>
@@ -3023,41 +3267,6 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 </div>
 </div>
 <div class="sect1">
-<h2 id="display">Affichage</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Par défaut, la fenêtre affiche la partition sur la table d&#8217;analyse.</p>
-</div>
-<div class="paragraph">
-<p>On peut modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : utiliser les raccourcis Cmd+"" ou Cmd"-" (avec la touche Control sous Windows)</p>
-</div>
-<div class="sect2">
-<h3 id="_vue_scindée">Vue scindée</h3>
-<div class="paragraph">
-<p>L&#8217;application offre une fonction extrêmement pratique pour l&#8217;analyse musicale car cette dernière oblige constamment de faire référence à des parties différentes de la pièce. Par exemple, lors de la réexposition d&#8217;un thème, il est très pratique d&#8217;affiche l&#8217;exposition pour la comparer.</p>
-</div>
-<div class="paragraph">
-<p>On peut passer en vue scindée grâce au menu « Options &gt; Scinder la fenêtre » (ou équivalent) ou jouez le raccourcis . Pour sortir de cet affichage, décochez le menu.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-On trouve aussi ce menu dans le menu principal « Fenêtre ».
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>Utilisez la barre séparant les deux vues pour définir leur taille.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
 <h2 id="form">Forme de la pièce</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -3182,10 +3391,102 @@ Il est possible que cette distinction change avec le temps pour permettre de don
 <h2 id="toolbox">La Boite à outils</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>La boite à outils, dans cette version, ne permet que de générer des images de partition, à partir du langage Mus (prononcer « Musse » ou « Muse ») et Lilypond (prononcer « Lyliponde » 😃).</p>
+<p>La boite à outils propose des outils utiles pour l&#8217;analyse d&#8217;une partition musicale.</p>
 </div>
 <div class="paragraph">
-<p>Pour le langage Mus, consulter le mode d&#8217;emploi joint avec cette application.</p>
+<p>On l&#8217;ouvre avec le menu « Outils &gt; Boite à outils » ou avec le raccouric Cmd + Maj + o (ou Ctrl + Maj + o).</p>
+</div>
+<div class="sect2">
+<h3 id="partition-rapide">Partition rapide (Mus)</h3>
+<div class="paragraph">
+<p>L&#8217;outil <strong><em>Partition rapide</em></strong> permet de construire une image <em>ex nihilo</em> dans le langage simple Mus (prononcer « Mus ») mis au point par le concepteur de la <strong><em>Table d’Analyse</em></strong>.</p>
+</div>
+<div class="paragraph">
+<p>Par exemple, le code suivant :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>-&gt; intro-bee-s01
+--tune Ab
+c4 | f aes c f | aes4.( 3{g16 f e} f4)</pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les bémols avec <code>es</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>… permet de construire l&#8217;image :</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/intro-bee-s01.svg" alt="Sonate 1 de Beethoven">
+</div>
+</div>
+<div class="paragraph">
+<p>Le code peut paraitre complexe, mais il ne l&#8217;est qu&#8217;en apparence et se limite au strict minimum. Voyez plutôt :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&#8594; intro-bee-s01</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le nom de l&#8217;image qui sera produite dans le dossier <code>images</code> de l&#8217;analyse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--tune Ab</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indication de l&#8217;armure. Ici les bémols se mettent en <code>b</code> et les dièses en <code>d</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un Do en noire.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>|</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permet de définir que la note précédente est une anacrouse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f aes c f</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les quatre notes Fa, La bémol, Do, Fa. Notez que le second Fa est naturellement à l&#8217;octave.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>|</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nouvelle barre, juste visuelle, non interprétée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>aes4.(</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note La bémol (<code>aes</code>) d&#8217;une durée de noire pointée (<code>4.</code>) avec un début de ligne de liaison (<code>(</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3{g16 f e}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un triolet (<code>3{&#8230;&#8203;}</code>) de double-croches (<code>16</code>) des notes Sol, Fa et Mi.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f4)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">… qui s&#8217;achève sur une Fa en noire (<code>4</code>) et la fin de la liaison (<code>)</code>).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><a href="../Mus/Manuel_code_MUS.pdf">Manuel complet du langage Mus</a>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -3205,7 +3506,7 @@ Il est possible que cette distinction change avec le temps pour permettre de don
 <p>**Bloquez le type de marque « Harmonie » et entrez tous les chiffrages des accords. Vous pouvez ponctuellement changer le type pour ajouter une modulation ou un emprunt en créant la marque et en cliquant sur le bouton « Type… » pour changer ponctuellement le type.</p>
 </div>
 <div class="paragraph">
-<p>À mesure que le nombre de marques accords ou harmonie augmente, pour ne pas les avoir toutes dans la <a href="#reglette-method">réglette</a>, vous pouvez augmenter régulièrement le nombre d&#8217;itérations minimales</p>
+<p>Mettre la <a href="#reglette-method">réglette</a> en bas pour pouvoir la déplacer sur le système à chiffrer et disposer, juste sous la main, des marques fréquentes.</p>
 </div>
 </div>
 </div>
@@ -3277,6 +3578,12 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 <h2 id="_annexes">Annexes</h2>
 <div class="sectionbody">
 <div class="sect2">
+<h3 id="bug-issue">Signalement d&#8217;erreur</h3>
+<div class="paragraph">
+<p>Si vous êtes confronté(e) à un bogue ou si vous souhaitez voir une nouvelle fonctionnalité intéressante, n&#8217;hésitez pas à déposer une <em>issue</em> sur le dépôt Githug de l&#8217;application : <a href="https://github.com/PhilippePerret/TableAnalyse-nodejs/issues" target="_blank" rel="noopener">ouvrir une nouvelle <em>issue</em></a></p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_code_mus">Code Mus</h3>
 <div class="paragraph">
 <p>Cliquez sur <a href="../Mus/Manuel_code_MUS.pdf" target="_blank" rel="noopener">Mode d&#8217;emploi du langage Mus</a> pour charger le mode d&#8217;emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <a href="#toolbox">la boite à outils</a>.</p>
@@ -3287,7 +3594,7 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-29 19:52:31 +0100
+Last updated 2026-11-30 08:33:17 +0100
 </div>
 </div>
 </body>

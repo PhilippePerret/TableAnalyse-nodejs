@@ -1,0 +1,53 @@
+[[all-features]]
+== Aperçu de toutes les fonctionnalités ==
+
+////
+TODO À FAIRE ET TENIR À JOUR
+Tableau à trois colonnes pour avoir par exemple :
+pose de marques | type de la marque | Description
+- génération de partition
++ manuel
++ partage
+////
+
+[cols="2,1,5", options="header"]
+|====
+| Fonctionnalité | Détail | Explication
+
+2+| <<prefs, Réglage de tous les aspects>>
+| Dans le panneau des préférences, on trouve un réglage par défaut d'à peu près tous les paramètres de l'analyse, depuis la taille des numéros de mesure jusqu'à l'épaisse d'un cadre contenant un motif, en passant par la couleur des accords. Si un réglage utilse manque, n'hésitez pas à <<bug-issue, le signaler>>.
+
+2+| <<score-preparation, Découpage automatique de la partition>>
+| La partition fournie (en PDF) est découpée afin de séparer chaque système, pour les écarter et permettre d'ajouter les marques de l'analyse.
+
+2+| <<systems-preparation, Nettoyage des systèmes>> | Une édition de chaque système permet de les __nettoyer__, c'est-à-dire d'enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.
+
+2+| <<score-numerotation, Numérotation des mesures>> 
+| La numérotation des mesures se fait de façon **automatique**.
+
+2+| **POSE DES __MARQUES D'ANALYSE__**
+| C'est le « gros » du travail de l'application et de l'analyste. Les <<tags, marques>> permettent de procéder à l'analyse, à commencer par les accords, les chiffrages harmoniques et les analyses mélodiques, permettent ensuite de tirer des extraits, marquer la structure, commenter l'analyse dans tous les sens.
+
+.17+| | <<tags-chord, Accord>> | 
+| <<tags-chiffrage, Harmonie>> | Chiffrage harmonique de l'accord courant
+| <<tags-modulation, Modulation>> | Tonalité de départ ou modulations au cours de la pièce.
+| <<tags-emprunt, Emprunt>> | Emprunt tonal au cours de la pièce.
+| <<tags-cadence, Cadence>> | Cadence de tout type.
+| <<tags-cadre, Cadre>>     | Pour dessiner un cadre (sans nom)
+| <<tags-types, Type de note>> | Pour désigner la nature des notes de tout type.
+| <<tags-form, Forme>> | Pour définir la forme de la pièce (Partie, Section, Segment).
+| <<tags-motifs, Motif>> | Pour mettre en exergue des motifs dans des cadres nommés.
+| <<tags-note-degree, Degré>> | Pour indiquer le degré d'une note.
+| <<tags-segment, Segment>>   | Pour placer un segment, nommé, permettant de définir marquer une portion de partition. Utilisé par exemple pour indiquer les marches harmoniques
+| <<tags-image, Image>>       | Pour placer une image quelconque.
+| <<tags-text, Texte>>        | Pour écrire un texte, de différentes taille, sur la table.
+| <<tags-pedal, Pédale>> | Indication d'une pédale, avec son degré harmonique.
+| <<tags-circle, Cercle>> | Un cercle permettant d'entourer quelque chose, une note, souvent.
+| <<tags-mep, Mise en page>> | Éléments de mise en page pour l'exportation, comme des sauts de page, des titres, des délimitations.
+| <<tags-extrait, Extrait>> | Pour créer un extrait de la partition courante.
+
+2+| <<analyse-export, Export>> 
+| Outil pour exporter l'analyse, dans deux formats pour le moment, PDF et SVG.
+
+
+|====

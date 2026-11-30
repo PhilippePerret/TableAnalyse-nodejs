@@ -1,5 +1,5 @@
 [[analyse-create]]
-== Création d'une analyse ==
+=== Création d'une analyse ===
 
 Pour créer une nouvelle analyse, il vous suffit de posséder sa partition en PDF. 
 
@@ -22,7 +22,7 @@ L'opération suivante va consister à définir les systèmes de la pièce (c'est
 
 
 [[analyse-infos]]
-=== Informations concernant l'analyse ===
+=== Informations de l'analyse ===
 
 Après la <<analyse-create, création de l'analyse>>, vous pouvez définir ces informations en activant le menu « Analyse > Information » ou en jouant le raccourci Cmd + Maj + i (Ctrl + Maj + i sous Windows) :
 

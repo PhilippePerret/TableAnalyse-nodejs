@@ -10,12 +10,19 @@ Pour lancer la découpe de la partition — si vous ne l'avez pas demandé lors 
 
 * activez le menu « Outils > Découper la partition… ».
 
-Précisez, pour la numérotation des mesures, si la pièce commence par une anacrouse (pas de numérotation pour la première mesure) ou non (numérotation de la première mesure) et lancez la découpe.
+[[score-numerotation]]
+==== Numérotation des mesures ====
 
-Une fois les systèmes découpé (numérotés et affichés), vous pouvez les nettoyer (<<systems-preparation, cf. ci-dessous>>) pour retirer toutes les marques inutiles.
+La numérotation se fait de façon automatique après le découpage des systèmes. Elle peut parfois échouer sur certaines mesures, donc il convient de toujours vérifier cette numérotation avant de commencer.
+
+TIPS: Pour vérifier rapidement, allez en bout de partition et comparez le numéro généré par l'application et celui indiqué sur la partition. En cas de divergence, re montez jusqu'à trouver le premier système où les numéros étaient encore synchronisés. C'est ce système qui contient une erreur.
+
+En donnant la partition, précisez toujours, pour que la numérotation des mesures soit bonne, si la pièce commence par une anacrouse (pas de numérotation pour la première mesure) ou non (numérotation de la première mesure).
 
 [[systems-preparation]]
 === Nettoyage des systèmes ===
+
+Une fois les systèmes découpés (numérotés et affichés), vous pouvez les nettoyer (<<systems-preparation, cf. ci-dessous>>) pour retirer toutes les marques inutiles.
 
 La __préparation des systèmes__ consiste surtout, après le découpage de la partition, à les « nettoyer » :
 
@@ -68,7 +75,7 @@ Vous pouvez définir des <<systems-default-positions, valeurs par défaut>> conc
 Vous pouvez aussi, individuellement, les <<systems-move-manu, déplacement manuellement>>.
 
 [[systems-default-positions]]
-=== Positions par défaut des systèmes ===
+==== Positions par défaut des systèmes ====
 
 Les valeurs par défaut des systèmes se règlent dans les préférences.
 
@@ -93,7 +100,7 @@ Les valeurs par défaut des systèmes se règlent dans les préférences.
 |====
 
 [[systems-move-manu]]
-=== Déplacement manuel des systèmes ===
+==== Déplacement manuel des systèmes ====
 
 * Control-cliquez (ou clic-droit) sur le système,
 * choisissez "Déverrouiller" dans le menu contextuel,

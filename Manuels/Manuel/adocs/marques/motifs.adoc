@@ -1,5 +1,5 @@
 [[tags-motifs]]
-=== Motifs ===
+==== Motifs ====
 
 Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
    
@@ -17,13 +17,13 @@ Marque indiquant le degré de la note dans la tonalité courante ou par rapport 
 2+| Le bouton « Définir comme préférence » permet de définir le réglage les réglages par défaut à partir des paramètres du panneau. Attention, si vous cliquez sur ce bouton, toutes les prochaines marques « Motif » créées auront par défaut ces paramètres.
 |====
 
-==== Aspect du motifs ====
+===== Aspect du motifs =====
 
 On peut régler l'aspect des motifs de façon générale grâce à ses <<pref-motif, préférences>> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l'item « Aspect… »).
 
 // TODO: Développer en expliquant chaque paramètre
 
-==== Référence au motif dans les textes ====
+===== Référence au motif dans les textes =====
 
 En définissant un nom de variable pour le motif (plus simple que son nom), on peut l'utiliser dans les textes avec `{<variable}`. Cela permet de simplifier le nom à utiliser mais, plus profondément, ça permet surtout d'avoir un nom « stable » (la variable, paradoxalement) et de motifier le nom du motif en le changeant partout dans les textes.
 

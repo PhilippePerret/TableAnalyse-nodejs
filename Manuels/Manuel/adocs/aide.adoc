@@ -3,4 +3,4 @@
 
 Vous pouvez ouvrir le manuel à l'aide du raccourci Cmd + Maj + m (Control + Maj + m sous Windows) ou en activant le menu « Analyse > Aide > Manuel ».
 
-Le manuel à ouvrir (HTML, PDF ou ePub) peut être défini dans les <<prefs, préférences>>.
+Le manuel à ouvrir — HTML, PDF ou ePub — peut être défini dans les <<prefs, préférences>>.

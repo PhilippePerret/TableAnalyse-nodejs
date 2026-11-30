@@ -1,0 +1,37 @@
+[[partition-rapide]]
+=== Partition rapide (Mus) ===
+
+L'outil **__Partition rapide__** permet de construire une image __ex nihilo__ dans le langage simple Mus (prononcer « Mus ») mis au point par le concepteur de la **__Table d’Analyse__**.
+
+Par exemple, le code suivant : 
+
+....
+-> intro-bee-s01
+--tune Ab
+c4 | f aes c f | aes4.( 3{g16 f e} f4)
+....
+ 
+NOTE: En Mus (comme en Lilypond), on marque les dièses avec `is` et les bémols avec `es`.
+
+… permet de construire l'image :
+ 
+image::images/intro-bee-s01.svg[Sonate 1 de Beethoven]
+
+Le code peut paraitre complexe, mais il ne l'est qu'en apparence et se limite au strict minimum. Voyez plutôt : 
+
+[cols="1,3", options="header"]
+|====
+| Code | Signification
+| `-> intro-bee-s01` | Le nom de l'image qui sera produite dans le dossier `images` de l'analyse.
+| `--tune Ab` | Indication de l'armure. Ici les bémols se mettent en `b` et les dièses en `d`.
+| `c4` | Un Do en noire.
+| `\|` | Permet de définir que la note précédente est une anacrouse.
+| `f aes c f` | Les quatre notes Fa, La bémol, Do, Fa. Notez que le second Fa est naturellement à l'octave.
+| `\|` | Nouvelle barre, juste visuelle, non interprétée.
+| `aes4.(` | Note La bémol (`aes`) d'une durée de noire pointée (`4.`) avec un début de ligne de liaison (`(`)
+| `3{g16 f e}` | Un triolet (`3{...}`) de double-croches (`16`) des notes Sol, Fa et Mi.
+| `f4)` | … qui s'achève sur une Fa en noire (`4`) et la fin de la liaison (`)`).
+|====
+ 
+
+link:../Mus/Manuel_code_MUS.pdf[Manuel complet du langage Mus].

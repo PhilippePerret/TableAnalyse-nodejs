@@ -1,5 +1,5 @@
 [[animation]]
-=== Animation ===
+=== Animation de l'analyse ===
 
 On peut lancer une __animation__ de l'analyse, c'est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l'ordre de leur entrée dans l'analyse).
 

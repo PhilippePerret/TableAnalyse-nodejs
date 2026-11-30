@@ -1,5 +1,10 @@
 == Annexes ==
 
+[[bug-issue]]
+=== Signalement d'erreur ===
+
+Si vous êtes confronté(e) à un bogue ou si vous souhaitez voir une nouvelle fonctionnalité intéressante, n'hésitez pas à déposer une __issue__ sur le dépôt Githug de l'application : https://github.com/PhilippePerret/TableAnalyse-nodejs/issues[ouvrir une nouvelle __issue__^]
+
 === Code Mus ===
 
 Cliquez sur link:../Mus/Manuel_code_MUS.pdf[Mode d'emploi du langage Mus^] pour charger le mode d'emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <<toolbox, la boite à outils>>.
