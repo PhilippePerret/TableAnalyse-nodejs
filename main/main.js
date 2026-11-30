@@ -263,7 +263,7 @@ function createWindow(){
         .then(img => fs.writeFileSync(process.env.SA_SMOKE_SHOT.replace(/(\.png)?$/, '-bas.png'), img.toPNG()))
         .catch(err => console.log('[smoke] ERREUR capture', err.message))
     }, duree - 800)
-    setTimeout(() => app.exit(0), duree)
+    setTimeout(() => exitSmoke(0), duree)
   }
 }
 
@@ -392,6 +392,16 @@ function byClick(fn){
 // Presse-papier : jamais touché par les tests (lancement de contrôle),
 // qui lisent le texte « copié » par test:clipboard
 let smokeClipboard = ''
+// (copies natives des tests, p.e. menu Édition : presse-papier réel
+// remis en l'état en fin de lancement)
+let realClipboardAtStart = null
+SMOKE && app.whenReady().then(async () => { realClipboardAtStart = await clipboard.readText() })
+async function exitSmoke(code = 0){
+  try {
+    await (realClipboardAtStart ? clipboard.writeText(realClipboardAtStart) : clipboard.clear())
+  } catch(err) { console.log('[smoke] ERREUR presse-papier', err.message) }
+  app.exit(code)
+}
 function writeClipboard(text){
   if ( SMOKE ) { smokeClipboard = String(text) ; return }
   clipboard.writeText(String(text))
@@ -851,7 +861,7 @@ function registerIpc(){
     })
     handle('test:done', ({results}) => {
       fs.writeFileSync(process.env.SA_TEST, JSON.stringify(results, null, 2))
-      setTimeout(() => app.exit(0), 100)
+      setTimeout(() => exitSmoke(0), 100)
       return true
     })
   }
