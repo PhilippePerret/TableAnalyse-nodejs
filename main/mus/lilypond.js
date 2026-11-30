@@ -82,6 +82,7 @@ export class Lilypond {
     str = this.translateShortcuts(str)
     str = this.translateOctaves(str)
     str = ` ${strip(str)} ` ; str = this.translateArmure(str)
+    str = this.translateFlats(str)
     str = ` ${strip(str)} ` ; str = this.translateKeys(str)
     str = ` ${strip(str)} ` ; str = this.translatePercents(str)
     str = ` ${strip(str)} ` ; str = this.translateNuplets(str)
@@ -106,6 +107,15 @@ export class Lilypond {
 
   translateOctaves(str){
     return gsub(str, / \\(\-?(8|15|0))ve /, (g, all, n) => ' \\ottava #' + ({'8': '1', '15': '2', '-8': '-1', '-15': '-2', '0': '0'})[n[0]] + ' ')
+  }
+
+  /**
+   * Bémols notés « b » (#334) : « ab » = la bémol (aes), « abb » = la
+   * double bémol (aeses), « bb » = si bémol (bes). Seulement sur les
+   * notes (mot commençant par la note, suivi de l'octave, de la durée…)
+   */
+  translateFlats(str){
+    return str.replace(/(^|[\s<({\[|~])([a-g])(b{1,2})(?=[=,'’0-9.\s>)(\]\[~\\_^\-!?*:}|]|$)/g, (all, avant, note, b) => avant + note + (b.length == 2 ? 'eses' : 'es'))
   }
 
   translateArmure(str){

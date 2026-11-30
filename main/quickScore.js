@@ -98,7 +98,8 @@ export async function buildQuickScore(analyse, code, {keepName} = {}){
       fs.writeFileSync(ly, score.ly)
       const {output} = await run(lilypond, ['--loglevel=ERROR', '-dbackend=svg', '-dno-point-and-click', '-dcrop', '-o', name, `${name}.ly`], work)
       const cropped = path.join(work, `${name}.cropped.svg`)
-      if ( !fs.existsSync(cropped) ) return {ok: false, error: output.trim() || 'lilypond'}
+      // Erreur de LilyPond, même avec une image (note inconnue ignorée…)
+      if ( !fs.existsSync(cropped) || /\berror:/.test(output) ) return {ok: false, error: output.trim() || 'lilypond'}
       fs.copyFileSync(cropped, final)
       score.keep && fs.copyFileSync(ly, path.join(analyse.imagesFolder, `${name}.ly`))
       images.push(`${name}.svg`)
@@ -140,7 +141,8 @@ export async function previewQuickScore(analyse, code){
       fs.writeFileSync(path.join(work, `${name}.ly`), score.ly)
       const {output} = await run(lilypond, ['--loglevel=ERROR', '-dbackend=svg', '-dno-point-and-click', '-dcrop', '-o', name, `${name}.ly`], work)
       const cropped = path.join(work, `${name}.cropped.svg`)
-      if ( !fs.existsSync(cropped) ) return {ok: false, error: output.trim() || 'lilypond'}
+      // Erreur de LilyPond, même avec une image (note inconnue ignorée…)
+      if ( !fs.existsSync(cropped) || /\berror:/.test(output) ) return {ok: false, error: output.trim() || 'lilypond'}
       svgs.push(fs.readFileSync(cropped, 'utf8'))
     }
   } finally {
