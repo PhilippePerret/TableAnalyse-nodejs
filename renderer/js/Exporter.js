@@ -116,6 +116,40 @@ export const heightText = (mm, text) => {
   return `${decimal(Math.round(v * (unit == 'mm' || unit == 'pt' ? 1 : 10)) / (unit == 'mm' || unit == 'pt' ? 1 : 10))} ${unit}`
 }
 /**
+ * Marges de la page d'export (#342) : une valeur (toutes), deux
+ * (haut et bas, gauche et droite) ou quatre (haut, droite, bas,
+ * gauche), séparées par des espaces (virgule : décimale)
+ * @return [haut, droite, bas, gauche], ou null (valeur incorrecte)
+ */
+export function parseMargins(str){
+  const vals = String(str ?? '').trim().split(/\s+/).filter(Boolean).map(v => Number(v.replace(',', '.')))
+  if ( !vals.length || vals.some(v => !(v >= 0)) ) return null
+  switch(vals.length){
+    case 1: return [vals[0], vals[0], vals[0], vals[0]]
+    case 2: return [vals[0], vals[1], vals[0], vals[1]]
+    case 4: return vals
+    default: return null
+  }
+}
+/**
+ * Marges {top, right, bottom, left} (mm) de +v+ : nombre (toutes),
+ * texte (cf. parseMargins), objet
+ */
+export function marginsOf(v){
+  if ( v && typeof v == 'object' ) return {top: v.top || 0, right: v.right || 0, bottom: v.bottom || 0, left: v.left || 0}
+  const m = parseMargins(v) || [0, 0, 0, 0]
+  return {top: m[0], right: m[1], bottom: m[2], left: m[3]}
+}
+const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
+const vMargins = (v) => { const m = marginsOf(v) ; return m.top + m.bottom }
+// Marges en texte (unité +unit+) : une, deux ou quatre valeurs
+function marginsText(v, unit){
+  const m = marginsOf(v), f = x => decimal(Math.round(fromMm(x, unit) * 1000) / 1000)
+  if ( m.top == m.bottom && m.left == m.right ) return m.top == m.left ? f(m.top) : `${f(m.top)} ${f(m.left)}`
+  return [m.top, m.right, m.bottom, m.left].map(f).join(' ')
+}
+
+/**
  * Mm (à l'export) par px de la table : taille de page enregistrée
  * (export_page_*, mode livre), largeur des systèmes sur la largeur
  * utile de la page
@@ -123,7 +157,7 @@ export const heightText = (mm, text) => {
 export const mmPerTablePx = () => {
   let [w, h] = PAGE_FORMATS[pref('export_page_format')] || [Number(pref('export_page_width')), Number(pref('export_page_height'))]
   if ( (pref('export_page_orientation') == 'landscape') != (w > h) ) [w, h] = [h, w]
-  return (w - 2 * Number(pref('export_page_margin'))) / Number(pref('systeme_width'))
+  return (w - hMargins(pref('export_page_margin'))) / Number(pref('systeme_width'))
 }
 
 /**
@@ -132,10 +166,10 @@ export const mmPerTablePx = () => {
  * déjà appliquée), moins les marges
  */
 export const pageUsefulWidthMm = (opts) => {
-  if ( opts ) return opts.width - 2 * opts.margin
+  if ( opts ) return opts.width - hMargins(opts.margin)
   let [w, h] = PAGE_FORMATS[pref('export_page_format')] || [Number(pref('export_page_width')), Number(pref('export_page_height'))]
   if ( (pref('export_page_orientation') == 'landscape') != (w > h) ) [w, h] = [h, w]
-  return w - 2 * Number(pref('export_page_margin'))
+  return w - hMargins(pref('export_page_margin'))
 }
 
 // Système (index) d'un élément de la table (ou null)
@@ -261,12 +295,14 @@ class ExporterClass {
     const selOrient = DCreate('SELECT', {id: 'export_orientation', inner: ['portrait', 'landscape'].map(o => DCreate('OPTION', {value: o, text: T(o)}))})
     selOrient.value = pref('export_page_orientation') || 'portrait'
     // Marge (préférence en mm) et espace blanc vertical maximal (préférence en pt)
-    const margin = DCreate('INPUT', {type: 'text', id: 'export_margin', value: decimal(fromMm(Number(pref('export_page_margin')), unit)), style: 'width:60px;'})
+    const margin = DCreate('INPUT', {type: 'text', id: 'export_margin', value: marginsText(pref('export_page_margin'), unit), style: 'width:140px;'})
     const gap = DCreate('INPUT', {type: 'text', id: 'export_gap', value: decimal(fromMm(Number(pref('export_systems_gap')) * UNITS.pt, unit)), style: 'width:60px;'})
     listen(selUnit, 'change', () => {
       const old = unit
       unit = selUnit.value
-      ;[margin, gap].forEach(f => { if ( num(f) >= 0 && f.value != '' ) f.value = decimal(fromMm(toMm(num(f), old), unit)) })
+      ;[gap].forEach(f => { if ( num(f) >= 0 && f.value != '' ) f.value = decimal(fromMm(toMm(num(f), old), unit)) })
+      const mv = parseMargins(margin.value)
+      if ( mv ) margin.value = marginsText({top: toMm(mv[0], old), right: toMm(mv[1], old), bottom: toMm(mv[2], old), left: toMm(mv[3], old)}, unit)
       unitSpans.forEach(span => span.textContent = T(`units.${unit}`))
       updateFormatLabels()
     })
@@ -298,10 +334,10 @@ class ExporterClass {
           , row(T('unit'), selUnit)
           , row(T('size'), selFormat)
           , row(T('orientation'), selOrient)
-          , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember'}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
           , row(T('margin'), margin, unitSpan())
           , row(T('gap'), gap, unitSpan())
           , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('gap_desc')})]})
+          , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember'}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
       , DCreate('DIV', {class: 'explication svg-only', text: T('fonts_notice')})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
@@ -341,7 +377,7 @@ class ExporterClass {
       const opts = {
           mode:   format == 'svg' || DGet('#export_mode_book', panel).checked ? 'book' : 'page'
         , width, height
-        , margin: toMm(num(margin), unit)
+        , margin: (mv => mv && {top: toMm(mv[0], unit), right: toMm(mv[1], unit), bottom: toMm(mv[2], unit), left: toMm(mv[3], unit)})(parseMargins(margin.value))
         , gap:    toMm(num(gap), unit) / UNITS.pt
         , document: selDocument.value
         , colors:   colorBox.checked && !colorBox.disabled
@@ -354,7 +390,7 @@ class ExporterClass {
         opts.systems = systemsOfMeasures(range)
         if ( !opts.systems ) return erreur(T('no_measures'))
       }
-      if ( margin.value == '' || !(opts.margin >= 0) || (opts.mode == 'book' && !(width > 0 && height > 0 && 2 * opts.margin < Math.min(width, height))) ) {
+      if ( !opts.margin || (opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height)) ) {
         return erreur(T('bad_size'))
       }
       if ( DGet('#export_remember', panel).checked ) {
@@ -365,7 +401,7 @@ class ExporterClass {
           , export_page_height:       h
           , export_page_unit:         unit
           , export_page_orientation:  selOrient.value
-          , export_page_margin:       opts.margin
+          , export_page_margin:       (m => m.top == m.right && m.top == m.bottom && m.top == m.left ? m.top : [m.top, m.right, m.bottom, m.left].join(' '))(opts.margin)
           , export_systems_gap:       opts.gap
         })
       }
@@ -593,8 +629,8 @@ export class Stage {
     if ( !this.items.length ) return
     const x0 = Math.min(...this.items.map(i => i.left)), x1 = Math.max(...this.items.map(i => i.right))
     const scale = opts.mode == 'book'
-      ? (opts.width - 2 * opts.margin) / (x1 - x0)
-      : Math.min(1 / PX_PER_MM, (MAX_PDF_MM - 2 * (opts.margin || 0)) / (x1 - x0))
+      ? (opts.width - hMargins(opts.margin)) / (x1 - x0)
+      : Math.min(1 / PX_PER_MM, (MAX_PDF_MM - hMargins(opts.margin)) / (x1 - x0))
     const gapPx = opts.gap >= 0 ? opts.gap * 25.4 / 72 / scale : null
     const systemOf = systemIndexOf
     // Marque de mise en page de l'élément : {kind, level, content}, ou null
@@ -640,6 +676,7 @@ export class Stage {
     // Liaisons redessinées entre leurs marques déplacées
     Liaison.drawIn(this.content)
     this.items = this.measureItems()
+    this.gapPx = gapPx || 0
     this.replaceForm(gapPx || 0)
   }
 
@@ -708,6 +745,20 @@ export class Stage {
     return this.items.filter(i => i.el !== this.legendEl && i.el.id != 'form-diagram')
   }
 
+  /**
+   * Nomenclature posée au-dessus du reste (analyse, forme), à +gapPx+
+   * (espace blanc vertical maximal, page unique, #343)
+   */
+  placeLegendAbove(gapPx){
+    const legend = this.items.find(i => i.el === this.legendEl)
+    if ( !legend ) return
+    const others = this.items.filter(i => i !== legend)
+    if ( !others.length ) return
+    const top = Math.min(...others.map(i => i.top)) - gapPx - (legend.bottom - legend.top)
+    legend.el.style.top = `${parseFloat(getComputedStyle(legend.el).top) + top - legend.top}px`
+    this.items = this.measureItems()
+  }
+
   // Forme construite (cf. FormeBuilder), sur sa propre page
   get formItem(){
     return this.items.find(i => i.el.id == 'form-diagram')
@@ -735,17 +786,24 @@ export class Stage {
     const top    = Math.min(...items.map(i => i.top)) - PAD
     const bottom = Math.max(...items.map(i => i.bottom)) + PAD
     const contentW = x1 - x0, contentH = bottom - top
-    let {width, height, margin} = opts
+    let {width, height} = opts
+    const margin = marginsOf(opts.margin)
+    const mh = margin.left + margin.right, mv = margin.top + margin.bottom
     let scale, slices
     if ( opts.mode == 'book' ) {
-      scale  = (width - 2 * margin) / contentW
-      slices = this.paginate(top, bottom, (height - 2 * margin) / scale)
+      scale  = (width - mh) / contentW
+      slices = this.paginate(top, bottom, (height - mv) / scale)
     } else {
-      margin = opts.margin || 0
-      scale  = Math.min(1 / PX_PER_MM, (MAX_PDF_MM - 2 * margin) / contentH, (MAX_PDF_MM - 2 * margin) / contentW)
-      width  = contentW * scale + 2 * margin
-      height = contentH * scale + 2 * margin
-      slices = [[top, bottom]]
+      // Page unique : nomenclature, forme et analyse sur la même page,
+      // jamais plus espacées que l'espace blanc vertical maximal (#343)
+      this.placeLegendAbove(this.gapPx || 0)
+      const all = this.items
+      const t0 = Math.min(...all.map(i => i.top)) - PAD, b0 = Math.max(...all.map(i => i.bottom)) + PAD
+      scale  = Math.min(1 / PX_PER_MM, (MAX_PDF_MM - mv) / (b0 - t0), (MAX_PDF_MM - mh) / contentW)
+      width  = contentW * scale + mh
+      height = (b0 - t0) * scale + mv
+      const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
+      return {width, height, margin, scale, x0, contentW, slices: [[t0, b0]], crop}
     }
     // Forme : pages à elle seule, avant ou après la partition. En mode
     // livre, à sa propre échelle : sa largeur (construite sur celle de
@@ -754,8 +812,8 @@ export class Stage {
     if ( form ) {
       let fslices
       if ( opts.mode == 'book' ) {
-        const fw = form.right - form.left, fscale = (width - 2 * margin) / fw
-        fslices = this.formSlices(form, (height - 2 * margin) / fscale)
+        const fw = form.right - form.left, fscale = (width - mh) / fw
+        fslices = this.formSlices(form, (height - mv) / fscale)
         fslices.forEach(sl => Object.assign(sl, {scale: fscale, x0: form.left, contentW: fw}))
       } else {
         fslices = [[form.top - PAD, form.bottom + PAD]]
@@ -852,7 +910,7 @@ export class Stage {
     // Aspect de l'analyse (modes gris, cf. Aspect.js)
     const aspect = Array.from(this.content.classList).filter(c => c.startsWith('aspect-')).join(' ')
     const {width, height, crop = 0} = layout
-    const margin = layout.margin + crop
+    const margin = marginsOf(layout.margin)
     const marks = crop ? cropMarksSvg(width, height, crop, 'position:absolute;left:0;top:0;') : ''
     const pages = layout.slices.map(slice => {
       const [y0, y1] = slice
@@ -860,7 +918,7 @@ export class Stage {
       const s = scale * PX_PER_MM // px de page par px de table
       const inner = this.itemsIn(slice).map(i => children[i.index].outerHTML).join('\n')
       return `<div class="pdf-page" style="width:${width + 2 * crop}mm;height:${height + 2 * crop}mm;">${marks}
-  <div style="position:absolute;overflow:hidden;left:${margin}mm;top:${margin}mm;width:${contentW * s}px;height:${(y1 - y0) * s}px;">
+  <div style="position:absolute;overflow:hidden;left:${margin.left + crop}mm;top:${margin.top + crop}mm;width:${contentW * s}px;height:${(y1 - y0) * s}px;">
     <div style="position:absolute;left:0;top:0;transform:scale(${s});transform-origin:0 0;">
       <section id="content" class="${aspect}" style="position:absolute;margin:0 !important;left:${-x0}px;top:${-y0}px;width:${this.content.scrollWidth}px;height:${y1}px;">
 ${inner}
@@ -924,7 +982,7 @@ ${inner}
   async svgPage(layout, slice){
     const [y0, y1] = slice
     const {crop = 0} = layout
-    const width = layout.width + 2 * crop, height = layout.height + 2 * crop, margin = layout.margin + crop
+    const width = layout.width + 2 * crop, height = layout.height + 2 * crop, margin = marginsOf(layout.margin)
     const {scale, x0, contentW} = Object.assign({}, layout, slice.scale ? slice : {})
     const parts = []
     for ( const item of this.itemsIn(slice) ) parts.push(await this.svgOf(item.el))
@@ -932,7 +990,7 @@ ${inner}
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="${num(width)}mm" height="${num(height)}mm" viewBox="0 0 ${num(width)} ${num(height)}">
 <defs>${fonts}<clipPath id="page"><rect x="${num(x0)}" y="${num(y0)}" width="${num(contentW)}" height="${num(y1 - y0)}"/></clipPath></defs>
-<g transform="translate(${num(margin)} ${num(margin)}) scale(${num(scale, 6)}) translate(${num(-x0)} ${num(-y0)})" clip-path="url(#page)">
+<g transform="translate(${num(margin.left + crop)} ${num(margin.top + crop)}) scale(${num(scale, 6)}) translate(${num(-x0)} ${num(-y0)})" clip-path="url(#page)">
 ${parts.join('\n')}
 </g>
 ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
