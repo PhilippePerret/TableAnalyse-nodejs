@@ -391,7 +391,7 @@ export const Reglette = {
     ghost.style.setProperty('--rg-size', px(this.size))
     ghost.style.setProperty('--rg-font', px(Math.round(this.size * 0.42)))
     document.body.appendChild(ghost)
-    const drag = {tile, ghost, data: tile.rgData, moved: false, x0: e.clientX, y0: e.clientY}
+    const drag = {tile, ghost, data: tile.rgData, moved: false, x0: e.clientX, y0: e.clientY, alt: e.altKey}
     this.dragging = drag
     const move = (ev) => {
       drag.moved = drag.moved || Math.abs(ev.clientX - drag.x0) + Math.abs(ev.clientY - drag.y0) > 3
@@ -411,7 +411,10 @@ export const Reglette = {
       // Marque épinglée lâchée sur une autre épinglée du même type :
       // déplacée à sa place (#311)
       if ( tile.rgPinned && this.dropOnPinned(tile, ev.clientX, ev.clientY) ) return
-      this.dropAt(ev, drag.data)
+      const mark = this.dropAt(ev, drag.data)
+      // Glissée avec ⌥ (au départ ou au lâcher) : marque créée puis
+      // éditée tout de suite pour changer sa valeur (#347)
+      ;(drag.alt || ev.altKey) && mark && mark.edit && mark.edit()
     }
     move(e)
     window.addEventListener('mousemove', move, true)
