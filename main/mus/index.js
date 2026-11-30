@@ -15,6 +15,7 @@ import { RHash, strip, splitStr, rt } from './ruby.js'
 import { BlockCode } from './blockcode.js'
 import { Lilypond } from './lilypond.js'
 import { MusError } from './errors.js'
+import { addAnacrouse } from './anacrouse.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const LIBMUS_FOLDER = path.join(HERE, 'libmus')
@@ -103,8 +104,11 @@ export function musToLilypond(expression, {folder, affixe} = {}){
   const stamp = Math.round(Date.now() / 1000)
   return blocks.map(block => {
     lily.reset()
-    const codes = block.linesCode.map(line => lily.translate(line, block.options))
+    let codes = block.linesCode.map(line => lily.translate(line, block.options))
     const options = block.options.dup().setSym('system', systemOf(block))
+    // Anacrouse marquée par la première barre (Table d'analyse seulement)
+    const system = systemOf(block)
+    codes = addAnacrouse(codes, {time: lily.opt('time'), solo: system === 'solo' || system === 1})
     const ly = lily.compose(codes, options)
     const image = block.imageName || (affixe ? `${affixe}-score-${String(++index).padStart(3, '0')}` : `score-${stamp}`)
     return {image, ly, keep: rt(block.options.str('keep')), onlyNew: rt(block.options.str('only_new'))}

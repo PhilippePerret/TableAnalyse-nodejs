@@ -6,6 +6,10 @@ Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » (
 
 **Le langage Mus de Table d'analyse N'EST PAS synchronisé avec ScoreImage.** Les deux évoluent séparément : une fonctionnalité ajoutée à ScoreImage n'arrive pas ici, et inversement. On n'ajoute ici que ce dont Table d'analyse a besoin. La référence du langage reste le manuel de ScoreImage (`ScoreImage/Manuel/Manuel_code_MUS.md`) pour ce qui a été porté.
 
+## Ajouts propres à Table d'analyse
+
+- **Anacrouse par la première barre** (`anacrouse.js`) : notes placées avant le premier `|` qui couvrent moins d'une mesure (métrique `--time a/b`, 4/4 sans métrique) → `\partial <durée couverte>` au début du code de chaque portée. Rien d'ajouté si `\partial` est déjà présent, si le début contient un élément dont la durée n'est pas lue avec certitude (n-olet, appoggiature, voix, texte, commande inconnue), ou si les portées ne donnent pas la même durée.
+
 ## Fichiers
 
 | Fichier | Rôle | Source Ruby |
@@ -13,6 +17,7 @@ Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » (
 | `index.js` | `musToLilypond(code, {folder, affixe})` → `[{image, ly, keep, onlyNew}]` : inclusions, découpe en blocs, une image par bloc | `Parser.rb`, `MusicScore.rb`, `Output` (noms, système) |
 | `blockcode.js` | Un bloc : options (`--…`), définitions (`nom=`), image (`->`), commandes (`START`, `STOP`) ; transformations du code (variables, voix, reprises, ornements, barres, transpositions…) | `BlockCode.rb`, `BlockCode_mus_code_module.rb` |
 | `lilypond.js` | Traduction d'une ligne en LilyPond, composition du fichier complet | `Lilypond.rb`, `grace_notes_module.rb` |
+| `anacrouse.js` | Anacrouse déduite de la première barre (ajout propre à Table d'analyse) | — |
 | `system.js` | Groupes de portées (`--staves_names`) | `System_Group_Staff.rb` |
 | `transposition.js` | Armure des instruments transpositeurs | `Transposition.rb` (partie utile) |
 | `regexps.js`, `errors.js` | Expressions régulières, erreurs (`ERREUR [500]`…) | `regexp_lilypond.rb`, `constants.rb` |

@@ -6,6 +6,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { musToLilypond } from '../../main/mus/index.js'
 
@@ -66,3 +67,35 @@ test('LilyPond (si installé) accepte le code produit, rognage -dcrop', { skip: 
   } finally { fs.rmSync(tmp, {recursive: true, force: true}) }
 })
 
+
+// Anacrouse marquée par la première barre (Table d'analyse seulement)
+test('anacrouse : notes avant le premier « | » plus courtes qu’une mesure → \\partial', () => {
+  const partials = code => musToLilypond(code, {folder: DIR})[0].ly.match(/\\partial \S+/g) || []
+  assert.deepEqual(partials('--tune Ab\nc4 | f aes c f | aes4.( g16 f e4 f)'), ['\\partial 4'])
+  assert.deepEqual(partials('--time 3/4\ng8 a | b4 c d | e2.'), ['\\partial 4'])
+  assert.deepEqual(partials('c4. d8 | e1'), ['\\partial 2'])
+  assert.deepEqual(partials('c2 r4 | d1'), ['\\partial 2.'])
+  assert.deepEqual(partials('--time 6/8\nc8 d e | f4. g'), ['\\partial 4.'])
+  assert.deepEqual(partials('--time 3/4\n<c e g>4 | c2.'), ['\\partial 4'])
+  assert.deepEqual(partials('c4( d8) e~ | e1'), ['\\partial 2'])
+  assert.deepEqual(partials('--piano\nc8 d | e1\nc,4 | c1'), ['\\partial 4', '\\partial 4'], 'piano : les deux portées')
+  // Rien d'ajouté
+  assert.deepEqual(partials('c d e f | g1'), [], 'mesure complète')
+  assert.deepEqual(partials('c d e f g1'), [], 'sans barre')
+  assert.deepEqual(partials('\\partial 4 c | f1'), ['\\partial 4'], '\\partial déjà là : rien de plus')
+  assert.deepEqual(partials('3{c8 d e} | f1'), [], 'n-olet : durée non lue')
+  assert.deepEqual(partials('--piano\nc8 d | e1\nc,8 | c1'), [], 'piano : durées différentes')
+  assert.deepEqual(partials('--time C\nc4 | d1'), [], 'métrique non lue')
+})
+
+test('anacrouse : LilyPond place la première barre après l’anacrouse, sans avertissement', (t) => {
+  if ( spawnSync('lilypond', ['--version']).error ) return t.skip('LilyPond absent')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-anacrouse-'))
+  try {
+    for ( const code of ['--tune Ab\nc4 | f aes c f | aes4.( g16 f e4 f)', '--mesure 1\n--time 3/4\ng8 a | b4 c d | e2.', '--piano\nc8 d | e1\nc,4 | c1'] ) {
+      fs.writeFileSync(path.join(dir, 's.ly'), musToLilypond(code, {folder: DIR})[0].ly)
+      const out = spawnSync('lilypond', ['-dbackend=svg', '--loglevel=WARN', '-o', 's', 's.ly'], {cwd: dir, encoding: 'utf8'})
+      assert.ok(!/barcheck|warning|error/i.test(out.stderr.replace(/warning: ignoring unsupported formats.*\n?/g, '')), `${code} : ${out.stderr}`)
+    }
+  } finally { fs.rmSync(dir, {recursive: true, force: true}) }
+})
