@@ -193,7 +193,9 @@ export const Reglette = {
     listen(o, 'mousedown', this.onMouseDown.bind(this))
     listen(o, 'contextmenu', this.onContextMenu.bind(this))
     document.body.appendChild(o)
-    const bar = {obj: o, side, types, shown: !this.hideable}
+    // +shift+ : décalage (px) depuis le bord de la fenêtre (#340), remis
+    // à zéro à chaque construction (ouverture de l'analyse)
+    const bar = {obj: o, side, types, shown: !this.hideable, shift: 0}
     this.applyStyle(bar)
     return bar
   },
@@ -268,15 +270,45 @@ export const Reglette = {
     const top = TITLEBAR + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--split-inset')) || 0)
     const bottoms = this.bars.filter(b => b.side == 'bottom')
     let bottomH = 0
+    const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight
     bottoms.forEach(b => {
-      Object.assign(b.obj.style, {left: '0', right: '0', bottom: px(bottomH), top: 'auto'})
+      // Décalage (#340) : jamais hors de la fenêtre
+      b.shift = Math.max(0, Math.min(b.shift || 0, H - top - bottomH - (b.obj.offsetHeight || 0)))
+      Object.assign(b.obj.style, {left: '0', right: '0', bottom: px(bottomH + b.shift), top: 'auto'})
       bottomH += b.obj.offsetHeight || 0
     })
     const offset = {left: 0, right: 0}
     this.bars.filter(b => b.side != 'bottom').forEach(b => {
-      Object.assign(b.obj.style, {top: px(top), bottom: px(bottomH), left: 'auto', right: 'auto', [b.side]: px(offset[b.side])})
+      b.shift = Math.max(0, Math.min(b.shift || 0, W - offset[b.side] - (b.obj.offsetWidth || 0)))
+      Object.assign(b.obj.style, {top: px(top), bottom: px(bottomH), left: 'auto', right: 'auto', [b.side]: px(offset[b.side] + b.shift)})
       offset[b.side] += b.obj.offsetWidth || 0
     })
+  },
+
+  /**
+   * Réglette déplacée (#340) : prise en dehors des marques, glissée sur
+   * un seul axe (horizontal à gauche et à droite, vertical en bas),
+   * jamais hors de la fenêtre
+   */
+  startMoveBar(bar, e){
+    e.preventDefault()
+    const x0 = e.clientX, y0 = e.clientY, shift0 = bar.shift || 0
+    this.dragging = {bar}
+    const move = (ev) => {
+      const d = bar.side == 'left' ? ev.clientX - x0 : bar.side == 'right' ? x0 - ev.clientX : y0 - ev.clientY
+      bar.shift = shift0 + d
+      this.layout()
+    }
+    const up = () => {
+      window.removeEventListener('mousemove', move, true)
+      window.removeEventListener('mouseup', up, true)
+      this.dragging = null
+      const swallow = (ce) => { ce.stopPropagation() ; ce.preventDefault() }
+      window.addEventListener('click', swallow, true)
+      setTimeout(() => window.removeEventListener('click', swallow, true), 0)
+    }
+    window.addEventListener('mousemove', move, true)
+    window.addEventListener('mouseup', up, true)
   },
 
   /* --- Réglette escamotable --- */
@@ -347,7 +379,11 @@ export const Reglette = {
   onMouseDown(e){
     if ( e.button !== 0 ) return
     const tile = e.target.closest('div.rg-tile')
-    if ( !tile || !tile.rgData ) return
+    if ( !tile ) {
+      const bar = this.bars.find(b => b.obj === e.currentTarget)
+      return bar && this.startMoveBar(bar, e)
+    }
+    if ( !tile.rgData ) return
     e.preventDefault()
     const ghost = tile.cloneNode(true)
     ghost.classList.add('rg-ghost')
