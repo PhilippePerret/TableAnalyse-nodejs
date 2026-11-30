@@ -227,19 +227,19 @@ div#panneau_infos > div > input[type="text"] {
 
 /* Partition rapide (#333) : code à gauche, aperçu (case « Aperçu »)
    à droite, dans un cadre de taille fixe */
-div#panneau_partition_rapide { width: auto; left: calc(50% - 260px); }
+div#panneau_partition_rapide { width: auto; left: calc(50% - 310px); }
 div#panneau_partition_rapide div.qs-body {
   display: flex;
-  gap: 24px;
+  gap: 36px;
   align-items: flex-start;
-  margin-top: 1.2em;
+  margin: 1.6em 6px 0.8em;
 }
-div#panneau_partition_rapide div.qs-code { width: 440px; }
+div#panneau_partition_rapide div.qs-code { width: 560px; }
 div#panneau_partition_rapide div.qs-code-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 div#panneau_partition_rapide span.qs-label { display: inline-flex; align-items: center; white-space: nowrap; }
 div#panneau_partition_rapide select#assistant_muscode { width: auto; min-width: 0; margin-top: 0; }
@@ -264,26 +264,28 @@ div#panneau_partition_rapide button.aide:hover { opacity: 1; }
    champs (14px, cf. themes.css) */
 div#panneau_partition_rapide textarea#music_score_code {
   width: 100%;
-  height: 260px;
+  height: 320px;
   box-sizing: border-box;
+  padding: 12px 14px;
+  line-height: 1.5;
   font-size: 18px;
   background-color: black;
   color: white;
 }
 div#panneau_partition_rapide div#quick_score_preview {
   flex: none;
-  width: 420px;
-  height: 300px;
+  width: 480px;
+  height: 360px;
   overflow: auto;
   box-sizing: border-box;
-  margin-top: 38px;
-  padding: 10px;
+  margin-top: 43px;
+  padding: 14px;
   border: 1px solid #d8d8d8;
   background-color: white;
 }
 div#panneau_partition_rapide div#quick_score_preview.hidden { display: none; }
 div#panneau_partition_rapide div#quick_score_preview img { display: block; max-width: none; margin-bottom: 14px; }
-div#panneau_partition_rapide div.panneau-foot { display: flex; align-items: center; gap: 18px; }
+div#panneau_partition_rapide div.panneau-foot { display: flex; align-items: center; gap: 24px; }
 div#panneau_partition_rapide div.panneau-foot::after { content: none; }
 div#panneau_partition_rapide div.panneau-foot button#btn_quick_score_close { margin-right: auto; }
 div#panneau_partition_rapide label.qs-preview-cb { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }

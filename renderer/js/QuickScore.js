@@ -10,6 +10,7 @@ import { t } from './i18n.js'
 import { AObjet } from './AObjet.js'
 import { AMark } from './AMark.js'
 import { mmPerTablePx } from './Exporter.js'
+import { moveBox } from './handies.js'
 import { on } from './events.js'
 
 /**
@@ -31,6 +32,16 @@ export class QuickScore {
   static get PREVIEW_SCALE(){ return 0.7 }
   // Délai (ms) après la dernière frappe avant l'actualisation de l'aperçu
   static get PREVIEW_DELAY(){ return 400 }
+
+  /**
+   * À l'ouverture : posé sur le bord bas de la fenêtre, centré (#333)
+   */
+  static onOpen(){
+    requestAnimationFrame(() => {
+      const o = this.panneau.obj, r = o.getBoundingClientRect(), M = 8
+      moveBox(o, (window.innerWidth - r.width) / 2 - r.left, window.innerHeight - M - r.height - r.top)
+    })
+  }
 
   static init(){
     const o = this.panneau.obj

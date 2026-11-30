@@ -74,7 +74,11 @@ T.test('panneau : titre, libellé, « ? », menu « Ajouter… », boutons du ba
     T.ok(rf.left - p.getBoundingClientRect().left < 40, 'Fermer à gauche')
     T.ok(rc.left > rf.right, 'Construire à droite de Fermer')
     T.eq(getComputedStyle(construire).backgroundColor, 'rgb(58, 146, 94)', 'Construire en vert')
-    T.ok(p.getBoundingClientRect().width < 560, `panneau moins large (${p.getBoundingClientRect().width})`)
+    const pw = p.getBoundingClientRect().width
+    T.ok(pw > 560 && pw < 760, `largeur (${pw})`)
+    const pr = p.getBoundingClientRect()
+    T.ok(Math.abs(pr.bottom - (window.innerHeight - 8)) <= 2, `posé sur le bord bas (${Math.round(pr.bottom)} / ${window.innerHeight})`)
+    T.ok(Math.abs((pr.left + pr.right) / 2 - window.innerWidth / 2) <= 2, 'centré')
     fermer.click()
     T.no(isOpen(), 'Fermer ferme le panneau')
   } finally { close() }
@@ -94,7 +98,7 @@ T.test('aperçu : case « Aperçu », cadre fixe à côté du code, rien d’aut
     await T.until(() => box.querySelector('img') && box.querySelector('img').complete && box.querySelector('img').naturalWidth > 0, 'aperçu affiché', 30000)
     const r = box.getBoundingClientRect(), ta = field().getBoundingClientRect()
     T.ok(r.left >= ta.right, 'à côté du code')
-    T.eq([Math.round(r.width), Math.round(r.height)], [420, 300], 'dimension fixe')
+    T.eq([Math.round(r.width), Math.round(r.height)], [480, 360], 'dimension fixe')
     T.eq([getComputedStyle(box).overflowX, getComputedStyle(box).overflowY], ['auto', 'auto'], 'ascenseurs dans les deux sens')
     T.eq(Array.from(box.children).map(c => c.tagName), ['IMG'], 'ne contient que l’aperçu')
     const w1 = box.querySelector('img').offsetWidth
@@ -224,6 +228,28 @@ T.test('erreur du code Mus : message, panneau ouvert', async () => {
     const txt = await build('--staves_names {Piano,Piano\n--staves_keys G,F\n-> pr-err\nc d e\nc d e')
     T.includes(txt, 'ERREUR [501]', 'groupe non fermé')
     T.ok(isOpen(), 'panneau resté ouvert')
+  } finally { close() }
+})
+
+T.test('note inconnue de LilyPond : message, aucune image (#334)', async () => {
+  await open()
+  try {
+    const txt = await build('-> pr-inconnue\nc f xy c')
+    T.includes(txt, 'xy', 'message d’erreur de LilyPond')
+    T.ok(isOpen(), 'panneau resté ouvert')
+    T.no((await T.listFiles('images')).includes('pr-inconnue.svg'), 'pas d’image')
+  } finally { close() }
+})
+
+T.test('la bémol « ab » : construit (#334)', async () => {
+  await open()
+  try {
+    const txt = await build('--keep\n-> pr-bemol\nc f ab c')
+    T.eq(txt, '', 'aucun message')
+    T.includes(await T.readFile('images/pr-bemol.ly'), 'c f aes c', 'aes')
+    const m = imgMark('pr-bemol.svg')
+    T.ok(m, 'image posée')
+    m && AObjet.remove(m)
   } finally { close() }
 })
 
