@@ -64,7 +64,7 @@ for ( const file of apps ) {
   const resFile = path.join(dir, `results-${phase}.json`)
   fs.writeFileSync(bundle, `${harness}\nT.phase = ${phase}\n;(async () => {\n${code}\n;await T.run()\n})().catch(e => console.error('HARNAIS', e.stack))\n`)
   out += await new Promise(resolve => {
-    const child = spawn(ELECTRON, ['.', analyse], {cwd: ROOT, env: Object.assign({}, process.env, {SA_SMOKE: String(TIMEOUT), SA_SMOKE_JS: bundle, SA_TEST: resFile})})
+    const child = spawn(ELECTRON, ['.', analyse], {cwd: ROOT, env: Object.assign({}, process.env, {SA_SMOKE: String(TIMEOUT), SA_SMOKE_JS: bundle, SA_TEST: resFile, SA_SMOKE_USERDATA: path.join(dir, 'userdata')})})
     let log = ''
     child.stdout.on('data', d => log += d) ; child.stderr.on('data', d => log += d)
     child.on('close', () => resolve(log))

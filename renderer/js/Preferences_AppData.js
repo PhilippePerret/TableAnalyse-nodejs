@@ -190,6 +190,23 @@ Object.entries(BORDER_KINDS).forEach(([name, kind]) => {
   PreferencesAppData[key] = {type:'inputtext', typeV:'number', default:'', unite:'%', selector: kind.selector, selector_value:'border-color:hsl(0 0% calc(100% - __VALUE__%));', border:'intensity', apply:true}
 })
 
+/**
+ * Réglages propres à chaque analyse (#346, décision de Phil) : fenêtre,
+ * zoom, défilement, et l'état de l'analyse (forme construite, marques
+ * épinglées, saisie rapide, vérifications écartées, verrous). Tous les
+ * autres (sauf ceux de l'application, app) : réglages de l'application,
+ * verrouillables pour une analyse (cf. Preferences, isLockable)
+ */
+export const ANALYSE_ONLY_PREFS = [
+    'window_width', 'window_height', 'zoom', 'last_scroll'
+  , 'form_built', 'form_top', 'form_height', 'form_place'
+  , 'reglette_pins', 'quick_keys', 'checks_dismissed', 'lock_systems', 'lock_measures'
+]
+ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
+// Réglages de l'export verrouillés par la case « Mémoriser ces réglages
+// dans l'analyse » du panneau d'export
+export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_systems_gap']
+
 // Ajout de l'identifiant aux données
 // et de ses textes (locales/<lang>/ui.yaml, prefs)
 Object.keys(PreferencesAppData).forEach(keyPref => {

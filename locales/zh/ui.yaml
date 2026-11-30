@@ -649,6 +649,9 @@ prefs_lines:
     form: "部分（框）"
     measure: "小节号边框"
 
+prefs_lock:
+  label: "分析"
+  title: "勾选此框后，当前设置（若与默认值不同）只应用于当前分析。"
 prefs_current:
   width:  "当前宽度"
   height: "当前高度"

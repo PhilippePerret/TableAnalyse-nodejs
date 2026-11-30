@@ -28,6 +28,8 @@ import path from 'node:path'
 import { app } from 'electron'
 import { AppPrefs } from './AppPrefs.js'
 import { t } from './i18n.js'
+import { loadYAML, dumpYAML } from './yaml.js'
+import { effectivePreferences } from './Analyse.js'
 
 const DEFAULT_SERVER = 'https://partage.analyse-musicale.fr'
 // Fichiers de l'analyse envoyés (le reste : sauvegardes, exports,
@@ -372,7 +374,12 @@ class PartageClass {
       try { st = fs.statSync(full) } catch(err) { continue }
       const sig = `${st.size}:${st.mtimeMs}`
       if ( s.sent.get(rel) === sig ) continue
-      this.emit({type: 'file', id: s.id, path: rel, data: fs.readFileSync(full).toString('base64')})
+      // Réglages : effectifs (ceux de l'application compris), tous
+      // verrouillés : l'analyse a le même aspect chez le spectateur (#346)
+      const data = rel == 'preferences.yaml'
+        ? Buffer.from(dumpYAML(effectivePreferences(loadYAML(full, {}) || {}))).toString('base64')
+        : fs.readFileSync(full).toString('base64')
+      this.emit({type: 'file', id: s.id, path: rel, data})
       s.sent.set(rel, sig) ; n++
     }
     for ( const rel of [...s.sent.keys()] ) {

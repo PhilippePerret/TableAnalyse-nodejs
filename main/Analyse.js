@@ -7,6 +7,23 @@ import path from 'node:path'
 import { imageSize } from 'image-size'
 import { loadYAML, writeYAML } from './yaml.js'
 import { t } from './i18n.js'
+import { AppPrefs } from './AppPrefs.js'
+
+/**
+ * Réglages effectifs d'une analyse (#346) : ceux qu'elle a verrouillés
+ * (liste _locked ; fichier ancien, sans liste : tous les siens), sinon
+ * ceux de l'application. Tous verrouillés (_locked : toutes les clés),
+ * p.e. pour le partage : identiques chez le spectateur
+ */
+export function effectivePreferences(prefs){
+  const p = Object.assign({}, prefs || {})
+  if ( !Array.isArray(p._locked) ) return p
+  const own = new Set(p._locked)
+  const out = Object.assign({}, AppPrefs.get('defaults') || {})
+  Object.entries(p).forEach(([k, v]) => { if ( k != '_locked' && (own.has(k) || !(k in out)) ) out[k] = v })
+  out._locked = Object.keys(out).filter(k => k != '_locked')
+  return out
+}
 
 const SYSTEM_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.svg']
 const MAX_BACKUPS = 100
@@ -122,6 +139,12 @@ export class Analyse {
   }
   set infos(v){ this._infos = v }
 
+  // Réglage effectif +key+ (cf. effectivePreferences)
+  pref(key){
+    const v = effectivePreferences(this.preferences)[key]
+    return v === '' ? undefined : v
+  }
+
   get preferences(){
     if ( undefined === this._prefs ) {
       this._prefs = loadYAML(this.preferencesPath, {autosave: true, animate: false})
@@ -213,10 +236,10 @@ export class Analyse {
    * Positions initiales des systèmes du dossier, les uns sous les autres.
    */
   layoutSystems(){
-    let curtop = Number(this.preferences.top_first_system) || 300
+    let curtop = Number(this.pref('top_first_system')) || 300
     // Avec les numéros de mesure : place pour leur ligne sous le système
     const gap = fs.existsSync(this.measuresPath)
-      ? (Number(this.preferences.measure_line_offset) || 150) + (Number(this.preferences.distance_after_measure_line) || 250)
+      ? (Number(this.pref('measure_line_offset')) || 150) + (Number(this.pref('distance_after_measure_line')) || 250)
       : 100
     return this.systemsInFolder.map((name, idx) => {
       const height = imageHeight(path.join(this.systemsFolder, name))
@@ -288,8 +311,8 @@ export class Analyse {
     const entries = loadYAML(this.measuresPath, []) || []
     const findSystem = (image) => this.dataSystems.find(dsys => dsys.image_name == image)
     if ( entries.some(e => !findSystem(e.image)) ) this.updateSystems()
-    const width  = Number(this.preferences.systeme_width) || 1860
-    const offset = Number(this.preferences.measure_line_offset) || 150 // ligne des numéros (repositionnés à l'affichage)
+    const width  = Number(this.pref('systeme_width')) || 1860
+    const offset = Number(this.pref('measure_line_offset')) || 150 // ligne des numéros (repositionnés à l'affichage)
     let id = this.tags.reduce((max, tag) => Math.max(max, Number(tag.id) || 0), 0)
     const newTags = []
     for ( const e of entries ) {

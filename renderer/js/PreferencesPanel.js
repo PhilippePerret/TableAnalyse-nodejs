@@ -204,8 +204,11 @@ onChange_theme(){
   for (var key in theme_data) {
     if ( key == 'name' ) continue
     Preferences.set(key, theme_data[key])
+    // (enregistré : application ou analyse si verrouillé, #346)
+    Preferences.data[key] && Preferences.saveData(key, theme_data[key])
   }
   Preferences.set('theme', theme)
+  Preferences.saveData('theme', theme)
   Aspect.apply()
   Current.analyse && Current.analyse.updateModeColor()
   /*
@@ -354,6 +357,14 @@ build(){
     })
   })
 
+  // Cadenas « analyse » de chaque réglage de l'application (#346),
+  // troisième colonne
+  o.querySelectorAll('div.type-valeur').forEach(row => {
+    const field = row.querySelector('[id^="pref-"]')
+    const key = field && field.id.replace(/^pref-/, '')
+    row.appendChild(key && Preferences.hasLockUI(key) ? this.buildLock(key) : DCreate('SPAN', {class: 'pref-lock-none'}))
+  })
+
   // Pied de page : « Réglages par défaut », « Enregistrer » (bouton par
   // défaut)
   const btnDefaults = DCreate('BUTTON', {class:'btn-defaults', text: t('ui.buttons.defaults')})
@@ -369,6 +380,44 @@ build(){
 
   this.isBuilt = true
 
+}
+
+/**
+ * Cadenas « analyse » du réglage +key+ (#346) : coché, le réglage ne vaut
+ * que pour l'analyse courante ; décoché, il reprend celui de
+ * l'application
+ */
+buildLock(key){
+  const NS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('viewBox', '0 0 16 16') ; svg.setAttribute('width', '16') ; svg.setAttribute('height', '16')
+  svg.setAttribute('class', 'lock-picto')
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag) ; Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v))) ; svg.appendChild(e) ; return e }
+  el('rect', {x: 3, y: 7, width: 10, height: 7.5, rx: 1.2, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4'})
+  const shackle = el('path', {fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4', 'stroke-linecap': 'round'})
+  const cb = DCreate('INPUT', {type: 'checkbox', class: 'lock-cb', id: `lock-${key}`})
+  const draw = () => {
+    // Fermé : anse posée des deux côtés ; ouvert : anse levée à droite
+    shackle.setAttribute('d', cb.checked ? 'M5.5 7V5a2.5 2.5 0 0 1 5 0v2' : 'M5.5 7V5a2.5 2.5 0 0 1 5 0v-0.5')
+    lab.classList.toggle('locked', cb.checked)
+  }
+  const lab = DCreate('LABEL', {class: 'pref-lock', for: cb.id, title: t('ui.prefs_lock.title'), inner: [cb]})
+  lab.appendChild(svg)
+  lab.appendChild(DCreate('SPAN', {text: t('ui.prefs_lock.label')}))
+  cb.checked = Preferences.isLocked(key)
+  draw()
+  listen(cb, 'click', e => e.stopPropagation())
+  listen(cb, 'change', () => {
+    const old = Preferences.get(key)
+    Preferences.setLocked(key, cb.checked)
+    draw()
+    // Déverrouillé : valeur de l'application, appliquée
+    if ( !cb.checked && String(Preferences.get(key)) !== String(old) ) {
+      Preferences.set(key, Preferences.get(key))
+      this.apply(key, old)
+    }
+  })
+  return lab
 }
 
 /**

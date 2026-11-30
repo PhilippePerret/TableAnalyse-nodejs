@@ -12,7 +12,7 @@ section#preferences-panel {
   /* Deux colonnes (#306) : libellés (largeur du plus long, jamais sur deux
      lignes), réglages fer à gauche ; largeur figée par le contenu */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content max-content max-content;
   justify-content: start;
   width: max-content;
   column-gap: 72px;
@@ -89,3 +89,10 @@ section#preferences-panel button.pref-step:hover { background: #e6e6e6; }
 /* Boutons de la version : sur toute la largeur, sous « Actualisation
    automatique » (#306) */
 section#preferences-panel > div.pref-version { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+
+/* Cadenas « analyse » (#346) : troisième colonne, tous alignés */
+section#preferences-panel label.pref-lock { display: inline-flex; align-items: center; gap: 5px; justify-self: end; font-size: 14px; color: #9a9a9a; cursor: pointer; white-space: nowrap; }
+section#preferences-panel label.pref-lock input.lock-cb { display: none; }
+section#preferences-panel label.pref-lock.locked { color: #cc4870; }
+section#preferences-panel label.pref-lock:hover { color: #666; }
+section#preferences-panel label.pref-lock.locked:hover { color: #a8385a; }

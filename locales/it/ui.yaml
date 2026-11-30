@@ -649,6 +649,9 @@ prefs_lines:
     form: "Porzione (riquadro)"
     measure: "Bordo num. battuta"
 
+prefs_lock:
+  label: "analisi"
+  title: "Selezionando questa casella, l’impostazione corrente, se diversa dal valore predefinito, si applica solo all’analisi corrente."
 prefs_current:
   width:  "Larghezza attuale"
   height: "Altezza attuale"

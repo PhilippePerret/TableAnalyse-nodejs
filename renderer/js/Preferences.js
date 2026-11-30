@@ -10,7 +10,7 @@ import { not } from './lib/common.js'
 import { erreur } from './lib/Message.js'
 import { invoke } from './api.js'
 import { setModified } from './Current.js'
-import { PreferencesAppData } from './Preferences_AppData.js'
+import { PreferencesAppData, EXPORT_PAGE_PREFS } from './Preferences_AppData.js'
 import { t } from './i18n.js'
 
 class PreferencesClass {
@@ -22,7 +22,9 @@ class PreferencesClass {
 init(){
   this.data = PreferencesAppData
   this.data.theme.values = this.themesAsMenu.bind(this)
-  this.loadAppPrefs()
+  this.appDefaults = {}
+  // (attendu avant le chargement de l'analyse, cf. App.onload_analyse)
+  this.ready = this.loadAppPrefs()
 }
 
 /**
@@ -39,9 +41,57 @@ async loadAppPrefs(){
     el && this.data[key].type == 'checkbox' && (el.checked = !!values[key])
     el && this.data[key].type == 'select' && (el.value = values[key])
   }
+  // Réglages de l'application pour toutes les analyses (#346)
+  try { this.appDefaults = await invoke('app:getDefaults') || {} } catch(err) { console.error(err) }
+  Object.keys(this.data).forEach(k => this.isLockable(k) && !this.data[k].locked && (this.data[k].value = this.appDefaults[k]))
 }
 
+/* --- Réglages de l'application, verrouillables pour une analyse (#346) --- */
+
+// Réglage de l'application, verrouillable pour une analyse (ni réglage
+// propre à l'analyse, ni préférence de l'application seule)
+isLockable(key){ const d = this.data[key] ; return !!d && !d.app && !d.analyse }
+// Verrouillable depuis l'interface : panneau des préférences, case
+// « Mémoriser ces réglages dans l'analyse » du panneau d'export
+hasLockUI(key){ return this.isLockable(key) && (!this.data[key].hidden || EXPORT_PAGE_PREFS.includes(key)) }
+isLocked(key){ return !!(this.data[key] && this.data[key].locked) }
+// Valeur de l'application (sinon valeur par défaut)
+appValue(key){
+  const v = this.appDefaults[key]
+  return (undefined === v || null === v || '' === v) ? this.data[key].default : v
+}
+/**
+ * Réglage +key+ verrouillé (+on+) pour l'analyse courante : il garde sa
+ * valeur, enregistrée dans l'analyse ; déverrouillé : il reprend celle
+ * de l'application
+ */
+setLocked(key, on){
+  if ( !this.isLockable(key) ) return
+  const d = this.data[key]
+  if ( !!d.locked == !!on ) return
+  d.locked = !!on
+  on || (d.value = this.appDefaults[key])
+  setModified()
+}
+
+/**
+ * Réglages de l'analyse chargée (#346) : ceux qui lui sont propres et
+ * ceux qu'elle a verrouillés (liste _locked) ; les autres : ceux de
+ * l'application. Fichier ancien (sans _locked) : chaque réglage qui
+ * diffère de celui de l'application est verrouillé pour elle (choix de
+ * Phil)
+ */
 setValuesSaved(savedData){
+  savedData = savedData || {}
+  // (réglages de l'analyse précédente oubliés)
+  Object.keys(this.data).forEach(k => {
+    const d = this.data[k]
+    if ( d.app ) return
+    d.locked = false
+    d.value = this.isLockable(k) ? this.appDefaults[k] : undefined
+  })
+  const legacy = !Array.isArray(savedData._locked)
+  const locked = new Set(legacy ? [] : savedData._locked)
   for(var prop in savedData){
     const dprop = this.data[prop]
     if ( !dprop ) continue // clé de préférence obsolète
@@ -53,7 +103,11 @@ setValuesSaved(savedData){
       default: return v
       }
     })(savedData[prop], dprop.typeV)
-    Object.assign(this.data[prop], {value: value})
+    if ( dprop.analyse ) {
+      dprop.value = value
+    } else if ( legacy ? (this.hasLockUI(prop) && String(value) !== String(this.appValue(prop))) : locked.has(prop) ) {
+      Object.assign(dprop, {value, locked: true})
+    }
   }
 }
 
@@ -138,10 +192,14 @@ themesAsMenu(){
  * 
  */
 getData(){
-  var prefs = {}
+  // Réglages propres à l'analyse, et ceux qu'elle a verrouillés (#346)
+  const prefs = {_locked: []}
   Object.keys(PreferencesAppData).forEach( key => {
-    if ( PreferencesAppData[key].app ) return // (préférence de l'application)
+    const d = PreferencesAppData[key]
+    if ( d.app ) return // (préférence de l'application)
+    if ( !d.analyse && !d.locked ) return // (réglage de l'application)
     Object.assign(prefs, {[key]: this.get(key) })
+    d.analyse || prefs._locked.push(key)
   })
   return prefs
 }
@@ -161,6 +219,13 @@ saveData(key,value){
     return
   }
   key == 'autosave' && this.syncAutosaveMenu()
+  // Réglage de l'application non verrouillé : pour toutes les analyses,
+  // l'analyse n'est pas modifiée (#346)
+  if ( this.isLockable(key) && !this.data[key].locked ) {
+    this.appDefaults[key] = value
+    invoke('app:setDefault', {key, value}).catch(err => erreur(err.message))
+    return
+  }
   setModified()
 }
 

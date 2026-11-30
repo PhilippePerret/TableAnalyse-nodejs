@@ -28,7 +28,7 @@ T.test('deux colonnes : libellés sur une ligne, réglages fer à gauche, largeu
   await open()
   try {
     const P = panel()
-    const labels = [...P.querySelectorAll('div.type-valeur > label')].filter(l => l.getClientRects().length)
+    const labels = [...P.querySelectorAll('div.type-valeur > label:not(.pref-lock)')].filter(l => l.getClientRects().length)
     const lefts = new Set(labels.map(l => Math.round(l.getBoundingClientRect().left)))
     T.eq(lefts.size, 1, 'libellés alignés à gauche')
     const lineH = parseFloat(getComputedStyle(labels[0]).lineHeight) || 22
@@ -39,7 +39,7 @@ T.test('deux colonnes : libellés sur une ligne, réglages fer à gauche, largeu
     const gutter = Math.min(...fields.map(f => f.getBoundingClientRect().left)) - Math.max(...labels.map(l => { const r = document.createRange() ; r.selectNodeContents(l) ; return r.getBoundingClientRect().right }))
     T.ok(gutter >= 60, `gouttière large (${Math.round(gutter)} px)`)
     const w = P.getBoundingClientRect().width
-    T.ok(w < 950, `largeur raisonnable (${Math.round(w)} px)`)
+    T.ok(w < 1150, `largeur raisonnable (${Math.round(w)} px, cadenas compris)`)
     // Largeur figée : la même quel que soit le défilement
     P.scrollTop = P.scrollHeight ; await T.wait(50)
     T.eq(Math.round(P.getBoundingClientRect().width), Math.round(w), 'largeur figée')

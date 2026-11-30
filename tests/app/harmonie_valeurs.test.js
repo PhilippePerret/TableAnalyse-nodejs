@@ -48,15 +48,16 @@ T.test('harmonie : valeur proposée choisie → marque créée avec cette valeur
   m && AObjet.remove(m)
 })
 
-T.test('préférence modifiée : nouvelles valeurs proposées, enregistrées avec l’analyse', async () => {
+T.test('préférence modifiée : nouvelles valeurs proposées, enregistrées (application, #346)', async () => {
   setField('  I  IV   V7 ')
   const e = editor('har')
   T.eq(e.suggestValues, ['I', 'IV', 'V7'], 'valeurs proposées')
   e.close ? e.close() : null
   await Current.analyse.savePreferences()
   await T.wait(300)
-  const yaml = await T.readFile('preferences.yaml')
-  T.includes(yaml, 'I  IV   V7', 'préférence enregistrée')
+  const defaults = await T.invoke('app:getDefaults')
+  T.includes(defaults.harmony_values, 'I  IV   V7', 'préférence enregistrée (application)')
+  T.no((await T.readFile('preferences.yaml')).includes('I  IV   V7'), 'pas dans l’analyse (non verrouillée)')
   setField(DEFAUT)
 })
 

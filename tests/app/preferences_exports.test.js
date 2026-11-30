@@ -39,9 +39,14 @@ T.test('taille et couleur des accords (mode couleur) appliquées, puis enregistr
   T.eq(getComputedStyle(span).color, 'rgb(255, 0, 0)', 'mode couleur : couleur appliquée')
   Current.analyse.toggleModeColor(false)
   await AnalyseSaver.save()
-  const prefs = await T.readFile('preferences.yaml')
-  T.includes(prefs, 'marque_accords_size: 40', 'taille enregistrée')
-  T.ok(/color_accords: '?FF0000/i.test(prefs), 'couleur enregistrée')
+  // (réglages de l'application, #346)
+  const defaults = await T.invoke('app:getDefaults')
+  T.eq(Number(defaults.marque_accords_size), 40, 'taille enregistrée (application)')
+  // (couleur verrouillée pour cette analyse : ancien fichier, valeur
+  // différente de celle de l'application)
+  T.ok(Preferences.isLocked('color_accords'), 'couleur verrouillée (ancien fichier)')
+  T.ok(/color_accords: '?FF0000/i.test(await T.readFile('preferences.yaml')), 'couleur enregistrée (analyse)')
+  T.no(/^FF0000$/i.test(String(defaults.color_accords)), 'pas dans l’application')
   AObjet.remove(acc)
 })
 

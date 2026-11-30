@@ -27,6 +27,10 @@ export function loadYAML(path, defaultValue){
   return normalizeKeys(data ?? defaultValue)
 }
 
+export function dumpYAML(data){
+  return '---\n' + YAML.dump(JSON.parse(JSON.stringify(data ?? null)), {lineWidth: -1, noRefs: true})
+}
+
 export function writeYAML(path, data){
   // Aller-retour JSON pour avoir la même sémantique qu'avant (les
   // valeurs undefined disparaissent, les null restent).

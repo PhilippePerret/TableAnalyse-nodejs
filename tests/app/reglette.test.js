@@ -412,17 +412,16 @@ T.test('réglette escamotable : apparait et disparait en fondu quand la souris a
   T.eq(bar.getBoundingClientRect().left, 0, 'pas bougé')
 })
 
-T.test('préférences de la réglette enregistrées avec l’analyse', async () => {
+T.test('préférences de la réglette enregistrées (application, #346)', async () => {
   reset()
   setSelect('reglette_size', 'xlarge') ; setSelect('reglette_aspect', 'light') ; setSelect('reglette_position_har', 'right')
   const { Current } = await T.imp('Current')
   Current.analyse.savePreferences()
   await T.wait(400)
-  const yaml = await T.readFile('preferences.yaml')
-  T.includes(yaml, 'reglette_size', 'taille')
-  T.includes(yaml, 'xlarge', 'valeur de la taille')
-  T.includes(yaml, 'reglette_aspect', 'aspect')
-  T.includes(yaml, 'reglette_position_har', 'position des harmonies')
+  const d = await T.invoke('app:getDefaults')
+  T.eq(d.reglette_size, 'xlarge', 'taille')
+  T.eq(d.reglette_aspect, 'light', 'aspect')
+  T.eq(d.reglette_position_har, 'right', 'position des harmonies')
   reset()
   made.forEach(m => AObjet.remove(m))
 })

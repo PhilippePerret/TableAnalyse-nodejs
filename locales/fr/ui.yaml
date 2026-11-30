@@ -649,6 +649,9 @@ prefs_lines:
     form: "Portion (cadre)"
     measure: "Bord num. mesure"
 
+prefs_lock:
+  label: "analyse"
+  title: "En cochant cette case, le réglage courant, s’il diffère de la valeur par défaut, ne sera appliqué qu’à l’analyse courante."
 prefs_current:
   width:  "Largeur actuelle"
   height: "Hauteur actuelle"

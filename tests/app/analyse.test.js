@@ -29,6 +29,8 @@ T.test('chargement : systèmes, marques, préférences', async () => {
 T.test('enregistrement : marques, préférences, infos', async () => {
   const acc = await T.mark({type: 'acc', content: 'Bm7', top: 1000, left: 700})
   const id = acc.id
+  // (réglage de l'application, #346 : verrouillé ici pour l'analyse)
+  Preferences.setLocked('marque_accords_size', true)
   Preferences.saveData('marque_accords_size', 31)
   T.ok(Current.analyse.modified, 'analyse marquée modifiée')
   T.eq(await AnalyseSaver.save(), true, 'enregistrement réussi')
@@ -38,7 +40,8 @@ T.test('enregistrement : marques, préférences, infos', async () => {
   T.includes(tags, 'content: Bm7', 'contenu de la nouvelle marque')
   T.eq((tags.match(/^- /gm) || []).length, 56, 'nombre de marques enregistrées')
   const prefs = await T.readFile('preferences.yaml')
-  T.includes(prefs, 'marque_accords_size: 31', 'préférence enregistrée')
+  T.includes(prefs, 'marque_accords_size: 31', 'préférence verrouillée enregistrée')
+  T.ok(/_locked:[\s\S]*- marque_accords_size/.test(prefs), 'verrou enregistré')
   const infos = await T.readFile('infos.yaml')
   T.eq((infos.match(/image_name:/g) || []).length, 8, 'systèmes enregistrés dans les infos')
   // Suppression puis enregistrement

@@ -649,6 +649,9 @@ prefs_lines:
     form: "Portion (frame)"
     measure: "Measure no. border"
 
+prefs_lock:
+  label: "analysis"
+  title: "When this box is checked, the current setting, if it differs from the default value, applies to the current analysis only."
 prefs_current:
   width:  "Current width"
   height: "Current height"

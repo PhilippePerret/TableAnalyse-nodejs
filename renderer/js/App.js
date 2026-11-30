@@ -33,6 +33,8 @@ class AppClass {
   async load_analyse_if_exist(){
     try {
       await Preferences.loadThemes()
+      // Réglages de l'application lus avant ceux de l'analyse (#346)
+      await Preferences.ready
       this.onload_analyse(await invoke('analyse:getCurrent'))
     } catch(err) {
       console.error(err)

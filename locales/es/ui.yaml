@@ -649,6 +649,9 @@ prefs_lines:
     form: "Porción (marco)"
     measure: "Borde núm. compás"
 
+prefs_lock:
+  label: "análisis"
+  title: "Al marcar esta casilla, el ajuste actual, si difiere del valor predeterminado, solo se aplicará al análisis actual."
 prefs_current:
   width:  "Anchura actual"
   height: "Altura actual"

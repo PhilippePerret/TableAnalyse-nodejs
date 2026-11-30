@@ -80,15 +80,8 @@ static cleanUp(){
  *
  */
 static setPreferences(appPrefs){
-  if ( appPrefs ) {
-    Object.keys(appPrefs).forEach(prefKey => {
-      if ( PreferencesAppData[prefKey] ) {
-        PreferencesAppData[prefKey].value = appPrefs[prefKey]
-      } else {
-        console.error("Impossible de trouver la clé de préférence '%s'. Les clés des préférences ont peut-être été modifiées depuis la création de cette analyse.", prefKey)
-      }
-    })
-  }
+  // (valeurs déjà posées par Preferences.setValuesSaved : réglages de
+  // l'analyse, verrouillés ou de l'application, #346)
   Preferences.syncAutosaveMenu()
 }
 

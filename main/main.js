@@ -43,8 +43,9 @@ const MIME_TYPES = {
 // dossier des données utilisateur (prefs.json) est conservé.
 // Lancement de contrôle : dossier temporaire, pour ne jamais toucher aux
 // données de l'application (dernière analyse ouverte, etc.)
+// (tests : dossier donné par le lanceur, gardé entre les phases d'un test)
 const USER_DATA_FOLDER = SMOKE
-  ? fs.mkdtempSync(path.join(os.tmpdir(), 'score-analyse-smoke-'))
+  ? (process.env.SA_SMOKE_USERDATA ? (fs.mkdirSync(process.env.SA_SMOKE_USERDATA, {recursive: true}), process.env.SA_SMOKE_USERDATA) : fs.mkdtempSync(path.join(os.tmpdir(), 'score-analyse-smoke-')))
   : path.join(app.getPath('appData'), 'ScoreAnalyse')
 app.setPath('userData', USER_DATA_FOLDER)
 app.setName(t('ui.app.name'))
@@ -1324,6 +1325,13 @@ function registerIpc(){
   // Préférences de l'application affichées dans le panneau des
   // préférences (cf. Preferences_AppData, propriété app)
   handle('app:getPrefs', () => Object.fromEntries(APP_PANEL_PREFS.map(k => [k, AppPrefs.get(k)])))
+  // Réglages de l'application, valables pour toutes les analyses sauf
+  // celles qui les ont verrouillés (#346)
+  handle('app:getDefaults', () => Object.assign({}, AppPrefs.get('defaults') || {}))
+  handle('app:setDefault', ({key, value}) => {
+    if ( !/^[a-z0-9_]+$/.test(String(key)) ) throw new Error(`Préférence inconnue : ${key}`)
+    AppPrefs.set({defaults: Object.assign({}, AppPrefs.get('defaults') || {}, {[key]: value})})
+  })
   handle('app:setPref', ({key, value}) => {
     if ( !APP_PANEL_PREFS.includes(key) ) throw new Error(`Préférence inconnue : ${key}`)
     AppPrefs.set({[key]: value})

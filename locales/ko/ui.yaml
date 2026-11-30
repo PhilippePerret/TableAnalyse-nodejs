@@ -649,6 +649,9 @@ prefs_lines:
     form: "부분 (틀)"
     measure: "마디 번호 테두리"
 
+prefs_lock:
+  label: "분석"
+  title: "이 상자를 선택하면 현재 설정(기본값과 다른 경우)이 현재 분석에만 적용됩니다."
 prefs_current:
   width:  "현재 너비"
   height: "현재 높이"

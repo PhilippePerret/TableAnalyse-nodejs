@@ -649,6 +649,9 @@ prefs_lines:
     form: "部分（枠）"
     measure: "小節番号の縁"
 
+prefs_lock:
+  label: "分析"
+  title: "このボックスをオンにすると、現在の設定（既定値と異なる場合）は現在の分析にのみ適用されます。"
 prefs_current:
   width:  "現在の幅"
   height: "現在の高さ"

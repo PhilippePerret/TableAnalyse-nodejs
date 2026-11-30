@@ -4,6 +4,7 @@ import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
 import { addPanelHead } from './Panneau.js'
 import { Preferences, pref } from './Preferences.js'
+import { EXPORT_PAGE_PREFS } from './Preferences_AppData.js'
 import { PreferencesPanel } from './PreferencesPanel.js'
 import { Analyse } from './Analyse.js'
 import { AObjet } from './AObjet.js'
@@ -337,7 +338,7 @@ class ExporterClass {
           , row(T('margin'), margin, unitSpan())
           , row(T('gap'), gap, unitSpan())
           , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('gap_desc')})]})
-          , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember'}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
+          , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
       , DCreate('DIV', {class: 'explication svg-only', text: T('fonts_notice')})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
@@ -393,7 +394,12 @@ class ExporterClass {
       if ( !opts.margin || (opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height)) ) {
         return erreur(T('bad_size'))
       }
-      if ( DGet('#export_remember', panel).checked ) {
+      // Réglages de la page : pour toutes les analyses, ou verrouillés
+      // pour celle-ci (case « Mémoriser ces réglages dans l'analyse »,
+      // #346)
+      {
+        const lock = DGet('#export_remember', panel).checked
+        EXPORT_PAGE_PREFS.forEach(k => Preferences.setLocked(k, lock))
         const [w, h] = name == 'custom' ? [this.custom.width, this.custom.height] : PAGE_FORMATS[name]
         this.remember({
             export_page_format:       name

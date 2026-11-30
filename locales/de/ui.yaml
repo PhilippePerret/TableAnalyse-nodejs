@@ -649,6 +649,9 @@ prefs_lines:
     form: "Abschnitt (Rahmen)"
     measure: "Rand Taktnr."
 
+prefs_lock:
+  label: "Analyse"
+  title: "Ist dieses Kästchen angekreuzt, gilt die aktuelle Einstellung, sofern sie vom Standardwert abweicht, nur für die aktuelle Analyse."
 prefs_current:
   width:  "Aktuelle Breite"
   height: "Aktuelle Höhe"
