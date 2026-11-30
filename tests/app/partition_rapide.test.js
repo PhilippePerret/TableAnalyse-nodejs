@@ -229,7 +229,7 @@ T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite so
 })
 
 T.test('champ du code Mus : taille des textes des panneaux', async () => {
-  T.eq(getComputedStyle(field()).fontSize, '18px', 'police')
+  T.eq(getComputedStyle(field()).fontSize, '22px', 'police (#338)')
 })
 
 T.test('erreur du code Mus : message, panneau ouvert', async () => {
