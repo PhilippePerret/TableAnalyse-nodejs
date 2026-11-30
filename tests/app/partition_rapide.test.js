@@ -84,7 +84,7 @@ T.test('panneau : titre, libellé, « ? », menu « Ajouter… », boutons du ba
   } finally { close() }
 })
 
-T.test('aperçu : case « Aperçu », cadre fixe à côté du code, rien d’autre (#333)', async () => {
+T.test('aperçu : case « Aperçu », barre latérale à gauche, toute la hauteur, réduit, boutons immobiles (#333, #336, #337)', async () => {
   await open()
   const box = document.querySelector('#quick_score_preview')
   const cb = document.querySelector('#cb_quick_score_preview')
@@ -93,12 +93,22 @@ T.test('aperçu : case « Aperçu », cadre fixe à côté du code, rien d’aut
     T.ok(box.offsetParent === null, 'case non cochée : aperçu fermé')
     const before = await T.listFiles('images')
     field().value = '-> pr-apercu\nc4 d e f g a b c'
+    const p = panel()
+    const btns = () => Array.from(p.querySelectorAll('button, select, input')).map(el => { const q = el.getBoundingClientRect() ; return [Math.round(q.left), Math.round(q.top)] })
+    const before0 = btns(), pr0 = p.getBoundingClientRect()
     cb.click()
     T.ok(box.offsetParent !== null, 'case cochée : aperçu ouvert')
     await T.until(() => box.querySelector('img') && box.querySelector('img').complete && box.querySelector('img').naturalWidth > 0, 'aperçu affiché', 30000)
-    const r = box.getBoundingClientRect(), ta = field().getBoundingClientRect()
-    T.ok(r.left >= ta.right, 'à côté du code')
-    T.eq([Math.round(r.width), Math.round(r.height)], [480, 360], 'dimension fixe')
+    T.eq(btns(), before0, 'boutons, menu et case à la même place (#337)')
+    const r = box.getBoundingClientRect(), pr = p.getBoundingClientRect()
+    T.eq([Math.round(pr.left), Math.round(pr.width)], [Math.round(pr0.left), Math.round(pr0.width)], 'panneau inchangé')
+    T.ok(Math.abs(r.right - pr.left) <= 1, 'à gauche du panneau, collé (#337)')
+    T.ok(Math.abs(r.top - pr.top) <= 1 && Math.abs(r.bottom - pr.bottom) <= 1, 'toute la hauteur du panneau, bande du titre comprise (#337)')
+    T.eq(Math.round(r.width), 380, 'largeur fixe')
+    // Aperçu bien plus petit que l'image finale (#336)
+    const { mmPerTablePx } = await T.imp('Exporter')
+    const svgW = parseFloat((decodeURIComponent(box.querySelector('img').src).match(/width="([0-9.]+)mm"/) || [])[1])
+    T.ok(box.querySelector('img').offsetWidth <= 0.45 * svgW / mmPerTablePx(), `aperçu réduit (${box.querySelector('img').offsetWidth} px / ${Math.round(svgW / mmPerTablePx())} px)`)
     T.eq([getComputedStyle(box).overflowX, getComputedStyle(box).overflowY], ['auto', 'auto'], 'ascenseurs dans les deux sens')
     T.eq(Array.from(box.children).map(c => c.tagName), ['IMG'], 'ne contient que l’aperçu')
     const w1 = box.querySelector('img').offsetWidth

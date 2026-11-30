@@ -272,16 +272,22 @@ div#panneau_partition_rapide textarea#music_score_code {
   background-color: black;
   color: white;
 }
+/* Aperçu : barre latérale collée à gauche du panneau, sur toute sa
+   hauteur (bande du titre comprise) ; le panneau ne bouge pas (#337) */
 div#panneau_partition_rapide div#quick_score_preview {
-  flex: none;
-  width: 480px;
-  height: 360px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 380px;
   overflow: auto;
   box-sizing: border-box;
-  margin-top: 43px;
   padding: 14px;
   border: 1px solid #d8d8d8;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
   background-color: white;
+  box-shadow: -6px 6px 24px rgba(0,0,0,.18);
 }
 div#panneau_partition_rapide div#quick_score_preview.hidden { display: none; }
 div#panneau_partition_rapide div#quick_score_preview img { display: block; max-width: none; margin-bottom: 14px; }

@@ -29,7 +29,7 @@ export class QuickScore {
   }
 
   // Taille de l'aperçu par rapport à la taille d'impression
-  static get PREVIEW_SCALE(){ return 0.7 }
+  static get PREVIEW_SCALE(){ return 0.4 }
   // Délai (ms) après la dernière frappe avant l'actualisation de l'aperçu
   static get PREVIEW_DELAY(){ return 400 }
 
@@ -110,7 +110,14 @@ export class QuickScore {
   static onTogglePreview(){
     const on = this.previewCheckbox.checked
     this.previewBox.classList.toggle('hidden', !on)
+    on && this.keepPreviewInView()
     on ? this.refreshPreview() : clearTimeout(this.previewTimer)
+  }
+
+  // Barre de l'aperçu hors de la fenêtre (à gauche) : panneau décalé
+  static keepPreviewInView(){
+    const M = 8, left = this.previewBox.getBoundingClientRect().left
+    left < M && moveBox(this.panneau.obj, M - left, 0)
   }
 
   static schedulePreview(){
