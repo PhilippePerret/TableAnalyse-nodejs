@@ -643,6 +643,12 @@ input.range-value {
   width: 4.5em;
   font-variant-numeric: tabular-nums;
 }
+/* Petits boutons « < » et « > » d'un curseur, comme dans les préférences
+   (cf. Preferences.css, button.pref-step ; #349) */
+button.range-step,
+body[class] .panneau-ui button.range-step { width: 22px; height: 22px; padding: 0; font-size: 13px; line-height: 1; border: 1px solid #bbb; background: #f7f7f7; border-radius: 4px; color: #444; box-shadow: none; }
+button.range-step:hover,
+body[class] .panneau-ui button.range-step:hover { background: #e6e6e6; }
 /* Bouton discret « → préfs » (cf. RangeField.js) */
 button.to-prefs {
   padding: 0 4px;

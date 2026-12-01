@@ -1,0 +1,47 @@
+// Réglages à curseur des boites d'édition (RangeField) :
+// « <curseur> < [valeur] > », champ sans flèches, petits boutons (#349)
+const { AObjet } = await T.imp('AObjet')
+const { BorderEditor } = await T.imp('BorderEditor')
+
+const fontPx = m => Math.round(parseFloat(getComputedStyle(m.contentSpan).fontSize))
+const textRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.includes('Texte'))
+const realClick = async el => { const r = el.getBoundingClientRect() ; await T.invoke('test:realClick', {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)}) }
+
+T.test('curseur : « <curseur> < [valeur] > », champ sans flèches, petits boutons (#349)', async () => {
+  window.scrollTo(0, 300)
+  const mot = await T.mark({type: 'mot', content: 'ThèmeCurseur', top: window.scrollY + 200, left: 300})
+  try {
+    AObjet.deselectAll()
+    BorderEditor.open([mot])
+    document.querySelectorAll('#border_editor .rows > *').forEach(row => {
+      const fields = row.querySelector('.fields')
+      if ( !fields || !fields.querySelector('input[type="range"]') ) return
+      const kids = Array.from(fields.children).filter(c => c.tagName != 'SPAN')
+      T.eq(kids.map(c => c.tagName == 'INPUT' ? c.type : c.textContent), ['range', '<', 'text', '>'], `ordre (${row.querySelector('label').textContent})`)
+      const xs = kids.map(c => c.getBoundingClientRect().left)
+      T.ok(xs.every((x, i) => i == 0 || x > xs[i - 1]), 'de gauche à droite, sur une ligne')
+    })
+    const row = textRow()
+    const field = row.querySelector('input.range-value'), range = row.querySelector('input[type="range"]')
+    const [minus, plus] = row.querySelectorAll('button.range-step')
+    T.eq(field.type, 'text', 'champ sans flèches')
+    T.eq([minus.offsetWidth, minus.offsetHeight, plus.offsetWidth, plus.offsetHeight], [22, 22, 22, 22], 'petits boutons (comme dans les préférences)')
+    const before = Number(field.value)
+    // (boite peinte avant les clics réels)
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
+    await realClick(plus)
+    await T.until(() => Number(field.value) == before + 1, '« > » : +1')
+    T.eq(Number(range.value), before + 1, 'curseur suivi')
+    T.eq(fontPx(mot), before + 1, 'aperçu immédiat')
+    await realClick(minus) ; await realClick(minus)
+    await T.until(() => Number(field.value) == before - 1, '« < » : -1')
+    T.eq(fontPx(mot), before - 1, 'aperçu immédiat')
+    T.ok(document.querySelector('#border_editor'), 'boite restée ouverte')
+    // Bornes du curseur (6 à 120)
+    field.value = '7' ; field.dispatchEvent(new Event('input'))
+    await realClick(minus) ; await realClick(minus)
+    await T.until(() => Number(field.value) == 6, 'bas : bloqué au minimum')
+    document.querySelector('#border_editor .btn-default').click()
+    T.eq(mot.data.text_size, 6, 'OK : valeur gardée')
+  } finally { BorderEditor.close() ; AObjet.remove(mot) ; window.scrollTo(0, 0) }
+})
