@@ -127,15 +127,24 @@ export class QuickScore {
   }
 
   /**
-   * Aperçu du code courant. Code erroné : le dernier aperçu reste.
+   * Aperçu du code courant. Erreur (code Mus, LilyPond) : affichée à la
+   * place de l'image (#350).
    */
   static async refreshPreview(){
     const code = this.musCodeField.value.trim()
     const num = this.previewNum = (this.previewNum || 0) + 1
     if ( !code ) { this.previewBox.replaceChildren() ; return }
     let res
-    try { res = await invoke('tools:previewImage', {code}) } catch(err) { return }
-    if ( num != this.previewNum || !res || !res.ok ) return
+    try { res = await invoke('tools:previewImage', {code}) } catch(err) { res = {ok: false, error: err.message} }
+    if ( num != this.previewNum ) return
+    if ( !res || !res.ok ) {
+      const msg = res && res.lilypond_missing ? t('ui.lilypond.missing') : String((res && res.error) || 'lilypond')
+      const pre = DCreate('PRE', {class: 'qs-error'})
+      pre.textContent = msg
+      this.previewBox.replaceChildren(pre)
+      this.previewDone = num
+      return
+    }
     const k = this.PREVIEW_SCALE / mmPerTablePx()
     this.previewBox.replaceChildren(...res.svgs.map(svg => {
       const w = parseFloat((svg.match(/width="([0-9.]+)mm"/) || [])[1])

@@ -131,6 +131,41 @@ T.test('aperçu : case « Aperçu », barre latérale à gauche, toute la hauteu
   }
 })
 
+T.test('aperçu : erreur affichée à la place de l’image (#350)', async () => {
+  await open()
+  const box = document.querySelector('#quick_score_preview')
+  const cb = document.querySelector('#cb_quick_score_preview')
+  const setCode = code => { field().value = code ; field().dispatchEvent(new Event('input', {bubbles: true})) }
+  const err = () => box.querySelector('pre.qs-error')
+  try {
+    field().value = '-> pr-apercu\nc4 d e f'
+    cb.click()
+    await T.until(() => box.querySelector('img') && box.querySelector('img').naturalWidth > 0, 'aperçu affiché', 30000)
+    // Erreur de LilyPond
+    setCode('-> pr-apercu\nc f xy c')
+    await T.until(() => err(), 'erreur de LilyPond affichée', 30000)
+    T.includes(err().textContent, 'xy', 'message de LilyPond')
+    T.eq(Array.from(box.children).map(c => c.tagName), ['PRE'], 'à la place de l’image')
+    T.ok(err().offsetHeight > 0, 'visible')
+    // Code corrigé : image de retour
+    setCode('-> pr-apercu\nc4 d e f')
+    await T.until(() => box.querySelector('img') && !err(), 'image de retour', 30000)
+    // Erreur du code Mus
+    setCode('--staves_names {Piano,Piano\n--staves_keys G,F\n-> pr-err\nc d e\nc d e')
+    await T.until(() => err(), 'erreur du code Mus affichée', 30000)
+    T.includes(err().textContent, 'ERREUR [501]', 'message du code Mus')
+    T.no(box.querySelector('img'), 'aucune image')
+    // LilyPond introuvable
+    await T.invoke('test:noLilypond', {on: true})
+    setCode('-> pr-apercu\nc4 d e g')
+    await T.until(() => err() && err().textContent.includes('LilyPond est introuvable'), 'LilyPond introuvable affiché', 30000)
+  } finally {
+    await T.invoke('test:noLilypond', {on: false})
+    cb.checked && cb.click()
+    close()
+  }
+})
+
 T.test('image construite, panneau fermé sans message, au milieu de la fenêtre (#333)', async () => {
   await open()
   try {
