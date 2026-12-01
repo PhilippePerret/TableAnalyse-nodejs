@@ -1,11 +1,15 @@
 [[prefs]]
 == Préférences ==
 
-Les « préférences » de l'application permettent de régler un grand nombre de paramètres de l'application, depuis le comportement de la souris jusqu'à la notation de l'analyse (italienne ou batave) en passant par tous les aspects par défaut des <<tags, marques>> ou des <<systems, systèmes>>.
+Les « préférences » de l'application permettent de régler un grand nombre de paramètres de l'application pour lui affecter des valeurs par défaut, depuis le comportement de la souris jusqu'à la notation de l'analyse (italienne ou batave) en passant par tous les aspects par défaut des <<tags, marques>> ou des <<systems, systèmes>>.
 
 Vous ouvrez le panneau des préférences en jouant Cmd+virgule sur MacOS (Ctrl+, sous Windows et Linux) ou en choissant le menu « Analyse > Préférences… ».
 
 Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes peuvent exister entre votre version et celle de ce manuel).
+
+Les préférences de **__Table d’Analyse__** présentent une particularité par rapport à la plupart des applications : on peut y définir les valeurs qui seront communes à toutes les analyses, mais aussi __fixer__ certains réglages (ceux qu'on veut) pour l'analyse courante, quand c'est utile. Pour __fixer__ un réglage différent pour l'analyse courante, réglez-le puis cochez la case présentant un cadenas avec « Analyse ».
+
+Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'application.
 
 [cols="1,2", options="header"]
 |====

@@ -3,15 +3,17 @@
 
 ////
 TODO
+- Documenter : Glisser depuis réglette + Alt/Option pour éditer tout de suite (façon rapide de créer une marque accord/harmonie rapidement avec la souris)
 
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
   * utilisation de la réglette des marques d'accord et d'harmonie
     - placement de la réglette en bas, et déplacée sur les systèmes
+    - glissement avec Alt/Option pour éditer tout de suite la valeur
   * blocage d'un type en particulier
   * production marque quelconque avec ALT/OPTION quand blocage
   * lettre + clic : toujours click simple, même si double-click est défini dans préférence
-  * glisser une marque avec ALT/OPTION
+  * glisser une marque avec ALT/OPTION (attention : pas depuis la réglette)
   * + tenue de la lettre Maj pour créer sur la même horizontale ou verticale
   * copier-coller une marque ou un groupe de marques (Cmd+c)
   * Déplacement de la marque : à la souris ou aux flèches
