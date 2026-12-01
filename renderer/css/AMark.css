@@ -990,3 +990,17 @@ div#quick_keyboard div.qk-mark > .qk-sign {
 div#quick_keyboard span.qk-text { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 /* Marque déplacée : au-dessus du clavier de la saisie rapide (#263) */
 div.amark.ui-draggable-dragging { z-index: 1000 !important; }
+
+/* Alignement du texte choisi dans « Aspect » (#348) : segment
+   horizontal, emprunt, cellule, texte dans un cadre (textes : règles
+   générales span.content.left… en tête) */
+div.amark.seg span.content.left,
+div.amark.seg span.content.right { box-sizing: border-box; }
+div.amark.seg span.content.left  { text-align: left; }
+div.amark.seg span.content.right { text-align: right; }
+div.amark.emp:has(> span.content.center) { text-align: center; }
+div.amark.emp:has(> span.content.right)  { text-align: right; }
+div.amark.cel span.content.center { left: 50%; right: auto; transform: translateX(-50%); }
+div.amark.cel span.content.right  { left: auto; right: 0; }
+div.amark.bxt:has(> span.content.left)  { justify-content: flex-start; }
+div.amark.bxt:has(> span.content.right) { justify-content: flex-end; }

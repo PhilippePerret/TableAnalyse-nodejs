@@ -1028,8 +1028,9 @@ get contextMenuItems(){
       , {label: T(this.data.open_left  ? 'close_left'  : 'open_left'),  value: 'toggleOpenLeft'}
     )
   }
-  // Trait et texte : « Aspect » (bord et taille du texte, #287)
-  this.borderTarget && items.push({label: T(this.hasAspectText ? 'aspect' : 'border'), value: 'border'})
+  // Trait et texte : « Aspect » (bord et taille du texte, #287 ;
+  // alignement du texte, #348)
+  ;(this.borderTarget || this.textAligns) && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
   // Mode gris : sortir la marque du mode gris (ou l'y remettre)
   Aspect.isGray && !this.isLongText && items.push({label: T(this.isUngray ? 'regray' : 'ungray'), value: 'toggleGray'})
   this.type == 'ext' && items.push({type: 'separator'}, {label: t('ui.system_menu.open_image'), value: 'openImage'}, {label: T('reload_image'), value: 'reloadImage', enabled: !!this.data.file})
@@ -1107,6 +1108,31 @@ get borderTarget(){
 get hasAspectText(){
   return !!this.borderTarget && !['acc', 'har', 'mod'].includes(this.type)
     && !!this.contentSpan && '' !== String(this.content || '').trim()
+}
+
+// Alignements possibles du texte dans « Aspect » (#348), null si le
+// texte n'est pas alignable (pas de texte, cercle, cadence, modulation,
+// cadre de forme, segment vertical…). Textes : justifié en plus.
+get textAligns(){
+  if ( '' === String(this.content || '').trim() ) return null
+  const LCR = ['left', 'center', 'right']
+  switch(this.type){
+    case 'txt': return ['mes', 'idx'].includes(this.subtype) ? null : [...LCR, 'justify']
+    case 'mot':
+    case 'emp': return LCR
+    case 'seg': return ['h-up', 'h-down'].includes(this.subtype) ? LCR : null
+    case 'bbx': return ['cel', 'bxt'].includes(this.subtype) ? LCR : null
+  }
+  return null
+}
+// Alignement du texte sans réglage (aspect d'origine de la marque)
+get defaultTextAlign(){
+  return ['mot', 'seg'].includes(this.type) || (this.type == 'bbx' && this.subtype == 'bxt') ? 'center' : 'left'
+}
+// Alignement courant du texte (réglé, sinon celui par défaut)
+get textAlign(){
+  const aligns = this.textAligns || []
+  return aligns.includes(this.data.align) ? this.data.align : this.defaultTextAlign
 }
 
 // Taille (px) du texte : réglée (data.text_size, aperçu), sinon celle

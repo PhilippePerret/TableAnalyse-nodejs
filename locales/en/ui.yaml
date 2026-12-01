@@ -425,6 +425,7 @@ panels:
     align_left:       "left"
     align_center:     "center"
     align_right:      "right"
+    align_justify:    "justified"
     position:         "Position"
     pos_above:        "above"
     pos_below:        "below"

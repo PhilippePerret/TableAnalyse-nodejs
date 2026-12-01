@@ -22,28 +22,37 @@ class BorderEditorClass {
 
   open(marks){
     this.close()
-    marks = [marks].flat().filter(m => m.borderTarget)
+    marks = [marks].flat().filter(m => m.borderTarget || m.textAligns)
+    // (marques sans bord, p.e. textes : alignement seul, toutes alignables)
+    marks.some(m => !m.borderTarget) && (marks = marks.filter(m => m.textAligns))
     if ( !marks.length ) return
     this.marks = marks
+    // Marques à bord : épaisseur, intensité, type de trait
+    const withBorder = marks.every(m => m.borderTarget)
     // « Aspect » : marques à trait et texte, taille du texte en plus (#287)
-    const withText = marks.every(m => m.hasAspectText)
+    const withText = withBorder && marks.every(m => m.hasAspectText)
     const mark = {
-        previewBorder: (v) => marks.forEach(m => m.previewBorder(v))
-      , confirmBorder: () => marks.forEach(m => { m.confirmBorder() ; withText && m.confirmTextSize() })
+        previewBorder: (v) => withBorder && marks.forEach(m => m.previewBorder(v))
+      , confirmBorder: () => withBorder && marks.forEach(m => { m.confirmBorder() ; withText && m.confirmTextSize() })
       , get border(){ return marks[0].border }
     }
     const text = withText && new RangeField({min: 6, max: 120, value: marks[0].textSize, onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(v))})
     this.withText = withText
-    // Motifs : alignement du nom (à gauche, au centre, à droite)
-    const withAlign = marks.every(m => m.type == 'mot')
-    const ALIGNS = ['left', 'center', 'right']
-    const alignOf = m => ALIGNS.includes(m.data.align) ? m.data.align : 'center'
-    const previewAlign = v => marks.forEach(m => { ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == v)) })
+    // Alignement du texte (#348) : motif (nom), segment horizontal,
+    // emprunt, cellule, texte dans un cadre (à gauche, au centre, à
+    // droite), textes (justifié en plus). Plusieurs marques : choix
+    // communs.
+    const ALL_ALIGNS = ['left', 'center', 'right', 'justify']
+    const withAlign = marks.every(m => m.textAligns)
+    const ALIGNS = withAlign ? ALL_ALIGNS.filter(a => marks.every(m => m.textAligns.includes(a))) : []
+    const alignOf = m => m.textAlign
+    const previewAlign = v => marks.forEach(m => { ALL_ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == (v || m.defaultTextAlign))) })
     // Choix par boutons radio, chacun avec son picto (#299)
     const PICTO = {
-        left:   [[2, 14], [2, 10], [2, 14], [2, 8]]
-      , center: [[2, 14], [5, 11], [2, 14], [6, 10]]
-      , right:  [[2, 14], [6, 14], [2, 14], [8, 14]]
+        left:    [[2, 14], [2, 10], [2, 14], [2, 8]]
+      , center:  [[2, 14], [5, 11], [2, 14], [6, 10]]
+      , right:   [[2, 14], [6, 14], [2, 14], [8, 14]]
+      , justify: [[2, 14], [2, 14], [2, 14], [2, 9]]
     }
     const picto = v => {
       const NS = 'http://www.w3.org/2000/svg'
@@ -57,17 +66,20 @@ class BorderEditorClass {
       })
       return svg
     }
+    // (alignement touché : choisi, ou remis par « Valeur par défaut »)
+    let alignReset = false, alignTouched = false
     const radios = withAlign && ALIGNS.map(v => {
       const input = DCreate('INPUT', {type: 'radio', name: 'mark-align', value: v})
       input.checked = v == alignOf(marks[0])
-      listen(input, 'change', () => input.checked && previewAlign(v))
+      listen(input, 'change', () => { if ( input.checked ) { previewAlign(v) ; alignReset = false ; alignTouched = true } })
       return DCreate('LABEL', {class: `align-choice align-${v}`, inner: [input, picto(v), DCreate('SPAN', {text: t(`ui.panels.border.align_${v}`)})]})
     })
     const align = radios && {
-        get value(){ const c = radios.map(r => r.querySelector('input')).find(i => i.checked) ; return c ? c.value : 'center' }
+        get value(){ const c = radios.map(r => r.querySelector('input')).find(i => i.checked) ; return c ? c.value : null }
       , set value(v){ radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == v }) }
     }
     // Motifs : position du nom, au-dessus ou au-dessous du cadre (#304)
+    const withPos = marks.every(m => m.type == 'mot')
     const POSITIONS = ['above', 'below']
     const posOf = m => m.data.name_pos == 'below' ? 'below' : 'above'
     const previewPos = v => marks.forEach(m => m.spanContent.classList.toggle('below', v == 'below'))
@@ -81,7 +93,7 @@ class BorderEditorClass {
       rect({x: 5.5, y: v == 'above' ? 1 : 12.5, width: 5, height: 2.5, fill: 'currentColor'})
       return svg
     }
-    const posRadios = withAlign && POSITIONS.map(v => {
+    const posRadios = withPos && POSITIONS.map(v => {
       const input = DCreate('INPUT', {type: 'radio', name: 'mark-name-pos', value: v})
       input.checked = v == posOf(marks[0])
       listen(input, 'change', () => input.checked && previewPos(v))
@@ -93,12 +105,13 @@ class BorderEditorClass {
     }
     if ( align ) {
       this.restoreAlign = () => marks.forEach(m => {
-        ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == m.data.align))
-        m.spanContent.classList.toggle('below', m.data.name_pos == 'below')
+        ALL_ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == m.data.align))
+        m.type == 'mot' && m.spanContent.classList.toggle('below', m.data.name_pos == 'below')
       })
     }
     const T = (k) => t(`ui.panels.liaison.${k}`)
-    const st = mark.border
+    // (sans bord : réglages de bord non montrés)
+    const st = withBorder ? mark.border : {line: 'solid', width: 1, intensity: 100}
     const line  = DCreate('SELECT', {inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: T('lines')[v]}))})
     line.value = st.line
     const width = new RangeField({min: 1, max: 20, value: st.width, onInput: v => v > 0 && mark.previewBorder({width: v})})
@@ -108,13 +121,15 @@ class BorderEditorClass {
     listen(line, 'change', () => mark.previewBorder({line: line.value}))
     const btnDefault = DCreate('BUTTON', {text: t('ui.panels.border.default')})
     listen(btnDefault, 'click', () => {
-      mark.previewBorder({width: null, line: null, intensity: null})
-      const cur = mark.border
-      line.value  = cur.line
-      width.value = cur.width
-      intensity.value = cur.intensity
+      if ( withBorder ) {
+        mark.previewBorder({width: null, line: null, intensity: null})
+        const cur = mark.border
+        line.value  = cur.line
+        width.value = cur.width
+        intensity.value = cur.intensity
+      }
       if ( text ) { marks.forEach(m => m.previewTextSize(null)) ; text.value = marks[0].textSize }
-      if ( align ) { align.value = 'center' ; previewAlign('center') }
+      if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
     })
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;'})
@@ -122,26 +137,33 @@ class BorderEditorClass {
     listen(btnCancel, 'click', this.close.bind(this))
     listen(btnOk, 'click', () => {
       mark.confirmBorder()
-      align && marks.forEach(m => { m.data.align = align.value ; setModified() })
+      // (« Valeur par défaut » : alignement d'origine de chaque marque)
+      align && alignTouched && marks.forEach(m => {
+        const v = alignReset ? null : align.value
+        !v || v == m.defaultTextAlign ? delete m.data.align : (m.data.align = v)
+        setModified()
+      })
       pos && marks.forEach(m => { pos.value == 'below' ? (m.data.name_pos = 'below') : delete m.data.name_pos ; setModified() })
       this.restoreAlign = null
       this.close()
     })
     const panel = DCreate('DIV', {id: 'border_editor', inner: [
         DCreate('DIV', {class: 'rows', inner: [
-            editorField(T('width'), [...width.elements, DCreate('SPAN', {text: 'px'})])
-          , editorField(t('ui.panels.border.intensity'), intensity.elements)
-          , editorField(T('line'),  line)
+            ...(withBorder ? [
+                editorField(T('width'), [...width.elements, DCreate('SPAN', {text: 'px'})])
+              , editorField(t('ui.panels.border.intensity'), intensity.elements)
+              , editorField(T('line'),  line)
+            ] : [])
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {text: 'px'})])] : [])
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
           , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
-          , editorField('', [btnDefault, toPrefsButton(() => this.toPrefs())])
+          , editorField('', withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title: t(withText ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj)})
+    addPanelHead(panel, {title: t(withText || !withBorder ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj)})
   }
 
   /**
@@ -168,7 +190,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.cancelBorder() ; m.cancelTextSize() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

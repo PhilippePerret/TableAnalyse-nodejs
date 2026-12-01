@@ -425,6 +425,7 @@ panels:
     align_left:       "links"
     align_center:     "Mitte"
     align_right:      "rechts"
+    align_justify:    "Blocksatz"
     position:         "Position"
     pos_above:        "oben"
     pos_below:        "unten"

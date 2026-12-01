@@ -425,6 +425,7 @@ panels:
     align_left:       "左"
     align_center:     "中"
     align_right:      "右"
+    align_justify:    "两端对齐"
     position:         "位置"
     pos_above:        "上方"
     pos_below:        "下方"

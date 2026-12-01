@@ -59,14 +59,14 @@ T.test('Aspect : curseur « Texte », taille réglée, gardée par OK, enregistr
 // Motif : alignement du nom dans « Aspect »
 T.test('Aspect d’un motif : « Alignement » (à gauche, au centre, à droite)', async () => {
   const mot = await T.mark({type: 'mot', content: 'AlignAspect', top: 400, left: 300})
-  const seg = await T.mark({type: 'seg', subtype: 'h-up', content: 'a', top: 1400, left: 300})
+  const seg = await T.mark({type: 'seg', subtype: 'v-left', content: 'a', top: 1400, left: 300})
   const alignRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.startsWith('Alignement'))
   const offRight = () => Math.round(mot.obj.getBoundingClientRect().right - mot.contentSpan.getBoundingClientRect().right)
   try {
     AObjet.deselectAll()
     mot.obj.style.width = '500px'
     BorderEditor.open([seg])
-    T.no(alignRow(), 'segment : pas d’alignement')
+    T.no(alignRow(), 'segment vertical : pas d’alignement (#348)')
     BorderEditor.close()
     BorderEditor.open([mot])
     const radios = () => [...alignRow().querySelectorAll('label.align-choice')]
