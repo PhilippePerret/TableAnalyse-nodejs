@@ -16,6 +16,7 @@ systems_unlocked: "<p>By default, all analysis marks and the other systems follo
 systems_position_adjusted: "The position of the systems has been adjusted. Save the new data."
 nothing_to_cancel: "Nothing to undo."
 prop_of: "%{prop} of #%{id}"
+move_of: "Move of %{count} mark(s)"
 no_same_type_mark: "No mark of the same type in this system."
 no_harmony_mark: "No harmony mark."
 no_chord_mark: "No chord mark."

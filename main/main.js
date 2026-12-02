@@ -851,6 +851,15 @@ function registerIpc(){
       }
       await new Promise(r => setTimeout(r, 150))
     })
+    // Touche « réelle » (appui puis relâchement), +cmd+ : ⌘ sur macOS,
+    // Ctrl ailleurs
+    handle('test:realKey', async ({key, cmd = false, modifiers = []}) => {
+      const wc = mainWindow.webContents
+      const mods = [...modifiers, ...(cmd ? [process.platform == 'darwin' ? 'meta' : 'control'] : [])]
+      wc.sendInputEvent({type: 'keyDown', keyCode: key, modifiers: mods})
+      wc.sendInputEvent({type: 'keyUp', keyCode: key, modifiers: mods})
+      await new Promise(r => setTimeout(r, 150))
+    })
     handle('test:pressAndHold', () => process.platform == 'darwin' ? systemPreferences.getUserDefault('ApplePressAndHoldEnabled', 'boolean') : null)
     handle('test:latestVersion', ({version}) => forceLatestVersion(version))
     handle('test:openedUrls', () => openedUrls)

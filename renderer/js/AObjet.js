@@ -404,6 +404,31 @@ static lastMeasureNumber(){
     }
   }
 
+/**
+ * Retour à la position +s+ ({left, top, width, height}) mémorisée
+ * avant un déplacement (annulation, #351), sans calage
+ */
+restorePosition(s){
+  const topChanged = s.top != this.top
+  Object.assign(this.data, {left: s.left, top: s.top})
+  this._left = s.left ; this._top = s.top ; this._right = undefined
+  this.setLeft(s.left) ; this.setTop(s.top)
+  ;['width', 'height'].forEach(k => {
+    if ( s[k] === this.data[k] ) return
+    if ( s[k] === undefined ) {
+      delete this.data[k]
+      this.obj && (this.obj.style[k] = '')
+    } else {
+      this.data[k] = s[k]
+      this.obj && (this.obj.style[k] = px(s[k]))
+    }
+  })
+  this._height = undefined
+  topChanged && this.associateWithSystem && this.associateWithSystem()
+  this.modified = true
+  setModified()
+}
+
 setProp(prop,value){
   /**
    ** Méthode principale utilisée par le manager d'annulation pour

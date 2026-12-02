@@ -16,6 +16,7 @@ systems_unlocked: "<p>既定では、すべての分析マークとほかの段�
 systems_position_adjusted: "段の位置を調整しました。新しいデータを保存してください。"
 nothing_to_cancel: "取り消す操作はありません。"
 prop_of: "#%{id} の %{prop}"
+move_of: "%{count} 個のマークの移動"
 no_same_type_mark: "この段には同じ種類のマークがありません。"
 no_harmony_mark: "和声記号がありません。"
 no_chord_mark: "コードのマークがありません。"

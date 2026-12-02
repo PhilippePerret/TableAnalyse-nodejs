@@ -16,6 +16,7 @@ systems_unlocked: "<p>Per impostazione predefinita, tutti i segni d'analisi e gl
 systems_position_adjusted: "La posizione dei sistemi è stata adattata. Salvate i nuovi dati."
 nothing_to_cancel: "Nessuna operazione da annullare."
 prop_of: "%{prop} di #%{id}"
+move_of: "Spostamento di %{count} segno/i"
 no_same_type_mark: "Nessun segno dello stesso tipo in questo sistema."
 no_harmony_mark: "Nessun segno d'armonia."
 no_chord_mark: "Nessun segno d'accordo."

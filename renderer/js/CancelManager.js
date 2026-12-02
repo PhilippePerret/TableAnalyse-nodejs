@@ -99,6 +99,7 @@ export class CancelManager {
     /**
      ** Enregistrer l'opération annulable définie par +data+
      **/
+    if ( this.muted ) return
     if ( this.ON ) {
       this.unz(data)
     } else {    
@@ -108,6 +109,23 @@ export class CancelManager {
       this.defineZMenu()
     }
   }
+  /**
+   * Déplacement d'une ou plusieurs marques (#351) : +fn+ déplace les
+   * objets +aos+ ; une seule annulation les remet tous à leur place
+   */
+  move(aos, fn){
+    if ( this.ON || this.muted ) return fn()
+    const snap = aos.filter(ao => ao && ao.data).map(ao => ({ao, left: ao.left, top: ao.top, width: ao.data.width, height: ao.data.height}))
+    this.muted = true
+    try { fn() } finally { this.muted = false }
+    const moved = snap.filter(s => ['left', 'top'].some(k => s[k] !== s.ao[k]) || ['width', 'height'].some(k => s[k] !== s.ao.data[k]))
+    if ( !moved.length ) return
+    this.z({
+        name: t('messages.move_of', {count: moved.length})
+      , method: () => moved.forEach(s => s.ao.restorePosition(s))
+    })
+  }
+
   unz(data){
     this.unzData = data
   }

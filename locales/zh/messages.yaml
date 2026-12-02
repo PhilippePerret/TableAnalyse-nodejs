@@ -16,6 +16,7 @@ systems_unlocked: "<p>默认情况下，所有分析标记和其他声部组都�
 systems_position_adjusted: "声部组的位置已调整。请保存新数据。"
 nothing_to_cancel: "没有可撤销的操作。"
 prop_of: "#%{id} 的 %{prop}"
+move_of: "移动 %{count} 个标记"
 no_same_type_mark: "此声部组中没有同类标记。"
 no_harmony_mark: "没有和声标记。"
 no_chord_mark: "没有和弦标记。"

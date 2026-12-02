@@ -16,6 +16,7 @@ systems_unlocked: "<p>기본적으로 모든 분석 표시와 다른 단이 이�
 systems_position_adjusted: "단의 위치를 조정했습니다. 새 데이터를 저장하십시오."
 nothing_to_cancel: "실행 취소할 작업이 없습니다."
 prop_of: "#%{id}의 %{prop}"
+move_of: "마크 %{count}개 이동"
 no_same_type_mark: "이 단에는 같은 종류의 표시가 없습니다."
 no_harmony_mark: "화성 표시가 없습니다."
 no_chord_mark: "코드 표시가 없습니다."

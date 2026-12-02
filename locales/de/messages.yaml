@@ -16,6 +16,7 @@ systems_unlocked: "<p>Standardmäßig folgen alle Analysemarkierungen und die an
 systems_position_adjusted: "Die Position der Systeme wurde angepasst. Sichern Sie die neuen Daten."
 nothing_to_cancel: "Nichts zu widerrufen."
 prop_of: "%{prop} von #%{id}"
+move_of: "Verschieben von %{count} Markierung(en)"
 no_same_type_mark: "Keine Markierung gleichen Typs in diesem System."
 no_harmony_mark: "Keine Harmoniemarkierung."
 no_chord_mark: "Keine Akkordmarkierung."

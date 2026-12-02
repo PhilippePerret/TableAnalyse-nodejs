@@ -16,6 +16,7 @@ systems_unlocked: "<p>Par défaut, toutes les marques d'analyse ainsi que les au
 systems_position_adjusted: "La position des systèmes a été ajustée. Enregistez les nouvelles données."
 nothing_to_cancel: "Aucune opération à annuler."
 prop_of: "%{prop} de #%{id}"
+move_of: "Déplacement de %{count} marque(s)"
 no_same_type_mark: "Pas de marque de même type dans ce système."
 no_harmony_mark: "Pas de marque d'harmonie."
 no_chord_mark: "Pas de marque d'accord."

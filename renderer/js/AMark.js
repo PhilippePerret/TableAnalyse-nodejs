@@ -5,6 +5,7 @@ import { px, escapeLt } from './handies.js'
 import { analyseUrl, invoke } from './api.js'
 import { draggable, resizable } from './lib/interact.js'
 import { AObjet } from './AObjet.js'
+import { Cancel } from './CancelManager.js'
 import { Current, setModified } from './Current.js'
 import { pref } from './Preferences.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
@@ -166,7 +167,8 @@ static moveSelection(sens, multiplicateur, precision){
   }
   factor = factor * multiplicateur
   methode = function(aob) { aob[prop] += precision * factor}
-  AObjet.eachSelection(methode)
+  // Une seule annulation pour toute la sélection (#351)
+  Cancel.move((AObjet.selection || []).slice(), () => AObjet.eachSelection(methode))
   
 }
 
@@ -933,28 +935,30 @@ observe(){
           newMark.isBorne && newMark.placeAtHeight()
           saufId = newMark.id
         } else {
-          // (calée sur les marques déjà posées, pas sur celles déplacées
-          // avec elle, #305)
-          const moved = my.isSelected ? (AObjet.selection || []).slice() : []
-          my.ajustePosition(ui.position.left, ui.position.top, moved)
-          // Marque de forme : toujours à sa hauteur
-          my.isBorne && my.placeAtHeight()
-          my.justMoved = true // pour empêcher le re-select
-          saufId = my.id
-        }
-        /**
-         * S'il y a d'autres objets sélectionnés, on les 
-         * déplace aussi ; chacun se cale sur les marques déjà posées
-         * (#305)
-         */
-        if ( !this.forDuplication ) {
-          const others = (AObjet.selection || []).filter(ao => ao.id != saufId)
-          others.forEach(ao => {
-            ao.left = ao.left - diffLeft
-            ao.top  = ao.top - diffTop
+          // Une seule annulation pour la marque et celles déplacées avec
+          // elle (#351)
+          Cancel.move([my, ...(AObjet.selection || []).filter(ao => ao !== my)], () => {
+            // (calée sur les marques déjà posées, pas sur celles déplacées
+            // avec elle, #305)
+            const moved = my.isSelected ? (AObjet.selection || []).slice() : []
+            my.ajustePosition(ui.position.left, ui.position.top, moved)
+            // Marque de forme : toujours à sa hauteur
+            my.isBorne && my.placeAtHeight()
+            my.justMoved = true // pour empêcher le re-select
+            saufId = my.id
+            /**
+             * S'il y a d'autres objets sélectionnés, on les 
+             * déplace aussi ; chacun se cale sur les marques déjà posées
+             * (#305)
+             */
+            const others = (AObjet.selection || []).filter(ao => ao.id != saufId)
+            others.forEach(ao => {
+              ao.left = ao.left - diffLeft
+              ao.top  = ao.top - diffTop
+            })
+            const movedAll = (AObjet.selection || []).slice()
+            others.forEach(ao => ao.ajustePosition && !ao.isBorne && ao.ajustePosition(ao.left, ao.top, movedAll))
           })
-          const moved = AObjet.selection.slice()
-          others.forEach(ao => ao.ajustePosition && !ao.isBorne && ao.ajustePosition(ao.left, ao.top, moved))
         }
         // La copie devient la sélection
         if ( this.forDuplication ) {
