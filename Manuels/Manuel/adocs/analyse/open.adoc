@@ -1,7 +1,7 @@
 [[open-analyse]]
 === Ouvrir une analyse ===
 
-Par défaut, lorsque vous relancez l'application **__Table d’analyse__** après une première utilisation, l'application se lance avec la dernière analyse effectuée.
+Par défaut, lorsque vous relancez l'application **__Table d’analyse__** après une première utilisation, l'application affiche votre dernière analyse.
 
 Si vous voulez ouvrir une autre analyse : 
 
@@ -12,7 +12,7 @@ Si c'est une des **dix dernières analyses** que vous avez ouverte récemment :
 
 Sinon, retrouvez-la sur votre ordinateur :
 
-* choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique Cmd + o (Ctrl + o sous Windows)
+* choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique `Cmd + o` (`Ctrl + o` sous Windows)
 * choisissez le dossier de l'analyse que vous voulez ouvrir.
 
 ==== Ouvrir le dossier de l'analyse dans le finder ====

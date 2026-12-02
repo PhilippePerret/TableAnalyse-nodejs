@@ -5,6 +5,8 @@ La définition de ce qu'est une __analyse musicale__ peut varier en fonction des
 
 Pour l'application **__Table d'analyse__**, l'__analyse__ est un terme générique qui accepte toutes les définitions. Chacun peut s'approprier l'application et l'utiliser à sa guise. 
 
+NOTE: Telle qu'elle est conçue, vous pouvez même vous en servir pour faire autre chose que de l'analyse. Par exemple pour faire une partition commentée, au niveau de l'interprétation, pour vos élèves, ou mettant en exergue les points-clés à travailler, ou les difficultés à surveiller.
+
 Une pratique assez commune implique le chiffrage de la partition (indication des <<tags-chord, accords>> et de <<tags-chiffrage, leur fonction>>) ainsi que l'<<form, établissement de la forme>>. La __Table d'analyse__ permet de le faire avec une grande aisance, une grande rapidité et une tout aussi grande facilité.
 
 NOTE: Tout a été fait et est encore fait pour accélérer au maximum les procédures de pose des marques, l'essentiel de l'utilisation de l'application.

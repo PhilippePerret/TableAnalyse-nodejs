@@ -30,7 +30,7 @@ Bravo, votre partition est prête à être analysée !
 
 Après la <<analyse-create, création de l'analyse>>, vous pouvez définir les informations concernant cette analyse.
 
-* Activez le menu « Analyse > Information » ou jouez le raccourci Cmd + Maj + i (Ctrl + Maj + i sous Windows),
+* Activez le menu « Analyse > Information » ou jouez le raccourci `Cmd + Maj + i` (`Ctrl + Maj + i` sous Windows),
 * définissez les données suivantes :
 
 [cols="1,3"]
