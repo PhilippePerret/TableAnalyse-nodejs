@@ -1,0 +1,4 @@
+[[move-analyse]]
+=== Déplacer/renommer l'analyse ===
+
+Pour déplacer une analyse ou renommer son dossier (ce qui revient au même), il suffit de la mettre autre part et de changer le nom de son dossier si nécessaire. À la prochaine ouverture, les données de l'analyse seront automatiquement actualisées.

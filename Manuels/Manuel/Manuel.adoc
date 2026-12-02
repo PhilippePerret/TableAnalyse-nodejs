@@ -53,7 +53,7 @@ include::adocs/prise-en-main.adoc[]
 
 include::adocs/aide.adoc[]
 
-include::adocs/all-features.adoc[]
+include::adocs/features.adoc[]
 
 include::adocs/analyse/_main.adoc[]
 

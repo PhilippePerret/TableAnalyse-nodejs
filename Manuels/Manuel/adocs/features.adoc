@@ -22,7 +22,10 @@ pose de marques | type de la marque | Description
 
 2+| <<systems-preparation, Nettoyage des systèmes>> | Une édition de chaque système permet de les __nettoyer__, c'est-à-dire d'enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.
 
-2+| <<score-numerotation, Numérotation des mesures>> 
+2+| <<systems-position, Positionnement des systèmes>>
+| Les systèmes peuvent se positionner de façon très précise, de façon globale ou individuelle, afin de laisser l'espace nécessaire pour poser toutes les indications d'analyse nécessaires. 
+
+2+| <<score-numerotation, Numérotation des mesures>>
 | La numérotation des mesures se fait de façon **automatique**.
 
 2+| **POSE DES __MARQUES D'ANALYSE__**
@@ -49,5 +52,25 @@ pose de marques | type de la marque | Description
 2+| <<analyse-export, Export>> 
 | Outil pour exporter l'analyse, dans deux formats pour le moment, PDF et SVG.
 
+2+| <<move-to-measure, Rejoindre une mesure>>
+| Déplacement rapide à une mesure précise (`Alt + g`)
+
+2+| <<split-window, Division de la fenêtre>>
+| Fonctionnalité capitale pour l'analyse : la possitilité de __spliter__ (diviser) la fenêtre afin de voir en même temps deux parties différentes de la pièce.
+
+2+| <<analyse-zoom, Zoom de fenêtre>>
+| Possibilité de zoomer dans les deux fenêtres d'édition et de visualisation.
+
+2+| <<analyse-export, Exportation de l'analyse>>
+| L'analyse achevée peut être exportée au format PDF ou SVG.
+
+2+| <<animation, Animation de l'analyse>>
+| On peut animer l'analyse en faisant apparaitre les marques progressivement, au rythme des mesures, par exemple au cours d'une présentation publique de l'œuvre.
+
+2+| <<score-preparation, découpage de la partition>>
+| Découpage automatique et rapide de la partition en ses systèmes, pour reformer la partition avec un écart plus grand.
+
+2+| <<score-numerotation, numérotation des mesures>>
+| Numérotation automatique des mesures. Même si cette découpe comprend souvent des erreurs, elles sont suffisamment rares pour être corrigées rapidement.
 
 |====

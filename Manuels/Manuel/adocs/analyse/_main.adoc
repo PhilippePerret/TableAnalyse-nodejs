@@ -2,8 +2,15 @@
 == Analyse ==
 
 include::definition.adoc[]
+
 include::creation.adoc[]
+
 include::open.adoc[]
+
+include::deplacement.adoc[]
+
 include::move-and-view.adoc[]
+
 include::export.adoc[]
+
 include::animation.adoc[]

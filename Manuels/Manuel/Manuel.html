@@ -457,6 +457,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#analyse-create">Création d&#8217;une analyse</a></li>
 <li><a href="#analyse-infos">Informations de l&#8217;analyse</a></li>
 <li><a href="#open-analyse">Ouvrir une analyse</a></li>
+<li><a href="#move-analyse">Déplacer/renommer l&#8217;analyse</a></li>
 <li><a href="#analyse-move-view">Se déplacer et voir l&#8217;analyse</a></li>
 <li><a href="#analyse-export">Exporter l&#8217;analyse</a></li>
 <li><a href="#animation">Animation de l&#8217;analyse</a></li>
@@ -466,11 +467,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#score-preparation">Découpage de la partition</a></li>
 <li><a href="#systems-preparation">Nettoyage des systèmes</a></li>
-<li><a href="#systems-check-numeros">Contrôle de la numérotation</a></li>
 <li><a href="#systems-position">Positionnement des systèmes</a></li>
 </ul>
 </li>
-<li><a href="#tags">Marques</a>
+<li><a href="#tags">Les Marques</a>
 <ul class="sectlevel2">
 <li><a href="#tags-handing">Manipulation des marques</a></li>
 <li><a href="#tags-types">Les types de marques</a></li>
@@ -514,7 +514,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_annexes">Annexes</a>
 <ul class="sectlevel2">
 <li><a href="#bug-issue">Signalement d&#8217;erreur</a></li>
-<li><a href="#_code_mus">Code Mus</a></li>
+<li><a href="#anacrouse">Anacrouse</a></li>
+<li><a href="#code-mus">Code Mus</a></li>
 </ul>
 </li>
 </ul>
@@ -716,6 +717,10 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <td class="tableblock halign-left valign-top"><p class="tableblock">Une édition de chaque système permet de les <em>nettoyer</em>, c&#8217;est-à-dire d&#8217;enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#systems-position">Positionnement des systèmes</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les systèmes peuvent se positionner de façon très précise, de façon globale ou individuelle, afin de laisser l&#8217;espace nécessaire pour poser toutes les indications d&#8217;analyse nécessaires.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#score-numerotation">Numérotation des mesures</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">La numérotation des mesures se fait de façon <strong>automatique</strong>.</p></td>
 </tr>
@@ -796,6 +801,34 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Export</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Outil pour exporter l&#8217;analyse, dans deux formats pour le moment, PDF et SVG.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#move-to-measure">Rejoindre une mesure</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Déplacement rapide à une mesure précise (<code>Alt + g</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#split-window">Division de la fenêtre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fonctionnalité capitale pour l&#8217;analyse : la possitilité de <em>spliter</em> (diviser) la fenêtre afin de voir en même temps deux parties différentes de la pièce.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-zoom">Zoom de fenêtre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Possibilité de zoomer dans les deux fenêtres d&#8217;édition et de visualisation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Exportation de l&#8217;analyse</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L&#8217;analyse achevée peut être exportée au format PDF ou SVG.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#animation">Animation de l&#8217;analyse</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut animer l&#8217;analyse en faisant apparaitre les marques progressivement, au rythme des mesures, par exemple au cours d&#8217;une présentation publique de l&#8217;œuvre.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#score-preparation">découpage de la partition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Découpage automatique et rapide de la partition en ses systèmes, pour reformer la partition avec un écart plus grand.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#score-numerotation">numérotation des mesures</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numérotation automatique des mesures. Même si cette découpe comprend souvent des erreurs, elles sont suffisamment rares pour être corrigées rapidement.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -830,7 +863,7 @@ Tout a été fait et est encore fait pour accélérer au maximum les procédures
 <div class="sect2">
 <h3 id="analyse-create">Création d&#8217;une analyse</h3>
 <div class="paragraph">
-<p>Pour créer une nouvelle analyse, il vous suffit de posséder sa partition en PDF.</p>
+<p>Pour créer une nouvelle analyse, il vous suffit de posséder <strong>sa partition en PDF</strong>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -856,23 +889,29 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <p>activez le menu « Analyse &gt; Nouvelle analyse… »,</p>
 </li>
 <li>
-<p>définissez les <a href="#analyse-infos">informations demandées</a>, en tout cas celles requises,</p>
+<p>choisissez le dossier dans lequel placer l&#8217;analyse,</p>
 </li>
 <li>
-<p>cliquez sur le bouton « Créer la nouvelle analyse »,</p>
+<p>choisissez le nom (l'<em>identifiant_</em>) à donner au dossier,</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>L&#8217;opération suivante va consister à définir les systèmes de la pièce (c&#8217;est-à-dire les groupes de portées, deux ou exceptionnement trois pour le piano). Dans l&#8217;application, en effet, la partition est découpée en ses systèmes pour permettre d&#8217;indiquer confortablement toutes les données de l&#8217;analyse. Pour ce faire, il existe un outil puissant : la découpe de partition.</p>
+<p>L&#8217;opération suivante va consister à découper la partition en ses systèmes pour permettre procéder confortablement à son analyse. Pour ce faire, il existe un outil puissant : la <a href="#score-preparation">découpe de partition</a>. Le plus simple est de le faire tout de suite.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Activz « Outils &gt; Découper la partition… »,</p>
+<p>cliquez le bouton « Choisir la partition… » qui s&#8217;affiche (elle n&#8217;a pas besoin de se trouver dans le dossier de l&#8217;analyse),</p>
 </li>
 <li>
 <p>choisissez la partition PDF à découper,</p>
+</li>
+<li>
+<p>cliquez sur « Découper »,</p>
+</li>
+<li>
+<p>définissez si la pièce commence par une <a href="#anacrouse">anacrouse</a> ou non (cela conditionne la numérotation des mesures). Si la pièce commence par une anacrouse, répondez « non (anacrouse) » (il ne faut pas compter la première mesure), sinon répondez « oui » (il faut la compter),</p>
 </li>
 <li>
 <p>cliquez « OK » (ou autre nom suivant votre système).</p>
@@ -880,13 +919,26 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 </ul>
 </div>
 <div class="paragraph">
-<p><strong><em>Table d&#8217;analyse</em></strong> procède alors au <a href="#score-preparation">découpage de la partition</a> que vous pouvez affiner au besoin (suivre le lien précédent) et à la répartition des systèmes sur la table (vous pouvez bien sûr <a href="#systems-position">ajuster la position des systèmes</a>).</p>
+<p><strong><em>Table d&#8217;analyse</em></strong> procède alors au <a href="#score-preparation">découpage de la partition</a> et à la répartition des systèmes sur la table en fonction des <a href="#prefs">préférences</a> définies concernant les systèmes (que vous pouvez modifier à tout moment).</p>
+</div>
+<div class="paragraph">
+<p>Bravo, votre partition est prête à être analysée !</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="analyse-infos">Informations de l&#8217;analyse</h3>
 <div class="paragraph">
-<p>Après la <a href="#analyse-create">création de l&#8217;analyse</a>, vous pouvez définir ces informations en activant le menu « Analyse &gt; Information » ou en jouant le raccourci Cmd + Maj + i (Ctrl + Maj + i sous Windows) :</p>
+<p>Après la <a href="#analyse-create">création de l&#8217;analyse</a>, vous pouvez définir les informations concernant cette analyse.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Activez le menu « Analyse &gt; Information » ou jouez le raccourci Cmd + Maj + i (Ctrl + Maj + i sous Windows),</p>
+</li>
+<li>
+<p>définissez les données suivantes :</p>
+</li>
+</ul>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -907,12 +959,12 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <td class="tableblock halign-left valign-top"><p class="tableblock">Le titre optionnel de l&#8217;analyse.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Identifiant/Affixe</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Nom simple qui permettra de préfixer les fichiers à produire.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifiant</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nom du dossier (sert d'<em>identifiant</em> pour les fichiers, notamment).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Conteneur</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Le dossier qui contient l&#8217;analyse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le dossier qui contient l&#8217;analyse. Ne pas le <a href="#move-analyse">définir « à la main »</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analyste</p></td>
@@ -920,7 +972,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Systèmes</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dossier optionnel contenant les systèmes (seulement s&#8217;il doit se trouver ailleurs qu&#8217;à sa place « naturelle »)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dossier optionnel contenant les systèmes (seulement s&#8217;il doit se trouver ailleurs qu&#8217;à sa place « naturelle » — dans le dossier)</p></td>
 </tr>
 </tbody>
 </table>
@@ -931,16 +983,52 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <p>Par défaut, lorsque vous relancez l&#8217;application <strong><em>Table d’analyse</em></strong> après une première utilisation, l&#8217;application se lance avec la dernière analyse effectuée.</p>
 </div>
 <div class="paragraph">
-<p>Si vous voulez ouvrir une autre analyse, choisissez le menu « Analyse &gt; Ouvrir analyse… » et choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
+<p>Si vous voulez ouvrir une autre analyse :</p>
 </div>
 <div class="paragraph">
-<p>Ou choisissez dans le menu « Analyse &gt; Analyses récente &gt; &#8230;&#8203; » une analyse récente que vous avez analysée. Les dix dernières, si elles existent toujours, sont listées.</p>
+<p>Si c&#8217;est une des <strong>dix dernières analyses</strong> que vous avez ouverte récemment :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ouvez le menu « Analyse &gt; Analyses récente &gt; &#8230;&#8203; »</p>
+</li>
+<li>
+<p>choisissez l&#8217;analyse.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Sinon, retrouvez-la sur votre ordinateur :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>choisissez le menu « Analyse &gt; Ouvrir analyse… » ou activez le raccourci classique Cmd + o (Ctrl + o sous Windows)</p>
+</li>
+<li>
+<p>choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
+</li>
+</ul>
 </div>
 <div class="sect3">
 <h4 id="_ouvrir_le_dossier_de_lanalyse_dans_le_finder">Ouvrir le dossier de l&#8217;analyse dans le finder</h4>
 <div class="paragraph">
-<p>Pour ouvrir le dossier de l&#8217;analyse sur votre bureau, choisissez le menu « Analyse &gt; Afficher sur le bureau » ou équivalent.</p>
+<p>Pour ouvrir le dossier de l&#8217;analyse sur votre bureau :</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez le menu « Analyse &gt; Afficher sur le bureau » (ou nom équivalent).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="move-analyse">Déplacer/renommer l&#8217;analyse</h3>
+<div class="paragraph">
+<p>Pour déplacer une analyse ou renommer son dossier (ce qui revient au même), il suffit de la mettre autre part et de changer le nom de son dossier si nécessaire. À la prochaine ouverture, les données de l&#8217;analyse seront automatiquement actualisées.</p>
 </div>
 </div>
 <div class="sect2">
@@ -953,14 +1041,10 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <p><a href="#scroll-fenetre">Scroll par raccourci clavier</a></p>
 </li>
 <li>
-<p><a href="#fenetre-divisee">Diviser la fenêtre</a></p>
-<div class="ulist">
-<ul>
+<p><a href="#split-window">Diviser la fenêtre</a></p>
+</li>
 <li>
 <p><a href="#move-to-measure">Se rendre à une mesure précise</a></p>
-</li>
-</ul>
-</div>
 </li>
 <li>
 <p><a href="#analyse-zoom">Zoom de fenêtre</a></p>
@@ -972,11 +1056,21 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="sect3">
 <h4 id="scroll-fenetre">Scroll par raccourci clavier</h4>
 <div class="paragraph">
-<p>Pour scroller la fenêtre, on peut utiliser l&#8217;ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad, ou encore utiliser le raccourci-clavier Cmd + ↑/↓. Ajouter la touche Majuscule pour augmenter l&#8217;intensité du scroll.</p>
+<p>Pour scroller la fenêtre, on peut utiliser l&#8217;ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>utilisez le raccourci-clavier Cmd + ↑/↓ (Ctrl sur Windows).</p>
+</li>
+<li>
+<p>ajoutez la touche Maj pour augmenter l&#8217;intensité du scroll.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect3">
-<h4 id="fenetre-divisee">Diviser la fenêtre</h4>
+<h4 id="split-window">Diviser la fenêtre</h4>
 <div class="paragraph">
 <p>C&#8217;est une des fonctionnalités les plus pratiques de la table d&#8217;analyse, qui fait oublier qu&#8217;on n&#8217;utilise pas des feuilles de papier. Elle permet de <em>splitter</em> (diviser) la fenêtre pour voir en même temps deux parties différentes de la partition. Idéal pour comparer l&#8217;exposition et la réexposition ou voir l&#8217;exploitation d&#8217;un motif mélodique.</p>
 </div>
@@ -989,7 +1083,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <p>indiquez le numéro de la mesure à afficher dans l&#8217;écran du haut,</p>
 </li>
 <li>
-<p>cliquez sur le bouton.</p>
+<p>cliquez sur le bouton « OK ».</p>
 </li>
 </ul>
 </div>
@@ -1012,7 +1106,7 @@ Utilisez la barre séparant les deux vues pour définir leur taille.
 <div class="title">Note</div>
 </td>
 <td class="content">
-À dessein et par mesure de sécurité, aucune édition n&#8217;est possible dans la partie haute de la fenêtre. C&#8217;est dans la partie basse, la plus petite, que continue de se faire l&#8217;édition.
+À dessein et par mesure de sécurité, aucune édition n&#8217;est possible dans la partie haute de la fenêtre (qui n&#8217;est qu&#8217;une fenêtre de visualisation). C&#8217;est dans la partie basse que continue de se faire l&#8217;édition.
 </td>
 </tr>
 </table>
@@ -1050,7 +1144,7 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <p>jouez Alt/Option + g (« go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
 </li>
 <li>
-<p>tapez le numéro de mesure à rejoindre.</p>
+<p>tapez le numéro de mesure à rejoindre, puis « OK ».</p>
 </li>
 </ul>
 </div>
@@ -1058,15 +1152,41 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <div class="sect3">
 <h4 id="analyse-zoom">Zoom de fenêtre</h4>
 <div class="paragraph">
-<p>Par défaut, la fenêtre affiche la partition sur la table d&#8217;analyse.</p>
+<p>Par défaut, la fenêtre s&#8217;adapte à la taille de la partition sur la table d&#8217;analyse. Mais cette taille peut être trop grande pour votre écran.</p>
 </div>
 <div class="paragraph">
-<p>On peut modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : utiliser les raccourcis Cmd+"" ou Cmd"-" (avec la touche Control sous Windows)</p>
+<p>Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>utilisez les raccourcis Cmd + "+" ou Cmd + "-" (avec la touche Control sous Windows).</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="analyse-export">Exporter l&#8217;analyse</h3>
+<div class="paragraph">
+<p>Vous avez la possibilité d'<strong>exporter</strong> votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l&#8217;export ne se fait qu&#8217;au format <code>PDF</code> ou <code>SVG</code>.</p>
+</div>
+<div class="paragraph">
+<p>Pour procéder à l&#8217;export :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez le menu « Analyse &gt; Exporter… » ou jouez le raccourci-clavier <code>Cmd + e</code> (Ctrl sous Windows)</p>
+</li>
+<li>
+<p>définissez les paramètres d&#8217;exportation (cf. ci-dessous),</p>
+</li>
+<li>
+<p>cliquez sur le bouton « Exporter ».</p>
+</li>
+</ul>
+</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 50%;">
@@ -1091,7 +1211,7 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Thème</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="analyse-theme"></a>Thème</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Aspect général de l&#8217;analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.</p></td>
 </tr>
 <tr>
@@ -1132,12 +1252,7 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </tr>
 </tbody>
 </table>
-<div class="sect3">
-<h4 id="analyse-theme">Choix du thème</h4>
-<div class="paragraph">
-<p>L&#8217;analyse peut avoir plusieurs aspects, en fonction de son thème. Le mieux, pour les voir, est d&#8217;exporter votre analyse selon tous les thèmes et de constater l&#8217;effet.</p>
-</div>
-</div>
+<hr>
 </div>
 <div class="sect2">
 <h3 id="animation">Animation de l&#8217;analyse</h3>
@@ -1145,10 +1260,70 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <p>On peut lancer une <em>animation</em> de l&#8217;analyse, c&#8217;est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l&#8217;ordre de leur entrée dans l&#8217;analyse).</p>
 </div>
 <div class="paragraph">
-<p>Pour lancer l&#8217;analyse, on choisit le menu « Outils &gt; Lancer l&#8217;animation… ». Cela ouvre une boite de contrôle qui permet de contrôler l&#8217;animation. Vous pouvez la lancer avec le bouton Start, la Stopper, la mettre en Pause, ou rentrer dans le mode pas à pas qui vous permet de contrôler exactement le moment de faire apparaitre les marques.</p>
+<p>Pour lancer l&#8217;analyse :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>choisissez le menu « Outils &gt; Lancer l&#8217;animation… ».</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p>Vous pouvez régler la vitesse de l&#8217;animation en définissant son tempo, à l&#8217;aide du curseur ou en valeur explicite.</p>
+<p>Cela ouvre une boite de contrôle qui permet de contrôler l&#8217;animation.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 10%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="10"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation.png" alt="boite animation"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-start.png" alt="boite animation start"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour lancer l&#8217;animation depuis le début ou la position de pause.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pause.png" alt="boite animation pause"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre l&#8217;animation en pause.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-stop.png" alt="boite animation stop"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour arrêter l&#8217;animation et revenir au début.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-tempo.png" alt="boite animation tempo"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler le rythme de l&#8217;animation, donc sa vitesse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-quitter.png" alt="boite animation quitter"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre un terme à l&#8217;animation et la quitter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Mode « pas à pas »</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-a-pas.png" alt="boite animation pas a pas"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour faire défiler l&#8217;animation de pas en pas de façon manuelle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-a-pas-on.png" alt="boite animation pas a pas on"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quand le mode <em>pas à pas</em> est activé. Cliquez pour le désactiver.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-prev.png" alt="boite animation pas prev"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour revenir au pas précédent.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-next.png" alt="boite animation pas next"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour passer au pas suivant.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>La boite de l&#8217;animation (ci-dessus) disparait après un court instant (pour ne pas gêner la visualisation), vous pouvez la faire réapparaitre en glissant la souris vers le bas de la fenêtre.</p>
 </div>
 </div>
 </div>
@@ -1159,7 +1334,19 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <div class="sect2">
 <h3 id="score-preparation">Découpage de la partition</h3>
 <div class="paragraph">
-<p>Parmi les outils puissant de <strong><em>Table d&#8217;analyse</em></strong> d&#8217;analyse, il y a la <strong>découpe automatique de la partition</strong> en systèmes et la <strong>numérotation des mesures</strong> — qui font gagner un temps précieux et évite des efforts rébarbatifs.</p>
+<p>Parmi les outils les plus puissants de l&#8217;application <strong><em>Table d&#8217;analyse</em></strong>, il y a sans conteste la <strong>découpe automatique de la partition</strong> en systèmes et la <strong>numérotation des mesures</strong> — qui font gagner un temps précieux et évite des efforts rébarbatifs.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Ce seul outil peut justifier l&#8217;utilisation de l&#8217;application si vous voulez analyser confortablement une partition « sur la table », au crayon. Faites-la découper dans l&#8217;application puis exportez-la en PDF directement, sans aucune marque (ou ajoutant juste les titres et indication d&#8217;opus).
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p>Pour lancer la découpe de la partition — si vous ne l&#8217;avez pas demandé lors de la création de l&#8217;analyse — :</p>
@@ -1174,20 +1361,110 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <div class="sect3">
 <h4 id="score-numerotation">Numérotation des mesures</h4>
 <div class="paragraph">
-<p>La numérotation se fait de façon automatique après le découpage des systèmes. Elle peut parfois échouer sur certaines mesures, donc il convient de toujours vérifier cette numérotation avant de commencer.</p>
+<p>La numérotation se fait de façon automatique après le découpage des systèmes. Elle peut parfois échouer sur certaines mesures, donc il convient de toujours vérifier cette numérotation avant de commencer et de la corriger au besoin.</p>
 </div>
-<div class="paragraph">
-<p>TIPS: Pour vérifier rapidement, allez en bout de partition et comparez le numéro généré par l&#8217;application et celui indiqué sur la partition. En cas de divergence, re montez jusqu&#8217;à trouver le premier système où les numéros étaient encore synchronisés. C&#8217;est ce système qui contient une erreur.</p>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Pour vérifier rapidement la bonne numérotation des mesures, allez en bout de partition et comparez le numéro généré par l&#8217;application et celui indiqué sur la partition. En cas de divergence, remontez les systèmes jusqu&#8217;à trouver le premier où les numéros étaient encore synchronisés. C&#8217;est ce système qui contient fatalement une erreur. Le corriger en utilisant une des deux méthodes ci-dessous.
+</td>
+</tr>
+</table>
 </div>
+<div class="sect4">
+<h5 id="_ajout_dun_numéro_manquant">Ajout d&#8217;un numéro manquant</h5>
 <div class="paragraph">
-<p>En donnant la partition, précisez toujours, pour que la numérotation des mesures soit bonne, si la pièce commence par une anacrouse (pas de numérotation pour la première mesure) ou non (numérotation de la première mesure).</p>
+<p>Si un numéro de mesure manque, il suffit de :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>glissez le numéro précédent ou suivant en tenant la touche Alt (Option) pressée, pour faire une <em>duplication</em> de la mesure (ajouter la touche MAJ au cours du déplacement pour un alignement parfait),</p>
+</li>
+<li>
+<p>activez le menu « Outils &gt; Renuméroter les mesures » pour actualiser tous les nombres.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Il est aussi possible de changer le numéro à la main, ce qui renumérotera tous les numéros suivants..
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_suppression_dun_numéro_supplémentaire">Suppression d&#8217;un numéro supplémentaire</h5>
+<div class="paragraph">
+<p>Si un numéro de mesures est en trop :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>sélectionnez-le (clic souris),</p>
+</li>
+<li>
+<p>supprimez-le avec la touche <code>`Delete</code> ou <code>Effacement arrière</code>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+La numérotation se recalcule automatiquement.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_distance_de_la_numérotation">Distance de la numérotation</h4>
+<div class="paragraph">
+<p>Vous pouvez définir manuellement la distance entre le système est sa <strong>LNM</strong> (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d&#8217;un passage, à l&#8217;aide d&#8217;un <a href="#tags-extrait">extrait de partition</a>. Pour régler cette distance :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>choisissez « Distance avec la numérotation » dans le <a href="#tags-contextual">menu contextuel du système</a>,</p>
+</li>
+<li>
+<p>définissez la distance à l&#8217;aide du curseur en pouvant suivre l&#8217;effet en direct sur la table d&#8217;analyses.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+La distance est automatiquement mémorisée.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="systems-preparation">Nettoyage des systèmes</h3>
 <div class="paragraph">
-<p>Une fois les systèmes découpés (numérotés et affichés), vous pouvez les nettoyer (<a href="#systems-preparation">cf. ci-dessous</a>) pour retirer toutes les marques inutiles.</p>
+<p>Une fois les systèmes découpés (numérotés et affichés), vous pouvez <strong>les nettoyer</strong> pour retirer toute tache et toute marque inutile.</p>
 </div>
 <div class="paragraph">
 <p>La <em>préparation des systèmes</em> consiste surtout, après le découpage de la partition, à les « nettoyer » :</p>
@@ -1215,62 +1492,66 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <p>Ce nettoyage se fait en choisissant « Corriger l&#8217;image » dans le <a href="#tags-contextual">menu contextuel du système</a>. L&#8217;image du système s&#8217;ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ».</p>
 </div>
 <div class="paragraph">
-<p>Vous pouvez appliquer ses marques par rectangle ou par polyhèdre (en cliquant les différents points de la forme, qui se refermera toute seule). Vous pouvez ensuite appliquer le changement en cliquant sur le bouton idoïne en bas de panneau.</p>
-</div>
-<div class="sect3">
-<h4 id="_appliquer_à_tous_les_systèmes">Appliquer à tous les systèmes</h4>
-<div class="paragraph">
-<p>Vous pouvez appliquer le changement à tous les systèmes en cochant la case « Appliquer à tous les systèmes ».</p>
-</div>
-<div class="paragraph">
-<p>Mais attention, cette <em>application</em> n&#8217;est pas rigoureuse, car la découpe des systèmes contient par nature une partie aléatoire. Aussi se peut-il que si vous voulez masquer tous les numéros de mesure avec un seul masque, ce masque tombe souvent à côté sur certain système.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_revenir_au_système_original">Revenir au système original</h4>
-<div class="paragraph">
-<p>Le masque peut même tomber au mauvais endroit et masquer des parties valides de ce système. Dans ce cas-là, on peut revenir facilement au système original en choisissant l&#8217;item « Revenir au système original » du <a href="#tags-contextual">menu contextuel</a> du système.</p>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="systems-check-numeros">Contrôle de la numérotation</h3>
-<div class="paragraph">
-<p>Ensuite, vérifiez les numéros des mesures qui peuvent, parfois, être erronés.</p>
-</div>
-<div class="paragraph">
-<p>Le plus simple, si votre partition était numérotées, est de rejoindre la fin pour voir si les numéros correspondent. En cas de divergence, remonter pour trouver le système fautif.</p>
-</div>
-<div class="paragraph">
-<p>Si un numéro supplémentaire a été ajouté, il suffit de le sélectionner et de le supprimer.</p>
-</div>
-<div class="paragraph">
-<p>Si un numéro manque, il suffit de dupliquer le numéro précédent : cliquez sur ce numéro, tenez la touche Alt appuyée et glissez le numéro à l&#8217;endroit voulu. Inutile de changer le nombre, il est automatiquement recalculé.</p>
-</div>
-<div class="sect3">
-<h4 id="_distance_de_la_numérotation">Distance de la numérotation</h4>
-<div class="paragraph">
-<p>Vous pouvez manuellement définir la distance entre le système est sa LNM (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d&#8217;un passage, à l&#8217;aide d&#8217;un <a href="#tags-extrait">extrait de partition</a>.</p>
-</div>
-<div class="paragraph">
-<p>Pour régler cette distance :</p>
+<p>Vous pouvez appliquer ses marques par rectangle ou par polyhèdre :</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>choisissez « Distance avec la numérotation » dans le <a href="#tags-contextual">menu contextuel du système</a>,</p>
+<p>cliquez sur le bouton « masque rectangulaire »,</p>
 </li>
 <li>
-<p>Choisissez la distance à l&#8217;aide du curseur qui s&#8217;affiche en voyant l&#8217;effet en direct.</p>
+<p>placez-le à l&#8217;endroit voulu,</p>
+</li>
+<li>
+<p>adaptez sa taille à la <em>tache</em> à masquer,</p>
+</li>
+<li>
+<p>cliquez sur le bouton « Appliquer ».</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Par polyhèdre :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>cliquez le bouton « Masque polygonal »,</p>
+</li>
+<li>
+<p>cliquez pour définir point après point la forme du masque,</p>
+</li>
+<li>
+<p>cliquez le bouton « Terminer le polygone » pour fermer la forme,</p>
+</li>
+<li>
+<p>cliquez sur le bouton « Appliquer ».</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Le masque est alors appliqué et l&#8217;éditeur se referme.</p>
+</div>
+<div class="sect3">
+<h4 id="_appliquer_à_tous_les_systèmes">Appliquer à tous les systèmes</h4>
+<div class="paragraph">
+<p>Vous pouvez appliquer les masques définis à tous les systèmes en cochant la case « Appliquer à tous les systèmes ».</p>
+</div>
+<div class="sect4">
+<h5 id="_revenir_au_système_original">Revenir au système original</h5>
+<div class="paragraph">
+<p>Mais attention, cette <em>application</em> n&#8217;est pas rigoureuse, car la découpe des systèmes contient par nature une dimension aléatoire (en fonction des indications de jeu, des notes supplémentaires, etc.). Aussi se peut-il qu&#8217;en cherchant à masquer tous les numéros de mesure avec un seul masque, ce masque tombe parfois à côté ou même sur le système.</p>
+</div>
+<div class="paragraph">
+<p>Dans ce cas-là, on peut revenir facilement, pour un système donné, à son image originale en choisissant l&#8217;item « Revenir au système original » du <a href="#tags-contextual">menu contextuel</a> de ce système.</p>
+</div>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="systems-position">Positionnement des systèmes</h3>
 <div class="paragraph">
-<p>Vous pouvez définir des <a href="#systems-default-positions">valeurs par défaut</a> concernant les systèmes, afin de les répartir comme vous le voulez dans la partition.</p>
+<p>Vous pouvez définir des <a href="#systems-default-positions">valeurs par défaut</a> concernant les systèmes, afin de les répartir comme vous le voulez sur la table d&#8217;analyse.</p>
 </div>
 <div class="paragraph">
 <p>Vous pouvez aussi, individuellement, les <a href="#systems-move-manu">déplacement manuellement</a>.</p>
@@ -1283,16 +1564,16 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 <div class="ulist">
 <ul>
 <li>
-<p>Ouvrir le panneau des préférences (menu « Analyse &gt; Préfences… », ou Cmd+,),</p>
+<p>Ouvrez le panneau des préférences (menu « Analyse &gt; Préfences… », ou Cmd+,),</p>
 </li>
 <li>
-<p>régler les préférences décrites ci-dessous,</p>
+<p>réglez les préférences décrites ci-dessous,</p>
 </li>
 <li>
-<p>cliquer sur les boutons « Appliquer » pour voir le réglage immédiatement pris en compte.</p>
+<p>cliquez sur les boutons « Appliquer » pour voir le réglage immédiatement pris en compte.</p>
 </li>
 <li>
-<p>cliquer sur le bouton « Enregistrer » pour prendre en compte les définitions (ou « Fermer » pour les abandonner)</p>
+<p>cliquez sur le bouton « Enregistrer » pour prendre en compte les définitions (ou « Fermer » pour les abandonner)</p>
 </li>
 </ul>
 </div>
@@ -1328,27 +1609,39 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 <div class="sect3">
 <h4 id="systems-move-manu">Déplacement manuel des systèmes</h4>
+<div class="paragraph">
+<p>Pour déplacer manuellement un système :</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p>Control-cliquez (ou clic-droit) sur le système,</p>
-</li>
-<li>
-<p>choisissez "Déverrouiller" dans le menu contextuel,</p>
+<p>choisissez l&#8217;item "Déverrouiller" de son <a href="#tags-contextual">menu contextuel</a>,</p>
 </li>
 <li>
 <p>cliquez sur le système pour le mettre en mouvement,</p>
 </li>
 <li>
-<p>déplacez le système à l&#8217;endroit voulu,</p>
+<p>déplacez la souris (sans qu&#8217;elle soit appuyée) à l&#8217;endroit voulu,</p>
 </li>
 <li>
-<p>cliquer sur le système lorsqu&#8217;il est à la position voulue.</p>
+<p>cliquez sur le système pour le <em>fixer</em> à l&#8217;endroit voulu.</p>
 </li>
 </ul>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Après déplacement, si le système était verrouillé, il se verrouille à nouveau.
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
-<p>Note : le déplacement d&#8217;un système entraine le déplacement de tous ses éléments (toutes ses marques) et le déplacement de tous les autres éléments de la partition qui le suit. Sauf si vous utilisez une des options suivantes.</p>
+<p>Bien entendu, le déplacement d&#8217;un système entraine le déplacement de tous ses éléments (toutes ses marques) et le déplacement de tous les autres éléments de la partition qui le suit. Sauf si vous utilisez une des options suivantes.</p>
 </div>
 <div class="paragraph">
 <p><strong>Options</strong></p>
@@ -1360,12 +1653,12 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système et ses éléments, sans bouger aucun autre élément dessous</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tenir la touche Alt en déplaçant le système</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système et ses éléments, sans bouger aucun autre élément en dessous</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche Alt (Options) en déplaçant le système.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système, sans ses éléments (donc seulement les portées), sans bouger les autres éléments dessous</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tenir la touche Alt et la touche Maj appuyées.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système (donc seulement les portées), sans bouger aucune des autres marques.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche <code>ALT</code> (<code>OPTION</code>) et la touche <code>MAJ</code> appuyées.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1374,10 +1667,10 @@ Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « + » 
 </div>
 </div>
 <div class="sect1">
-<h2 id="tags">Marques</h2>
+<h2 id="tags">Les Marques</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Les <em>marques</em> (ou <em>tags</em>) sont tous les textes que l&#8217;on pose sur la table d&#8217;analyse pour analyser la partition. Ce sont les noms des accords, les marques d&#8217;harmonie, les marques de modulation, d&#8217;emprunt, etc. Voir tous les <a href="#tags-types">Les types de marques</a>.</p>
+<p>Les <em>marques</em> (ou <em>tags</em>) sont tous les <em>signes</em> et <em>textes</em> que l&#8217;on pose sur la table d&#8217;analyse pour analyser la partition. Ce sont les noms des accords, les marques d&#8217;harmonie, les marques de modulation, d&#8217;emprunt, etc. Voir tous les <a href="#tags-types">Les types de marques</a>.</p>
 </div>
 <div class="sidebarblock">
 <div class="content">
@@ -3590,7 +3883,16 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </div>
 </div>
 <div class="sect2">
-<h3 id="_code_mus">Code Mus</h3>
+<h3 id="anacrouse">Anacrouse</h3>
+<div class="paragraph">
+<p>L'<em>anacrouse<em>, appelée aussi </em>levée_</em>, est une note ou plus notes jouées avant le tout premier temps de la pièce. Par tradition, on ne compte pas, dans la numérotation des mesures, la mesure contenant ces premières notes.</p>
+</div>
+<div class="paragraph">
+<p>Le plus simple, si vous avez un doute sur la présence ou non d&#8217;une anacrouse, et que la partition originale est numérotée, est de regardre le premier numéro de mesure (souvent sur le système suivant, le deuxième). Remontez la numérotation en arrière et voyez quelle mesure est la première.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="code-mus">Code Mus</h3>
 <div class="paragraph">
 <p>Cliquez sur <a href="../Mus/Manuel_code_MUS.pdf" target="_blank" rel="noopener">Mode d&#8217;emploi du langage Mus</a> pour charger le mode d&#8217;emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <a href="#toolbox">la boite à outils</a>.</p>
 </div>
@@ -3600,7 +3902,7 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-30 20:36:27 +0100
+Last updated 2026-12-02 04:08:51 +0100
 </div>
 </div>
 </body>

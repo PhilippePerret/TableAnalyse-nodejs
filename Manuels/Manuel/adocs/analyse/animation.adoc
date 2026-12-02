@@ -1,8 +1,48 @@
+---
+
 [[animation]]
 === Animation de l'analyse ===
 
 On peut lancer une __animation__ de l'analyse, c'est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l'ordre de leur entrée dans l'analyse).
 
-Pour lancer l'analyse, on choisit le menu « Outils > Lancer l'animation… ». Cela ouvre une boite de contrôle qui permet de contrôler l'animation. Vous pouvez la lancer avec le bouton Start, la Stopper, la mettre en Pause, ou rentrer dans le mode pas à pas qui vous permet de contrôler exactement le moment de faire apparaitre les marques.
+Pour lancer l'analyse : 
 
-Vous pouvez régler la vitesse de l'animation en définissant son tempo, à l'aide du curseur ou en valeur explicite.
+* choisissez le menu « Outils > Lancer l'animation… ».
+
+Cela ouvre une boite de contrôle qui permet de contrôler l'animation. 
+
+[cols="5,1,4"]
+|====
+.10+| image:images/panneaux/boite-animation.png[]
+| image:images/panneaux/boite-animation-start.png[]
+| Pour lancer l'animation depuis le début ou la position de pause.
+
+| image:images/panneaux/boite-animation-pause.png[]
+| Pour mettre l'animation en pause.
+
+| image:images/panneaux/boite-animation-stop.png[]
+| Pour arrêter l'animation et revenir au début.
+
+| image:images/panneaux/boite-animation-tempo.png[]
+| Pour régler le rythme de l'animation, donc sa vitesse.
+
+| image:images/panneaux/boite-animation-quitter.png[]
+| Pour mettre un terme à l'animation et la quitter.
+
+| | **Mode « pas à pas »**
+
+| image:images/panneaux/boite-animation-pas-a-pas.png[]
+| Pour faire défiler l'animation de pas en pas de façon manuelle.
+
+| image:images/panneaux/boite-animation-pas-a-pas-on.png[]
+| Quand le mode __pas à pas__ est activé. Cliquez pour le désactiver.
+
+| image:images/panneaux/boite-animation-pas-prev.png[]
+| Pour revenir au pas précédent.
+
+| image:images/panneaux/boite-animation-pas-next.png[]
+| Pour passer au pas suivant.
+
+|====
+
+La boite de l'animation (ci-dessus) disparait après un court instant (pour ne pas gêner la visualisation), vous pouvez la faire réapparaitre en glissant la souris vers le bas de la fenêtre.

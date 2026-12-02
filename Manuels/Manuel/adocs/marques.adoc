@@ -1,7 +1,7 @@
 [[tags]]
-== Marques ==
+== Les Marques ==
 
-Les __marques__ (ou __tags__) sont tous les textes que l'on pose sur la table d'analyse pour analyser la partition. Ce sont les noms des accords, les marques d'harmonie, les marques de modulation, d'emprunt, etc. Voir tous les <<tags-types>>.
+Les __marques__ (ou __tags__) sont tous les __signes__ et __textes__ que l'on pose sur la table d'analyse pour analyser la partition. Ce sont les noms des accords, les marques d'harmonie, les marques de modulation, d'emprunt, etc. Voir tous les <<tags-types>>.
 
 ****
 * <<tags-handing, Manipulation des marques>>

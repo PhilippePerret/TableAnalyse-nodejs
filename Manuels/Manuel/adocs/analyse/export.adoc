@@ -1,6 +1,13 @@
 [[analyse-export]]
 === Exporter l'analyse ===
 
+Vous avez la possibilité d'**exporter** votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l'export ne se fait qu'au format `PDF` ou `SVG`.
+
+Pour procéder à l'export :
+
+* activez le menu « Analyse > Exporter… » ou jouez le raccourci-clavier `Cmd + e` (Ctrl sous Windows)
+* définissez les paramètres d'exportation (cf. ci-dessous),
+* cliquez sur le bouton « Exporter ».
 
 [cols="3,1,2"]
 |====
@@ -9,7 +16,7 @@
 .12+| image:images/exportation/panneau-exportation.png[Panneau d'exportation de l'analyse, width=600]
 | Format | Format du fichier final, entre PDF et SVG pour le moment
 | Type de document | Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.
-| Thème | Aspect général de l'analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.
+| [[analyse-theme]]Thème | Aspect général de l'analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.
 | Export en couleur | S'explique de soi-même. Les couleurs sont réglées dans les <<prefs, préférences>>.
 | Format de page    | On peut exporter en page unique (style PDF continu) ou avec un format défini (A4, A5, etc.)
 | Mesures exportées | On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.
@@ -21,9 +28,3 @@
 | Mémorisation des réglages | On peut consigner ces réglages pour qu'ils soient affichés par défaut chaque fois qu'on doit exporter.
 
 |====
-
-
-[[analyse-theme]]
-==== Choix du thème ====
-
-L'analyse peut avoir plusieurs aspects, en fonction de son thème. Le mieux, pour les voir, est d'exporter votre analyse selon tous les thèmes et de constater l'effet.

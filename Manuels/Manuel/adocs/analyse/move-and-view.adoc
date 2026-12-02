@@ -3,29 +3,32 @@
 
 ****
 * <<scroll-fenetre>>
-* <<fenetre-divisee>>
-** <<move-to-measure>>
+* <<split-window>>
+* <<move-to-measure>>
 * <<analyse-zoom>>
 ****
 
 [[scroll-fenetre]]
 ==== Scroll par raccourci clavier ====
 
-Pour scroller la fenêtre, on peut utiliser l'ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad, ou encore utiliser le raccourci-clavier Cmd + ↑/↓. Ajouter la touche Majuscule pour augmenter l'intensité du scroll.
+Pour scroller la fenêtre, on peut utiliser l'ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad.
+
+* utilisez le raccourci-clavier Cmd + ↑/↓ (Ctrl sur Windows). 
+* ajoutez la touche Maj pour augmenter l'intensité du scroll.
 
 
-[[fenetre-divisee]]
+[[split-window]]
 ==== Diviser la fenêtre ====
 
 C'est une des fonctionnalités les plus pratiques de la table d'analyse, qui fait oublier qu'on n'utilise pas des feuilles de papier. Elle permet de __splitter__ (diviser) la fenêtre pour voir en même temps deux parties différentes de la partition. Idéal pour comparer l'exposition et la réexposition ou voir l'exploitation d'un motif mélodique.
 
 * jouez le raccourci Cmd+Maj+: ou activez le menu « Options > Scinder la fenêtre… »,
 * indiquez le numéro de la mesure à afficher dans l'écran du haut,
-* cliquez sur le bouton.
+* cliquez sur le bouton « OK ».
 
 NOTE: Utilisez la barre séparant les deux vues pour définir leur taille.
 
-NOTE: À dessein et par mesure de sécurité, aucune édition n'est possible dans la partie haute de la fenêtre. C'est dans la partie basse, la plus petite, que continue de se faire l'édition.
+NOTE: À dessein et par mesure de sécurité, aucune édition n'est possible dans la partie haute de la fenêtre (qui n'est qu'une fenêtre de visualisation). C'est dans la partie basse que continue de se faire l'édition.
 
 NOTE: On trouve aussi ce menu dans le menu principal « Fenêtre ».
 
@@ -35,10 +38,12 @@ NOTE: Vous pouvez appliquer le zoom pour augmenter la partie visible (Cmd + « 
 ==== Se rendre à une mesure précise ====
 
 * jouez Alt/Option + g (« go ») ou activez le menu « Forme > Aller à la mesure… »,
-* tapez le numéro de mesure à rejoindre.
+* tapez le numéro de mesure à rejoindre, puis « OK ».
 
 [[analyse-zoom]]
 ==== Zoom de fenêtre ====
-Par défaut, la fenêtre affiche la partition sur la table d'analyse.
+Par défaut, la fenêtre s'adapte à la taille de la partition sur la table d'analyse. Mais cette taille peut être trop grande pour votre écran.
 
-On peut modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : utiliser les raccourcis Cmd+"+" ou Cmd+"-" (avec la touche Control sous Windows)
+Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : 
+
+* utilisez les raccourcis Cmd + "+" ou Cmd + "-" (avec la touche Control sous Windows).

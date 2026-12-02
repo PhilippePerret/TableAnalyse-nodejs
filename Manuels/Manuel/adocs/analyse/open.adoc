@@ -3,10 +3,20 @@
 
 Par défaut, lorsque vous relancez l'application **__Table d’analyse__** après une première utilisation, l'application se lance avec la dernière analyse effectuée.
 
-Si vous voulez ouvrir une autre analyse, choisissez le menu « Analyse > Ouvrir analyse… » et choisissez le dossier de l'analyse que vous voulez ouvrir.
+Si vous voulez ouvrir une autre analyse : 
 
-Ou choisissez dans le menu « Analyse > Analyses récente > ... » une analyse récente que vous avez analysée. Les dix dernières, si elles existent toujours, sont listées.
+Si c'est une des **dix dernières analyses** que vous avez ouverte récemment :
+
+* ouvez le menu « Analyse > Analyses récente > ... » 
+* choisissez l'analyse.
+
+Sinon, retrouvez-la sur votre ordinateur :
+
+* choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique Cmd + o (Ctrl + o sous Windows)
+* choisissez le dossier de l'analyse que vous voulez ouvrir.
 
 ==== Ouvrir le dossier de l'analyse dans le finder ====
 
-Pour ouvrir le dossier de l'analyse sur votre bureau, choisissez le menu « Analyse > Afficher sur le bureau » ou équivalent.
+Pour ouvrir le dossier de l'analyse sur votre bureau : 
+
+* activez le menu « Analyse > Afficher sur le bureau » (ou nom équivalent).
