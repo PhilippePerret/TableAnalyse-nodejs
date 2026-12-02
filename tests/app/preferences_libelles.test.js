@@ -29,3 +29,14 @@ T.test('section « Taille des marques »', async () => {
   const titles = groups().map(e => e.textContent)
   T.eq(titles[titles.indexOf('Taille des marques') + 1], 'Marques', 'section « Marques » ensuite')
 })
+
+T.test('« Création d’une nouvelle marque » en tête de la section « Marques » (#352)', async () => {
+  const g = groups().find(e => e.textContent == 'Marques')
+  T.ok(g, 'section trouvée')
+  const first = g && g.nextElementSibling
+  T.ok(first && first.querySelector('#pref-mark_creation_click'), 'première préférence de la section')
+  const gen = groups().find(e => e.textContent == 'Général')
+  let el = gen && gen.nextElementSibling, inGeneral = false
+  while ( el && !el.classList.contains('pref-group') ) { if ( el.querySelector('#pref-mark_creation_click') ) inGeneral = true ; el = el.nextElementSibling }
+  T.ok(!inGeneral, 'absente de la section « Général »')
+})
