@@ -646,7 +646,7 @@ function buildMenu(){
       submenu: [
           {label: t('ui.menu.tools'),           accelerator: 'CmdOrCtrl+Shift+O', registerAccelerator: false, click: byClick(() => sendMenuCommand('toolsPanel'))}
         , {label: t('ui.menu.quick_score'),     accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, click: byClick(() => sendMenuCommand('quickScore'))}
-        , {label: t('ui.menu.animate'),         click: () => sendMenuCommand('animate')}
+        , {label: t('ui.menu.animate'),         accelerator: 'CmdOrCtrl+Shift+A', registerAccelerator: false, click: byClick(() => sendMenuCommand('animate'))}
         , {label: t('ui.menu.variable'),        submenu: variablesSubmenu()}
         , {label: t('ui.menu.partage'),         submenu: [
               {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!current && !Partage.spectator, click: () => sendMenuCommand('partageInvite')}

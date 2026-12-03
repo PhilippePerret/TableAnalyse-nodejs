@@ -9,6 +9,7 @@ import { Analyse } from './Analyse.js'
 import { AnalyseSaver } from './AnalyseSaver.js'
 import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
+import { Animation } from './Animation.js'
 import { MarksClipboard } from './MarksClipboard.js'
 import { Groups } from './Groups.js'
 import { Split } from './Split.js'
@@ -183,6 +184,10 @@ export function onKeyDownUniversel(e){
         // Partition rapide : ⌘/Ctrl + Maj + p (#333)
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => QuickScore.toggle())
+      case 'a':
+        // Animation : ⌘/Ctrl + Maj + a (#357)
+        if ( !e.shiftKey || e.altKey ) return null
+        return onRelease(e, () => Animation.start())
       case 'o':
         // Boite à outils : ⌘/Ctrl + Maj + O (#257)
         if ( !e.shiftKey || e.altKey ) return null
