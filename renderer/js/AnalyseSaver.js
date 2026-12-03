@@ -27,6 +27,8 @@ export class AnalyseSaver {
     // Vue de visualisation de la fenêtre scindée : jamais d'enregistrement
     // Spectateur d'un partage : lecture seule
     if ( IS_MIRROR || isSpectator() ) return
+    // État d'une étape de l'historique montré : jamais enregistré (#362)
+    if ( null !== sessionStorage.getItem('history_preview') ) return true
     const analyse = Current.analyse
     if ( !analyse ) {
       erreur(t('errors.need_analyse_to_save'))

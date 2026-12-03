@@ -251,7 +251,9 @@ message_titles:
 panels:
   analysis_history:
     title: "분석 기록"
-    restore_hover: "클릭하여 분석의 이 상태로 돌아가기"
+    delete: "삭제"
+    show: "상태 보기"
+    restore_to: "이 상태로 되돌리기"
     initial: "초기 상태"
     restore: "%{n}단계로 돌아가기"
     outside: "앱 밖에서 한 변경 (또는 저장되지 않음)"

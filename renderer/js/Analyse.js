@@ -540,6 +540,9 @@ checkSystems(){
    * @return false si l'enregistrement a échoué
    */
   static async saveIfModified(){
+    // (ouverture, fermeture… : état d'une étape de l'historique montré
+    // abandonné, cf. History, #362)
+    sessionStorage.removeItem('history_preview')
     if ( this.current && this.current.modified ) {
       return await AnalyseSaver.save()
     }

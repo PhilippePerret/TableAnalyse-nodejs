@@ -968,6 +968,8 @@ function registerIpc(){
 
   handle('history:load',   () => requireCurrent().loadHistory())
   handle('history:append', ({step}) => requireCurrent().appendHistory(step))
+  // Historique réécrit (étape supprimée, #362)
+  handle('history:save',   ({steps}) => requireCurrent().saveHistory(steps))
 
   handle('analyse:refresh', () => {
     return requireCurrent().updateSystems()

@@ -9,6 +9,7 @@ import { AMARQUES_TYPES } from './Constants.js'
 import { on } from './events.js'
 import { t } from './i18n.js'
 import { plainSup } from './lib/exposants.js'
+import { AnalyseSaver } from './AnalyseSaver.js'
 /**
  * History
  * -------
@@ -23,10 +24,22 @@ import { plainSup } from './lib/exposants.js'
  * 'outside' (changements faits hors de l'application ou non
  * enregistrés), 'restore' (retour à une étape, +to+ : son index).
  *
- * Menu « Fichier > Historique de l'analyse… » : liste des étapes ; un
- * clic ramène l'analyse à l'état de cette étape (nouvelle étape, donc
- * rien n'est perdu).
+ * Menu « Fichier > Historique de l'analyse… » : liste des étapes (#362).
+ * Un clic sélectionne une étape, sans rien faire ; ses boutons :
+ *  « Supprimer » : l'étape est retirée de l'historique (ses changements
+ *    passent dans l'étape suivante : les autres états restent justes) ;
+ *  « Montrer l'état » : l'analyse est montrée, sans être modifiée, dans
+ *    l'état de cette étape (rien n'est enregistré), jusqu'à la fermeture
+ *    du panneau ou le choix d'une autre étape ;
+ *  « Revenir à cet état » : l'analyse reprend l'état de cette étape
+ *    (nouvelle étape, donc rien n'est perdu).
+ * Le panneau ne se ferme que par « Fermer » (ou Échap).
  */
+
+// Session (rechargement de la fenêtre) : étape montrée, panneau à
+// rouvrir
+const PREVIEW_KEY = 'history_preview'
+const PANEL_KEY   = 'history_panel'
 
 // Infos de l'analyse qui font partie de sa construction
 const INFOS_KEYS = ['piece_title', 'composer', 'analyse_title', 'analyst', 'form']
@@ -49,6 +62,12 @@ export class History {
     this.steps = []
     // Vue du bas de la fenêtre scindée : historique tenu par celle du haut
     if ( IS_MIRROR ) return
+    // État d'une étape montré : rien n'est mémorisé
+    if ( this.isPreviewing ) {
+      try { this.steps = await invoke('history:load') } catch(err) { console.error(err) }
+      this.reopenPanel()
+      return
+    }
     const analyse = Current.analyse
     await new Promise(ok => {
       on('systems:loaded', ok)
@@ -69,6 +88,119 @@ export class History {
     } catch(err) {
       console.error(err)
     }
+    this.reopenPanel()
+  }
+
+  /* --- Étape montrée (« Montrer l'état ») --- */
+
+  // Index de l'étape dont l'état est montré (ou null), pour l'analyse
+  // de dossier +path+
+  static get preview(){
+    try { return JSON.parse(sessionStorage.getItem(PREVIEW_KEY)) } catch(err) { return null }
+  }
+  static get previewIndex(){
+    const p = this.preview
+    return p && Number.isInteger(p.index) ? p.index : null
+  }
+  static get isPreviewing(){ return null !== this.previewIndex }
+
+  /**
+   * Données de l'analyse (cf. main analyse:getCurrent) modifiées pour
+   * montrer l'état de l'étape +index+ : marques, positions des systèmes
+   * et infos de la construction
+   */
+  static previewData(data, steps, index){
+    this.steps = steps
+    const target = this.stateAt(index)
+    data.analyse_tags = Object.values(target.marks).map(clone)
+    data.systems = (data.systems || []).map(d => Object.assign({}, d, target.systems[d.image_name] || {}))
+    data.infos = Object.assign({}, data.infos)
+    INFOS_KEYS.forEach(k => k in target.infos ? (data.infos[k] = clone(target.infos[k])) : delete data.infos[k])
+    return data
+  }
+
+  /**
+   * Au chargement : état d'une étape à montrer (cf. App), données de
+   * l'analyse modifiées en conséquence
+   */
+  static async applyPreview(data){
+    if ( !data || IS_MIRROR || !this.isPreviewing ) return data
+    try {
+      const steps = await invoke('history:load')
+      const index = this.previewIndex
+      // (seulement pour l'analyse dont l'état était montré)
+      if ( this.preview.path === data.path && index >= 0 && index < steps.length - 1 ) return this.previewData(data, steps, index)
+    } catch(err) { console.error(err) }
+    sessionStorage.removeItem(PREVIEW_KEY)
+    return data
+  }
+
+  // Rechargement de la fenêtre (remplaçable par les tests)
+  static reload(){ return invoke('analyse:reload') }
+
+  /**
+   * Montre l'état de l'étape +index+ (ou, null, l'état actuel), le
+   * panneau rouvert sur +selected+ (undefined : panneau fermé)
+   */
+  static async showState(index, selected){
+    if ( !this.isPreviewing ) {
+      await this.capture()
+      // (modifications non enregistrées : enregistrées avant)
+      if ( Current.analyse && Current.analyse.modified && !(await AnalyseSaver.save()) ) return
+    }
+    null === index ? sessionStorage.removeItem(PREVIEW_KEY) : sessionStorage.setItem(PREVIEW_KEY, JSON.stringify({index, path: Current.analyse && Current.analyse.data.path}))
+    undefined === selected ? sessionStorage.removeItem(PANEL_KEY) : sessionStorage.setItem(PANEL_KEY, JSON.stringify({selected}))
+    Current.analyse && (Current.analyse.modified = false)
+    await this.reload()
+  }
+
+  // Panneau rouvert après un rechargement (et étape sélectionnée)
+  static reopenPanel(){
+    const raw = sessionStorage.getItem(PANEL_KEY)
+    if ( null === raw ) return
+    sessionStorage.removeItem(PANEL_KEY)
+    let selected = null
+    try { selected = JSON.parse(raw).selected } catch(err) {}
+    this.show({selected})
+  }
+
+  /* --- Suppression d'une étape --- */
+
+  /**
+   * Étape +index+ retirée de l'historique : ses changements passent dans
+   * l'étape suivante (l'état initial devient celui de l'étape suivante),
+   * les retours à une étape renvoient aux nouveaux numéros. La dernière
+   * étape (état actuel) ne peut être supprimée.
+   */
+  static removeStep(index){
+    const steps = this.steps
+    if ( index < 0 || index >= steps.length - 1 ) return false
+    const next = steps[index + 1]
+    if ( index == 0 ) {
+      const state = this.stateAt(1)
+      steps[1] = {time: next.time, kind: 'initial', state}
+    } else if ( steps[index].diff ) {
+      // Changements de l'étape, puis ceux de la suivante (qui l'emportent)
+      const diff = clone(steps[index].diff)
+      Object.entries(next.diff || {}).forEach(([part, d]) => {
+        diff[part] = Object.assign(diff[part] || {}, clone(d))
+      })
+      next.diff = diff
+    }
+    steps.splice(index, 1)
+    steps.forEach(step => {
+      if ( step.kind != 'restore' ) return
+      if ( step.to > index ) --step.to
+      else if ( step.to == index ) { step.kind = 'change' ; delete step.to }
+    })
+    return true
+  }
+  static async deleteStep(index){
+    if ( !this.removeStep(index) ) return
+    await invoke('history:save', {steps: this.steps})
+    // État montré : l'état actuel, panneau gardé
+    if ( this.isPreviewing ) return this.showState(null, null)
+    this.show({selected: null})
   }
 
   // Modification de l'analyse : étape mémorisée un peu plus tard
@@ -150,10 +282,13 @@ export class History {
    */
   static async restore(index){
     try {
-      await this.capture()
+      const previewing = this.isPreviewing
+      previewing || await this.capture()
+      // (état montré : l'état actuel est celui de la dernière étape)
+      const current = previewing ? this.stateAt(this.steps.length - 1) : this.state
       const target = this.stateAt(index)
-      const diff   = this.diff(this.state, target)
-      if ( !diff ) return
+      const diff   = this.diff(current, target)
+      if ( !diff ) return previewing ? this.showState(null, null) : undefined
       await this.append({kind: 'restore', to: index, diff})
       this.ready = false
       // Marques : verrouillage actuel conservé
@@ -168,7 +303,10 @@ export class History {
       await invoke('analyse:saveTags', {tags})
       await invoke('analyse:saveInfos', {infos})
       Current.analyse.modified = false
-      await invoke('analyse:reload')
+      // Panneau gardé ouvert après le rechargement
+      sessionStorage.removeItem(PREVIEW_KEY)
+      sessionStorage.setItem(PANEL_KEY, JSON.stringify({selected: null}))
+      await this.reload()
     } catch(err) {
       erreur(err.message || err)
     }
@@ -176,10 +314,13 @@ export class History {
 
   /* --- Panneau de l'historique --- */
 
-  static async show(){
+  static async show(opts = {}){
     if ( !Current.analyse ) return erreur(t('errors.no_analyse_open'))
-    await this.capture()
+    this.isPreviewing || await this.capture()
     this.panel && this.panel.remove()
+    const T = k => t(`ui.panels.analysis_history.${k}`)
+    const last = this.steps.length - 1
+    const shown = this.isPreviewing ? this.previewIndex : last
     const list = DCreate('DIV', {class: 'history-list'})
     // Descriptions (état précédent de chaque étape, de proche en proche)
     const labels = []
@@ -188,20 +329,48 @@ export class History {
       labels.push(this.labelOf(step, state))
       state = this.applyStep(state, step)
     })
-    for ( let i = this.steps.length - 1 ; i >= 0 ; --i ) {
+    // Boutons de l'étape sélectionnée
+    const btnDelete  = DCreate('BUTTON', {class: 'btn-delete',  text: T('delete')})
+    const btnShow    = DCreate('BUTTON', {class: 'btn-show',    text: T('show')})
+    const btnRestore = DCreate('BUTTON', {class: 'btn-restore', text: T('restore_to')})
+    let selected = null
+    const select = (i) => {
+      selected = i
+      list.querySelectorAll('div.history-step').forEach(r => r.classList.toggle('selected', Number(r.dataset.index) === i))
+      const none = null === i, isLast = i === last
+      btnDelete.disabled  = none || isLast
+      btnShow.disabled    = none || i === shown
+      btnRestore.disabled = none || isLast
+    }
+    for ( let i = last ; i >= 0 ; --i ) {
       const step = this.steps[i]
-      const row = DCreate('DIV', {class: 'history-step' + (i == this.steps.length - 1 ? ' current' : ''), inner: [
+      const row = DCreate('DIV', {class: 'history-step' + (i == last ? ' current' : '') + (i === shown && this.isPreviewing ? ' shown' : ''), 'data-index': String(i), inner: [
           DCreate('SPAN', {class: 'num',   text: String(i + 1)})
         , DCreate('SPAN', {class: 'time',  text: new Date(step.time).toLocaleString()})
         , DCreate('SPAN', {class: 'label', text: labels[i]})
       ]})
-      row.title = t('ui.panels.analysis_history.restore_hover')
-      i == this.steps.length - 1 || listen(row, 'click', () => { this.panel.remove() ; this.restore(i) })
+      listen(row, 'click', (e) => { e.stopPropagation() ; select(i) })
       list.appendChild(row)
     }
-    this.panel = DCreate('DIV', {id: 'analysis_history', inner: [list]})
+    listen(btnDelete,  'click', (e) => { e.stopPropagation() ; null !== selected && this.deleteStep(selected) })
+    // Autre étape montrée (ou, pour la dernière, l'état actuel)
+    listen(btnShow,    'click', (e) => { e.stopPropagation() ; null !== selected && this.showState(selected === last ? null : selected, selected) })
+    listen(btnRestore, 'click', (e) => { e.stopPropagation() ; null !== selected && this.restore(selected) })
+    this.panel = DCreate('DIV', {id: 'analysis_history', inner: [
+        list
+      , DCreate('DIV', {class: 'buttons', inner: [btnDelete, btnShow, btnRestore]})
+    ]})
     document.body.appendChild(this.panel)
-    addPanelHead(this.panel, {title: t('ui.panels.analysis_history.title'), onClose: () => this.panel.remove()})
+    addPanelHead(this.panel, {title: T('title'), onClose: () => this.close()})
+    listen(this.panel, 'click', (e) => e.stopPropagation())
+    select(Number.isInteger(opts.selected) && opts.selected <= last ? opts.selected : null)
+  }
+
+  // Fermeture du panneau : état montré abandonné (retour à l'état actuel)
+  static close(){
+    this.panel && this.panel.remove()
+    this.panel = null
+    this.isPreviewing && this.showState(null)
   }
 
   // Description de l'étape +step+ (+before+ : état précédent)

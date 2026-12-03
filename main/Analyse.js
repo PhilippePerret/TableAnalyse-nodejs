@@ -129,6 +129,9 @@ export class Analyse {
   appendHistory(step){
     fs.appendFileSync(this.historyPath, JSON.stringify(step) + '\n')
   }
+  saveHistory(steps){
+    fs.writeFileSync(this.historyPath, (steps || []).map(s => JSON.stringify(s) + '\n').join(''))
+  }
 
   get infos(){
     if ( undefined === this._infos ) {

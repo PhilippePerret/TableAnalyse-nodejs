@@ -476,6 +476,7 @@ div#analysis_history {
 div#analysis_history div.history-list {
   overflow-y: auto;
   min-height: 0;
+  font-size: 0.82em;
 }
 div#analysis_history div.history-step {
   display: flex;
@@ -488,11 +489,18 @@ div#analysis_history div.history-step:hover {
   background-color: rgba(58,146,94,.12);
 }
 div#analysis_history div.history-step.current {
-  cursor: default;
   font-weight: 600;
 }
 div#analysis_history div.history-step.current:hover {
   background-color: transparent;
+}
+/* Étape sélectionnée (#362) ; étape dont l'état est montré */
+div#analysis_history div.history-step.selected,
+div#analysis_history div.history-step.selected:hover {
+  background-color: rgba(58,146,94,.28);
+}
+div#analysis_history div.history-step.shown span.label {
+  font-style: italic;
 }
 div#analysis_history div.history-step span.num {
   flex: none;

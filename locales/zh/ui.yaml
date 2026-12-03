@@ -251,7 +251,9 @@ message_titles:
 panels:
   analysis_history:
     title: "分析历史"
-    restore_hover: "点击返回分析的此状态"
+    delete: "删除"
+    show: "显示状态"
+    restore_to: "恢复到此状态"
     initial: "初始状态"
     restore: "返回第 %{n} 步"
     outside: "在应用程序之外进行的更改（或未保存）"

@@ -251,7 +251,9 @@ message_titles:
 panels:
   analysis_history:
     title: "分析の履歴"
-    restore_hover: "クリックして分析のこの状態に戻る"
+    delete: "削除"
+    show: "状態を表示"
+    restore_to: "この状態に戻す"
     initial: "初期状態"
     restore: "ステップ %{n} に戻る"
     outside: "アプリ外での変更（または未保存）"

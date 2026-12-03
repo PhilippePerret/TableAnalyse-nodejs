@@ -35,7 +35,8 @@ class AppClass {
       await Preferences.loadThemes()
       // Réglages de l'application lus avant ceux de l'analyse (#346)
       await Preferences.ready
-      this.onload_analyse(await invoke('analyse:getCurrent'))
+      // (état d'une étape de l'historique montré, cf. History, #362)
+      this.onload_analyse(await History.applyPreview(await invoke('analyse:getCurrent')))
     } catch(err) {
       console.error(err)
       erreur(err.message)
@@ -138,7 +139,8 @@ class AppClass {
    * enregistrement raté laisse la fenêtre ouverte.
    */
   async onWillClose(){
-    if ( Analyse.current && Analyse.current.modified ) {
+    // (état d'une étape de l'historique montré : rien à enregistrer)
+    if ( Analyse.current && Analyse.current.modified && !History.isPreviewing ) {
       const choice = await invoke('app:confirmClose')
       if ( choice == 'cancel' ) return
       if ( choice == 'save' ) {

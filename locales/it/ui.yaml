@@ -251,7 +251,9 @@ message_titles:
 panels:
   analysis_history:
     title: "Cronologia dell'analisi"
-    restore_hover: "Clicca per tornare a questo stato dell'analisi"
+    delete: "Elimina"
+    show: "Mostra lo stato"
+    restore_to: "Torna a questo stato"
     initial: "Stato iniziale"
     restore: "Ritorno al passo %{n}"
     outside: "Modifiche fuori dall'applicazione (o non salvate)"

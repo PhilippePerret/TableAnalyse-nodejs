@@ -251,7 +251,9 @@ message_titles:
 panels:
   analysis_history:
     title: "Verlauf der Analyse"
-    restore_hover: "Klicken, um zu diesem Stand der Analyse zurückzukehren"
+    delete: "Löschen"
+    show: "Zustand zeigen"
+    restore_to: "Zu diesem Zustand zurückkehren"
     initial: "Ausgangszustand"
     restore: "Zurück zu Schritt %{n}"
     outside: "Änderungen außerhalb der Anwendung (oder nicht gespeichert)"
