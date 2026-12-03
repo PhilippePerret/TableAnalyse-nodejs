@@ -369,7 +369,7 @@ export class Systeme extends AObjet {
    * déverrouiller les systèmes sur la table d'analyse. Déverrouillés,
    * un seul système peut être déplacé : ils sont reverrouillés après.
    */
-  static toggleLock(e, lockState, quiet = false){
+  static toggleLock(e, lockState){
     if ( undefined == lockState ) lockState = !Preferences.get('lock_systems')
     this.systemsLocked = lockState
     emit('systems:locked', {locked: this.systemsLocked})
@@ -377,12 +377,6 @@ export class Systeme extends AObjet {
       this.lockAll()
     } else {
       this.unlockAll()
-      // Aide affichée une fois, seulement depuis le menu (pas depuis la
-      // case des préférences)
-      if ( !quiet && not(this.alerteDeplacementSystemesOK) ) {
-        message(t('messages.systems_unlocked'))
-        this.alerteDeplacementSystemesOK = true
-      }
     }
     Preferences.set('lock_systems', this.systemsLocked)
     return e && stopEvent(e)
