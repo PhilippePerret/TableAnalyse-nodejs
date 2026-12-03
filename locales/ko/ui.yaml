@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "윈도우 분할"
   cancel_last:      "실행 취소: %{name}"
+  redo_last:        "다시 실행: %{name}"
   cancel_history:   "실행 취소 기록"
   grid_v:           "세로로 맞춤"
   grid_h:           "가로로 맞춤"

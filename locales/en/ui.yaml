@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "Split window"
   cancel_last:      "Undo: %{name}"
+  redo_last:        "Redo: %{name}"
   cancel_history:   "Undo History"
   grid_v:           "Snap Vertically"
   grid_h:           "Snap Horizontally"

@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "Fenster teilen"
   cancel_last:      "Widerrufen: %{name}"
+  redo_last:        "Wiederherstellen: %{name}"
   cancel_history:   "Verlauf der Widerrufe"
   grid_v:           "Vertikal einrasten"
   grid_h:           "Horizontal einrasten"

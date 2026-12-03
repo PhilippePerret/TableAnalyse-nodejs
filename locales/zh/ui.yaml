@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "拆分窗口"
   cancel_last:      "撤销：%{name}"
+  redo_last:        "重做：%{name}"
   cancel_history:   "撤销历史"
   grid_v:           "垂直吸附"
   grid_h:           "水平吸附"

@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "ウインドウを分割"
   cancel_last:      "取り消す：%{name}"
+  redo_last:        "やり直す：%{name}"
   cancel_history:   "取り消しの履歴"
   grid_v:           "縦方向にスナップ"
   grid_h:           "横方向にスナップ"

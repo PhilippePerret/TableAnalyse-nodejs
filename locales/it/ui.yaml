@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "Dividi la finestra"
   cancel_last:      "Annulla: %{name}"
+  redo_last:        "Ripristina: %{name}"
   cancel_history:   "Cronologia degli annullamenti"
   grid_v:           "Magnetizza verticalmente"
   grid_h:           "Magnetizza orizzontalmente"

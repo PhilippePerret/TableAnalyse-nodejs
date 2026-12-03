@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "Scinder la fenêtre"
   cancel_last:      "Annuler : %{name}"
+  redo_last:        "Rétablir : %{name}"
   cancel_history:   "Historique des annulations"
   grid_v:           "Magnétiser verticalement"
   grid_h:           "Magnétiser horizontalement"

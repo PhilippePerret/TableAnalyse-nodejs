@@ -14,6 +14,7 @@ exported_svg: "L'analyse a été exportée (un fichier SVG par page) dans le dos
 think_to_save: "Il faut penser à enregistrer l'analyse."
 systems_position_adjusted: "La position des systèmes a été ajustée. Enregistez les nouvelles données."
 nothing_to_cancel: "Aucune opération à annuler."
+nothing_to_redo: "Aucune opération à rétablir."
 prop_of: "%{prop} de #%{id}"
 move_of: "Déplacement de %{count} marque(s)"
 no_same_type_mark: "Pas de marque de même type dans ce système."

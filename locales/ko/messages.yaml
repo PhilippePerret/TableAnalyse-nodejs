@@ -14,6 +14,7 @@ exported_svg: "분석을 %{path} 폴더로 내보냈습니다(페이지마다 SV
 think_to_save: "분석을 저장하는 것을 잊지 마십시오."
 systems_position_adjusted: "단의 위치를 조정했습니다. 새 데이터를 저장하십시오."
 nothing_to_cancel: "실행 취소할 작업이 없습니다."
+nothing_to_redo: "다시 실행할 작업이 없습니다."
 prop_of: "#%{id}의 %{prop}"
 move_of: "마크 %{count}개 이동"
 no_same_type_mark: "이 단에는 같은 종류의 표시가 없습니다."

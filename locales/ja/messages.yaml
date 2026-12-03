@@ -14,6 +14,7 @@ exported_svg: "分析をフォルダ %{path} に書き出しました（1 ペー
 think_to_save: "分析を保存してください。"
 systems_position_adjusted: "段の位置を調整しました。新しいデータを保存してください。"
 nothing_to_cancel: "取り消す操作はありません。"
+nothing_to_redo: "やり直す操作はありません。"
 prop_of: "#%{id} の %{prop}"
 move_of: "%{count} 個のマークの移動"
 no_same_type_mark: "この段には同じ種類のマークがありません。"

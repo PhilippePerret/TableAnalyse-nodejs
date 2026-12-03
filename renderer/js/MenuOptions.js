@@ -99,6 +99,9 @@ export class OptionsTool extends MenusTool {
   static onActivate_cancel(e, option){
     Cancel.zLast(e)
   }
+  static onActivate_redo(e, option){
+    Cancel.unzLast(e)
+  }
   static onActivate_cancelInList(e, option) {
     Cancel.zInList(e)
   }

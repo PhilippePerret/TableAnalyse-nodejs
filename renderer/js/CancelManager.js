@@ -33,6 +33,9 @@ export class CancelManager {
   
   constructor(){
     this.items = []
+    // Opérations annulées, rétablissables (⌘/Ctrl + Maj + z), la
+    // dernière annulée à la fin
+    this.redoItems = []
   }
 
   zLast(e){
@@ -57,11 +60,14 @@ export class CancelManager {
      ** Annule l'annulation d'index +idx+
      **/
     this.execCancel(this.items.splice(idx,1)[0])
-    this.defineZMenu()
   }
 
   execCancel(data){
     // console.debug("Je dois annuler : ", data)
+    // Opérations inverses enregistrées pendant l'annulation (cf. z) :
+    // elles rétablissent l'opération annulée
+    const captured = []
+    this.captured = captured
     try {
       /*
       |  On indique que l'annulation est en cours, pour rediriger
@@ -73,23 +79,41 @@ export class CancelManager {
       */
       data.method.call()
     } catch(err) {
-
+      console.error(err)
     } finally {
       /*
       |  On indique que l'annulation n'est plus active
       */
       this.ON = false
+      this.captured = null
     }
+    // Rétablissement : celui de l'opération (data.redo) ou les
+    // opérations inverses relevées, de la dernière à la première (une
+    // même propriété reprend ainsi sa valeur d'avant l'annulation)
+    const redo = data.redo || (captured.length ? () => captured.slice().reverse().forEach(c => c.method.call()) : null)
+    redo && this.redoItems.push({name: data.name, redo, undo: data})
+    this.defineZMenu()
   }
 
+  /**
+   * Rétablir (⌘/Ctrl + Maj + z) : la dernière opération annulée est
+   * refaite et redevient annulable
+   */
   unzLast(e){
-    if ( this.unzData ) {
-      this.unzData = undefined
-    } else {
-      console.warn("Aucune annulation à annuler")
+    const item = this.redoItems.pop()
+    if ( !item ) {
+      tooltip(t('messages.nothing_to_redo'))
+      return e && stopEvent(e)
     }
-    return stopEvent(e)
+    this.muted = true
+    try { item.redo.call() } catch(err) { console.error(err) } finally { this.muted = false }
+    this.items.push(Object.assign(item.undo, {time: new Date()}))
+    this.defineZMenu()
+    return e && stopEvent(e)
   }
+
+  // @prop La dernière opération annulée (la première rétablie)
+  get lastRedoItem(){return this.redoItems[this.redoItems.length - 1]}
 
 
   // @prop Le dernier item d'annulation (le premier qui le sera)
@@ -105,6 +129,8 @@ export class CancelManager {
     } else {    
       Object.assign(data, {time: new Date()})
       this.items.push(data)
+      // Nouvelle opération : plus rien à rétablir
+      this.redoItems = []
       // console.debug("Annulation enregistrée : ", data)
       this.defineZMenu()
     }
@@ -120,14 +146,18 @@ export class CancelManager {
     try { fn() } finally { this.muted = false }
     const moved = snap.filter(s => ['left', 'top'].some(k => s[k] !== s.ao[k]) || ['width', 'height'].some(k => s[k] !== s.ao.data[k]))
     if ( !moved.length ) return
+    const after = moved.map(s => ({ao: s.ao, left: s.ao.left, top: s.ao.top, width: s.ao.data.width, height: s.ao.data.height}))
     this.z({
         name: t('messages.move_of', {count: moved.length})
       , method: () => moved.forEach(s => s.ao.restorePosition(s))
+      , redo:   () => after.forEach(s => s.ao.restorePosition(s))
     })
   }
 
+  // Opération inverse enregistrée pendant une annulation (cf.
+  // execCancel)
   unz(data){
-    this.unzData = data
+    this.captured && this.captured.push(data)
   }
 
   get zMenu(){return this._zmenu}
@@ -195,6 +225,9 @@ export class CancelManager {
     if ( this.zMenu ) {
       this.zMenu.innerHTML = this.lastItem ? 
         t('ui.options_menu.cancel_last', {name: this.lastItem.name}) : ''
+      // « Rétablir : … » (vide, donc absent, sans rien à rétablir)
+      const redo = this.zMenu.parentNode.querySelector('option[value="redo"]')
+      if ( redo ) redo.innerHTML = this.lastRedoItem ? t('ui.options_menu.redo_last', {name: this.lastRedoItem.name}) : ''
       // « Historique des annulations » grisé sans annulation
       const histo = this.zMenu.parentNode.querySelector('option[value="cancelInList"]')
       if ( histo ) histo.disabled = this.items.length == 0

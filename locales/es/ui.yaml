@@ -100,6 +100,7 @@ menu:
 options_menu:
   split_window:     "Dividir la ventana"
   cancel_last:      "Deshacer: %{name}"
+  redo_last:        "Rehacer: %{name}"
   cancel_history:   "Historial de deshacer"
   grid_v:           "Imantar verticalmente"
   grid_h:           "Imantar horizontalmente"
