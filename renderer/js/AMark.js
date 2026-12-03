@@ -544,6 +544,7 @@ build(){
   this.applyCss()
   this.applyBorder()
   this.applyTextSize()
+  this.applyTextIntensity()
   this.applyOpenSides()
   this.isBorne && (o.title = this.content)
   this.isBorne && Forme.shown && this.toggleExpanded(true)
@@ -1162,6 +1163,27 @@ confirmTextSize(){
   setModified()
 }
 cancelTextSize(){ delete this.textSizePreview ; this.applyTextSize() }
+
+// Intensité (0 blanc à 100 noir) du texte d'une marque sans bord (p.e.
+// texte, #360) : réglée (data.text_intensity, aperçu), sinon celle de
+// son style
+get textIntensity(){
+  const v = this.textIntensityPreview !== undefined ? this.textIntensityPreview : this.data.text_intensity
+  return null != v ? Number(v) : AMark.intensityOf(getComputedStyle(this.contentSpan).color)
+}
+applyTextIntensity(){
+  if ( !this.contentSpan ) return
+  const v = this.textIntensityPreview !== undefined ? this.textIntensityPreview : this.data.text_intensity
+  null != v ? this.contentSpan.style.setProperty('color', `hsl(0 0% ${100 - Number(v)}%)`, 'important') : this.contentSpan.style.removeProperty('color')
+}
+previewTextIntensity(v){ this.textIntensityPreview = v ; this.applyTextIntensity() }
+confirmTextIntensity(){
+  if ( this.textIntensityPreview === undefined ) return
+  null == this.textIntensityPreview ? delete this.data.text_intensity : (this.data.text_intensity = this.textIntensityPreview)
+  delete this.textIntensityPreview
+  setModified()
+}
+cancelTextIntensity(){ delete this.textIntensityPreview ; this.applyTextIntensity() }
 
 /**
  * Bords de la marque {width, line, intensity} : réglés (data.border,

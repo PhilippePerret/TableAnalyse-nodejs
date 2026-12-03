@@ -36,7 +36,10 @@ class BorderEditorClass {
       , confirmBorder: () => withBorder && marks.forEach(m => { m.confirmBorder() ; withText && m.confirmTextSize() })
       , get border(){ return marks[0].border }
     }
-    const text = withText && new RangeField({min: 6, max: 120, value: marks[0].textSize, onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(v))})
+    // Textes (marques sans bord) : taille et intensité du texte (#360)
+    const textOnly = !withBorder
+    const text = (withText || textOnly) && new RangeField({min: 6, max: 120, value: marks[0].textSize, onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(v))})
+    const textIntensity = textOnly && new RangeField({min: 0, max: 100, value: marks[0].textIntensity, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewTextIntensity(v))})
     this.withText = withText
     // Alignement du texte (#348) : motif (nom), segment horizontal,
     // emprunt, cellule, texte dans un cadre (à gauche, au centre, à
@@ -129,6 +132,7 @@ class BorderEditorClass {
         intensity.value = cur.intensity
       }
       if ( text ) { marks.forEach(m => m.previewTextSize(null)) ; text.value = marks[0].textSize }
+      if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
     })
@@ -137,6 +141,7 @@ class BorderEditorClass {
     listen(btnCancel, 'click', this.close.bind(this))
     listen(btnOk, 'click', () => {
       mark.confirmBorder()
+      textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
       // (« Valeur par défaut » : alignement d'origine de chaque marque)
       align && alignTouched && marks.forEach(m => {
         const v = alignReset ? null : align.value
@@ -155,6 +160,7 @@ class BorderEditorClass {
               , editorField(T('line'),  line)
             ] : [])
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {text: 'px'})])] : [])
+          , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
           , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
           , editorField('', withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
@@ -190,7 +196,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()
