@@ -28,7 +28,7 @@ Si un numéro de mesure manque, il suffit de :
 
 NOTE: Il est aussi possible de changer le numéro à la main, ce qui renumérotera tous les numéros suivants..
 
-===== Suppression d'un numéro supplémentaire =====
+===== Suppression d'un numéro excédent =====
 
 Si un numéro de mesures est en trop :
 
@@ -138,9 +138,9 @@ Bien entendu, le déplacement d'un système entraine le déplacement de tous ses
 
 [cols="2,1"]
 |====
-| Pour ne déplacer que le système et ses éléments, sans bouger aucun autre élément en dessous
+| Pour **ne déplacer que le système et ses éléments**, sans bouger aucun autre élément en dessous
 | Tenez la touche Alt (Options) en déplaçant le système.
 
-| Pour ne déplacer que le système (donc seulement les portées), sans bouger aucune des autres marques.
+| Pour **ne déplacer que le système** (donc seulement les portées), sans bouger aucune des autres marques.
 | Tenez la touche `ALT` (`OPTION`) et la touche `MAJ` appuyées.
 |====

@@ -456,6 +456,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#analyse-definition">Qu&#8217;est-ce qu&#8217;une analyse ?</a></li>
 <li><a href="#analyse-create">Création d&#8217;une analyse</a></li>
 <li><a href="#analyse-infos">Informations de l&#8217;analyse</a></li>
+<li><a href="#save-analyse">Sauver l&#8217;analyse</a></li>
 <li><a href="#open-analyse">Ouvrir une analyse</a></li>
 <li><a href="#move-analyse">Déplacer/renommer l&#8217;analyse</a></li>
 <li><a href="#analyse-move-view">Se déplacer et voir l&#8217;analyse</a></li>
@@ -474,7 +475,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#tags-handing">Manipulation des marques</a></li>
 <li><a href="#tags-types">Les types de marques</a></li>
-<li><a href="#tags-bords">Épaisseur des bords/traits</a></li>
+<li><a href="#tags-aspect">Aspect des marques</a></li>
 <li><a href="#tags-link">Trait de liaison entre deux marques</a></li>
 <li><a href="#tags-overlap">Chevauchement des marques</a></li>
 </ul>
@@ -486,11 +487,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#chords-output">Affichage des accords</a></li>
 </ul>
 </li>
-<li><a href="#prefs">Préférences</a>
-<ul class="sectlevel2">
-<li><a href="#prefs-systems">Les préférences pour les systèmes</a></li>
-</ul>
-</li>
+<li><a href="#prefs">Préférences</a></li>
 <li><a href="#form">Forme de la pièce</a></li>
 <li><a href="#form-definition">Définition de la forme</a>
 <ul class="sectlevel2">
@@ -713,7 +710,7 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <td class="tableblock halign-left valign-top"><p class="tableblock">C&#8217;est le « gros » du travail de l&#8217;application et de l&#8217;analyste. Les <a href="#tags">marques</a> permettent de procéder à l&#8217;analyse, à commencer par les accords, les chiffrages harmoniques et les analyses mélodiques, permettent ensuite de tirer des extraits, marquer la structure, commenter l&#8217;analyse dans tous les sens.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="17"></td>
+<td class="tableblock halign-left valign-top" rowspan="18"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chord">Accord</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -780,6 +777,10 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour créer un extrait de la partition courante.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-link">Liaisons</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour créer un trait ou des flèches de liaison entre les marques.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Export</a></p></td>
@@ -974,6 +975,38 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 </table>
 </div>
 <div class="sect2">
+<h3 id="save-analyse">Sauver l&#8217;analyse</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/fenetre/to-save.png" alt="to save"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dès que le bouton tout en haut à droite de la fenêtre passe au rouge, c&#8217;est que l&#8217;analyse doit être enregistrées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/fenetre/saved.png" alt="saved"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le voyant vert indique que l&#8217;analyse et tous ses éléments sont sauvés.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Pour sauver l&#8217;analyse :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Activez le menu « Analyse &gt; Enregistrer » ou pressez le raccourci-clavier traditionnel <code>Cmd + s</code> (Ctrl pour Windows).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Mais pour être tranquille en cours d&#8217;analyse, le mieux est de régler la sauvegarde automatique dans les <a href="#prefs">préférences</a>.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="open-analyse">Ouvrir une analyse</h3>
 <div class="paragraph">
 <p>Par défaut, lorsque vous relancez l&#8217;application <strong><em>Table d’analyse</em></strong> après une première utilisation, l&#8217;application affiche votre dernière analyse.</p>
@@ -1140,10 +1173,13 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="ulist">
 <ul>
 <li>
-<p>jouez Alt/Option + g (« go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
+<p>jouez <code>Alt/Option + g</code> (« g » comme « go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
 </li>
 <li>
-<p>tapez le numéro de mesure à rejoindre, puis « OK ».</p>
+<p>tapez le numéro de mesure à rejoindre,</p>
+</li>
+<li>
+<p>cliquez « OK ».</p>
 </li>
 </ul>
 </div>
@@ -1159,7 +1195,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="ulist">
 <ul>
 <li>
-<p>utilisez les raccourcis Cmd + "+" ou Cmd + "-" (avec la touche Control sous Windows).</p>
+<p>utilisez les raccourcis <code>Cmd + "+"</code> ou <code>Cmd + "-"</code> (avec la touche <code>Control</code> sous Windows).</p>
 </li>
 </ul>
 </div>
@@ -1279,9 +1315,27 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="10"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation.png" alt="boite animation"></span></p></td>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation.png" alt="boite animation"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-start.png" alt="boite animation start"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour lancer l&#8217;animation depuis le début ou la position de pause.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-tempo-cursor.png" alt="boite animation tempo cursor"></span>
+<span class="image"><img src="images/panneaux/boite-animation-tempo-value.png" alt="boite animation tempo value"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler le rythme de l&#8217;animation, donc sa vitesse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-quitter.png" alt="boite animation quitter"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre un terme à l&#8217;animation et la quitter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-a-pas.png" alt="boite animation pas a pas"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour faire défiler l&#8217;animation de pas en pas de façon manuelle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-running.png" alt="boite animation running"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Animation en route</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pause.png" alt="boite animation pause"></span></p></td>
@@ -1292,20 +1346,9 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour arrêter l&#8217;animation et revenir au début.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-tempo.png" alt="boite animation tempo"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler le rythme de l&#8217;animation, donc sa vitesse.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-quitter.png" alt="boite animation quitter"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre un terme à l&#8217;animation et la quitter.</p></td>
-</tr>
-<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-running-pas-a-pas.png" alt="boite animation running pas a pas"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Mode « pas à pas »</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-a-pas.png" alt="boite animation pas a pas"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour faire défiler l&#8217;animation de pas en pas de façon manuelle.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/boite-animation-pas-a-pas-on.png" alt="boite animation pas a pas on"></span></p></td>
@@ -1403,7 +1446,7 @@ Il est aussi possible de changer le numéro à la main, ce qui renumérotera tou
 </div>
 </div>
 <div class="sect4">
-<h5 id="_suppression_dun_numéro_supplémentaire">Suppression d&#8217;un numéro supplémentaire</h5>
+<h5 id="_suppression_dun_numéro_excédent">Suppression d&#8217;un numéro excédent</h5>
 <div class="paragraph">
 <p>Si un numéro de mesures est en trop :</p>
 </div>
@@ -1652,11 +1695,11 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système et ses éléments, sans bouger aucun autre élément en dessous</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que le système et ses éléments</strong>, sans bouger aucun autre élément en dessous</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche Alt (Options) en déplaçant le système.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ne déplacer que le système (donc seulement les portées), sans bouger aucune des autres marques.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que le système</strong> (donc seulement les portées), sans bouger aucune des autres marques.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche <code>ALT</code> (<code>OPTION</code>) et la touche <code>MAJ</code> appuyées.</p></td>
 </tr>
 </tbody>
@@ -1669,7 +1712,10 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 <h2 id="tags">Les Marques</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Les <em>marques</em> (ou <em>tags</em>) sont tous les <em>signes</em> et <em>textes</em> que l&#8217;on pose sur la table d&#8217;analyse pour analyser la partition. Ce sont, pour commencer, les noms des accords, les marques d&#8217;harmonie, les marques de modulation, d&#8217;emprunt, etc. Voir tous les <a href="#tags-types">Les types de marques</a>.</p>
+<p>Les <em>marques</em> (ou <em>tags</em>) sont <strong>tous les <em>signes</em> et <em>textes</em> que l&#8217;on pose sur la table d&#8217;analyse pour analyser la partition</strong>. Ce sont, pour commencer, les noms des accords, les marques d&#8217;harmonie, les marques de modulation, d&#8217;emprunt, etc.</p>
+</div>
+<div class="paragraph">
+<p>Voir <a href="#tags-types">tous les types de marques</a>.</p>
 </div>
 <div class="sidebarblock">
 <div class="content">
@@ -1713,7 +1759,7 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 <p><a href="#tags-types"><strong>Tous les types de marque</strong></a></p>
 </li>
 <li>
-<p><a href="#tags-bords">Épaisseur des bords/traits</a></p>
+<p><a href="#tags-aspect">Aspect des marques (bords, tailles…)</a></p>
 </li>
 <li>
 <p><a href="#tags-link">Lier deux marques</a></p>
@@ -3204,25 +3250,71 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 </div>
 </div>
 <div class="sect2">
-<h3 id="tags-bords">Épaisseur des bords/traits</h3>
+<h3 id="tags-aspect">Aspect des marques</h3>
 <div class="paragraph">
-<p>Le bord de toutes les marques qui en possèdent peuvent être réglées, seule ou en groupe, par le menu contextuel « Bord/trait… » ou le menu « Marques &gt; Bord/trait… »</p>
+<p>L&#8217;aspect de nombreuses marques peut se définir très précisément.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Il peut se définir de façon générale dans les <a href="#prefs">préférences</a> de l&#8217;application et s&#8217;appliqueront à toute nouvelle création de marque.</p>
+</li>
+<li>
+<p>Il peut se définir de façon individuelle pour toutes les marques qui possèdent un item « Aspect… » dans leur <a href="#tags-contextual">menu contextuel</a>.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p>Comme toutes les valeurs, on peut la définir pour chaque type de marque dans les <a href="#prefs">préférences</a> et appliquer la nouvelle valeur aussitôt.</p>
+<p>Le menu « Aspect… » ouvre cette fenêtre :</p>
 </div>
-<div class="admonitionblock note">
-<table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
 <tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de trait, l&#8217;application demande s&#8217;il faut l&#8217;appliquer indifférement à toutes les marques de ce type ou seulement à celles qui ne définissent pas une valeur propre.
-</td>
+<td class="tableblock halign-left valign-top" rowspan="9"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/boite.png" alt="boite"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Boite « Aspect… »</strong></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/epaisseur.png" alt="epaisseur"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Épaisseur du trait</strong> (autour du <a href="#tags-motifs">motif</a>, du <a href="#tags-circle">cercle</a>, du bord du <a href="#tags-cadre">cadre</a>, etc.)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/intensite.png" alt="intensite"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Intensité du trait</strong>, de complètement blanc à noir intense.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/type-trait.png" alt="type trait"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type de trait</strong>, qui peut être continu ou en pointillés.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/taille-texte.png" alt="taille texte"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Taille du texte</strong>, si la marque en contient un (<a href="#tags-motifs">motif</a>, &lt;tags-segment, segment&gt;&gt;, etc.).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/alignement.png" alt="alignement"></span>
+<span class="image"><img src="images/panneaux/aspect/alignement-2.png" alt="alignement 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Alignement du texte</strong>, si la marque contient du texte (<a href="#tags-motifs">motif</a>, <a href="#tags-segment">segment</a>, etc.).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/position.png" alt="position"></span>
+<span class="image"><img src="images/panneaux/aspect/position-2.png" alt="position 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Position du texte</strong>, si la marque contient un texte pouvant se déplacer au-dessus ou en dessous du conteneur (comme pour les <a href="#tags-motifs">motif</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/par-defaut.png" alt="par defaut"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bouton permettant de remettre toutes les valeurs par défaut dans le panneau. Ces valeurs sont celles définies dans les <a href="#prefs">préférences</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/set-as-prefs.png" alt="set as prefs"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bouton permettant de définir les valeurs actuelles comme valeurs par défaut.</p></td>
+</tr>
+</tbody>
 </table>
-</div>
 </div>
 <div class="sect2">
 <h3 id="tags-link">Trait de liaison entre deux marques</h3>
@@ -3233,11 +3325,24 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <div class="sect2">
 <h3 id="tags-overlap">Chevauchement des marques</h3>
 <div class="paragraph">
-<p>Parfois, lorsque l&#8217;on passe de notation batave en notation italienne — ou simplement parce qu&#8217;on doit serrer les accords les uns contre les autres, un chevauchement se produit et les accords peuvent devenir illisibles. Quand cela se produit, l&#8217;application le signale à l&#8217;aide d&#8217;un voyant rouge en haut à droite de la bande supérieur de fenêtre (ne pas le confondre avec le voyant de modification, tout à droite).</p>
+<p>Parfois, lorsque l&#8217;on passe de notation batave (A, B, C…) en notation italienne (Do, Ré, Mi…) — ou simplement parce qu&#8217;on doit serrer les accords les uns contre les autres, un chevauchement se produit et les accords peuvent devenir illisibles. Quand cela se produit, l&#8217;application le signale à l&#8217;aide d&#8217;un voyant rouge en haut à droite de la bande supérieur de fenêtre.</p>
 </div>
-<div class="paragraph">
-<p>Pour trouver le chevauchement, cliquez sur ce voyant et cliquez sur la ligne voulue. Vous rejoindrez aussitôt la mesure en question et pourrez la corriger.</p>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/fenetre/overlap-light.png" alt="overlap light"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicateur de chevauchement (le voyant rouge contenant un point d&#8217;interrogation).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/fenetre/overlap-list.png" alt="overlap list"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour trouver le chevauchement, cliquez sur le voyant puis choisissez la ligne voulue. Vous rejoindrez aussitôt la mesure en question et pourrez corriger ce chevauchement.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -3245,12 +3350,15 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <h2 id="chords">Les Accords</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><em>(ce qui est valide ici pour les </em>accords<em> l&#8217;est aussi pour les simples </em>notes<em>).</em></p>
+<p><em>(ce qui est valide ici pour les </em>accords<em> l&#8217;est aussi pour les notes simples).</em></p>
 </div>
 <div class="sect2">
 <h3 id="chord-writing">Écriture valide des accords</h3>
 <div class="paragraph">
-<p>L&#8217;écriture des accords — et des notes en général — s&#8217;écrit différemment dans les textes et dans les marques de nature à recevoir des accords. Pour les textes, il faut indiquer un accord, surtout s&#8217;il est en notation batave, à l&#8217;aide du caractère défini dans les préférences (le trait plat par défaut).</p>
+<p>L&#8217;écriture des accords — et des notes en général — s&#8217;écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <a href="#tags-chord">accords</a>).</p>
+</div>
+<div class="paragraph">
+<p>Dans les textes, il faut indiquer un accord explicitement, surtout s&#8217;il est en notation batave (A, B, C…), en le précédent du caractère défini dans les préférences (le trait plat par défaut). Ainsi, dans un texte, <code>Am</code> sera toujours interprété comme <code>Am</code> tandis que <code>!Am</code>, si les préférences définissent <code>!</code> comme le caractère précédent une note, sera considéré et affiché comme l&#8217;accord de La mineur. Si les <a href="#prefs">préférences</a> définissent que l&#8217;affichage des accords doit être en notation italienne (Do, Ré, Mi…) alors la marque <code>!Am</code> deviendra, dans le texte affiché et exporté : « La m » (mieux formaté pour faire un bel accord).</p>
 </div>
 <div class="paragraph">
 <p>Cette exigence s&#8217;applique aux textes et de façon générale à tous les types de marques autres que : <strong>Accord</strong>, <strong>Modulation</strong>, <strong>Emprunt</strong></p>
@@ -3261,7 +3369,7 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <div class="ulist">
 <ul>
 <li>
-<p>Tous les accords se saisissent dans le style déterminé par les <a href="#prefs">préférences</a>, donc soit en <strong>notation batave</strong> (de A à G, par défaut), soit en notation italienne (Do, Ré, Mi…) si la préférence « Entrée des notes » est réglée sur « Italien (note) ».</p>
+<p>Tous les accords se saisissent dans la notation définie par les <a href="#prefs">préférences</a>, donc soit en <strong>notation batave</strong> (de A à G, notation par défaut), soit en notation italienne (Do, Ré, Mi…) si la préférence « Entrée des notes » est réglée sur « Italien (note) ».</p>
 </li>
 <li>
 <p>Tous les accords, <em>même les accords mineurs</em>, se mettent en capital (contrairement à une tradition que nous déconseillons qui veut que les minuscules soit des accords mineurs — les minuscules, dans l&#8217;application, sont utilisées pour les notes).</p>
@@ -3269,13 +3377,13 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 </ul>
 </div>
 <div class="paragraph">
-<p>Pour le reste :</p>
+<p>Pour le reste, ces conventions sont appliquées :</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 25%;">
-<col style="width: 50%;">
 <col style="width: 25%;">
+<col style="width: 50%;">
 </colgroup>
 <thead>
 <tr>
@@ -3286,44 +3394,44 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accord bémol</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter un « - » après la note de l&#8217;accord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord/note bémol</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code> (moins) juste après la note</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>B-</code> pour Si bémol</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accord dièse</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter un « + » après la note de l&#8217;accord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord/note dièse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+</code> juste après la note</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>C+</code> pour Do dièse</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accord mineur</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter un « m » après la note de l&#8217;accord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>m</code> juste après la note</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>B-m</code> pour Si bémol mineur</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accord de quinte diminuée</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter « 5- »</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord de 5<sup>te</sup> diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5-</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>B5-</code> pour Si quinte diminué (Si Ré Fa)</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accord (de) septième diminuée</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AJouter « 7- »</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord (de) 7<sup>e</sup> diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7-</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>B7-</code> pour Si septième diminuée (Si Ré Fa La bémol)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter « o »</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>o</code> après la note</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bo</code> pour une écriture type jazz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accord demi-diminué</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter « m75- »</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>m75-</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dm75+</code> pour D demi-diminué (Ré Fa La bémol Do)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajouter « o/ »</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Do/</code> pour une écriture type jazz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>o/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Do/</code> pour une écriture type jazz (attention ! seulement en entrée batave)</p></td>
 </tr>
 </tbody>
 </table>
@@ -3393,7 +3501,7 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon dont les notes seront marquées sur la partition pour l&#8217;analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n&#8217;a <strong>aucun impact</strong> sur la façon dont sont entrées (définies) les notes dans leur boite d&#8217;édition.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Systèmes</strong></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-systems-distance"></a><strong>Systèmes</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Grosse section des paramètres gérant les systèmes, donc les ensembles de portées.</p></td>
@@ -3620,16 +3728,6 @@ Lorsque l&#8217;on choisit d&#8217;appliquer la nouvelle valeur de bord ou de tr
 </table>
 <div class="paragraph">
 <p>Notez que vous pouvez revenir aux valeurs par défaut en cliquant sur le bouton « Réglages par défaut ».</p>
-</div>
-<div class="sect2">
-<h3 id="prefs-systems">Les préférences pour les systèmes</h3>
-<div class="sect3">
-<h4 id="prefs-systems-distance">Distances entre les systèmes</h4>
-<div class="paragraph">
-<p>Traiter :
-- clic ou dbl-clic pour créer la marque</p>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -3970,7 +4068,7 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-02 04:08:51 +0100
+Last updated 2026-12-03 06:00:09 +0100
 </div>
 </div>
 </body>

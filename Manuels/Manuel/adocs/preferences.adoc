@@ -33,7 +33,7 @@ Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'app
 | __Affichage des notes des accords__
 | Définit la façon dont les notes seront marquées sur la partition pour l'analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n'a **aucun impact** sur la façon dont sont entrées (définies) les notes dans leur boite d'édition.
 
-2+| **Systèmes**
+2+| [[prefs-systems-distance]]**Systèmes**
 2+| Grosse section des paramètres gérant les systèmes, donc les ensembles de portées.
 
 | __Verrouiller les systèmes__
@@ -173,9 +173,3 @@ Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'app
 |====
 
 Notez que vous pouvez revenir aux valeurs par défaut en cliquant sur le bouton « Réglages par défaut ».
-
-include::prefs/systemes.adoc[]
-
-// TODO
-Traiter :
-- clic ou dbl-clic pour créer la marque

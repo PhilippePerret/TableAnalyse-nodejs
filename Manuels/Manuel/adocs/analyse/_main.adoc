@@ -5,6 +5,8 @@ include::definition.adoc[]
 
 include::creation.adoc[]
 
+include::save.adoc[]
+
 include::open.adoc[]
 
 include::deplacement.adoc[]

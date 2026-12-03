@@ -9,33 +9,35 @@
 ****
 ////
 
-__(ce qui est valide ici pour les __accords__ l'est aussi pour les simples __notes__).__
+__(ce qui est valide ici pour les __accords__ l'est aussi pour les notes simples).__
 
 [[chord-writing]]
 === Écriture valide des accords ===
 
-L'écriture des accords — et des notes en général — s'écrit différemment dans les textes et dans les marques de nature à recevoir des accords. Pour les textes, il faut indiquer un accord, surtout s'il est en notation batave, à l'aide du caractère défini dans les préférences (le trait plat par défaut).
+L'écriture des accords — et des notes en général — s'écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <<tags-chord, accords>>).
+
+Dans les textes, il faut indiquer un accord explicitement, surtout s'il est en notation batave (A, B, C…), en le précédent du caractère défini dans les préférences (le trait plat par défaut). Ainsi, dans un texte, `Am` sera toujours interprété comme `Am` tandis que `!Am`, si les préférences définissent `!` comme le caractère précédent une note, sera considéré et affiché comme l'accord de La mineur. Si les <<prefs, préférences>> définissent que l'affichage des accords doit être en notation italienne (Do, Ré, Mi…) alors la marque `!Am` deviendra, dans le texte affiché et exporté : « La m » (mieux formaté pour faire un bel accord).
 
 Cette exigence s'applique aux textes et de façon générale à tous les types de marques autres que : **Accord**, **Modulation**, **Emprunt**
 
 [[chords-input]]
 === Entrée des accords ===
 
-* Tous les accords se saisissent dans le style déterminé par les <<prefs, préférences>>, donc soit en **notation batave** (de A à G, par défaut), soit en notation italienne (Do, Ré, Mi…) si la préférence « Entrée des notes » est réglée sur « Italien (note) ». 
+* Tous les accords se saisissent dans la notation définie par les <<prefs, préférences>>, donc soit en **notation batave** (de A à G, notation par défaut), soit en notation italienne (Do, Ré, Mi…) si la préférence « Entrée des notes » est réglée sur « Italien (note) ». 
 * Tous les accords, __même les accords mineurs__, se mettent en capital (contrairement à une tradition que nous déconseillons qui veut que les minuscules soit des accords mineurs — les minuscules, dans l'application, sont utilisées pour les notes).
 
-Pour le reste : 
-[cols="1,2,1", options="header"]
+Pour le reste, ces conventions sont appliquées : 
+[cols="1,1,2", options="header"]
 |====
 | Nature | Description | exemple
-| Accord bémol    | Ajouter un « - » après la note de l'accord    | `B-` pour Si bémol
-| Accord dièse    | Ajouter un « + » après la note de l'accord    | `C+` pour Do dièse
-| Accord mineur   | Ajouter un « m » après la note de l'accord    |  `B-m` pour Si bémol mineur
-| Accord de quinte diminuée | Ajouter « 5- » | `B5-` pour Si quinte diminué (Si Ré Fa)
-| Accord (de) septième diminuée | AJouter « 7- » | `B7-` pour Si septième diminuée (Si Ré Fa La bémol)
-|                               | Ajouter « o »  | `Bo` pour une écriture type jazz
-| Accord demi-diminué | Ajouter « m75- »  | `Dm75+` pour D demi-diminué (Ré Fa La bémol Do)
-|                     | Ajouter « o/ »    | `Do/` pour une écriture type jazz
+| Accord/note bémol    | `-` (moins) juste après la note    | `B-` pour Si bémol
+| Accord/note dièse    | `+` juste après la note    | `C+` pour Do dièse
+| Accord mineur   | `m` juste après la note    |  `B-m` pour Si bémol mineur
+| Accord de 5^te^ diminuée | `5-` | `B5-` pour Si quinte diminué (Si Ré Fa)
+| Accord (de) 7^e^ diminuée | `7-` | `B7-` pour Si septième diminuée (Si Ré Fa La bémol)
+|                               | `o` après la note  | `Bo` pour une écriture type jazz
+| Accord demi-diminué | `m75-`  | `Dm75+` pour D demi-diminué (Ré Fa La bémol Do)
+|                     | `o/`    | `Do/` pour une écriture type jazz (attention ! seulement en entrée batave)
 |====
 
 [[chords-output]]

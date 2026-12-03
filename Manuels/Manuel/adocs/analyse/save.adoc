@@ -1,0 +1,16 @@
+[[save-analyse]]
+=== Sauver l'analyse ===
+
+[cols="1,1"]
+|====
+^| image:images/fenetre/to-save.png[]
+| Dès que le bouton tout en haut à droite de la fenêtre passe au rouge, c'est que l'analyse doit être enregistrées.
+^| image:images/fenetre/saved.png[]
+| Le voyant vert indique que l'analyse et tous ses éléments sont sauvés.
+|====
+
+Pour sauver l'analyse : 
+
+* Activez le menu « Analyse > Enregistrer » ou pressez le raccourci-clavier traditionnel `Cmd + s` (Ctrl pour Windows).
+
+Mais pour être tranquille en cours d'analyse, le mieux est de régler la sauvegarde automatique dans les <<prefs, préférences>>.

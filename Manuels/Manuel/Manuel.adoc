@@ -3,7 +3,8 @@
 
 ////
 TODO
-- Documenter : Glisser depuis réglette + Alt/Option pour éditer tout de suite (façon rapide de créer une marque accord/harmonie rapidement avec la souris)
+- DOCUMENTER : Partage
+- CORRECTION : J'en suis à Préférences
 
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées

@@ -39,8 +39,9 @@ NOTE: Vous pouvez **appliquer le zoom** pour augmenter la partie visible (Cmd + 
 [[move-to-measure]]
 ==== Se rendre à une mesure précise ====
 
-* jouez Alt/Option + g (« go ») ou activez le menu « Forme > Aller à la mesure… »,
-* tapez le numéro de mesure à rejoindre, puis « OK ».
+* jouez `Alt/Option + g` (« g » comme « go ») ou activez le menu « Forme > Aller à la mesure… »,
+* tapez le numéro de mesure à rejoindre,
+* cliquez « OK ».
 
 [[analyse-zoom]]
 ==== Zoom de fenêtre ====
@@ -48,4 +49,4 @@ Par défaut, la fenêtre s'adapte à la taille de la partition sur la table d'an
 
 Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : 
 
-* utilisez les raccourcis Cmd + "+" ou Cmd + "-" (avec la touche Control sous Windows).
+* utilisez les raccourcis `Cmd + "+"` ou `Cmd + "-"` (avec la touche `Control` sous Windows).

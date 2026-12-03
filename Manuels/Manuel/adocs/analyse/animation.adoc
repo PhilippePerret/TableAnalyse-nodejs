@@ -13,9 +13,24 @@ Cela ouvre une boite de contrôle qui permet de contrôler l'animation.
 
 [cols="5,1,4"]
 |====
-.10+| image:images/panneaux/boite-animation.png[]
+.4+| image:images/panneaux/boite-animation.png[]
 | image:images/panneaux/boite-animation-start.png[]
 | Pour lancer l'animation depuis le début ou la position de pause.
+
+| image:images/panneaux/boite-animation-tempo-cursor.png[]
+image:images/panneaux/boite-animation-tempo-value.png[]
+| Pour régler le rythme de l'animation, donc sa vitesse.
+
+| image:images/panneaux/boite-animation-quitter.png[]
+| Pour mettre un terme à l'animation et la quitter.
+
+| image:images/panneaux/boite-animation-pas-a-pas.png[]
+| Pour faire défiler l'animation de pas en pas de façon manuelle.
+
+
+.3+| image:images/panneaux/boite-animation-running.png[]
+
+| | **Animation en route**
 
 | image:images/panneaux/boite-animation-pause.png[]
 | Pour mettre l'animation en pause.
@@ -23,16 +38,9 @@ Cela ouvre une boite de contrôle qui permet de contrôler l'animation.
 | image:images/panneaux/boite-animation-stop.png[]
 | Pour arrêter l'animation et revenir au début.
 
-| image:images/panneaux/boite-animation-tempo.png[]
-| Pour régler le rythme de l'animation, donc sa vitesse.
-
-| image:images/panneaux/boite-animation-quitter.png[]
-| Pour mettre un terme à l'animation et la quitter.
+.4+| image:images/panneaux/boite-animation-running-pas-a-pas.png[]
 
 | | **Mode « pas à pas »**
-
-| image:images/panneaux/boite-animation-pas-a-pas.png[]
-| Pour faire défiler l'animation de pas en pas de façon manuelle.
 
 | image:images/panneaux/boite-animation-pas-a-pas-on.png[]
 | Quand le mode __pas à pas__ est activé. Cliquez pour le désactiver.

@@ -31,7 +31,7 @@ pose de marques | type de la marque | Description
 2+| **POSE DES __MARQUES D'ANALYSE__**
 | C'est le « gros » du travail de l'application et de l'analyste. Les <<tags, marques>> permettent de procéder à l'analyse, à commencer par les accords, les chiffrages harmoniques et les analyses mélodiques, permettent ensuite de tirer des extraits, marquer la structure, commenter l'analyse dans tous les sens.
 
-.17+| | <<tags-chord, Accord>> | 
+.18+| | <<tags-chord, Accord>> | 
 | <<tags-chiffrage, Harmonie>> | Chiffrage harmonique de l'accord courant
 | <<tags-modulation, Modulation>> | Tonalité de départ ou modulations au cours de la pièce.
 | <<tags-emprunt, Emprunt>> | Emprunt tonal au cours de la pièce.
@@ -48,6 +48,7 @@ pose de marques | type de la marque | Description
 | <<tags-circle, Cercle>> | Un cercle permettant d'entourer quelque chose, une note, souvent.
 | <<tags-mep, Mise en page>> | Éléments de mise en page pour l'exportation, comme des sauts de page, des titres, des délimitations.
 | <<tags-extrait, Extrait>> | Pour créer un extrait de la partition courante.
+| <<tags-link, Liaisons>> | Pour créer un trait ou des flèches de liaison entre les marques.
 
 2+| <<analyse-export, Export>> 
 | Outil pour exporter l'analyse, dans deux formats pour le moment, PDF et SVG.
