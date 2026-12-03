@@ -561,7 +561,7 @@ function buildMenu(){
       , submenu: [
             {role: 'about',      label: t('ui.menu.about', {name: app.name})}
           , {type: 'separator'}
-          , {role: 'hide',       label: t('ui.menu.hide', {name: app.name})}
+          , {role: 'hide',       label: t('ui.menu.hide', {name: app.name}), accelerator: ''}
           , {role: 'hideOthers', label: t('ui.menu.hide_others')}
           , {role: 'unhide',     label: t('ui.menu.unhide')}
           , {type: 'separator'}
@@ -580,7 +580,7 @@ function buildMenu(){
         , {label: t('ui.menu.save'),            accelerator: 'CmdOrCtrl+S', click: () => sendMenuCommand('save')}
         , {type: 'separator'}
         , {label: t('ui.menu.infos'),           accelerator: 'CmdOrCtrl+Shift+I', click: () => sendMenuCommand('infosAnalyse')}
-        , {label: t('ui.menu.history'),         click: () => sendMenuCommand('history')}
+        , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+H', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
         , {label: t('ui.menu.show_in_finder'),  click: () => current && showInFinder(current.path, true)}
@@ -830,6 +830,8 @@ function registerIpc(){
     const editMenu = () => Menu.getApplicationMenu().items.find(i => i.label == t('ui.menu.edit')).submenu
     const menuTree = m => m.items.map(i => ({label: i.label, role: i.role || null, visible: i.visible, enabled: i.enabled, accelerator: i.accelerator || null, submenu: i.submenu ? menuTree(i.submenu) : null}))
     handle('test:editMenu', () => menuTree(editMenu()))
+    // Menu de l'application entier : {label, accelerator, submenu}
+    handle('test:appMenuTree', () => menuTree(Menu.getApplicationMenu()))
     handle('test:editMenuClick', ({path: labels, accel}) => {
       let item, menu = editMenu()
       for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }

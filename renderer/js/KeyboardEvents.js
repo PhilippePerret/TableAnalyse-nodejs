@@ -10,6 +10,7 @@ import { AnalyseSaver } from './AnalyseSaver.js'
 import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
 import { Animation } from './Animation.js'
+import { History } from './History.js'
 import { MarksClipboard } from './MarksClipboard.js'
 import { Groups } from './Groups.js'
 import { Split } from './Split.js'
@@ -188,6 +189,10 @@ export function onKeyDownUniversel(e){
         // Animation : ⌘/Ctrl + Maj + a (#357)
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Animation.start())
+      case 'h':
+        // Historique de l'analyse : ⌘/Ctrl + h (#363)
+        if ( e.shiftKey || e.altKey ) return null
+        return onRelease(e, () => Analyse.current && History.show())
       case 'w':
         // Fermer l'analyse : ⌘/Ctrl + w (#361)
         if ( e.shiftKey || e.altKey ) return null
