@@ -99,7 +99,8 @@ setValuesSaved(savedData){
     const value = (function(v, type){
       switch(type){
       case 'boolean': return v === true || v == 'true';
-      case 'number' : return Number(v);
+      // (valeur vide : celle du style, p.e. intensité des bords, #358)
+      case 'number' : return '' === v || null == v ? '' : Number(v);
       default: return v
       }
     })(savedData[prop], dprop.typeV)
