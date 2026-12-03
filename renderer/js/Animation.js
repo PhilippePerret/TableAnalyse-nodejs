@@ -68,8 +68,9 @@ class AnimationClass {
 
   /* --- Contrôles --- */
 
+  // (fin atteinte : la lecture reprend au début, #356)
   play(){
-    if ( this.ended ) return
+    this.ended && this.rewind()
     this.stepMode = false
     this.playing = true
     this.lastFrame = null
@@ -96,6 +97,7 @@ class AnimationClass {
 
   // Pas suivant : marque suivante affichée, curseur sur elle
   next(){
+    this.ended && this.rewind()
     const step = this.sequence.find(st => st.mark.obj.style.visibility == 'hidden')
     if ( !step ) return this.end()
     step.mark.obj.style.visibility = ''
@@ -326,9 +328,10 @@ class AnimationClass {
     if ( this.stepMode ) {
       Object.assign(this.btnPlay, {textContent: '←', title: T('previous'), disabled: !shown})
     } else {
-      Object.assign(this.btnPlay, {textContent: this.playing ? '❚❚' : '▶', title: T(this.playing ? 'pause' : 'play'), disabled: this.ended})
+      Object.assign(this.btnPlay, {textContent: this.playing ? '❚❚' : '▶', title: T(this.playing ? 'pause' : 'play'), disabled: false})
     }
-    this.btnNext.disabled = !this.stepMode || this.ended
+    // Fin atteinte : boutons dans leur état de départ (#356)
+    this.btnNext.disabled = !this.stepMode
     this.btnStop.disabled = !this.playing
   }
 }
