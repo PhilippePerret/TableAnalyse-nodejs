@@ -190,8 +190,8 @@ export function onKeyDownUniversel(e){
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Animation.start())
       case 'h':
-        // Historique de l'analyse : ⌘/Ctrl + h (#363)
-        if ( e.shiftKey || e.altKey ) return null
+        // Historique de l'analyse : ⌘/Ctrl + Maj + h (#363)
+        if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Analyse.current && History.show())
       case 'w':
         // Fermer l'analyse : ⌘/Ctrl + w (#361)

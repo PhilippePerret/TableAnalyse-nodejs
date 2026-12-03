@@ -561,7 +561,7 @@ function buildMenu(){
       , submenu: [
             {role: 'about',      label: t('ui.menu.about', {name: app.name})}
           , {type: 'separator'}
-          , {role: 'hide',       label: t('ui.menu.hide', {name: app.name}), accelerator: ''}
+          , {role: 'hide',       label: t('ui.menu.hide', {name: app.name})}
           , {role: 'hideOthers', label: t('ui.menu.hide_others')}
           , {role: 'unhide',     label: t('ui.menu.unhide')}
           , {type: 'separator'}
@@ -580,7 +580,7 @@ function buildMenu(){
         , {label: t('ui.menu.save'),            accelerator: 'CmdOrCtrl+S', click: () => sendMenuCommand('save')}
         , {type: 'separator'}
         , {label: t('ui.menu.infos'),           accelerator: 'CmdOrCtrl+Shift+I', click: () => sendMenuCommand('infosAnalyse')}
-        , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+H', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
+        , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+Shift+H', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
         , {label: t('ui.menu.show_in_finder'),  click: () => current && showInFinder(current.path, true)}
