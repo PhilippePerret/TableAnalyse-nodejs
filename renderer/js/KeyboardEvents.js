@@ -188,6 +188,10 @@ export function onKeyDownUniversel(e){
         // Animation : ⌘/Ctrl + Maj + a (#357)
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Animation.start())
+      case 'w':
+        // Fermer l'analyse : ⌘/Ctrl + w (#361)
+        if ( e.shiftKey || e.altKey ) return null
+        return onRelease(e, () => Analyse.current && Analyse.closeAnalyse())
       case 'o':
         // Boite à outils : ⌘/Ctrl + Maj + O (#257)
         if ( !e.shiftKey || e.altKey ) return null

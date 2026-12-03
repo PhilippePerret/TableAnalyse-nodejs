@@ -575,7 +575,7 @@ function buildMenu(){
         , {label: t('ui.menu.open_analyse'),    accelerator: 'CmdOrCtrl+O', click: () => sendMenuCommand('openAnalyse')}
         , recentItem()
         , {label: t('ui.menu.reload_analyse'),  accelerator: 'CmdOrCtrl+R', click: () => sendMenuCommand('reloadAnalyse')}
-        , {label: t('ui.menu.close_analyse'),   id: 'closeAnalyse', click: () => sendMenuCommand('closeAnalyse')}
+        , {label: t('ui.menu.close_analyse'),   id: 'closeAnalyse', accelerator: 'CmdOrCtrl+W', registerAccelerator: false, click: byClick(() => sendMenuCommand('closeAnalyse'))}
         , {type: 'separator'}
         , {label: t('ui.menu.save'),            accelerator: 'CmdOrCtrl+S', click: () => sendMenuCommand('save')}
         , {type: 'separator'}
@@ -682,7 +682,7 @@ function buildMenu(){
           , {type: 'separator'}
           , {label: t('ui.menu.split_window'), id: 'splitWindow', type: 'checkbox', checked: !!split, enabled: !!current, accelerator: splitAccel, registerAccelerator: false, click: byClick(menuToggleSplit)}
           , {label: t('ui.menu.refresh_view'), enabled: !!split, click: () => split && split.view.webContents.send('split:refresh')}
-          , ...(isMac ? [{type: 'separator'}, {role: 'front', label: t('ui.menu.front')}] : [{role: 'close', label: t('ui.menu.close_window')}])
+          , ...(isMac ? [{type: 'separator'}, {role: 'front', label: t('ui.menu.front')}] : [{role: 'close', label: t('ui.menu.close_window'), accelerator: 'Alt+F4'}])
         ]
     }
   ]
