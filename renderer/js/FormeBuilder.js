@@ -128,6 +128,8 @@ export class FormeBuilder {
         const end = Math.min(p.to, to, row[i + 1] ? row[i + 1].from : Infinity)
         box.style.left  = px((p.from - from) * unit)
         box.style.width = px((end - p.from) * unit)
+        // Clic : première mesure de la portion dans la partition (#355)
+        p.empty || listen(box, 'click', (e) => { e.stopPropagation() ; Forme.gotoMeasureNumber(p.from + 1) })
         return box
       })}))
     })
