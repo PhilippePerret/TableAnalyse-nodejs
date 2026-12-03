@@ -535,6 +535,9 @@ function chooseLanguage(code){
 // Nombre de marques sélectionnées (couper, copier) et copiées (coller),
 // cf. renderer MarksClipboard
 let marksCount = {cut: 0, copy: 0, paste: 0}
+// Portions de la forme (menu « Forme > Aller à la portion », #354) :
+// {label, first, last}
+let formPortions = []
 
 // Sous-types de forme proposés : bornes, cadres (#280). Jamais aucun :
 // le dernier coché le reste
@@ -625,6 +628,7 @@ function buildMenu(){
       label: t('ui.menu.form_menu'),
       submenu: [
           {label: t('ui.menu.goto_measure'),    accelerator: 'Alt+G', click: () => sendMenuCommand('gotoMeasure')}
+        , {label: t('ui.menu.goto_portion'),    submenu: portionsSubmenu()}
         , {label: t('ui.menu.show_form'),       type: 'checkbox', checked: formShown, click: (item) => {
               formShown = item.checked
               sendMenuCommand(formShown ? 'showForm' : 'hideForm')
@@ -696,6 +700,19 @@ function variablesSubmenu(){
   const {general, motifs} = variableNames
   if ( !general.length && !motifs.length ) return [{label: t('ui.menu.no_variable'), enabled: false}]
   return [...general.map(item), ...(motifs.length ? [{type: 'separator'}, ...motifs.map(item)] : [])]
+}
+
+/**
+ * Sous-menu « Forme > Aller à la portion » : chaque portion, avec son
+ * début et sa fin (#354)
+ */
+function portionsSubmenu(){
+  if ( !formPortions.length ) return [{label: t('ui.menu.no_portion'), enabled: false}]
+  const go = num => () => mainWindow && mainWindow.webContents.send('forme:gotoMeasure', num)
+  return formPortions.map(p => ({label: p.label, submenu: [
+      {label: t('ui.menu.portion_start'), click: go(p.first)}
+    , {label: t('ui.menu.portion_end'),   click: go(p.last)}
+  ]}))
 }
 
 // Éléments d'un menu décrit par le renderer (cf. MenusBar.js)
@@ -1306,6 +1323,11 @@ function registerIpc(){
     const n = {cut: selected | 0, copy: selected | 0, paste: copied | 0}
     if ( ['cut', 'copy', 'paste'].every(k => n[k] == marksCount[k]) ) return
     marksCount = n
+    buildMenu()
+  })
+
+  handle('menu:portions', ({portions}) => {
+    formPortions = Array.isArray(portions) ? portions : []
     buildMenu()
   })
 

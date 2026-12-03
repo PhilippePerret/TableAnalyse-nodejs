@@ -196,21 +196,14 @@ export class FormeBuilder {
    */
   static portions(last){
     return Forme.sorted(AObjet.select(ao => ao.isForme && !!TYPES_FORME[ao.subtype].level)).map(start => {
-      const begin = Forme.measureOf(start)
-      if ( null === begin ) return null
-      const from = begin - 1
-      const end  = Forme.endOf(start)
-      let to = last
-      if ( end ) {
-        const m = Forme.measureOf(end)
-        if ( null !== m ) to = end.data.start == start.id ? m : m - 1
-      }
+      const range = Forme.rangeOf(start, last)
+      if ( !range ) return null
       return {
           name:     String(start.content || TYPES_FORME[start.subtype].name).trim()
         , subtype:  start.subtype
         , level:    TYPES_FORME[start.subtype].level
-        , from
-        , to:       Math.max(to, from + 1)
+        , from:     range.first - 1
+        , to:       range.last
       }
     }).filter(Boolean)
   }

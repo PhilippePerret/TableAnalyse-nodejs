@@ -1025,6 +1025,8 @@ get contextMenuItems(){
   // Marque de forme : passage de la version borne à la version cadre et
   // inversement
   FORME_CADRE_BORNE[this.subtype] && this.isForme && items.push({label: T(this.isBorne ? 'to_frame' : 'to_marker'), value: 'toggleFrame'})
+  // Marque de forme : début et fin de sa portion (#354)
+  Forme.portionStartOf(this) && items.push({type: 'separator'}, {label: T('goto_portion_start'), value: 'gotoPortionStart'}, {label: T('goto_portion_end'), value: 'gotoPortionEnd'})
   // Segment horizontal : ouvert ou fermé à droite, à gauche (#291)
   if ( this.isSegmentHorizontal ) {
     items.push(
@@ -1073,6 +1075,8 @@ onContextChoice(choice){
     case 'unlink':        return Liaison.unlink(AObjet.selection)
     case 'alignMeasure':  return targets.filter(m => m.isBorne).forEach(m => m.placeOnMeasure())
     case 'formHeight':    return targets.filter(m => m.isBorne).forEach(m => m.placeAtHeight())
+    case 'gotoPortionStart': return Forme.gotoPortion(this, false)
+    case 'gotoPortionEnd':   return Forme.gotoPortion(this, true)
     case 'toggleOpenRight':
     case 'toggleOpenLeft':
       const side = choice == 'toggleOpenRight' ? 'right' : 'left'

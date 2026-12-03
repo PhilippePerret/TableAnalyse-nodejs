@@ -42,7 +42,76 @@ export class Forme {
     on('systems:loaded', () => {
       this.syncMenus()
       pref('form_built') && FormeBuilder.build()
+      this.updatePortionsMenu()
     })
+    // Menu « Forme > Aller à la portion » (#354)
+    on('analyse:modified', () => {
+      clearTimeout(this._portionsTimer)
+      this._portionsTimer = setTimeout(() => this.updatePortionsMenu(), 300)
+    })
+    onMain('forme:gotoMeasure', num => this.gotoMeasureNumber(num))
+  }
+
+  /**
+   * Début de la portion d'une marque de forme : la marque elle-même ou,
+   * pour une fin de portion, sa marque de début (ou null)
+   */
+  static portionStartOf(mark){
+    if ( !mark || !mark.isForme ) return null
+    if ( TYPES_FORME[mark.subtype].level ) return mark
+    return AObjet.select(ao => ao.isForme && ao.id == mark.data.start)[0] || null
+  }
+
+  /**
+   * Première et dernière mesures de la portion qui commence à la marque
+   * +start+ (cf. endOf pour la fin), ou null. +last+ : dernière mesure
+   * de la pièce.
+   */
+  static rangeOf(start, last = this.lastMeasure){
+    const first = this.measureOf(start)
+    if ( null === first ) return null
+    const end = this.endOf(start)
+    let to = last
+    if ( end ) {
+      const m = this.measureOf(end)
+      if ( null !== m ) to = end.data.start == start.id ? m : m - 1
+    }
+    return {first, last: Math.max(to, first)}
+  }
+
+  /**
+   * Va au début (+toEnd+ false) ou à la fin de la portion de la marque de
+   * forme +mark+ (#354)
+   * @return false si la portion ou sa mesure est introuvable
+   */
+  static gotoPortion(mark, toEnd){
+    const start = this.portionStartOf(mark)
+    const range = start && this.rangeOf(start)
+    if ( !range ) return false
+    return this.gotoMeasureNumber(toEnd ? range.last : range.first)
+  }
+
+  /**
+   * Portions de la pièce, dans l'ordre de la partition : {label, first,
+   * last} (menu « Forme > Aller à la portion », #354)
+   */
+  static get portionsList(){
+    const last = this.lastMeasure
+    if ( !last ) return []
+    return this.sorted(AObjet.select(ao => ao.isForme && !!TYPES_FORME[ao.subtype].level)).map(start => {
+      const range = this.rangeOf(start, last)
+      return range && {label: this.labelOf(start), ...range}
+    }).filter(Boolean)
+  }
+
+  // Menu « Forme > Aller à la portion » actualisé quand les portions
+  // changent (#354)
+  static updatePortionsMenu(){
+    const portions = this.portionsList
+    const key = JSON.stringify(portions)
+    if ( key == this._portionsKey ) return
+    this._portionsKey = key
+    invoke('menu:portions', {portions}).catch(err => console.error(err))
   }
 
   // Sous-types de forme proposés dans le panneau des sous-types (#280)
