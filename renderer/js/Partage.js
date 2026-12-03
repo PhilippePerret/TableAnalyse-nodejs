@@ -425,9 +425,10 @@ class PartageClass {
   }
 
   /**
-   * Invitations : nom vu des spectateurs, adresses à inviter (champ
-   * multiligne), adresses déjà invitées (cases), groupes nommés (cocher
-   * un groupe coche ses adresses). « Inviter » : c'est tout.
+   * Invitations (#364) : nom vu des spectateurs ; « Invités » : adresses
+   * déjà invitées (cases) et nouvelles adresses (champ multiligne) ;
+   * « Groupes » : clic sur un groupe = sélection (ses adresses cochées),
+   * « Actualiser le groupe », « Créer nouveau groupe ». « Inviter » : c'est tout.
    */
   buildInvitePanel(book, state){
     let {contacts, groups} = book
@@ -438,9 +439,12 @@ class PartageClass {
     const listBox  = DCreate('DIV', {class: 'partage-list partage-contacts'})
     const groupBox = DCreate('DIV', {class: 'partage-list partage-groups'})
     const gname    = DCreate('INPUT', {type: 'text', class: 'partage-gname', placeholder: T('group_name_ph')})
-    const btnGroup = DCreate('BUTTON', {text: T('group_create')})
+    const btnGroup = DCreate('BUTTON', {class: 'partage-gcreate', text: T('group_create')})
+    const btnActu  = DCreate('BUTTON', {class: 'partage-gupdate', text: T('group_update')})
     const count    = DCreate('DIV', {class: 'partage-count'})
-    const btnInvite = DCreate('BUTTON', {class: 'btn-default', text: T('invite')})
+    const btnInvite = DCreate('BUTTON', {class: 'btn-default partage-btn-invite', text: T('invite')})
+    // Groupe sélectionné (clic sur sa ligne)
+    let selGroup = null
 
     // Adresses du champ (une par ligne, ou séparées par virgules, espaces…)
     const typed = () => area.value.split(/[\s,;]+/).map(e => e.trim().toLowerCase()).filter(Boolean)
@@ -449,13 +453,25 @@ class PartageClass {
     const save = async () => {
       try { ({contacts, groups} = await invoke('partage:saveBook', {contacts, groups})) } catch(err) { erreur(err.message) }
     }
-    const row = (label, isOn, onToggle, onDelete, extra) => {
+    const delBtn = (onDelete) => {
+      const del = DCreate('SPAN', {class: 'partage-del', title: T('remove'), text: '×'})
+      listen(del, 'click', (e) => { e.stopPropagation() ; onDelete() })
+      return del
+    }
+    const row = (label, isOn, onToggle, onDelete) => {
       const cb = DCreate('INPUT', {type: 'checkbox'})
       cb.checked = isOn
       listen(cb, 'change', () => onToggle(cb.checked))
-      const del = DCreate('SPAN', {class: 'partage-del', title: T('remove'), text: '×'})
-      listen(del, 'click', onDelete)
-      return DCreate('DIV', {class: 'partage-row', inner: [DCreate('LABEL', {inner: [cb, DCreate('SPAN', {text: label})]}), ...(extra || []), del]})
+      return DCreate('DIV', {class: 'partage-row', inner: [DCreate('LABEL', {inner: [cb, DCreate('SPAN', {text: label})]}), delBtn(onDelete)]})
+    }
+    // Clic sur un groupe : sélectionné, ses adresses cochées ; nouveau
+    // clic : désélectionné, ses adresses décochées
+    const selectGroup = (gn) => {
+      const prev = selGroup
+      if ( prev && groups[prev] ) groups[prev].forEach(e => checked.delete(e))
+      selGroup = prev == gn ? null : gn
+      if ( selGroup ) groups[selGroup].forEach(e => checked.add(e))
+      render()
     }
     const updateCount = () => {
       const n = chosen().length
@@ -471,19 +487,33 @@ class PartageClass {
       )))
       groupBox.innerHTML = ''
       Object.keys(groups).length || groupBox.appendChild(DCreate('DIV', {class: 'partage-empty', text: T('no_groups')}))
+      selGroup && !groups[selGroup] && (selGroup = null)
       Object.entries(groups).forEach(([gn, list]) => {
-        const full = list.length && list.every(e => checked.has(e))
-        const update = DCreate('SPAN', {class: 'partage-update', title: T('group_update_title'), text: T('group_update')})
-        listen(update, 'click', () => { groups[gn] = chosen() ; save().then(render) })
-        groupBox.appendChild(row(`${esc(gn)} <span class="partage-n">(${list.length})</span>`, full
-          , (on) => { list.forEach(e => on ? checked.add(e) : checked.delete(e)) ; render() }
-          , () => { delete groups[gn] ; save().then(render) }
-          , [update]
-        ))
+        const div = DCreate('DIV', {class: `partage-row partage-group${gn == selGroup ? ' selected' : ''}`, inner: [
+            DCreate('SPAN', {class: 'partage-gn', text: `${esc(gn)} <span class="partage-n">(${list.length})</span>`})
+          , delBtn(() => { gn == selGroup && (selGroup = null) ; delete groups[gn] ; save().then(render) })
+        ]})
+        div.dataset.group = gn
+        listen(div, 'click', () => selectGroup(gn))
+        groupBox.appendChild(div)
       })
+      btnActu.style.visibility = selGroup ? 'visible' : 'hidden'
       updateCount()
     }
     listen(area, 'input', updateCount)
+    // « Actualiser le groupe » : la sélection courante remplace ses adresses
+    listen(btnActu, 'click', () => {
+      if ( !selGroup ) return
+      const list = chosen()
+      if ( !list.length ) return erreur(T('group_empty'))
+      if ( list.some(e => !isEmail(e)) ) return erreur(T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}))
+      groups[selGroup] = list
+      save().then(render)
+    })
+    // Entrée dans le nom du groupe : création du groupe (pas l'invitation)
+    listen(gname, 'keydown', (e) => {
+      if ( e.key == 'Enter' && !e.isComposing ) return onRelease(e, () => btnGroup.click())
+    })
     listen(btnGroup, 'click', () => {
       const gn = gname.value.trim()
       if ( !gn ) return erreur(T('group_name_required'))
@@ -491,6 +521,7 @@ class PartageClass {
       if ( !list.length ) return erreur(T('group_empty'))
       if ( list.some(e => !isEmail(e)) ) return erreur(T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}))
       groups[gn] = list
+      selGroup = gn
       gname.value = ''
       save().then(render)
     })
@@ -511,11 +542,23 @@ class PartageClass {
       } catch(err) { btnInvite.disabled = false ; erreur(err.message) }
     })
     this.makePanel('partage_invite', T('invite_title'), [
-        DCreate('LABEL', {text: T('invite_name')}), name
-      , DCreate('LABEL', {text: T('addresses')}), area
-      , DCreate('DIV', {class: 'partage-cols', inner: [
-            DCreate('DIV', {inner: [DCreate('H4', {text: T('contacts')}), listBox]})
-          , DCreate('DIV', {inner: [DCreate('H4', {text: T('groups')}), groupBox, DCreate('DIV', {class: 'partage-line', inner: [gname, btnGroup]})]})
+        DCreate('FIELDSET', {class: 'partage-fs-name', inner: [DCreate('LABEL', {text: T('invite_name')}), name]})
+      , DCreate('FIELDSET', {class: 'partage-fs-invites', inner: [
+            DCreate('LEGEND', {text: T('invitees')})
+          , DCreate('DIV', {class: 'partage-cols', inner: [
+                DCreate('DIV', {inner: [DCreate('LABEL', {text: T('contacts')}), listBox]})
+              , DCreate('DIV', {inner: [DCreate('LABEL', {text: T('addresses')}), area]})
+            ]})
+        ]})
+      , DCreate('FIELDSET', {class: 'partage-fs-groups', inner: [
+            DCreate('LEGEND', {text: T('groups')})
+          , DCreate('DIV', {class: 'partage-cols', inner: [
+                groupBox
+              , DCreate('DIV', {class: 'partage-gright', inner: [
+                    DCreate('DIV', {inner: [btnActu]})
+                  , DCreate('DIV', {inner: [gname, btnGroup]})
+                ]})
+            ]})
         ]})
       , count
     ], [btnInvite])

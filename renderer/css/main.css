@@ -733,14 +733,28 @@ div.partage-panneau div.partage-row label { flex: 1; display: flex; align-items:
 div.partage-panneau div.partage-row span.partage-n { opacity: .6; }
 div.partage-panneau span.partage-del { cursor: pointer; opacity: .5; padding: 0 4px; }
 div.partage-panneau span.partage-del:hover { opacity: 1; color: #cc4870; }
-div.partage-panneau span.partage-update { cursor: pointer; font-size: 12px; opacity: .6; text-decoration: underline; }
-div.partage-panneau span.partage-update:hover { opacity: 1; }
 div.partage-panneau div.partage-line { display: flex; gap: 6px; }
 div.partage-panneau div.partage-empty { font-size: 14px; opacity: .6; font-style: italic; }
 div.partage-panneau div.partage-count { font-size: 14px; margin: 6px 0 10px; opacity: .8; }
 div#partage_join div.partage-row { justify-content: space-between; gap: 20px; padding: 4px 0; }
 div.partage-panneau textarea.partage-addresses { width: 100%; box-sizing: border-box; resize: vertical; margin-bottom: 10px; }
-div#partage_invite input.partage-pseudo { margin-bottom: 4px; }
+div#partage_invite input.partage-pseudo { margin-bottom: 4px; width: 50%; }
+/* Panneau des invitations (#364) */
+div#partage_invite fieldset { border: 1px solid rgba(128,128,128,.5); border-radius: 4px; margin: 0 0 12px; padding: 8px 12px 10px; }
+div#partage_invite legend { font-size: 15px; font-weight: bold; padding: 0 4px; }
+div#partage_invite fieldset label { margin-top: 0; }
+div#partage_invite div.partage-cols { width: 600px; }
+div#partage_invite div.partage-list { height: 140px; max-height: none; min-width: 0; margin-bottom: 0; box-sizing: border-box; border: 1px solid rgba(128,128,128,.35); padding: 4px 6px; }
+div#partage_invite fieldset.partage-fs-invites div.partage-list { height: 160px; }
+div#partage_invite textarea.partage-addresses { height: 160px; resize: none; margin-bottom: 0; }
+div#partage_invite div.partage-group { cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+div#partage_invite div.partage-group span.partage-gn { flex: 1; }
+div#partage_invite div.partage-group.selected { background: #3a925e; color: #fff; }
+div#partage_invite div.partage-group.selected span.partage-del { color: #fff; }
+div#partage_invite div.partage-gright { display: flex; flex-direction: column; justify-content: space-between; height: 140px; }
+div#partage_invite div.partage-gright input.partage-gname { margin-bottom: 6px; }
+div#partage_invite button.partage-btn-invite { font-size: 17px; padding: 6px 26px; background: #3a925e; color: #fff; border: 1px solid #2e774c; border-radius: 5px; font-weight: bold; }
+div#partage_invite button.partage-btn-invite:disabled { opacity: .5; }
 
 /* Barre latérale de l'analyste pendant un partage (cf. Partage.updateSidebar, #229) */
 div#partage-sidebar {
