@@ -15,12 +15,12 @@ const cancel = () => document.querySelector('#border_editor .btn-close').click()
 const angle = el => { const m = new DOMMatrix(getComputedStyle(el).transform) ; return Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI) }
 const stage = async () => { const s = new Stage() ; await s.build() ; return s }
 
-T.test('segment au-dessus : « Courbure » et « Rotation » sous « Type de trait »', async () => {
+T.test('segment au-dessus : « Courbure » et « Rotation » sous « Traits »', async () => {
   const seg = await T.mark({type: 'seg', subtype: 'h-up', content: 'cresc', top: 500, left: 300})
   try {
     BorderEditor.open([seg])
     const l = labels()
-    T.eq(l.slice(0, 5), ['Épaisseur', 'Intensité', 'Type de trait', 'Courbure', 'Rotation'], 'ordre des rangées')
+    T.eq(l.slice(0, 5), ['Épaisseur', 'Intensité', 'Traits', 'Courbure', 'Rotation'], 'ordre des rangées')
     T.eq(row('Rotation').querySelector('input.range-value').value, '90', 'rotation : 90 par défaut')
     T.eq(row('Courbure').querySelector('input.range-value').value, '0', 'courbure : 0 par défaut')
     T.includes(row('Rotation').textContent, 'degrés', 'unité « degrés »')

@@ -451,6 +451,8 @@ panels:
     curve:            "Courbure"
     rotation:         "Rotation"
     degrees:          "degrés"
+    strokes:          "Traits"
+    stroke_type:      "type"
   liaison:
     title:            "Liaison"
     type:             "Liaisons mémorisées"

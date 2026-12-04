@@ -451,6 +451,8 @@ panels:
     curve:            "Curvature"
     rotation:         "Rotation"
     degrees:          "degrees"
+    strokes:          "Lines"
+    stroke_type:      "type"
   liaison:
     title:            "Link"
     type:             "Saved links"

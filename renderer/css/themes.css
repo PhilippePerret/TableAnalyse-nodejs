@@ -39,7 +39,7 @@
 .panneau-ui > div.panneau-msg {
   height:        24px;
   line-height:   24px;
-  margin:        0 16px 8px;
+  margin:        16px 16px 0; /* même air au-dessus qu'au-dessous (pied) */
   padding:       0 10px;
   border-radius: 4px;
   font-size:     13px;
@@ -48,6 +48,8 @@
   text-overflow: ellipsis;
   contain:       inline-size; /* sans effet sur la largeur du panneau */
 }
+body.theme-B .panneau-ui > div.panneau-msg,
+body.theme-C .panneau-ui > div.panneau-msg { margin-top: 18px; }
 .panneau-ui > div.panneau-msg.on       { background-color: #e8f4ec; color: #2c7a4b; }
 .panneau-ui > div.panneau-msg.on.error { background-color: #fbeaea; color: #b02a22; }
 

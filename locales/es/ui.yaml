@@ -451,6 +451,8 @@ panels:
     curve:            "Curvatura"
     rotation:         "Rotación"
     degrees:          "grados"
+    strokes:          "Trazos"
+    stroke_type:      "tipo"
   liaison:
     title:            "Unión"
     type:             "Uniones memorizadas"

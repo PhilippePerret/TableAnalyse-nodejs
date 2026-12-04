@@ -451,6 +451,8 @@ panels:
     curve:            "Krümmung"
     rotation:         "Drehung"
     degrees:          "Grad"
+    strokes:          "Linien"
+    stroke_type:      "Art"
   liaison:
     title:            "Verbindung"
     type:             "Gespeicherte Verbindungen"

@@ -451,6 +451,8 @@ panels:
     curve:            "弯曲度"
     rotation:         "旋转"
     degrees:          "度"
+    strokes:          "线条"
+    stroke_type:      "类型"
   liaison:
     title:            "连线"
     type:             "已保存的连线"

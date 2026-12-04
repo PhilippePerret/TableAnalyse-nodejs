@@ -37,23 +37,16 @@ export class BordersTool extends MenusTool {
 
   /* --- Fonctional Methods --- */
 
+  // Côté retiré (+action+ 'add' : classe no_<côté>_border ajoutée) ou
+  // remis (même mécanisme que le panneau « Aspect », cf. AMark#setSide,
+  // #376)
   static modifyBorder(action){
     const classe = this.menu.options[this.menu.selectedIndex].dataset.css
-
+    const dir = classe.match(/^no_(\w+)_border$/)[1]
     const selection = AObjet.selection || []
     if ( !selection.length ) return
-    /*
-    |  Ajout ou retrait de la classe de chaque marque sélectionnée et
-    |  enregistrement dans ses données
-    */
-    selection.forEach(tag => {
-      tag.obj.classList[action](classe)
-      tag[action+"Css"](classe)
-    })
+    selection.forEach(tag => tag.setSide ? tag.setSide(dir, action == 'remove') : tag.obj.classList[action](classe))
     setModified()
-    /*
-    |  Actualisation du menu des bords (première marque)
-    */
     this.setMenuBordsFor(selection[0])
   }
 
@@ -64,13 +57,13 @@ export class BordersTool extends MenusTool {
    **/
   static setMenuBordsFor(tag){
     if ( tag ) {
-      const o = tag.obj ;
-      ['left','right','top','bottom'].forEach( dir => {
+      // (côtés tracés : réglage ou nature de la marque, #376)
+      const sides = tag.sides || {}
+      ;['left','right','top','bottom'].forEach( dir => {
         const classe = `no_${dir}_border`
-        const optAdd = DGet('option[value="add"][data-css="'+classe+'"]', this.menu)
-        const optRem = DGet('option[value="remove"][data-css="'+classe+'"]', this.menu)
-        optAdd.disabled = o.classList.contains(classe)
-        optRem.disabled = not(o.classList.contains(classe))
+        const shown = tag.sides ? sides[dir] : not(tag.obj.classList.contains(classe))
+        DGet('option[value="add"][data-css="'+classe+'"]', this.menu).disabled = !shown
+        DGet('option[value="remove"][data-css="'+classe+'"]', this.menu).disabled = shown
       })
       this.activate()
     } else {

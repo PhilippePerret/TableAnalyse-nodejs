@@ -1,11 +1,12 @@
 import { DCreate, listen } from './dom.js'
-import { addPanelHead } from './Panneau.js'
+import { addPanelHead, panelMessage } from './Panneau.js'
 import { t } from './i18n.js'
 import { editorField } from './LiaisonEditor.js'
 import { RangeField, toPrefsButton } from './RangeField.js'
 import { Preferences } from './Preferences.js'
 import { PreferencesPanel } from './PreferencesPanel.js'
 import { setModified } from './Current.js'
+import { SIDES } from './AMark.js'
 /**
  * BorderEditor
  * ------------
@@ -131,6 +132,9 @@ class BorderEditorClass {
       , editorField(t('ui.panels.border.rotation'), [...rotation.elements, DCreate('SPAN', {text: t('ui.panels.border.degrees')})])
     ]
     listen(line, 'change', () => mark.previewBorder({line: line.value}))
+    // Côtés tracés (#376) : rectangle dont on clique les côtés (état de la
+    // première marque), aucune restriction
+    const sidesBox = withBorder && this.buildSidesBox(marks)
     // Couleur (#366) : sélecteur, valeur, appliquée au texte (s'il y en
     // a) et/ou aux traits (s'il y en a)
     const colorText   = marks.every(m => m.hasText)
@@ -176,6 +180,7 @@ class BorderEditorClass {
       if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
+      if ( sidesBox ) { marks.forEach(m => m.previewNaturalSides()) ; sidesBox.refresh() }
       if ( curve ) { marks.forEach(m => m.previewCurve(null)) ; curve.value = 0 }
       marks.forEach(m => m.previewRotation(null)) ; rotation.value = 90
       if ( withColor ) {
@@ -190,6 +195,7 @@ class BorderEditorClass {
     listen(btnCancel, 'click', this.close.bind(this))
     listen(btnOk, 'click', () => {
       mark.confirmBorder()
+      withBorder && marks.forEach(m => m.confirmSides())
       textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
       cbText && marks.forEach(m => m.confirmTextColor())
       marks.forEach(m => { curve && m.confirmCurve() ; m.confirmRotation() })
@@ -208,7 +214,7 @@ class BorderEditorClass {
             ...(withBorder ? [
                 editorField(T('width'), [...width.elements, DCreate('SPAN', {text: 'px'})])
               , editorField(t('ui.panels.border.intensity'), intensity.elements)
-              , editorField(T('line'),  line)
+              , editorField(t('ui.panels.border.strokes'), [DCreate('SPAN', {class: 'stroke-type', text: t('ui.panels.border.stroke_type')}), line, sidesBox.obj])
               , ...curveRows
             ] : [])
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {text: 'px'})])] : [])
@@ -223,7 +229,39 @@ class BorderEditorClass {
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title: t(withText || !withBorder ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj)})
+    addPanelHead(panel, {title: t(withText || !withBorder ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj), messages: true})
+    // Rectangle des côtés aligné sur les champs des nombres (#376)
+    sidesBox && this.alignSidesBox(panel, sidesBox.obj)
+  }
+
+  /**
+   * Rectangle des côtés (#376) : chaque côté cliqué est montré ou retiré
+   * (aperçu sur toutes les marques, gardé par « OK »). Côté retiré : gris.
+   */
+  buildSidesBox(marks){
+    const box = DCreate('DIV', {class: 'sides-box', inner: SIDES.map(d => DCreate('SPAN', {class: `side side-${d}`, 'data-side': d}))})
+    const refresh = () => {
+      const st = marks[0].sides
+      SIDES.forEach(d => box.querySelector(`.side-${d}`).classList.toggle('off', !st[d]))
+    }
+    listen(box, 'click', (e) => {
+      const side = e.target.closest('span.side')
+      if ( !side ) return
+      const on = side.classList.contains('off')
+      marks.forEach(m => m.previewSide(side.dataset.side, on))
+      refresh()
+    })
+    refresh()
+    return {obj: box, refresh}
+  }
+
+  // Bord gauche du rectangle des côtés sous celui des champs des nombres
+  alignSidesBox(panel, box){
+    const num = panel.querySelector('input.range-value')
+    if ( !num ) return
+    const z = panel.currentCSSZoom || 1
+    const dx = (num.getBoundingClientRect().left - box.getBoundingClientRect().left) / z
+    box.style.marginLeft = `${Math.max(0, dx)}px`
   }
 
   /**
@@ -245,12 +283,13 @@ class BorderEditorClass {
       }
     }
     this.marks && this.marks.forEach(m => m.previewBorder({width: null, intensity: null}))
+    panelMessage(this.panel, t('messages.border_to_prefs'))
   }
 
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.borderTarget && m.cancelSides() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

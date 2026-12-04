@@ -45,6 +45,10 @@ function keepOneAxis(ui, left, top){
 // le trait de prolongation apparait (#268)
 const STRETCH_MIN = 40
 
+
+// Côtés d'une marque (cf. AMark#sides, #376)
+export const SIDES = ['top', 'right', 'bottom', 'left']
+
 export class AMark extends AObjet {
 
   /**
@@ -548,6 +552,7 @@ build(){
   this.applyTextSize()
   this.applyTextIntensity()
   this.applyOpenSides()
+  this.applySides()
   this.isBorne && (o.title = this.content)
   this.isBorne && Forme.shown && this.toggleExpanded(true)
 
@@ -1187,6 +1192,8 @@ applyTextIntensity(){
   else if ( null != v ) span.style.setProperty('color', `hsl(0 0% ${100 - Number(v)}%)`, 'important')
   else span.style.removeProperty('color')
   keepBorder && (c || null != v) && span.style.setProperty('border-color', borderColor)
+  // (côtés réglés, #376 : effacés ci-dessus avec border-color)
+  keepBorder && this.applySides()
 }
 previewTextIntensity(v){ this.textIntensityPreview = v ; this.applyTextIntensity() }
 confirmTextIntensity(){
@@ -1314,6 +1321,99 @@ applyBorder(){
   line  ? this.obj.style.setProperty('--cb-line', line)       : this.obj.style.removeProperty('--cb-line')
   color ? this.obj.style.setProperty('--cb-color', color)     : this.obj.style.removeProperty('--cb-color')
   target == 'content' && this.applyTextIntensity()
+  // (côté ajouté : épaisseur, trait et couleur des autres, #376)
+  this.applySides()
+}
+
+/* --- Côtés tracés (#376) ---
+   Côté présent par nature (style de la marque) : retiré par la classe
+   no_<côté>_border (comme le menu « Marques › Bords ») ; côté absent par
+   nature (p.e. bas d'un segment au-dessus) : ajouté par la classe
+   with_<côté>_border. Aucune restriction. Classes gardées dans data.css,
+   aperçu dans sidesPreview (gardé par confirmSides). */
+
+// Élément qui porte les bords
+get sideTarget(){
+  return this.borderTarget == 'content' ? this.contentSpan : this.obj
+}
+// true si la marque règle (ou prévisualise) ses côtés
+get hasSideSettings(){
+  return !!this.sidesPreview || !!(this.data.css && this.data.css.some(c => /^(no|with)_(top|right|bottom|left)_border$/.test(c)))
+}
+/**
+ * Côtés tracés par nature {top, right, bottom, left} (sans réglage de
+ * côté) ; this._sideRef : épaisseur, trait et couleur d'un côté tracé
+ */
+naturalSides(){
+  const el = this.sideTarget, res = {}
+  if ( !el || !this.obj ) return res
+  const classes = SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]).filter(c => this.obj.classList.contains(c))
+  classes.forEach(c => this.obj.classList.remove(c))
+  const props = SIDES.flatMap(d => ['width', 'style', 'color'].map(k => `border-${d}-${k}`))
+  const saved = props.map(p => [p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)])
+  props.forEach(p => el.style.removeProperty(p))
+  const cs = getComputedStyle(el)
+  SIDES.forEach(d => res[d] = parseFloat(cs.getPropertyValue(`border-${d}-width`)) > 0 && !['none', 'hidden'].includes(cs.getPropertyValue(`border-${d}-style`)))
+  const ref = SIDES.find(d => res[d])
+  this._sideRef = ref
+    ? {width: cs.getPropertyValue(`border-${ref}-width`), style: cs.getPropertyValue(`border-${ref}-style`), color: cs.getPropertyValue(`border-${ref}-color`)}
+    : {width: px(Number(pref(this.borderPrefKey)) || 1), style: 'solid', color: cs.getPropertyValue('color')}
+  saved.forEach(([p, v, prio]) => v && el.style.setProperty(p, v, prio))
+  classes.forEach(c => this.obj.classList.add(c))
+  return res
+}
+// Côtés tracés {top, right, bottom, left} (réglage, aperçu compris)
+get sides(){
+  const nat = this.naturalSides(), css = this.data.css || [], pv = this.sidesPreview || {}
+  const res = {}
+  SIDES.forEach(d => res[d] = d in pv ? !!pv[d] : (nat[d] ? !css.includes(`no_${d}_border`) : css.includes(`with_${d}_border`)))
+  return res
+}
+// Côtés appliqués à l'affichage (classes et styles en ligne du côté)
+applySides(){
+  const el = this.sideTarget
+  if ( !el || !this.obj ) return
+  if ( !this.hasSideSettings && !this._sidesApplied ) return
+  const nat = this.naturalSides(), sides = this.sides, ref = this._sideRef
+  SIDES.forEach(d => {
+    ;['width', 'style', 'color'].forEach(k => el.style.removeProperty(`border-${d}-${k}`))
+    this.obj.classList.toggle(`no_${d}_border`, nat[d] && !sides[d])
+    this.obj.classList.toggle(`with_${d}_border`, !nat[d] && sides[d])
+    if ( nat[d] && !sides[d] ) el.style.setProperty(`border-${d}-color`, 'transparent', 'important')
+    if ( !nat[d] && sides[d] ) ['width', 'style', 'color'].forEach(k => el.style.setProperty(`border-${d}-${k}`, ref[k], 'important'))
+  })
+  this._sidesApplied = this.hasSideSettings
+}
+// Côté +dir+ tracé (+on+) ou non, aussitôt (menu « Marques › Bords »)
+setSide(dir, on){
+  this.previewSide(dir, on)
+  this.confirmSides()
+}
+previewSide(dir, on){
+  this.sidesPreview = Object.assign(this.sidesPreview || {}, {[dir]: !!on})
+  this.applySides()
+}
+// (« Valeur par défaut » : côtés par nature)
+previewNaturalSides(){
+  this.sidesPreview = this.naturalSides()
+  this.applySides()
+}
+confirmSides(){
+  if ( !this.sidesPreview ) return
+  const nat = this.naturalSides(), sides = this.sides
+  SIDES.forEach(d => {
+    this.removeCss(`no_${d}_border`) ; this.removeCss(`with_${d}_border`)
+    nat[d] && !sides[d] && this.addCss(`no_${d}_border`)
+    !nat[d] && sides[d] && this.addCss(`with_${d}_border`)
+  })
+  delete this.sidesPreview
+  this.applySides()
+  setModified()
+}
+cancelSides(){
+  if ( !this.sidesPreview ) return
+  delete this.sidesPreview
+  this.applySides()
 }
 
 /**

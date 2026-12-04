@@ -389,6 +389,24 @@ div#measure_offset_editor div.rows {
 }
 div#liaison_editor div.rows + div.rows,
 div#border_editor div.rows + div.rows { margin-top: 1.2em; }
+/* « Aspect » / « Bords » : rectangle des côtés (#376), côté retiré en
+   gris ; air au-dessus des réglages = place du message en bas */
+div#border_editor > div.panneau-head + div.rows { padding-top: 28px; }
+div#border_editor span.stroke-type { margin-right: 2px; }
+div#border_editor div.sides-box {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 30px;
+  background-color: #f3f3f3;
+  cursor: pointer;
+}
+div#border_editor div.sides-box span.side { position: absolute; border: 0 solid #222; }
+div#border_editor div.sides-box span.side-top    { left: 0; right: 0; top: 0;    height: 8px; border-top-width: 3px; }
+div#border_editor div.sides-box span.side-bottom { left: 0; right: 0; bottom: 0; height: 8px; border-bottom-width: 3px; }
+div#border_editor div.sides-box span.side-left   { top: 0; bottom: 0; left: 0;   width: 8px;  border-left-width: 3px; }
+div#border_editor div.sides-box span.side-right  { top: 0; bottom: 0; right: 0;  width: 8px;  border-right-width: 3px; }
+div#border_editor div.sides-box span.side.off { border-color: #b4b4b4; }
 div#liaison_editor div.row,
 div#border_editor div.row,
 div#measure_offset_editor div.row { display: contents; }

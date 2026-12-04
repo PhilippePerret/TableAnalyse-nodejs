@@ -451,6 +451,8 @@ panels:
     curve:            "カーブ"
     rotation:         "回転"
     degrees:          "度"
+    strokes:          "線"
+    stroke_type:      "種類"
   liaison:
     title:            "連結線"
     type:             "保存された連結線"
