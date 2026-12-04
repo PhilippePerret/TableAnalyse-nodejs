@@ -444,6 +444,9 @@ panels:
     color:            "색"
     color_text:       "텍스트"
     color_stroke:     "선"
+    curve:            "곡률"
+    rotation:         "회전"
+    degrees:          "도"
   liaison:
     title:            "연결선"
     type:             "저장된 연결선"

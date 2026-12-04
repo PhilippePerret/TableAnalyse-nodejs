@@ -285,6 +285,16 @@ div.amark.seg.open-left  { border-left-width: 0 !important; }
 div.amark.seg.v-left {
   border-right-width: 0px;  
 }
+/* Segment courbé (#371) : côté portée, bouts vers la portée, milieu à
+   l'opposé (--seg-curve : part de la hauteur des crochets) */
+div.amark.seg.h-up.curved {
+  border-top-left-radius:  50% var(--seg-curve);
+  border-top-right-radius: 50% var(--seg-curve);
+}
+div.amark.seg.h-down.curved {
+  border-bottom-left-radius:  50% var(--seg-curve);
+  border-bottom-right-radius: 50% var(--seg-curve);
+}
 
 div.amark.not:not(.selected) {
   background-color: white;

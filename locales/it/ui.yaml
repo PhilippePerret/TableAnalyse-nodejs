@@ -444,6 +444,9 @@ panels:
     color:            "Colore"
     color_text:       "testo"
     color_stroke:     "tratti"
+    curve:            "Curvatura"
+    rotation:         "Rotazione"
+    degrees:          "gradi"
   liaison:
     title:            "Collegamento"
     type:             "Collegamenti memorizzati"

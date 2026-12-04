@@ -543,6 +543,8 @@ build(){
   // Css suplémentaires
   this.applyCss()
   this.applyBorder()
+  this.applyCurve()
+  this.applyRotation()
   this.applyTextSize()
   this.applyTextIntensity()
   this.applyOpenSides()
@@ -1228,6 +1230,56 @@ get border(){
   }
   return st
 }
+
+/* --- Courbure (segments au-dessus, en dessous) et rotation (#371) --- */
+
+// Courbure du segment horizontal : 0 (droit) à 100 (arc sur toute la
+// hauteur des crochets), réglée (data.curve) ou en aperçu. Côté portée :
+// les bouts vers la portée, le milieu à l'opposé (cf. AMark.css .curved)
+get curve(){
+  const v = this.curvePreview !== undefined ? this.curvePreview : this.data.curve
+  return Math.max(0, Math.min(100, Number(v) || 0))
+}
+applyCurve(){
+  if ( !this.obj ) return
+  const c = this.isSegmentHorizontal ? this.curve : 0
+  this.obj.classList.toggle('curved', c > 0)
+  c > 0 ? this.obj.style.setProperty('--seg-curve', `${c}%`) : this.obj.style.removeProperty('--seg-curve')
+}
+// (valeur null : celle par défaut, droit)
+previewCurve(v){ this.curvePreview = v ; this.applyCurve() }
+confirmCurve(){
+  if ( this.curvePreview === undefined ) return
+  const v = Number(this.curvePreview) || 0
+  delete this.curvePreview
+  v > 0 ? (this.data.curve = Math.min(100, v)) : delete this.data.curve
+  this.applyCurve()
+  setModified()
+}
+cancelCurve(){ delete this.curvePreview ; this.applyCurve() }
+
+// Rotation : 0 à 180 degrés, 90 = droit (sans rotation). Sous 90 : la
+// marque penche vers la droite. Autour du centre de la marque.
+get rotation(){
+  const v = this.rotationPreview !== undefined ? this.rotationPreview : this.data.rotation
+  return null == v || isNaN(Number(v)) ? 90 : Math.max(0, Math.min(180, Number(v)))
+}
+applyRotation(){
+  if ( !this.obj ) return
+  const r = this.rotation
+  this.obj.style.transform = r == 90 ? '' : `rotate(${90 - r}deg)`
+}
+// (valeur null : celle par défaut, 90)
+previewRotation(v){ this.rotationPreview = v ; this.applyRotation() }
+confirmRotation(){
+  if ( this.rotationPreview === undefined ) return
+  const v = this.rotationPreview
+  delete this.rotationPreview
+  null == v || Number(v) == 90 ? delete this.data.rotation : (this.data.rotation = Math.max(0, Math.min(180, Number(v))))
+  this.applyRotation()
+  setModified()
+}
+cancelRotation(){ delete this.rotationPreview ; this.applyRotation() }
 
 // Couleur +hex+ (#rrggbb) à l'intensité +intensity+ (#366) : 100 la
 // couleur même, 0 blanc

@@ -444,6 +444,9 @@ panels:
     color:            "颜色"
     color_text:       "文本"
     color_stroke:     "线条"
+    curve:            "弯曲度"
+    rotation:         "旋转"
+    degrees:          "度"
   liaison:
     title:            "连线"
     type:             "已保存的连线"

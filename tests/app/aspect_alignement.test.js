@@ -67,7 +67,7 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
     // Textes : taille, intensité et alignement (pas de bord, #360),
     // titre « Aspect »
     BorderEditor.open([ms.txt])
-    T.eq(rows(), ['Texte', 'Intensité', 'Alignement', 'Couleur', ''], 'texte : taille, intensité, alignement, couleur (+ Valeur par défaut)')
+    T.eq(rows(), ['Texte', 'Intensité', 'Rotation', 'Alignement', 'Couleur', ''], 'texte : taille, intensité, rotation (#371), alignement, couleur (+ Valeur par défaut)')
     T.eq(document.querySelector('#border_editor .panneau-title, #border_editor span.panneau-title').textContent, 'Aspect', 'titre « Aspect »')
     T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.textContent.trim()), ['gauche', 'centre', 'droite', 'justifié'], 'libellés')
     T.ok([...alignRow().querySelectorAll('label.align-choice')].every(l => l.querySelector('svg.align-picto')), 'pictos')

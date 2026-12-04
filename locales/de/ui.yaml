@@ -444,6 +444,9 @@ panels:
     color:            "Farbe"
     color_text:       "Text"
     color_stroke:     "Linien"
+    curve:            "Krümmung"
+    rotation:         "Drehung"
+    degrees:          "Grad"
   liaison:
     title:            "Verbindung"
     type:             "Gespeicherte Verbindungen"

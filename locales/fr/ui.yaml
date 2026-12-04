@@ -444,6 +444,9 @@ panels:
     color:            "Couleur"
     color_text:       "texte"
     color_stroke:     "traits"
+    curve:            "Courbure"
+    rotation:         "Rotation"
+    degrees:          "degrés"
   liaison:
     title:            "Liaison"
     type:             "Liaisons mémorisées"

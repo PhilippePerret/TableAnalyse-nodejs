@@ -121,6 +121,15 @@ class BorderEditorClass {
     const intensity = new RangeField({min: 0, max: 100, value: st.intensity, onInput: v => v >= 0 && v <= 100 && mark.previewBorder({intensity: v})})
     this.width = width
     this.intensity = intensity
+    // Courbure (segments au-dessus, en dessous) et rotation (toute
+    // marque), #371
+    const withCurve = marks.every(m => m.isSegmentHorizontal)
+    const curve = withCurve && new RangeField({min: 0, max: 100, value: marks[0].curve, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewCurve(v))})
+    const rotation = new RangeField({min: 0, max: 180, value: marks[0].rotation, onInput: v => v >= 0 && v <= 180 && marks.forEach(m => m.previewRotation(v))})
+    const curveRows = [
+        ...(curve ? [editorField(t('ui.panels.border.curve'), curve.elements)] : [])
+      , editorField(t('ui.panels.border.rotation'), [...rotation.elements, DCreate('SPAN', {text: t('ui.panels.border.degrees')})])
+    ]
     listen(line, 'change', () => mark.previewBorder({line: line.value}))
     // Couleur (#366) : sélecteur, valeur, appliquée au texte (s'il y en
     // a) et/ou aux traits (s'il y en a)
@@ -167,6 +176,8 @@ class BorderEditorClass {
       if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
+      if ( curve ) { marks.forEach(m => m.previewCurve(null)) ; curve.value = 0 }
+      marks.forEach(m => m.previewRotation(null)) ; rotation.value = 90
       if ( withColor ) {
         cbText && marks.forEach(m => m.previewTextColor(null))
         picker.value = colorVal.value = '#000000'
@@ -181,6 +192,7 @@ class BorderEditorClass {
       mark.confirmBorder()
       textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
       cbText && marks.forEach(m => m.confirmTextColor())
+      marks.forEach(m => { curve && m.confirmCurve() ; m.confirmRotation() })
       // (« Valeur par défaut » : alignement d'origine de chaque marque)
       align && alignTouched && marks.forEach(m => {
         const v = alignReset ? null : align.value
@@ -197,9 +209,11 @@ class BorderEditorClass {
                 editorField(T('width'), [...width.elements, DCreate('SPAN', {text: 'px'})])
               , editorField(t('ui.panels.border.intensity'), intensity.elements)
               , editorField(T('line'),  line)
+              , ...curveRows
             ] : [])
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {text: 'px'})])] : [])
           , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
+          , ...(withBorder ? [] : curveRows)
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
           , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
           , ...(withColor ? [editorField(t('ui.panels.border.color'), [...[cbText, cbStroke].filter(Boolean).map(cb => cb.label), picker, colorVal])] : [])
@@ -236,7 +250,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

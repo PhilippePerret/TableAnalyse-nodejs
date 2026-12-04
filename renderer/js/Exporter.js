@@ -1211,7 +1211,42 @@ function boxSvg(cs, r){
   const stroke = (s) => `stroke="${s.c.rgb}"${s.c.a < 1 ? ` stroke-opacity="${num(s.c.a)}"` : ''} stroke-width="${num(s.w)}"${dashArray(s.style, s.w)}`
   const [t0] = sides
   const uniform = sides.every(s => s.visible && s.w == t0.w && s.style == t0.style && s.c.rgb == t0.c.rgb && s.c.a == t0.c.a)
-  if ( uniform ) {
+  // Coins arrondis sur des côtés non tous tracés (segment courbé, #371) :
+  // un seul tracé, arcs compris
+  const vis = sides.filter(s => s.visible)
+  const corner = (k) => {
+    const v = cs.getPropertyValue(`border-${k}-radius`).split(' ')
+    return {x: Math.min(radius(v[0], r.w), r.w / 2), y: Math.min(radius(v[1] || v[0], r.h), r.h)}
+  }
+  const corners = {tl: corner('top-left'), tr: corner('top-right'), br: corner('bottom-right'), bl: corner('bottom-left')}
+  const rounded = Object.values(corners).some(c => c.x > 0 && c.y > 0)
+  if ( !uniform && rounded && vis.length && vis.every(s => s.w == vis[0].w && s.style == vis[0].style && s.c.rgb == vis[0].c.rgb && s.c.a == vis[0].c.a) ) {
+    const h = vis[0].w / 2
+    const x0 = r.x + h, y0 = r.y + h, x1 = r.x + r.w - h, y1 = r.y + r.h - h
+    const c = Object.fromEntries(Object.entries(corners).map(([k, v]) => [k, {x: Math.max(0, v.x - h), y: Math.max(0, v.y - h)}]))
+    const on = Object.fromEntries(sides.map(s => [s.side, s.visible]))
+    const arc = (cc, x, y) => cc.x > 0 && cc.y > 0 ? `A ${num(cc.x)} ${num(cc.y)} 0 0 1 ${num(x)} ${num(y)}` : `L ${num(x)} ${num(y)}`
+    // Pièces dans le sens des aiguilles : [visible, départ, tracé]
+    const pieces = [
+        [on.top,              [x0 + c.tl.x, y0], `L ${num(x1 - c.tr.x)} ${num(y0)}`]
+      , [on.top || on.right,  [x1 - c.tr.x, y0], arc(c.tr, x1, y0 + c.tr.y)]
+      , [on.right,            [x1, y0 + c.tr.y], `L ${num(x1)} ${num(y1 - c.br.y)}`]
+      , [on.right || on.bottom, [x1, y1 - c.br.y], arc(c.br, x1 - c.br.x, y1)]
+      , [on.bottom,           [x1 - c.br.x, y1], `L ${num(x0 + c.bl.x)} ${num(y1)}`]
+      , [on.bottom || on.left, [x0 + c.bl.x, y1], arc(c.bl, x0, y1 - c.bl.y)]
+      , [on.left,             [x0, y1 - c.bl.y], `L ${num(x0)} ${num(y0 + c.tl.y)}`]
+      , [on.left || on.top,   [x0, y0 + c.tl.y], arc(c.tl, x0 + c.tl.x, y0)]
+    ]
+    // Départ juste après une pièce non tracée (tracé continu)
+    const start = Math.max(0, pieces.findIndex((p, i) => !pieces[(i + 7) % 8][0] && p[0]))
+    let d = '', prev = false
+    for ( let k = 0 ; k < 8 ; ++k ) {
+      const [visible, [sx, sy], cmd] = pieces[(start + k) % 8]
+      if ( visible ) { d += `${prev ? '' : `M ${num(sx)} ${num(sy)} `}${cmd} ` }
+      prev = visible
+    }
+    out.push(`<path d="${d.trim()}" fill="none" ${stroke(vis[0])}/>`)
+  } else if ( uniform ) {
     const h = t0.w / 2
     out.push(`<rect x="${num(r.x + h)}" y="${num(r.y + h)}" width="${num(Math.max(0, r.w - t0.w))}" height="${num(Math.max(0, r.h - t0.w))}"${rx ? ` rx="${num(Math.max(0, rx - h))}" ry="${num(Math.max(0, ry - h))}"` : ''} fill="none" ${stroke(t0)}/>`)
   } else {

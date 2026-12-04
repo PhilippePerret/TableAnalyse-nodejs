@@ -444,6 +444,9 @@ panels:
     color:            "色"
     color_text:       "テキスト"
     color_stroke:     "線"
+    curve:            "カーブ"
+    rotation:         "回転"
+    degrees:          "度"
   liaison:
     title:            "連結線"
     type:             "保存された連結線"

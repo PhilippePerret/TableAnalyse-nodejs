@@ -444,6 +444,9 @@ panels:
     color:            "Color"
     color_text:       "texto"
     color_stroke:     "trazos"
+    curve:            "Curvatura"
+    rotation:         "Rotación"
+    degrees:          "grados"
   liaison:
     title:            "Unión"
     type:             "Uniones memorizadas"

@@ -444,6 +444,9 @@ panels:
     color:            "Color"
     color_text:       "text"
     color_stroke:     "lines"
+    curve:            "Curvature"
+    rotation:         "Rotation"
+    degrees:          "degrees"
   liaison:
     title:            "Link"
     type:             "Saved links"
