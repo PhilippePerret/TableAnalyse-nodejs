@@ -256,8 +256,6 @@ Vous pouvez modifiez complètement la marque, jusqu'à même changer son <<tags-
 [[tags-delete]]
 ==== Suppression de la marque ====
 
-Attention, pour le moment, la destruction d'une marque est définitive, l'analyse n'était pas encore implémentée dans la version que vise ce manuel (2.2). Si vous supprimez la marque d'un texte long expliquant l'analyse, sans avoir encore fait d'<<analyse-export, export>>, ce texte sera définitivement perdue.
-
 Pour supprimer la marque, vous la <<tags-select, sélectionnez>> et vous utilisez une de ces techniques :
 
 [width="50%"]
@@ -266,6 +264,12 @@ Pour supprimer la marque, vous la <<tags-select, sélectionnez>> et vous utilise
 | Pressez la touche DELETE (effacement avant)
 | Vous activez le menu contextuel (clic-droit sur la marque) et vous choisissez « Supprimer »
 |====
+
+===== Annulation de la suppression =====
+
+On peut annuler la suppression comme dans toute application : 
+
+* activez le menu « Édition > Annuler » ou en jouant le raccourci-clavier `Cmd + z` (`Ctrl` sous  Windows).
 
 [[tags-lock]]
 ==== Verrouillage de la marque ====

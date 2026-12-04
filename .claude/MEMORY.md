@@ -21,6 +21,8 @@
 
 - **RACCOURCIS : LETTRE EN MINUSCULE** quand Maj est indiquée (Phil furieux 2026-11-30) : « ⌘ + Maj + s », JAMAIS « ⌘ + Maj + S » (la majuscule rendrait « Maj » inutile). Respecter la casse donnée par Phil.
 
+- **RACCOURCI DEMANDÉ DÉJÀ PRIS = LE SIGNALER AVANT DE CODER** (Phil furieux 2026-12-03, #363 : ⌘H demandé, pris par « Masquer » macOS, retiré sans prévenir). Vérifier menus, gestionnaires clavier ET raccourcis par défaut d'Electron/système ; si conflit : demander, ne jamais retirer un raccourci existant.
+
 - **NE JAMAIS DÉPLACER UN MENU SANS DEMANDER** (Phil furieux 2026-11-29, #314) : cf. `.claude/feedback_menus.md`.
 
 - **INTERLIGNE DES PRÉFÉRENCES FIGÉ** (Phil, 2026-11-29, #308) : 6 px entre lignes, 0,7 em au-dessus des titres. NE PLUS JAMAIS Y TOUCHER, ni à aucun espacement non demandé expressément.
@@ -61,7 +63,7 @@
 - Aucune négation (« je n'ai pas fait… ») sauf si utile à la demande. JAMAIS signaler que ce n'est « pas poussé » : c'est Phil qui pousse (2026-11-13).
 - JAMAIS de dépendance à une autre app de Phil (p.e. Board), même pour un script de dev (Phil furieux 2026-11-16). Outils propres au projet. Manuel : `_scripts/manuel/generer.sh` (Gemfile, Ruby 3.4.10 rbenv).
 - Phil DÉTESTE quand ça bouge (effets d'enfoncement, rétrécissement, translations…) : jamais de mouvement dans les effets visuels (2026-11-17).
-- Retouche visuelle (couleur, forme…) : proposer des variantes dans un fichier HTML avant d'appliquer.
+- Retouche visuelle (couleur, forme…) ET TOUT NOUVEL ÉLÉMENT D'INTERFACE (rangée, champ, case… : Phil furieux 2026-12-04, #366 codée sans proposition) : proposer des variantes dans un fichier HTML AVANT de coder.
 - « Traite les (nouvelles) issues » = TOUTES les issues ouvertes non traitées, pas seulement celles du jour (Phil furieux 2026-11-17).
 - Issues d'étiquette « todo » : notes personnelles de Phil, NE PAS en tenir compte (ni traiter, ni mentionner) (2026-11-17).
 - Fichier de variantes HTML : l'ouvrir soi-même dans le navigateur (`open -a Safari <fichier>`), jamais un simple lien (s'ouvre dans VS Code) (2026-11-17).

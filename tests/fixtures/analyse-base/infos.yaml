@@ -3,7 +3,7 @@ piece_title: ''
 composer: ''
 analyse_title: ''
 analyse_id: analyse-base
-folder: ''
+folder: /Users/philippeperret/Programmes/ScoreSuite/ScoreAnalyse-Nodejs/tests/fixtures
 analyst: ''
 systems:
   - image_name: system-001.jpg
@@ -39,5 +39,5 @@ systems:
     left: 0
     measures_end: 0.9897
 created_at: 1794840570
-updated_at: 1795445720
+updated_at: 1796304917
 app_version: 3.0.3

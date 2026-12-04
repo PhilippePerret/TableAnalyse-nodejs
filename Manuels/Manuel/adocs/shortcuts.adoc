@@ -1,14 +1,819 @@
 [[shortcuts]]
 == Raccourcis-clavier ==
 
-[cols="1,2,2", options="header"]
+Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche `Option` sur macOS.
+
+[cols="1,2,2,2", options="header"]
 |====
 | Raccourci
+| Contexte
 | Effet
 | Note
 
-| Cmd + ↑/↓
-| Scroller la fenêtre 
-| Ajouter la touche Maj pour augmenter le scroll.
+4+| **Application**
+
+| `Cmd + ,`
+| \---
+| Ouvrir les préférences
+| 
+
+| `Cmd + Maj + m`
+| \---
+| Ouvrir le manuel
+| Format (HTML, PDF, ePub) choisi dans les préférences.
+
+| `Cmd + h`
+| macOS
+| Masquer l'application
+| 
+
+| `Cmd + Alt + h`
+| macOS
+| Masquer les autres applications
+| 
+
+| `Cmd + q`
+| macOS et Linux
+| Quitter l'application
+| Windows : menu « Analyse > Quitter ».
+
+4+| **Analyse**
+
+| `Cmd + n`
+| \---
+| Nouvelle analyse
+| 
+
+| `Cmd + o`
+| \---
+| Ouvrir une analyse
+| 
+
+| `Cmd + r`
+| \---
+| Recharger l'analyse
+| 
+
+| `Cmd + w`
+| \---
+| Fermer l'analyse
+| 
+
+| `Cmd + s`
+| \---
+| Enregistrer l'analyse
+| 
+
+| `Cmd + Maj + i`
+| \---
+| Informations de l'analyse
+| 
+
+| `Cmd + Maj + h`
+| \---
+| Historique de l'analyse
+| 
+
+| `Cmd + e`
+| \---
+| Exporter l'analyse
+| 
+
+4+| **Édition**
+
+| `Cmd + c`
+| Marque(s) sélectionnée(s)
+| Copier la ou les marques
+| Dans un champ de saisie : copie du texte.
+
+| `Cmd + x`
+| Marque(s) sélectionnée(s)
+| Couper la ou les marques
+| Dans un champ de saisie : coupe du texte.
+
+| `Cmd + v`
+| Table d'analyse
+| Coller la ou les marques sous la souris
+| Dans un champ de saisie : collage du texte.
+
+| `Cmd + z`
+| \---
+| Annuler la dernière opération
+| Voir aussi « Options > Historique des annulations ».
+
+| `Cmd + Maj + z`
+| \---
+| Rétablir la dernière opération annulée
+| Voir aussi « Options > Rétablir : … ».
+
+| `Cmd + a`
+| Champ de saisie
+| Tout sélectionner (texte)
+| 
+
+4+| **Fenêtre et navigation**
+
+| `Cmd + ↓ / Cmd + ↑`
+| Table d'analyse
+| Faire défiler la table d'une hauteur de fenêtre vers le bas / le haut
+| Avec Maj : trois hauteurs de fenêtre.
+
+| `Alt + g`
+| \---
+| Aller à la mesure…
+| « g » comme « go ».
+
+| `Cmd + Maj + :`
+| \---
+| Scinder la fenêtre (ou refermer la division)
+| Clavier français. Autres claviers : Cmd + /.
+
+| `Cmd + +`
+| Analyse ouverte
+| Agrandir (zoom)
+| Cmd + = fonctionne aussi.
+
+| `Cmd + -`
+| Analyse ouverte
+| Diminuer (zoom)
+| 
+
+| `Cmd + m`
+| \---
+| Placer la fenêtre dans le Dock (Windows et Linux : la réduire)
+| 
+
+| `Ctrl + Cmd + f`
+| macOS
+| Activer / quitter le mode plein écran
+| Windows et Linux : F11.
+
+| `Alt + F4`
+| Windows et Linux
+| Fermer la fenêtre
+| 
+
+| Flèches, Page ↑ / Page ↓, Début / Fin, Espace
+| Partie haute de la fenêtre scindée
+| Faire défiler la vue
+| Seules touches actives dans cette partie (simple visualisation).
+
+4+| **Outils**
+
+| `Cmd + Maj + o`
+| \---
+| Ouvrir / fermer la boite à outils
+| 
+
+| `Cmd + Maj + p`
+| \---
+| Ouvrir / fermer la partition rapide
+| 
+
+| `Cmd + Maj + a`
+| Analyse ouverte
+| Lancer l'animation
+| 
+
+| `Cmd + Maj + s`
+| Partage (en suivant une analyse)
+| Demander la main
+| 
+
+4+| **Création des marques sur la table**
+
+| Clic (ou double-clic)
+| Table d'analyse
+| Créer une marque (panneau des types)
+| Clic ou double-clic suivant la préférence « Création d'une nouvelle marque ».
+
+| Lettre tenue + clic
+| Table d'analyse
+| Créer une marque du type de cette lettre (voir « Panneau des types de marque »)
+| Toujours un SIMPLE clic, même si la préférence demande le double-clic. Relâcher la lettre ensuite.
+
+| Maj + lettre tenue + clic
+| Table d'analyse
+| Créer une marque du type de la lettre majuscule (« M » modulation, « P » mise en page, « E » extrait)
+| 
+
+| Alt + clic (ou double-clic)
+| Type de marque bloqué (« Marques > Bloquer le type à… »)
+| Créer une marque d'un autre type (panneau des types)
+| 
+
+| Lettre tenue + clic
+| Saisie rapide (« Marques > Saisie > Rapide (clavier) »)
+| Poser la marque attribuée à cette touche
+| Remplace la création par lettre tenue.
+
+| `Cmd + v`
+| Table d'analyse
+| Coller la marque copiée sous la souris
+| 
+
+4+| **Panneau des types de marque**
+
+| `a`
+| Panneau des types
+| Accord
+| 
+
+| `h`
+| Panneau des types
+| Harmonie
+| 
+
+| `Maj + m`
+| Panneau des types
+| Modulation
+| 
+
+| `e`
+| Panneau des types
+| Emprunt
+| 
+
+| `c`
+| Panneau des types
+| Cadence…
+| Ouvre les cadences (voir ci-dessous).
+
+| `b`
+| Panneau des types
+| Cadre
+| Ouvre les cadres (voir ci-dessous).
+
+| `n`
+| Panneau des types
+| Type de note…
+| Ouvre les types de note (voir ci-dessous).
+
+| `f`
+| Panneau des types
+| Forme…
+| Ouvre les portions de forme (voir ci-dessous).
+
+| `m`
+| Panneau des types
+| Motif
+| 
+
+| `d`
+| Panneau des types
+| Degré de note
+| 
+
+| `s`
+| Panneau des types
+| Segment
+| Ouvre les segments (voir ci-dessous).
+
+| `i`
+| Panneau des types
+| Image
+| 
+
+| `t`
+| Panneau des types
+| Texte
+| Ouvre les textes (voir ci-dessous).
+
+| `p`
+| Panneau des types
+| Pédale
+| 
+
+| `r`
+| Panneau des types
+| Cercle
+| 
+
+| `Maj + p`
+| Panneau des types
+| Mise en page
+| Ouvre la mise en page (voir ci-dessous).
+
+| `Maj + e`
+| Panneau des types
+| Extrait de partition
+| 
+
+4+| **Sous-types : cadences**
+
+| `p`
+| Cadences
+| Cadence parfaite
+| 
+
+| `n`
+| Cadences
+| Cadence imparfaite
+| 
+
+| `d`
+| Cadences
+| Demi-cadence
+| 
+
+| `i`
+| Cadences
+| Cadence italienne
+| 
+
+| `r`
+| Cadences
+| Cadence rompue
+| 
+
+| `g`
+| Cadences
+| Cadence plagale
+| 
+
+| `f`
+| Cadences
+| Cadence fauréenne
+| 
+
+4+| **Sous-types : cadres**
+
+| `c`
+| Cadres
+| Cellule
+| 
+
+| `t`
+| Cadres
+| Texte dans cadre
+| 
+
+| `x`
+| Cadres
+| Cadre simple
+| 
+
+4+| **Sous-types : types de note**
+
+| `p`
+| Types de note
+| Note de passage
+| 
+
+| `Maj + p`
+| Types de note
+| Passage chromatique
+| 
+
+| `a`
+| Types de note
+| Appoggiature
+| 
+
+| `Maj + a`
+| Types de note
+| Appoggiature chromatique
+| 
+
+| `g`
+| Types de note
+| Double appoggiature
+| 
+
+| `Maj + g`
+| Types de note
+| Double appoggiature chromatique
+| 
+
+| `r`
+| Types de note
+| Retard
+| 
+
+| `b`
+| Types de note
+| Broderie
+| 
+
+| `d`
+| Types de note
+| Double-broderie
+| 
+
+| `Maj + b`
+| Types de note
+| Broderie chromatique
+| 
+
+| `Maj + d`
+| Types de note
+| Double-broderie chromatique
+| 
+
+| `e`
+| Types de note
+| Échappée
+| 
+
+| `n`
+| Types de note
+| Note naturelle
+| 
+
+| `s`
+| Types de note
+| Anacrouse
+| 
+
+| `≠`
+| Types de note
+| Différence
+| 
+
+4+| **Sous-types : forme**
+
+| `p`
+| Forme
+| Partie (borne)
+| Les bornes et les cadres proposés dépendent du menu « Forme > Marques ».
+
+| `a`
+| Forme
+| Partie (cadre)
+| 
+
+| `s`
+| Forme
+| Section (borne)
+| 
+
+| `c`
+| Forme
+| Section (cadre)
+| 
+
+| `g`
+| Forme
+| Segment
+| 
+
+| `Maj + p`
+| Forme
+| Fin de Partie (borne)
+| 
+
+| `Maj + a`
+| Forme
+| Fin de Partie (cadre)
+| 
+
+| `Maj + s`
+| Forme
+| Fin de Section (borne)
+| 
+
+| `Maj + c`
+| Forme
+| Fin de Section (cadre)
+| 
+
+| `Maj + g`
+| Forme
+| Fin de Segment
+| 
+
+| `Entrée`
+| Choix du début de la portion (marque de fin)
+| Valider la portion choisie
+| 
+
+4+| **Sous-types : segments**
+
+| `m`
+| Segments
+| À plat sur la portée
+| 
+
+| `u`
+| Segments
+| À plat sous la portée
+| 
+
+| `d`
+| Segments
+| Vertical trait à gauche
+| 
+
+| `b`
+| Segments
+| Vertical trait à droite
+| 
+
+4+| **Sous-types : textes**
+
+| `4`
+| Textes
+| Gros
+| 
+
+| `3`
+| Textes
+| Moyen
+| 
+
+| `2`
+| Textes
+| Petit
+| 
+
+| `1`
+| Textes
+| Mini
+| 
+
+| `m`
+| Textes
+| Numéro de mesure
+| 
+
+| `l`
+| Textes
+| Texte long
+| 
+
+| `i`
+| Textes
+| En marge (index)
+| 
+
+4+| **Sous-types : mise en page**
+
+| `p`
+| Mise en page
+| Saut de page
+| 
+
+| `d`
+| Mise en page
+| Délimitation
+| 
+
+| `t`
+| Mise en page
+| Titre
+| 
+
+| `1 / 2 / 3`
+| Niveau du titre
+| Titre de niveau 1, 2 ou 3
+| 
+
+4+| **Listes de choix (types, sous-types, valeurs)**
+
+| Lettre ou chiffre indiqué
+| Liste de choix ouverte
+| Choisir l'élément
+| La lettre est affichée devant chaque élément.
+
+| `Entrée`
+| Champ « nouvel élément » d'une liste
+| Valider la nouvelle valeur
+| 
+
+| `Échap`
+| Liste de choix ouverte
+| Renoncer (fermer la liste)
+| 
+
+4+| **Panneau de valeur de la marque**
+
+| `Entrée`
+| Panneau de valeur
+| Valider (OK)
+| 
+
+| `Cmd + Entrée`
+| Panneau de valeur d'un texte long
+| Valider (OK)
+| Entrée seule : retour à la ligne.
+
+| `Échap`
+| Panneau de valeur
+| Renoncer
+| 
+
+| 1 à 9, puis a à z
+| Liste active des valeurs déjà utilisées (« Marques > Suggestions > Panneau latéral »)
+| Choisir la valeur portant ce chiffre ou cette lettre
+| 
+
+| 1 à 9
+| Champ vide (ou entièrement sélectionné), valeurs en panneau latéral
+| Choisir la valeur portant ce chiffre
+| 
+
+4+| **Marques sélectionnées**
+
+| Flèches
+| Marque(s) sélectionnée(s)
+| Déplacer de 4 pixels
+| 
+
+| `Alt + flèches`
+| Marque(s) sélectionnée(s)
+| Déplacer de 1 pixel
+| 
+
+| `Maj + flèches`
+| Marque(s) sélectionnée(s)
+| Déplacer de 40 pixels
+| 
+
+| `Alt + Maj + flèches`
+| Marque(s) sélectionnée(s)
+| Déplacer de 10 pixels
+| 
+
+| `Entrée`
+| Une seule marque sélectionnée
+| Éditer la marque
+| Pas pour une marque verrouillée.
+
+| `Entrée`
+| Liaison sélectionnée
+| Éditer la liaison
+| 
+
+| Effacement arrière / Suppr.
+| Marque(s) sélectionnée(s)
+| Supprimer la ou les marques
+| 
+
+| Effacement arrière / Suppr.
+| Liaison sélectionnée
+| Supprimer la liaison
+| 
+
+| `Échap`
+| Table d'analyse
+| Fermer les boites ouvertes et tout désélectionner
+| 
+
+| `Cmd + g`
+| Marques sélectionnées
+| Grouper les marques sélectionnées
+| 
+
+| `Cmd + Maj + g`
+| Groupe sélectionné
+| Dégrouper
+| 
+
+4+| **Souris et touches sur les marques**
+
+| Clic
+| Marque
+| Sélectionner la marque (seule)
+| Marque de forme (borne) : déplier / replier son nom.
+
+| Maj + clic
+| Marque
+| Ajouter à la sélection / retirer de la sélection
+| 
+
+| Double-clic
+| Marque
+| Éditer la marque
+| 
+
+| Ctrl + clic (ou clic droit)
+| Marque
+| Menu contextuel de la marque
+| Clic droit sous Windows et Linux.
+
+| Maj + glisser
+| Marque
+| Déplacer sur un seul axe
+| 
+
+| Alt + glisser
+| Marque ou groupe
+| Dupliquer (déplacer une copie)
+| 
+
+| Maj + tirer un bord
+| Cercle
+| Redimensionner en gardant les proportions
+| 
+
+| Alt + tirer un bord
+| Cercle
+| Redimensionner en gardant le centre
+| 
+
+| Alt + Maj + tirer un bord
+| Cercle
+| Proportions et centre gardés
+| 
+
+4+| **Réglette des accords et harmonies**
+
+| Glisser
+| Marque de la réglette
+| Poser la marque sur la table
+| 
+
+| Alt + glisser
+| Marque de la réglette
+| Poser la marque et l'éditer aussitôt
+| Alt au départ ou au lâcher.
+
+4+| **Systèmes**
+
+| Ctrl + clic (ou clic droit)
+| Système
+| Menu contextuel du système
+| 
+
+| Ctrl + clic (ou clic droit)
+| Liaison
+| Menu contextuel de la liaison
+| 
+
+| Clic
+| Système déverrouillé en mouvement
+| Fixer le système, ses marques et tout ce qui suit
+| 
+
+| Alt + clic
+| Système déverrouillé en mouvement
+| Fixer le système seul (sans ses marques, sans ce qui suit)
+| 
+
+| Alt + Maj + clic
+| Système déverrouillé en mouvement
+| Fixer le système et déplacer d'autant les systèmes suivants (sans les marques)
+| 
+
+4+| **Correction de l'image du système**
+
+| `Entrée`
+| Masque polygonal en cours de tracé
+| Terminer le polygone
+| 
+
+| Effacement arrière / Suppr.
+| Masque choisi
+| Supprimer le masque
+| 
+
+4+| **Assemblage d'un extrait de partition**
+
+| Flèches
+| Morceau ou masque choisi
+| Déplacer d'un pixel
+| 
+
+| `Maj + flèches`
+| Morceau ou masque choisi
+| Déplacer de 10 pixels
+| 
+
+| Effacement arrière / Suppr.
+| Morceau, masque ou numéro choisi
+| Le supprimer
+| 
+
+| `Entrée`
+| Champ des mesures
+| Prendre en compte les mesures
+| 
+
+4+| **Panneaux**
+
+| `Entrée`
+| Panneau ouvert (hors zone de texte)
+| Activer le bouton par défaut
+| 
+
+| `Entrée`
+| Champ numérique d'un curseur
+| Valider la valeur
+| 
+
+| `Échap`
+| Panneau ouvert
+| Fermer le panneau sans rien faire
+| 
+
+| `Cmd + Entrée`
+| Partition rapide
+| Construire
+| 
+
+| `Entrée`
+| Partage : champ de discussion
+| Envoyer le message
+| Maj + Entrée : retour à la ligne.
 
 |====

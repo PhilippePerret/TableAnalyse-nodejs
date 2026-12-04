@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>#367 — Réduction du PDF : variantes</title>
+<style>
+ body { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; background: #eee; padding: 20px; }
+ h1 { font-size: 16px; } h2 { font-size: 14px; margin: 0 0 6px; }
+ .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+ .v { background: white; padding: 10px; border: 1px solid #bbb; border-radius: 6px; }
+ .v img { width: 100%; border: 1px solid #ddd; }
+ ol { max-width: 900px; }
+</style></head><body>
+<h1>#367 — Réduction de la taille du PDF (Bee-Sonate-2, mouvement 1, rendu à 300 ppi, détail)</h1>
+<p>Outils trouvés ici : Ghostscript, qpdf, mutool. qpdf et mutool (sans perte) : gain nul (24,65 → 24,64 Mo). Seul Ghostscript réduit, en recompressant les images de la partition.</p>
+<div class="grid">
+ <div class="v"><h2>Original — 24,7 Mo</h2><img src="pdf_367/orig.png"></div>
+ <div class="v"><h2>A. 300 ppi, JPEG 75 — 15,0 Mo (−39 %)</h2><img src="pdf_367/r300.png"></div>
+ <div class="v"><h2>B. 200 ppi, JPEG 75 — 8,5 Mo (−66 %)</h2><img src="pdf_367/r200.png"></div>
+ <div class="v"><h2>C. 150 ppi, JPEG 75 — 5,7 Mo (−77 %)</h2><img src="pdf_367/r150.png"></div>
+</div>
+<h2 style="margin-top:20px">Points à choisir</h2>
+<ol>
+ <li>Qualité : A, B ou C.</li>
+ <li>Déclenchement : 2a) toujours, automatiquement, après l’export PDF ; 2b) case à cocher « Réduire la taille » dans le panneau d’export (accessible seulement si Ghostscript est présent).</li>
+ <li>Fichier : 3a) le PDF réduit remplace l’original ; 3b) les deux sont gardés.</li>
+</ol>
+</body></html>

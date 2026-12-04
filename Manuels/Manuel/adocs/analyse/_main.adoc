@@ -13,6 +13,8 @@ include::deplacement.adoc[]
 
 include::move-and-view.adoc[]
 
+include::historique.adoc[]
+
 include::export.adoc[]
 
 include::animation.adoc[]

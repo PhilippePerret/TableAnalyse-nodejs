@@ -1,0 +1,9 @@
+[[reload-analyse]]
+=== Recharger l'analyse ===
+
+Parfois, cette application complexe peut se bloquer, ou une fonctionnalité ne plus être opérationnelle. Dans ce cas, le mieux est de la recharger.
+
+* Assurez-vous que l'analyse est <<save-analyse, bien sauvée>> pour ne rien perdre,
+* activez le menu « Analyse > Recharger l'analyse » ou le raccourci-clavier `Cmd + r` (`Ctrl` sous Windows).
+
+Tout devrait rentrer dans l'ordre. Dans le cas contraire, n'hésitez pas à <<bug-issue, signaler un bogue>>.

@@ -20,3 +20,9 @@ Comme pour l'<<tags-chord, accord>>, on peut également tirer le bord droit ou a
 | Accord de tonique en quarte et sixte | `I46`
 | Accord de tonique __dominantisé__ | `I7` — marque particulière du système d'harmonisation de Philippe Perret pour indiquer un phénomène classique : la dominantisation provisoire de la tonique pour appeler la sous-dominante sans pourtant moduler.
 |====
+
+
+[[harmonies-valeurs-defaut]]
+===== Valeurs par défaut des harmonies =====
+
+Contrairement aux <<tags-chords, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.

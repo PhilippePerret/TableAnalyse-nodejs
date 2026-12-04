@@ -20,3 +20,10 @@ Sinon, retrouvez-la sur votre ordinateur :
 Pour ouvrir le dossier de l'analyse sur votre bureau : 
 
 * activez le menu « Analyse > Afficher sur le bureau » (ou nom équivalent).
+
+[[close-analyse]]
+=== Fermer l'analyse courante ===
+
+On peut fermer une analyse :
+
+* activez le menu « Analyse > Fermer l'analyse » ou le raccourci-clavier traditionnel `Cmd + w` (`ctrl` sous Windows).

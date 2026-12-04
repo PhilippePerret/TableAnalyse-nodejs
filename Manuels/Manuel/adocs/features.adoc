@@ -74,4 +74,13 @@ pose de marques | type de la marque | Description
 2+| <<score-numerotation, numérotation des mesures>>
 | Numérotation automatique des mesures. Même si cette découpe comprend souvent des erreurs, elles sont suffisamment rares pour être corrigées rapidement.
 
+2+| <<partage, Partager une analyse>>
+| Possibilité de partager une analyse avec une audience illimitée qui peut suivre l'analyse sans visio, juste avec l'application.
+
+2+| <<analyse-historique, Historique de l'analyse>>
+| Grâce à l'historique de l'analyse, supprimez des marques et déplacez-vous dans l'historique pour revoir l'analyse à différents stades.
+
+2+| Annulation/Rétablissement
+| Possibilité d'annuler ou de rétablir une annulation.
+
 |====
