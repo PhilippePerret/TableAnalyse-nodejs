@@ -493,8 +493,10 @@ div.amark.secz span.vline {border-right-width:4px}
 
     Les styles div.amark.txt.size1 etc. sont définis en dur dans la
     page construite en fonction des préférences.
-    
+
 */
+/* Largeur indépendante de la position sur la table (#368) */
+div.amark.txt { width: max-content; }
 div.amark.txt.mes {
   /* défini en dur */
 /*  color:blue; *//* Pour les distinguer */
