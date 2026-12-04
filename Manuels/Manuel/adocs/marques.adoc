@@ -478,7 +478,24 @@ image:images/panneaux/aspect/position-2.png[]
 [[tags-link]]
 === Trait de liaison entre deux marques ===
 
-On peut « tirer un trait », une liaison, entre deux marques
+On peut « tirer un trait », une liaison, entre deux marques. Pour se faire, il faut :
+
+* sélectionner les deux marques (deux marques « liables »),
+* choisir l'item « Relier » du <<tags-contextual, menu contextuel>> d'une des deux marques.
+
+image::images/liaison/relier.png[]
+
+Une liaison se marque entre les deux marques et s'ouvre la fenêtre de définition de la liaison.
+
+[cols="2,1,2"]
+|====
+.2+| image:images/liaison/panneau-liaison.png[]
+| image:images/liaison/liaisons-memorisees.png[]
+| Pour choisir un des types de liaison déjà mémorisé.
+
+|====
+
+
 
 [[tags-overlap]]
 === Chevauchement des marques ===

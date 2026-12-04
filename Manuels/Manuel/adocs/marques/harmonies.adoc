@@ -25,4 +25,4 @@ Comme pour l'<<tags-chord, accord>>, on peut également tirer le bord droit ou a
 [[harmonies-valeurs-defaut]]
 ===== Valeurs par défaut des harmonies =====
 
-Contrairement aux <<tags-chords, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
+Contrairement aux <<tags-chord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.

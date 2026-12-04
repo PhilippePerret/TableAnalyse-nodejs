@@ -10,14 +10,13 @@ TODO
   4. Overlap : « Retirer de la liste (ne plus signaler) » (le voyant et la liste sont décrits)
   5. Menu « Langue »
   8. Notation américaine (le manuel ne cite que batave et italienne)
-  9. Outils > « Numéroter la partition » (menu seul, hors découpe)
-  10. Outils > « Supprimer les blancs »
-  11. Forme > « Voir la forme » et Options > « Afficher noms des portions »
-  12. Forme > « Aller à la portion » (Début / Fin) ; menu contextuel « Aller au début / à la fin de la portion » ; clic sur une portion de la forme construite
+  9. « Outils > Numéroter la partition » (menu seul, hors découpe)
+  10. « Outils > Supprimer les blancs »
+  11. « Forme > Voir la forme » et Options > « Afficher noms des portions »
+  12. « Forme > Aller à la portion » (Début / Fin) ; menu contextuel « Aller au début / à la fin de la portion » ; clic sur une portion de la forme construite
   13. Construction de la forme : champs Type de forme, Précision, Description
   14. Marques de forme (menu contextuel) : « Aligner à la mesure », « Replacer la marque à sa hauteur »
   15. Menu contextuel : « Aligner sur les marques de même type », « Aligner avec l'harmonie », « Aligner sur l'accord »
-  16. Liaisons : manière de faire (section réduite à une phrase), « Relier / Délier », liaisons mémorisées
   17. Marques > « Mettre le type à… »
   18. Menu Aligner : « Au centre vertical », « Au centre horizontal », « Annuler l'alignement »
   19. Menu Ajuster : « Répartir verticalement / horizontalement », « Annuler l'ajustement »
@@ -66,6 +65,7 @@ ANNULATIONS (Cmd+z) ET RÉTABLISSEMENTS (Cmd+Maj+z)
   18. Assemblage d'un extrait de partition
 - CORRECTION : J'en suis à Préférences
 
+TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
   * utilisation de la réglette des marques d'accord et d'harmonie
