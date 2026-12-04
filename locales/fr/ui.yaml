@@ -21,7 +21,7 @@ menu:
   cut_score:        "Découper la partition…"
   renumber_measures: "Renuméroter les mesures"
   number_score:     "Numéroter la partition"
-  remove_blanks:    "Supprimer les blancs"
+  remove_blanks:    "Supprimer les blancs…"
   infos:            "Informations…"
   history:          "Historique de l'analyse…"
   export:           "Exporter…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "%{n} marques supprimées"
     systems: "Systèmes déplacés : %{n}"
     infos: "Informations de l'analyse modifiées"
+  remove_blanks:
+    title:            "Supprimer les blancs"
+    text:             "Tous les « blancs » (espace sans aucune marque ni aucun système) sur la table d’analyse actuelle, dont la valeur sera supérieure à la valeur %{value} pixels définie dans les préférences seront ramenés à cette valeur."
+    warning:          "Attention, cette modification ne peut être annulée."
+    remove:           "Supprimer"
   form_build:
     type:             "Type de forme"
     other_name:       "Nom de la forme"

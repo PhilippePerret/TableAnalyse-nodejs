@@ -21,7 +21,7 @@ menu:
   cut_score:        "Taglia la partitura…"
   renumber_measures: "Rinumera le battute"
   number_score:     "Numera la partitura"
-  remove_blanks:    "Rimuovi gli spazi vuoti"
+  remove_blanks:    "Rimuovi gli spazi vuoti…"
   infos:            "Informazioni…"
   history:          "Cronologia dell'analisi…"
   export:           "Esporta…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "%{n} marche eliminate"
     systems: "Sistemi spostati: %{n}"
     infos: "Informazioni dell'analisi modificate"
+  remove_blanks:
+    title:            "Rimuovi gli spazi vuoti"
+    text:             "Tutti gli « spazi vuoti » (spazio senza alcun segno né alcun sistema) sul tavolo d’analisi attuale, superiori al valore di %{value} pixel definito nelle preferenze, saranno ridotti a questo valore."
+    warning:          "Attenzione: questa modifica non può essere annullata."
+    remove:           "Rimuovi"
   form_build:
     type:             "Tipo di forma"
     other_name:       "Nome della forma"

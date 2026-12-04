@@ -8,6 +8,7 @@ import { UI } from './UI.js'
 import { pref } from './Preferences.js'
 import { Current, setModified } from './Current.js'
 import { message } from './lib/Message.js'
+import { addPanelHead } from './Panneau.js'
 import { FormeBuilder } from './FormeBuilder.js'
 import { t } from './i18n.js'
 import { HeldLetter } from './HeldLetter.js'
@@ -33,9 +34,40 @@ export class TableAnalyse {
    * « Outils > Supprimer les blancs » : tout espace vertical vide entre
    * les éléments de la table (systèmes, marques, lignes des numéros de
    * mesure) plus grand que la préférence max_table_blank est ramené à
-   * cette taille ; ce qui est en dessous remonte d'autant.
+   * cette taille ; ce qui est en dessous remonte d'autant. Après
+   * confirmation (panneau, #372) ; aucun blanc : simple message.
    */
   static removeBlanks(){
+    const blanks = this.blanks()
+    if ( !blanks ) return
+    if ( blanks.shift == 0 ) return message(t('messages.no_blank_to_remove'))
+    this.askRemoveBlanks(() => this.applyRemoveBlanks(this.blanks()))
+  }
+
+  // Panneau de confirmation (#372) : explication, « Renoncer » à gauche,
+  // « Supprimer » à droite
+  static askRemoveBlanks(onConfirm){
+    const T = (k, p) => t(`ui.panels.remove_blanks.${k}`, p)
+    const old = DGet('#remove_blanks_panel') ; old && old.remove()
+    const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;'})
+    const btnOk     = DCreate('BUTTON', {class: 'btn-default', text: T('remove')})
+    const panel = DCreate('DIV', {id: 'remove_blanks_panel', inner: [
+        DCreate('DIV', {class: 'body', inner: [
+            DCreate('P', {text: T('text', {value: Number(pref('max_table_blank'))})})
+          , DCreate('P', {text: T('warning')})
+        ]})
+      , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
+    ]})
+    document.body.appendChild(panel)
+    const close = () => panel.remove()
+    addPanelHead(panel, {title: T('title'), onClose: close})
+    listen(btnCancel, 'click', close)
+    listen(btnOk, 'click', () => { close() ; onConfirm() })
+    return panel
+  }
+
+  // Blancs à supprimer : {items, shift} (shift : hauteur totale retirée)
+  static blanks(){
     const max = Number(pref('max_table_blank'))
     if ( !(max >= 0) || !Systeme.all.length ) return
     // Un système va avec sa ligne des numéros de mesure et ses numéros
@@ -63,7 +95,12 @@ export class TableAnalyse {
       it.shift = shift
       cursor = cursor === null ? it.bottom : Math.max(cursor, it.bottom)
     })
-    if ( shift == 0 ) return message(t('messages.no_blank_to_remove'))
+    return {items, shift}
+  }
+
+  static applyRemoveBlanks(blanks){
+    if ( !blanks || blanks.shift == 0 ) return
+    const {items} = blanks
     items.forEach(it => it.shift && it.mark && (it.mark.top = it.mark.top - it.shift))
     items.forEach(it => it.shift && it.sys && it.sys.positionne(it.sys.top - it.shift, true))
     items.forEach(it => it.shift && it.form && FormeBuilder.shiftStored(it.shift))

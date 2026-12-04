@@ -21,7 +21,7 @@ menu:
   cut_score:        "Recortar la partitura…"
   renumber_measures: "Renumerar los compases"
   number_score:     "Numerar la partitura"
-  remove_blanks:    "Suprimir los blancos"
+  remove_blanks:    "Suprimir los blancos…"
   infos:            "Información…"
   history:          "Historial del análisis…"
   export:           "Exportar…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "%{n} marcas eliminadas"
     systems: "Sistemas desplazados: %{n}"
     infos: "Información del análisis modificada"
+  remove_blanks:
+    title:            "Suprimir los blancos"
+    text:             "Todos los « blancos » (espacio sin ninguna marca ni ningún sistema) de la mesa de análisis actual cuyo valor supere el valor de %{value} píxeles definido en las preferencias se reducirán a este valor."
+    warning:          "Atención: esta modificación no se puede deshacer."
+    remove:           "Suprimir"
   form_build:
     type:             "Tipo de forma"
     other_name:       "Nombre de la forma"

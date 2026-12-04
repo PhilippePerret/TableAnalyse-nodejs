@@ -51,6 +51,7 @@ T.test('placement gardé avec l’analyse (réouverture), et « Supprimer les bl
   const txt = marks.find(m => m.content == 'Après la forme')
   const gapBefore = box().top - Systeme.last.top
   TableAnalyse.removeBlanks()
+  document.querySelector('#remove_blanks_panel button.btn-default').click()
   T.ok(box().top < top, 'forme remontée')
   T.ok(box().top - Systeme.last.top < gapBefore, 'blanc avant la forme réduit')
   T.ok(txt.top > box().bottom, 'texte toujours après')

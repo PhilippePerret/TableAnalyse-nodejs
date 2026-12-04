@@ -21,7 +21,7 @@ menu:
   cut_score:        "악보 자르기…"
   renumber_measures: "마디 번호 다시 매기기"
   number_score:     "악보에 번호 매기기"
-  remove_blanks:    "빈 공간 제거"
+  remove_blanks:    "빈 공간 제거…"
   infos:            "정보…"
   history:          "분석 기록…"
   export:           "내보내기…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "표시 %{n}개 삭제"
     systems: "이동한 단: %{n}"
     infos: "분석 정보 수정"
+  remove_blanks:
+    title:            "빈 공간 제거"
+    text:             "현재 분석 테이블에서 환경설정에 지정된 %{value} 픽셀보다 큰 모든 「빈 공간」(표시도 시스템도 없는 공간)이 이 값으로 줄어듭니다."
+    warning:          "주의: 이 변경은 취소할 수 없습니다."
+    remove:           "제거"
   form_build:
     type:             "형식 종류"
     other_name:       "형식 이름"

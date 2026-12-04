@@ -21,7 +21,7 @@ menu:
   cut_score:        "楽譜を切り分ける…"
   renumber_measures: "小節番号を振り直す"
   number_score:     "楽譜に番号を付ける"
-  remove_blanks:    "余白を削除"
+  remove_blanks:    "余白を削除…"
   infos:            "情報…"
   history:          "分析の履歴…"
   export:           "書き出し…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "%{n} 個のマークを削除"
     systems: "移動した段：%{n}"
     infos: "分析の情報を変更"
+  remove_blanks:
+    title:            "余白を削除"
+    text:             "現在の分析テーブル上で、環境設定の %{value} ピクセルを超える「余白」（マークも段もない空間）はすべてこの値まで縮められます。"
+    warning:          "注意：この変更は取り消せません。"
+    remove:           "削除"
   form_build:
     type:             "形式の種類"
     other_name:       "形式の名前"

@@ -21,7 +21,7 @@ menu:
   cut_score:        "切分乐谱…"
   renumber_measures: "重新编号小节"
   number_score:     "为乐谱编号"
-  remove_blanks:    "删除空白"
+  remove_blanks:    "删除空白…"
   infos:            "信息…"
   history:          "分析历史…"
   export:           "导出…"
@@ -265,6 +265,11 @@ panels:
     removed_many: "删除了 %{n} 个标记"
     systems: "移动的系统：%{n}"
     infos: "分析信息已修改"
+  remove_blanks:
+    title:            "删除空白"
+    text:             "当前分析表上所有大于偏好设置中 %{value} 像素的「空白」（没有任何标记和谱表的空间）都将缩减为该值。"
+    warning:          "注意：此修改无法撤销。"
+    remove:           "删除"
   form_build:
     type:             "曲式类型"
     other_name:       "曲式名称"
