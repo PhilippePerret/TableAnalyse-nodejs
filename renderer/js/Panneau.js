@@ -160,7 +160,16 @@ export function addPanelHead(obj, {title, onClose, target, place = true}){
     const top  = fixed ? r.top  : r.top  + window.scrollY
     Object.assign(obj.style, {left: `${left / z}px`, top: `${top / z}px`, right: 'auto', bottom: 'auto', transform: 'none'})
   })
-  draggable(obj, {handle: '.panneau-head'})
+  // Bande supérieure jamais au-dessus du bord haut de la fenêtre (#365)
+  let minTop = -Infinity
+  draggable(obj, {
+      handle: '.panneau-head'
+    , start: function(e, ui){
+        const z = obj.currentCSSZoom || 1
+        minTop = ui.position.top + (splitInset() - obj.getBoundingClientRect().top) / z
+      }
+    , drag: function(e, ui){ ui.position.top = Math.max(ui.position.top, minTop) }
+  })
   // Touches tapées dans un champ : elles ne sortent pas du panneau (un
   // « O » majuscule n'ouvre pas la boite à outils…). Échap excepté
   // (fermeture des boites)
