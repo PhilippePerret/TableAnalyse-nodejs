@@ -35,6 +35,21 @@
   background-color: inherit;
 }
 .panneau-ui > div.panneau-foot::after { content: ""; display: block; clear: both; }
+/* Zone des messages (#370) : place réservée, vide sans message */
+.panneau-ui > div.panneau-msg {
+  height:        24px;
+  line-height:   24px;
+  margin:        0 16px 8px;
+  padding:       0 10px;
+  border-radius: 4px;
+  font-size:     13px;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  contain:       inline-size; /* sans effet sur la largeur du panneau */
+}
+.panneau-ui > div.panneau-msg.on       { background-color: #e8f4ec; color: #2c7a4b; }
+.panneau-ui > div.panneau-msg.on.error { background-color: #fbeaea; color: #b02a22; }
 
 
 /* --- Boite des messages (cf. lib/Message.js) --- */

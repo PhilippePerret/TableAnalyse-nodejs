@@ -2,7 +2,7 @@ import { DGet, DCreate, listen, cmdKey } from './dom.js'
 import { isBool } from './lib/common.js'
 import { erreur } from './lib/Message.js'
 import { invoke } from './api.js'
-import { Panneau } from './Panneau.js'
+import { Panneau, panelMessage } from './Panneau.js'
 import { Current, setModified } from './Current.js'
 import { onKeyDownUniversel } from './KeyboardEvents.js'
 import { onRelease } from './KeyRelease.js'
@@ -23,6 +23,7 @@ export class QuickScore {
   static get panneau(){return this._pano || (this._pano = new Panneau(this))}
   static get panneauId(){return 'panneau_partition_rapide'}
   static get panneauTitle(){return t('ui.panels.quick_score.title')}
+  static get panneauMessages(){return true}
   static onKeyPress(e){
     var returnU = onKeyDownUniversel(e)
     if ( isBool(returnU) ) return returnU
@@ -201,8 +202,8 @@ export class QuickScore {
    */
   static async buildScoreFromCode(){
     const muscode = this.musCodeField.value.trim()
-    if ( !muscode ) return erreur(t('errors.tools.code_required'))
-    if ( !Current.analyse ) return erreur(t('errors.need_analyse_first'))
+    if ( !muscode ) return panelMessage(this.panneau.obj, t('errors.tools.code_required'), {error: true})
+    if ( !Current.analyse ) return panelMessage(this.panneau.obj, t('errors.need_analyse_first'), {error: true})
     try {
       const editing = this.editingMark && AObjet.items.includes(this.editingMark) ? this.editingMark : null
       const keepName = editing ? String(editing.content).replace(/\.svg$/i, '') : null

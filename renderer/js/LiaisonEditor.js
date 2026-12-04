@@ -1,7 +1,6 @@
 import { DCreate, listen } from './dom.js'
 import { invoke } from './api.js'
-import { addPanelHead } from './Panneau.js'
-import { erreur, message } from './lib/Message.js'
+import { addPanelHead, panelMessage } from './Panneau.js'
 import { t } from './i18n.js'
 import { gapOf } from './Liaison.js'
 import { RangeField } from './RangeField.js'
@@ -82,7 +81,7 @@ class LiaisonEditorClass {
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title: T('title'), onClose: this.close.bind(this), target: liaison.obj && (liaison.obj.querySelector('path') || liaison.obj)})
+    addPanelHead(panel, {title: T('title'), onClose: this.close.bind(this), messages: true, target: liaison.obj && (liaison.obj.querySelector('path') || liaison.obj)})
   }
 
   // Fermeture sans OK (Renoncer, croix…) : la liaison reprend son style
@@ -118,13 +117,13 @@ class LiaisonEditorClass {
   // après confirmation)
   // @return true s'il est mémorisé
   async saveType(name){
-    if ( !name ) return erreur(t('errors.liaison_type_name')), false
+    if ( !name ) return panelMessage(this.panel, t('errors.liaison_type_name'), {error: true}), false
     if ( this.types[name] && !await invoke('liaisons:confirmReplace', {name}) ) return false
     this.types[name] = this.liaison.style
     try {
       await invoke('liaisons:saveTypes', {types: this.types})
-      message(t('messages.liaison_type_saved', {name}), {duration: 3000})
-    } catch(err) { erreur(err.message || String(err)) }
+      panelMessage(this.panel, t('messages.liaison_type_saved', {name}))
+    } catch(err) { panelMessage(this.panel, err.message || String(err), {error: true}) }
     this.fillTypesMenu()
     return true
   }

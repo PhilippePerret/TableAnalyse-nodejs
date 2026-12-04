@@ -2,7 +2,7 @@ import { DCreate, DGet, listen } from './dom.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
-import { addPanelHead } from './Panneau.js'
+import { addPanelHead, panelMessage } from './Panneau.js'
 import { Preferences, pref } from './Preferences.js'
 import { EXPORT_PAGE_PREFS } from './Preferences_AppData.js'
 import { PreferencesPanel } from './PreferencesPanel.js'
@@ -371,7 +371,7 @@ class ExporterClass {
       reduceBox.closest('.row').classList.toggle('disabled', !can)
     })
     const close = () => { this.closeCustom() ; panel.remove() ; this.panel = null }
-    addPanelHead(panel, {title: T('title'), onClose: close})
+    addPanelHead(panel, {title: T('title'), onClose: close, messages: true})
     listen(panel, 'click', (e) => e.stopPropagation())
     listen(panel, 'dblclick', (e) => e.stopPropagation())
     listen(btnCancel, 'click', close)
@@ -395,15 +395,15 @@ class ExporterClass {
         , reduce:   reduceBox.checked && !reduceBox.disabled
         , theme:    selTheme.value
       }
-      if ( gap.value == '' || !(opts.gap >= 0) ) return erreur(T('bad_gap'))
+      if ( gap.value == '' || !(opts.gap >= 0) ) return panelMessage(panel, T('bad_gap'), {error: true})
       if ( DGet('#export_measures_some', panel).checked ) {
         const range = parseMeasures(measuresField.value)
-        if ( !range ) return erreur(T('bad_measures'))
+        if ( !range ) return panelMessage(panel, T('bad_measures'), {error: true})
         opts.systems = systemsOfMeasures(range)
-        if ( !opts.systems ) return erreur(T('no_measures'))
+        if ( !opts.systems ) return panelMessage(panel, T('no_measures'), {error: true})
       }
       if ( !opts.margin || (opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height)) ) {
-        return erreur(T('bad_size'))
+        return panelMessage(panel, T('bad_size'), {error: true})
       }
       // Réglages de la page : pour toutes les analyses, ou verrouillés
       // pour celle-ci (case « Mémoriser ces réglages dans l'analyse »,
@@ -450,13 +450,13 @@ class ExporterClass {
     document.body.appendChild(panel)
     this.customPanel = panel
     const cancel = () => { this.closeCustom() ; onCancel() }
-    addPanelHead(panel, {title: T('custom_title'), onClose: cancel})
+    addPanelHead(panel, {title: T('custom_title'), onClose: cancel, messages: true})
     listen(panel, 'click', (e) => e.stopPropagation())
     listen(panel, 'dblclick', (e) => e.stopPropagation())
     listen(btnCancel, 'click', cancel)
     listen(btnOk, 'click', () => {
       const w = Number(fWidth.value.replace(',', '.')), h = Number(fHeight.value.replace(',', '.'))
-      if ( !(w > 0 && h > 0) ) return erreur(T('bad_size'))
+      if ( !(w > 0 && h > 0) ) return panelMessage(panel, T('bad_size'), {error: true})
       this.custom = {width: toMm(w, unit), height: toMm(h, unit)}
       this.closeCustom()
       onOk()

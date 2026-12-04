@@ -3,11 +3,10 @@ import { onRelease } from './KeyRelease.js'
 import { px } from './handies.js'
 import { analyseUrl, invoke } from './api.js'
 import { draggable, resizable } from './lib/interact.js'
-import { addPanelHead } from './Panneau.js'
+import { addPanelHead, panelMessage } from './Panneau.js'
 import { AObjet } from './AObjet.js'
 import { UI } from './UI.js'
 import { t } from './i18n.js'
-import { erreur } from './lib/Message.js'
 
 // Marge (px) autour de l'image dans la zone d'édition
 const PAD = 30
@@ -82,7 +81,7 @@ export class SystemImageEditor {
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title: T('title'), onClose: this.close.bind(this)})
+    addPanelHead(panel, {title: T('title'), onClose: this.close.bind(this), messages: true})
     listen(btnCancel, 'click', e => { e.stopPropagation() ; this.close() })
     listen(btnOK,     'click', e => { e.stopPropagation() ; this.apply() })
     listen(this.btnRect, 'click', e => { e.stopPropagation() ; this.btnRect.blur() ; this.addRect() })
@@ -296,7 +295,7 @@ export class SystemImageEditor {
       this.targets.forEach(sys => sys.reloadImage())
       this.close()
     } catch(err) {
-      erreur(err.message)
+      panelMessage(this.panel, err.message, {error: true})
     }
   }
 

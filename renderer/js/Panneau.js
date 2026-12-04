@@ -4,6 +4,7 @@ import { draggable } from './lib/interact.js'
 import { raise, keepInView, moveBox, splitInset } from './handies.js'
 import { UI } from './UI.js'
 import { t } from './i18n.js'
+import { erreur, message } from './lib/Message.js'
 
 export class Panneau {
 
@@ -33,6 +34,7 @@ export class Panneau {
           title:    this.owner.panneauTitle
         , onClose:  this.hide.bind(this)
         , place:    !fixed
+        , messages: !!this.owner.panneauMessages
       })
       fixed && listen(this.head, 'mouseup', () => this.savePosition())
     }
@@ -128,7 +130,7 @@ export function blockPageScroll(obj){
   }, {passive: false})
 }
 
-export function addPanelHead(obj, {title, onClose, target, place = true}){
+export function addPanelHead(obj, {title, onClose, target, place = true, messages = false}){
   obj.classList.add('panneau-ui')
   // Jamais hors de la fenêtre : à l'ouverture et à chaque changement de
   // taille (contenu, fenêtre)
@@ -186,6 +188,9 @@ export function addPanelHead(obj, {title, onClose, target, place = true}){
   buttons || obj.appendChild(buttons = DCreate('DIV', {class: 'buttons'}))
   // Pied de page déjà dessiné par le panneau : laissé tel quel
   if ( getComputedStyle(buttons).position != 'absolute' ) buttons.classList.add('panneau-foot')
+  // Zone des messages (#370) : place réservée, vide, sous le corps et
+  // au-dessus du pied de page (cf. panelMessage)
+  if ( messages && !obj.querySelector(':scope > div.panneau-msg') ) obj.insertBefore(DCreate('DIV', {class: 'panneau-msg'}), buttons)
   if ( !obj.querySelector('button.btn-close, button[id^="btn_"][id$="_close"], button#btn_close_tools') ) {
     const alone = !buttons.querySelector('button')
     const btn = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.close')})
@@ -194,6 +199,25 @@ export function addPanelHead(obj, {title, onClose, target, place = true}){
     listen(btn, 'click', (e) => { e.stopPropagation() ; onClose() })
   }
   return head
+}
+
+/**
+ * Message temporisé +text+ (HTML) dans la zone des messages du panneau
+ * +obj+ (#370 ; cf. addPanelHead, option messages). +error+ : message
+ * d'erreur. Panneau fermé ou sans zone : boite des messages.
+ */
+export function panelMessage(obj, text, {error = false, duration} = {}){
+  const zone = obj && obj.isConnected && obj.querySelector(':scope > div.panneau-msg')
+  if ( !zone || !obj.getBoundingClientRect().width ) return error ? erreur(text) : message(text, {duration: duration || 3000})
+  clearTimeout(zone._timer)
+  zone.innerHTML = text
+  zone.title = zone.textContent
+  zone.classList.add('on')
+  zone.classList.toggle('error', !!error)
+  zone._timer = setTimeout(() => {
+    zone.innerHTML = '' ; zone.title = ''
+    zone.classList.remove('on', 'error')
+  }, duration || (error ? 5000 : 3000))
 }
 
 // Champ de saisie (texte)

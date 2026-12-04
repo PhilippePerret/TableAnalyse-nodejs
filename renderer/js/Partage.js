@@ -2,7 +2,7 @@ import { DCreate, DGet, listen } from './dom.js'
 import { onRelease } from './KeyRelease.js'
 import { invoke, onMain, IS_MIRROR, setSpectator } from './api.js'
 import { message, erreur } from './lib/Message.js'
-import { addPanelHead } from './Panneau.js'
+import { addPanelHead, panelMessage } from './Panneau.js'
 import { AObjet } from './AObjet.js'
 import { AMark } from './AMark.js'
 import { Systeme } from './Systeme.js'
@@ -389,7 +389,7 @@ class PartageClass {
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title, onClose: this.closePanel.bind(this)})
+    addPanelHead(panel, {title, onClose: this.closePanel.bind(this), messages: true})
     return panel
   }
 
@@ -411,16 +411,16 @@ class PartageClass {
     listen(btnNew, 'click', async () => {
       try {
         await invoke('partage:identify', {email: email.value.trim()})
-        message(T('code_sent', {email: esc(email.value.trim())}))
+        panelMessage(this.panel, T('code_sent', {email: esc(email.value.trim())}))
         code.focus()
-      } catch(err) { erreur(err.message) }
+      } catch(err) { panelMessage(this.panel, err.message, {error: true}) }
     })
     listen(btnJoin, 'click', async () => {
       try {
         await invoke('partage:validate', {email: email.value.trim(), code: code.value.trim()})
         this.closePanel()
         await this.join()
-      } catch(err) { erreur(err.message) }
+      } catch(err) { panelMessage(this.panel, err.message, {error: true}) }
     })
   }
 
@@ -451,7 +451,7 @@ class PartageClass {
     const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
     const chosen = () => [...new Set([...checked, ...typed()])]
     const save = async () => {
-      try { ({contacts, groups} = await invoke('partage:saveBook', {contacts, groups})) } catch(err) { erreur(err.message) }
+      try { ({contacts, groups} = await invoke('partage:saveBook', {contacts, groups})) } catch(err) { panelMessage(this.panel, err.message, {error: true}) }
     }
     const delBtn = (onDelete) => {
       const del = DCreate('SPAN', {class: 'partage-del', title: T('remove'), text: '×'})
@@ -505,8 +505,8 @@ class PartageClass {
     listen(btnActu, 'click', () => {
       if ( !selGroup ) return
       const list = chosen()
-      if ( !list.length ) return erreur(T('group_empty'))
-      if ( list.some(e => !isEmail(e)) ) return erreur(T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}))
+      if ( !list.length ) return panelMessage(this.panel, T('group_empty'), {error: true})
+      if ( list.some(e => !isEmail(e)) ) return panelMessage(this.panel, T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}), {error: true})
       groups[selGroup] = list
       save().then(render)
     })
@@ -516,20 +516,20 @@ class PartageClass {
     })
     listen(btnGroup, 'click', () => {
       const gn = gname.value.trim()
-      if ( !gn ) return erreur(T('group_name_required'))
+      if ( !gn ) return panelMessage(this.panel, T('group_name_required'), {error: true})
       const list = chosen()
-      if ( !list.length ) return erreur(T('group_empty'))
-      if ( list.some(e => !isEmail(e)) ) return erreur(T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}))
+      if ( !list.length ) return panelMessage(this.panel, T('group_empty'), {error: true})
+      if ( list.some(e => !isEmail(e)) ) return panelMessage(this.panel, T('bad_email_list', {list: esc(list.filter(e => !isEmail(e)).join(', '))}), {error: true})
       groups[gn] = list
       selGroup = gn
       gname.value = ''
       save().then(render)
     })
     listen(btnInvite, 'click', async () => {
-      if ( !name.value.trim() ) return erreur(T('pseudo_required'))
+      if ( !name.value.trim() ) return panelMessage(this.panel, T('pseudo_required'), {error: true})
       const invites = chosen()
       const bad = invites.filter(e => !isEmail(e))
-      if ( bad.length ) return erreur(T('bad_email_list', {list: esc(bad.join(', '))}))
+      if ( bad.length ) return panelMessage(this.panel, T('bad_email_list', {list: esc(bad.join(', '))}), {error: true})
       try {
         btnInvite.disabled = true
         // Sans sauvegarde automatique, les spectateurs ne suivraient pas :
@@ -539,7 +539,7 @@ class PartageClass {
         this.closePanel()
         // (message temporisé, #228)
         message(T('invited_sent'), {duration: 3000})
-      } catch(err) { btnInvite.disabled = false ; erreur(err.message) }
+      } catch(err) { btnInvite.disabled = false ; panelMessage(this.panel, err.message, {error: true}) }
     })
     this.makePanel('partage_invite', T('invite_title'), [
         DCreate('FIELDSET', {class: 'partage-fs-name', inner: [DCreate('LABEL', {text: T('invite_name')}), name]})

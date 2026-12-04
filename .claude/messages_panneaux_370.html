@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>#370 — Messages dans les panneaux : variantes</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; background: #eee; padding: 20px; color: #222; }
+  h1 { font-size: 16px; }
+  h2 { font-size: 14px; margin: 0 0 8px; }
+  .variants { display: flex; flex-wrap: wrap; gap: 28px; }
+  .panel { background: white; border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.2); width: 450px; }
+  .head { position: relative; text-align: center; padding: 6px 10px; font-weight: 600; border-bottom: 1px solid #ddd; }
+  .head .close { position: absolute; left: 10px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .rows { display: grid; grid-template-columns: auto 1fr; gap: 10px 10px; padding: 12px 16px; align-items: center; }
+  .rows + .rows { padding-top: 4px; }
+  .rows > label { text-align: right; white-space: nowrap; font-size: 15px; }
+  .fields { display: flex; align-items: center; gap: 6px; }
+  .fields input[type=range] { width: 125px; }
+  .fields input.num { width: 5em; }
+  .fields button.arr { padding: 0 4px; font-size: 11px; }
+  input[type=color] { width: 46px; height: 24px; padding: 0; border: 1px solid #999; }
+  .foot { padding: 10px 14px; border-top: 1px solid #ddd; background: #fafafa; border-radius: 0 0 8px 8px; overflow: hidden; }
+  .foot button { font-size: 14px; padding: 3px 12px; }
+  .foot .ok { float: right; background: #3a925e; color: white; border: none; border-radius: 4px; font-weight: 600; padding: 4px 12px; }
+  /* Zone de message (sous le corps, au-dessus du pied) */
+  .msg { margin: 0 16px; min-height: 22px; line-height: 22px; font-size: 13px; }
+  .msgA { color: #2c7a4b; }
+  .msgA.err { color: #d0342c; }
+  .msgB { padding: 3px 10px; border-radius: 4px; background: #e8f4ec; color: #2c7a4b; border-left: 4px solid #3a925e; margin-bottom: 8px; }
+  .msgB.err { background: #fbeaea; color: #b02a22; border-left-color: #d0342c; }
+  .msgC { text-align: center; font-style: italic; color: #555; }
+  .msgC.err { color: #d0342c; }
+  .msgD { padding: 3px 10px; border: 1px solid #3a925e; border-radius: 4px; color: #2c7a4b; margin-bottom: 8px; }
+  .msgD.err { border-color: #d0342c; color: #b02a22; }
+  .empty { color: transparent; }
+  .lbl { font-size: 11px; color: #888; margin: 6px 0 2px; }
+  ol { max-width: 950px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h1>#370 — Message temporisé dans le panneau (panneau « Liaison »)</h1>
+<p>Chaque variante : message de réussite, puis message d’erreur. Zone sous le corps, au-dessus du pied de page.</p>
+
+<template id="body">
+  <div class="head"><span class="close"></span>Liaison</div>
+  <div class="rows"><label>Liaisons mémorisées</label><div class="fields"><select><option>(aucune liaison mémorisée)</option></select></div></div>
+  <div class="rows">
+    <label>Type de trait</label><div class="fields"><select><option>Continu</option></select></div>
+    <label>Épaisseur</label><div class="fields"><input type="range" value="10"><button class="arr">&lt;</button><input class="num" value="3"><button class="arr">&gt;</button></div>
+    <label>Courbure</label><div class="fields"><input type="range" value="65"><button class="arr">&lt;</button><input class="num" value="30"><button class="arr">&gt;</button></div>
+    <label>Couleur</label><div class="fields"><input type="color" value="#222222"></div>
+    <label>Flèche au début</label><div class="fields"><select><option>Aucune</option></select></div>
+    <label>Flèche à la fin</label><div class="fields"><select><option>Aucune</option></select></div>
+    <label>Éloignement</label><div class="fields"><input type="range" value="0"><button class="arr">&lt;</button><input class="num" value="0"><button class="arr">&gt;</button></div>
+  </div>
+  <div class="rows"><label>Mémoriser sous</label><div class="fields"><input placeholder="nom du type" style="width:12em"><button>Enregistrer</button></div></div>
+</template>
+
+<div class="variants">
+  <div><h2>A. Texte seul, coloré</h2>
+    <div class="panel" data-msg="msg msgA" data-ok="Réglage « Arc rouge » enregistré."></div>
+    <div class="lbl">erreur :</div>
+    <div class="panel" data-msg="msg msgA err" data-ok="Il faut donner un nom au type de liaison."></div>
+  </div>
+  <div><h2>B. Bandeau de couleur</h2>
+    <div class="panel" data-msg="msg msgB" data-ok="Réglage « Arc rouge » enregistré."></div>
+    <div class="lbl">erreur :</div>
+    <div class="panel" data-msg="msg msgB err" data-ok="Il faut donner un nom au type de liaison."></div>
+  </div>
+  <div><h2>C. Texte centré, italique</h2>
+    <div class="panel" data-msg="msg msgC" data-ok="Réglage « Arc rouge » enregistré."></div>
+    <div class="lbl">erreur :</div>
+    <div class="panel" data-msg="msg msgC err" data-ok="Il faut donner un nom au type de liaison."></div>
+  </div>
+  <div><h2>D. Cadre fin</h2>
+    <div class="panel" data-msg="msg msgD" data-ok="Réglage « Arc rouge » enregistré."></div>
+    <div class="lbl">erreur :</div>
+    <div class="panel" data-msg="msg msgD err" data-ok="Il faut donner un nom au type de liaison."></div>
+  </div>
+  <div><h2>Sans message (zone réservée, vide)</h2>
+    <div class="panel" data-msg="msg empty" data-ok="&nbsp;"></div>
+  </div>
+</div>
+
+<h2 style="margin-top:24px">Comportement — points à choisir</h2>
+<ol>
+  <li>Zone du message : 1a) toujours réservée (le panneau ne change pas de taille) ; 1b) n’apparaît qu’avec un message (le panneau s’agrandit).</li>
+  <li>Durée : 2a) 3 s ; 2b) 5 s ; 2c) jusqu’à la prochaine action dans le panneau.</li>
+  <li>Disparition : 3a) d’un coup ; 3b) en fondu.</li>
+  <li>Messages d’erreur (p.e. nom manquant) : 4a) aussi dans le panneau ; 4b) toujours dans la fenêtre de message.</li>
+</ol>
+
+<script>
+  const tpl = document.getElementById('body').innerHTML
+  document.querySelectorAll('.panel').forEach(p => {
+    p.innerHTML = tpl + `<div class="${p.dataset.msg}">${p.dataset.ok}</div>`
+      + '<div class="foot"><button>Renoncer</button><button class="ok">OK</button></div>'
+  })
+</script>
+</body>
+</html>
