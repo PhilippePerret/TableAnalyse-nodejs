@@ -17,7 +17,7 @@ export function keepInView(el, margin = 8){
   const z = el.currentCSSZoom || 1
   const W = window.innerWidth, H = window.innerHeight
   // Fenêtre scindée : jamais sous la vue de visualisation
-  const T = margin + splitInset()
+  const T = margin + topInset()
   if ( r.height > H - T - margin ) { el.style.maxHeight = px((H - T - margin) / z) ; el.style.overflowY = 'auto' }
   if ( r.width  > W - 2 * margin ) { el.style.maxWidth  = px((W - 2 * margin) / z) ; el.style.overflowX = 'auto' }
   r = el.getBoundingClientRect()
@@ -43,6 +43,16 @@ export function moveBox(el, dx, dy){
     el.style.left = px(parseFloat(cs.left) + dx / z)
     el.style.top  = px(parseFloat(cs.top)  + dy / z)
   }
+}
+
+/**
+ * Hauteur (px de la fenêtre) cachée en haut : bande supérieure de la
+ * fenêtre (#titlebar) et, fenêtre scindée, vue de visualisation (#365)
+ */
+export function topInset(){
+  const band = document.getElementById('titlebar')
+  const r = band && getComputedStyle(band).display != 'none' ? band.getBoundingClientRect() : null
+  return (r && r.height ? Math.max(0, r.bottom) : 0) + splitInset()
 }
 
 /**

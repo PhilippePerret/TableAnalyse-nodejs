@@ -4,6 +4,8 @@
 const { PreferencesPanel } = await T.imp('PreferencesPanel')
 const { Tools } = await T.imp('Tools')
 
+// Bord haut visible : sous la bande supérieure de la fenêtre (#titlebar)
+const TOP = (() => { const b = document.getElementById('titlebar') ; return b ? Math.round(b.getBoundingClientRect().bottom) : 0 })()
 const headTop = p => Math.round(p.querySelector('.panneau-head').getBoundingClientRect().top)
 const dragHead = async (p, dy) => {
   const r = p.querySelector('.panneau-head .panneau-title').getBoundingClientRect()
@@ -22,8 +24,8 @@ T.test('panneau glissé vers le haut, au-delà de la fenêtre : bande toujours v
       await dragHead(p, 200)
       T.ok(headTop(p) > 150, `${pn.name} : déplacé vers le bas`)
       await dragHead(p, -3000)
-      T.ok(headTop(p) >= 0, `${pn.name} : bande sous le bord haut (${headTop(p)})`)
-      T.ok(headTop(p) < 50, `${pn.name} : remonté jusqu’en haut`)
+      T.ok(headTop(p) >= TOP, `${pn.name} : bande sous la bande de la fenêtre (${headTop(p)} ≥ ${TOP})`)
+      T.ok(headTop(p) < TOP + 50, `${pn.name} : remonté jusqu’en haut`)
     } finally { pn.toggle() ; await T.wait(50) }
   }
 })
@@ -37,10 +39,23 @@ T.test('page défilée : aucune bande de panneau ouvert au-dessus du bord haut',
       if ( p.classList.contains('hidden') || !p.offsetParent && getComputedStyle(p).position != 'fixed' ) return
       const r = p.getBoundingClientRect()
       if ( !r.width ) return
-      T.ok(headTop(p) >= 0, `${p.id || p.className} : bande visible (${headTop(p)})`)
+      T.ok(headTop(p) >= TOP, `${p.id || p.className} : bande visible (${headTop(p)})`)
     })
   } finally {
     window.scrollTo({top: 0, behavior: 'instant'})
     PreferencesPanel.toggle() ; Tools.toggle()
   }
+})
+
+T.test('panneau ouvert près d’une marque en haut de la page : bande sous la bande de la fenêtre', async () => {
+  const { AObjet } = await T.imp('AObjet')
+  const { BorderEditor } = await T.imp('BorderEditor')
+  window.scrollTo({top: 0, behavior: 'instant'})
+  const seg = await T.mark({type: 'seg', subtype: 'h-up', content: '', top: 40, left: 300})
+  try {
+    BorderEditor.open([seg]) ; await T.wait(100)
+    const p = document.querySelector('#border_editor')
+    T.ok(TOP > 0, 'bande de la fenêtre présente')
+    T.ok(headTop(p) >= TOP, `bande du panneau visible (${headTop(p)} ≥ ${TOP})`)
+  } finally { BorderEditor.close() ; AObjet.remove(seg) }
 })

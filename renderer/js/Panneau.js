@@ -1,7 +1,7 @@
 import { DCreate, DGet, listen } from './dom.js'
 import { onRelease } from './KeyRelease.js'
 import { draggable } from './lib/interact.js'
-import { raise, keepInView, moveBox, splitInset } from './handies.js'
+import { raise, keepInView, moveBox, topInset } from './handies.js'
 import { UI } from './UI.js'
 import { t } from './i18n.js'
 import { erreur, message } from './lib/Message.js'
@@ -168,7 +168,7 @@ export function addPanelHead(obj, {title, onClose, target, place = true, message
       handle: '.panneau-head'
     , start: function(e, ui){
         const z = obj.currentCSSZoom || 1
-        minTop = ui.position.top + (splitInset() - obj.getBoundingClientRect().top) / z
+        minTop = ui.position.top + (topInset() - obj.getBoundingClientRect().top) / z
       }
     , drag: function(e, ui){ ui.position.top = Math.max(ui.position.top, minTop) }
   })
@@ -257,7 +257,7 @@ let lastPointer = null
 export function placePanel(obj, target){
   const r = obj.getBoundingClientRect()
   if ( !r.width && !r.height ) return
-  const W = window.innerWidth, H = window.innerHeight, M = 8, T = M + splitInset()
+  const W = window.innerWidth, H = window.innerHeight, M = 8, T = M + topInset()
   if ( r.width > W * 0.6 || r.height > (H - T) * 0.85 ) return
   const els = [target].flat().filter(el => el && el.getBoundingClientRect)
   const fits = (x, y) => x >= M && y >= T && x + r.width <= W - M && y + r.height <= H - M
