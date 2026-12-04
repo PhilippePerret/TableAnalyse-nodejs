@@ -807,6 +807,7 @@ marks:
     secz: {name: "段结束（框）"}
     fsegz: {name: "片段结束"}
     at_measure: "%{name}（第 %{num} 小节）"
+    measure_tag: "第 %{num} 小节"
     end_of: "此标记表示以下部分的结束："
   segments:
     h-up:    "水平，位于谱表上方"

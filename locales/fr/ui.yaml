@@ -808,6 +808,7 @@ marks:
     secz: {name: "Fin de Section (cadre)"}
     fsegz: {name: "Fin de Segment"}
     at_measure: "%{name} (mes. %{num})"
+    measure_tag: "mes. %{num}"
     end_of: "Cette marque indique la fin de la portion :"
   segments:
     h-up:    "À plat sur la portée"

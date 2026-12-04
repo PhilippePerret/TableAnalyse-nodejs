@@ -98,10 +98,16 @@ export class Forme {
   static get portionsList(){
     const last = this.lastMeasure
     if ( !last ) return []
-    return this.sorted(AObjet.select(ao => ao.isForme && !!TYPES_FORME[ao.subtype].level)).map(start => {
+    const list = this.sorted(AObjet.select(ao => ao.isForme && !!TYPES_FORME[ao.subtype].level)).map(start => {
       const range = this.rangeOf(start, last)
-      return range && {label: this.labelOf(start), ...range}
+      return range && {start, ...range}
     }).filter(Boolean)
+    // Nom, puis mesure en colonne, sans parenthèses (#374)
+    const labels = menuColumns(list.map(({start}) => {
+      const mes = this.nearestMeasureMark(start)
+      return [plainSup(start.content || TYPES_FORME[start.subtype].name), mes ? t('ui.marks.forms.measure_tag', {num: String(mes.content).trim()}) : '']
+    }))
+    return list.map(({start, ...range}, i) => ({label: labels[i], ...range}))
   }
 
   // Menu « Forme > Aller à la portion » actualisé quand les portions
@@ -528,4 +534,23 @@ export class Forme {
       FormeBuilder.scrollTo()
     }
   }
+}
+
+/**
+ * Libellés d'options de menu natif « <nom><tabulations><mesure> » : les
+ * mesures en colonne, juste après le nom le plus long (#374). macOS :
+ * taquets de tabulation tous les 28 px depuis le début du libellé, police
+ * du système à 13 px (nombre de tabulations calculé pour chaque nom) ;
+ * ailleurs, une seule tabulation.
+ */
+const MENU_TAB  = 28
+const MENU_FONT = '13px -apple-system, system-ui, sans-serif'
+export function menuColumns(pairs){
+  if ( (window.api && window.api.platform) != 'darwin' ) return pairs.map(([name, mes]) => mes ? `${name}\t${mes}` : name)
+  const ctx = (menuColumns.ctx ||= document.createElement('canvas').getContext('2d'))
+  ctx.font = MENU_FONT
+  const widths = pairs.map(([name]) => ctx.measureText(name).width)
+  // Colonne : premier taquet à au moins 8 px du nom le plus long
+  const col = Math.ceil((Math.max(0, ...widths) + 8) / MENU_TAB)
+  return pairs.map(([name, mes], i) => mes ? name + '\t'.repeat(Math.max(1, col - Math.floor(widths[i] / MENU_TAB))) + mes : name)
 }

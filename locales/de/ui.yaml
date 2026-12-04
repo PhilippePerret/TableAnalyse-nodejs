@@ -808,6 +808,7 @@ marks:
     secz: {name: "Ende des Abschnitts (Rahmen)"}
     fsegz: {name: "Ende des Segments"}
     at_measure: "%{name} (T. %{num})"
+    measure_tag: "T. %{num}"
     end_of: "Diese Marke beendet den Formteil:"
   segments:
     h-up:    "Waagerecht über dem System"

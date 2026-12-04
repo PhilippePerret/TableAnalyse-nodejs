@@ -807,6 +807,7 @@ marks:
     secz: {name: "섹션의 끝 (틀)"}
     fsegz: {name: "세그먼트의 끝"}
     at_measure: "%{name} (%{num}마디)"
+    measure_tag: "%{num}마디"
     end_of: "이 표시는 다음 부분의 끝을 나타냅니다:"
   segments:
     h-up:    "가로, 보표 위"

@@ -808,6 +808,7 @@ marks:
     secz: {name: "End of section (frame)"}
     fsegz: {name: "End of segment"}
     at_measure: "%{name} (m. %{num})"
+    measure_tag: "m. %{num}"
     end_of: "This mark ends the portion:"
   segments:
     h-up:    "Flat above the staff"

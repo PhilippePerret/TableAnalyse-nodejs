@@ -808,6 +808,7 @@ marks:
     secz: {name: "Fine della sezione (cornice)"}
     fsegz: {name: "Fine del segmento"}
     at_measure: "%{name} (b. %{num})"
+    measure_tag: "b. %{num}"
     end_of: "Questa marca indica la fine della porzione:"
   segments:
     h-up:    "In orizzontale sul pentagramma"

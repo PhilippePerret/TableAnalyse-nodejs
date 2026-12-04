@@ -64,13 +64,23 @@ T.test('menu contextuel : début et fin de la portion', async () => {
 T.test('menu « Forme > Aller à la portion »', async () => {
   await T.until(async () => (await T.invoke('test:appMenuLabels', {path: ['Forme', 'Aller à la portion']})).length == 4, 'menu actualisé')
   const labels = await T.invoke('test:appMenuLabels', {path: ['Forme', 'Aller à la portion']})
-  T.eq(labels, ['Exposition (mes. 1)', 'Thème A (mes. 1)', 'Thème B (mes. 9)', 'Développement (mes. 20)'], 'portions dans l’ordre')
-  const sub = await T.invoke('test:appMenuLabels', {path: ['Forme', 'Aller à la portion', 'Thème B (mes. 9)']})
+  // Nom, tabulations, mesure sans parenthèses (#374)
+  T.eq(labels.map(l => l.split(/\t+/)), [['Exposition', 'mes. 1'], ['Thème A', 'mes. 1'], ['Thème B', 'mes. 9'], ['Développement', 'mes. 20']], 'portions dans l’ordre, mesure sans parenthèses')
+  T.no(labels.some(l => /[()]/.test(l)), 'aucune parenthèse')
+  // Mesures en colonne (taquets de 28 px, police du menu, cf. menuColumns)
+  const ctx = document.createElement('canvas').getContext('2d')
+  ctx.font = '13px -apple-system, system-ui, sans-serif'
+  const column = l => { const [name, tabs] = l.match(/^([^\t]*)(\t+)/).slice(1) ; return Math.floor(ctx.measureText(name).width / 28) + tabs.length }
+  const cols = labels.map(column)
+  T.ok(cols.every(c => c == cols[0]), `mesures alignées (${cols.join(', ')})`)
+  T.ok(cols[0] * 28 >= Math.max(...labels.map(l => ctx.measureText(l.split('\t')[0]).width)) + 8, 'colonne après le nom le plus long')
+  const B = labels[2]
+  const sub = await T.invoke('test:appMenuLabels', {path: ['Forme', 'Aller à la portion', B]})
   T.eq(sub, ['Début', 'Fin'], 'début et fin')
   for ( const [item, num] of [['Début', 9], ['Fin', endS2]] ) {
     const expected = scrollOf(num)
     window.scrollTo({top: 0}) ; await paint()
-    await T.invoke('test:appMenu', {path: ['Forme', 'Aller à la portion', 'Thème B (mes. 9)', item], click: true})
+    await T.invoke('test:appMenu', {path: ['Forme', 'Aller à la portion', B, item], click: true})
     await T.until(() => scrollY == expected, `${item} → mesure ${num}`)
   }
   // Portion supprimée : menu actualisé

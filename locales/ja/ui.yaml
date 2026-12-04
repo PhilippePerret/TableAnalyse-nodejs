@@ -807,6 +807,7 @@ marks:
     secz: {name: "セクションの終わり（枠）"}
     fsegz: {name: "セグメントの終わり"}
     at_measure: "%{name}（%{num} 小節）"
+    measure_tag: "%{num} 小節"
     end_of: "このマークは次の部分の終わりを示します："
   segments:
     h-up:    "水平、譜表の上"
