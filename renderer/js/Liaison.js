@@ -48,6 +48,8 @@ export class Liaison extends AObjet {
     const lia = new Liaison(Current.analyse, data)
     lia.build_and_observe()
     setModified()
+    // Panneau « Liaison » ouvert dès la création (#369)
+    lia.edit()
     return lia
   }
 
