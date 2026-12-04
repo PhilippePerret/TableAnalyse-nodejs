@@ -58,6 +58,7 @@ let closeAllowed = false
 let closeTimer = null
 let justCut     = false   // la partition vient d'être découpée (message au rechargement)
 let formShown   = false   // menu « Forme > Voir la forme » coché
+let formEnabled = false   // menu « Voir la forme » accessible (bornes de forme, #373)
 let variableNames = {general: [], motifs: []} // menu « Outils > Variable »
 let dynamicMenus = []     // menus « Options », « Marque »… décrits par le renderer (MenusBar.js)
 let split       = null    // fenêtre scindée : {view, bar, ratio, dragging} (cf. openSplit)
@@ -630,7 +631,7 @@ function buildMenu(){
       submenu: [
           {label: t('ui.menu.goto_measure'),    accelerator: 'Alt+G', click: () => sendMenuCommand('gotoMeasure')}
         , {label: t('ui.menu.goto_portion'),    submenu: portionsSubmenu()}
-        , {label: t('ui.menu.show_form'),       type: 'checkbox', checked: formShown, click: (item) => {
+        , {label: t('ui.menu.show_form'),       type: 'checkbox', checked: formShown, enabled: formEnabled, click: (item) => {
               formShown = item.checked
               sendMenuCommand(formShown ? 'showForm' : 'hideForm')
           }}
@@ -1340,9 +1341,10 @@ function registerIpc(){
     buildMenu()
   })
 
-  handle('menu:formShown', ({shown}) => {
-    if ( formShown == !!shown ) return
+  handle('menu:formShown', ({shown, enabled}) => {
+    if ( formShown == !!shown && formEnabled == !!enabled ) return
     formShown = !!shown
+    formEnabled = !!enabled
     buildMenu()
   })
 

@@ -108,7 +108,7 @@ options_menu:
   lock_systems:     "Bloquear los sistemas"
   lock_measures:    "Bloquear los números de compás"
   coordinates:      "Mostrar las coordenadas"
-  form_names:       "Mostrar nombres de las porciones"
+  form_names:       "Mostrar el nombre de las porciones"
   autosave:         "Guardado automático"
   theme_A:          "Tema A — Sobrio"
   theme_B:          "Tema B — ScoreAnalyse"

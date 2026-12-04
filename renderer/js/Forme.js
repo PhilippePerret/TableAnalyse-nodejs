@@ -47,7 +47,7 @@ export class Forme {
     // Menu « Forme > Aller à la portion » (#354)
     on('analyse:modified', () => {
       clearTimeout(this._portionsTimer)
-      this._portionsTimer = setTimeout(() => this.updatePortionsMenu(), 300)
+      this._portionsTimer = setTimeout(() => { this.updatePortionsMenu() ; this.syncMenus() }, 300)
     })
     onMain('forme:gotoMeasure', num => this.gotoMeasureNumber(num))
   }
@@ -392,10 +392,20 @@ export class Forme {
     this.syncMenus()
   }
 
-  // Coches des menus « Voir la forme » et « Afficher noms des portions »
+  // true si l'analyse a au moins une borne de forme
+  static get hasBornes(){ return AObjet.items.some(ao => ao.isBorne) }
+
+  // Coches des menus « Voir la forme » et « Afficher le nom des
+  // portions », grisés sans borne de forme (#373)
   static syncMenus(){
-    DGet('#options_tool option[value="toggleFormNames"]').dataset.checked = this.shown ? 'true' : 'false'
-    invoke('menu:formShown', {shown: this.shown}).catch(err => console.error(err))
+    const enabled = this.hasBornes
+    const option = DGet('#options_tool option[value="toggleFormNames"]')
+    option.dataset.checked = this.shown ? 'true' : 'false'
+    option.disabled = !enabled
+    const key = `${this.shown}-${enabled}`
+    if ( key == this._menusKey ) return
+    this._menusKey = key
+    invoke('menu:formShown', {shown: this.shown, enabled}).catch(err => console.error(err))
   }
 
   /**
