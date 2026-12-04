@@ -440,6 +440,9 @@ panels:
     pos_below:        "debajo"
     intensity:        "Intensidad"
     default:          "Valor por defecto"
+    color:            "Color"
+    color_text:       "texto"
+    color_stroke:     "trazos"
   liaison:
     title:            "Unión"
     type:             "Uniones memorizadas"

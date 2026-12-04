@@ -440,6 +440,9 @@ panels:
     pos_below:        "unten"
     intensity:        "Intensität"
     default:          "Standardwert"
+    color:            "Farbe"
+    color_text:       "Text"
+    color_stroke:     "Linien"
   liaison:
     title:            "Verbindung"
     type:             "Gespeicherte Verbindungen"

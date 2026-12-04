@@ -440,6 +440,9 @@ panels:
     pos_below:        "아래"
     intensity:        "농도"
     default:          "기본값"
+    color:            "색"
+    color_text:       "텍스트"
+    color_stroke:     "선"
   liaison:
     title:            "연결선"
     type:             "저장된 연결선"

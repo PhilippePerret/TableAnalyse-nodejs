@@ -1169,12 +1169,22 @@ cancelTextSize(){ delete this.textSizePreview ; this.applyTextSize() }
 // son style
 get textIntensity(){
   const v = this.textIntensityPreview !== undefined ? this.textIntensityPreview : this.data.text_intensity
-  return null != v ? Number(v) : AMark.intensityOf(getComputedStyle(this.contentSpan).color)
+  if ( null != v ) return Number(v)
+  return this.textColor ? 100 : AMark.intensityOf(getComputedStyle(this.contentSpan).color)
 }
 applyTextIntensity(){
   if ( !this.contentSpan ) return
   const v = this.textIntensityPreview !== undefined ? this.textIntensityPreview : this.data.text_intensity
-  null != v ? this.contentSpan.style.setProperty('color', `hsl(0 0% ${100 - Number(v)}%)`, 'important') : this.contentSpan.style.removeProperty('color')
+  const c = this.textColor
+  const span = this.contentSpan
+  // (bord porté par le contenu : il ne doit pas suivre la couleur du texte)
+  const keepBorder = this.borderTarget == 'content'
+  keepBorder && span.style.removeProperty('border-color')
+  const borderColor = keepBorder && getComputedStyle(span).borderTopColor
+  if ( c ) span.style.setProperty('color', AMark.colorAt(c, null != v ? v : 100), 'important')
+  else if ( null != v ) span.style.setProperty('color', `hsl(0 0% ${100 - Number(v)}%)`, 'important')
+  else span.style.removeProperty('color')
+  keepBorder && (c || null != v) && span.style.setProperty('border-color', borderColor)
 }
 previewTextIntensity(v){ this.textIntensityPreview = v ; this.applyTextIntensity() }
 confirmTextIntensity(){
@@ -1184,6 +1194,22 @@ confirmTextIntensity(){
   setModified()
 }
 cancelTextIntensity(){ delete this.textIntensityPreview ; this.applyTextIntensity() }
+
+// Couleur (#rrggbb) du texte (#366) : réglée (data.text_color, aperçu),
+// sinon null. Modulée par l'intensité (cf. colorAt).
+get hasText(){ return !!this.contentSpan && '' !== String(this.content || '').trim() }
+get textColor(){
+  const v = this.textColorPreview !== undefined ? this.textColorPreview : this.data.text_color
+  return v || null
+}
+previewTextColor(v){ this.textColorPreview = v ; this.applyTextIntensity() }
+confirmTextColor(){
+  if ( this.textColorPreview === undefined ) return
+  this.textColorPreview ? (this.data.text_color = this.textColorPreview) : delete this.data.text_color
+  delete this.textColorPreview
+  setModified()
+}
+cancelTextColor(){ delete this.textColorPreview ; this.applyTextIntensity() }
 
 /**
  * Bords de la marque {width, line, intensity} : réglés (data.border,
@@ -1198,9 +1224,17 @@ get border(){
   st.line || (st.line = sides.some(s => cs.getPropertyValue(`border-${s}-style`) == 'dashed') ? 'dashed' : 'solid')
   if ( null == st.intensity ) {
     const p = pref(this.borderPrefKeyOf('intensity'))
-    st.intensity = '' === p ? AMark.intensityOf(cs.getPropertyValue(`border-${sides[0] || 'top'}-color`)) : Number(p)
+    st.intensity = '' !== p ? Number(p) : (st.color ? 100 : AMark.intensityOf(cs.getPropertyValue(`border-${sides[0] || 'top'}-color`)))
   }
   return st
+}
+
+// Couleur +hex+ (#rrggbb) à l'intensité +intensity+ (#366) : 100 la
+// couleur même, 0 blanc
+static colorAt(hex, intensity){
+  const k = Math.max(0, Math.min(100, Number(intensity))) / 100
+  const [r, g, b] = [1, 3, 5].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * k))
+  return `rgb(${r}, ${g}, ${b})`
 }
 
 // Intensité (0 blanc à 100 noir) de la couleur CSS +color+ (rgb(…))
@@ -1217,7 +1251,8 @@ applyBorder(){
   const target = this.borderTarget
   const st = Object.assign({}, target && this.data.border, this.borderPreview)
   const width = target && st.width, line = target && st.line
-  const color = target && null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`
+  // (couleur des traits, #366 : modulée par l'intensité, cf. colorAt)
+  const color = target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
   this.obj.classList.toggle('cb-obj', !!(width || line || color) && target == 'obj')
   this.obj.classList.toggle('cb-content', !!(width || line || color) && target == 'content')
   this.obj.classList.toggle('cbw', !!width)
@@ -1226,6 +1261,7 @@ applyBorder(){
   width ? this.obj.style.setProperty('--cb-width', px(width)) : this.obj.style.removeProperty('--cb-width')
   line  ? this.obj.style.setProperty('--cb-line', line)       : this.obj.style.removeProperty('--cb-line')
   color ? this.obj.style.setProperty('--cb-color', color)     : this.obj.style.removeProperty('--cb-color')
+  target == 'content' && this.applyTextIntensity()
 }
 
 /**
@@ -1242,6 +1278,12 @@ get borderPrefKey(){
 borderPrefKeyOf(prop){
   const key = this.borderPrefKey
   return key && (prop == 'intensity' ? BORDER_INTENSITY[key] : key)
+}
+
+// Intensité des traits par défaut (préférence, 100 si vide)
+get borderPrefIntensity(){
+  const p = pref(this.borderPrefKeyOf('intensity'))
+  return '' === p || null == p ? 100 : Number(p)
 }
 
 // Valeur propre de +prop+ abandonnée : celle par défaut (préférences)

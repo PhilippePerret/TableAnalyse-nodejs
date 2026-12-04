@@ -440,6 +440,9 @@ panels:
     pos_below:        "sotto"
     intensity:        "Intensità"
     default:          "Valore predefinito"
+    color:            "Colore"
+    color_text:       "testo"
+    color_stroke:     "tratti"
   liaison:
     title:            "Collegamento"
     type:             "Collegamenti memorizzati"

@@ -122,10 +122,42 @@ class BorderEditorClass {
     this.width = width
     this.intensity = intensity
     listen(line, 'change', () => mark.previewBorder({line: line.value}))
+    // Couleur (#366) : sélecteur, valeur, appliquée au texte (s'il y en
+    // a) et/ou aux traits (s'il y en a)
+    const colorText   = marks.every(m => m.hasText)
+    const colorStroke = withBorder
+    const m0 = marks[0]
+    const textColor0   = colorText && m0.data.text_color
+    const strokeColor0 = colorStroke && m0.data.border && m0.data.border.color
+    const picker   = DCreate('INPUT', {type: 'color', class: 'color-picker', value: textColor0 || strokeColor0 || '#000000'})
+    const colorVal = DCreate('INPUT', {type: 'text', class: 'color-value', value: picker.value})
+    const checkbox = (key, checked) => {
+      const input = DCreate('INPUT', {type: 'checkbox', class: `color-${key}`})
+      input.checked = checked
+      return {input, label: DCreate('LABEL', {class: 'color-choice', inner: [input, DCreate('SPAN', {text: t(`ui.panels.border.color_${key}`)})]})}
+    }
+    const noColor = !textColor0 && !strokeColor0
+    const cbText   = colorText   && checkbox('text',   noColor || !!textColor0)
+    const cbStroke = colorStroke && checkbox('stroke', noColor || !!strokeColor0)
+    let colorTouched = false
+    const applyColor = () => {
+      if ( !colorTouched ) return
+      const c = picker.value
+      cbText   && marks.forEach(m => m.previewTextColor(cbText.input.checked ? c : null))
+      cbStroke && mark.previewBorder({color: cbStroke.input.checked ? c : null})
+    }
+    const hexOf = v => {
+      const m = String(v).trim().match(/^#[0-9a-f]{6}$/i)
+      return m ? m[0].toLowerCase() : null
+    }
+    listen(picker, 'input', () => { colorVal.value = picker.value ; colorTouched = true ; applyColor() })
+    listen(colorVal, 'input', () => { const h = hexOf(colorVal.value) ; if ( h ) { picker.value = h ; colorTouched = true ; applyColor() } })
+    ;[cbText, cbStroke].forEach(cb => cb && listen(cb.input, 'change', () => { colorTouched = true ; applyColor() }))
+    const withColor = cbText || cbStroke
     const btnDefault = DCreate('BUTTON', {text: t('ui.panels.border.default')})
     listen(btnDefault, 'click', () => {
       if ( withBorder ) {
-        mark.previewBorder({width: null, line: null, intensity: null})
+        mark.previewBorder({width: null, line: null, intensity: null, color: null})
         const cur = mark.border
         line.value  = cur.line
         width.value = cur.width
@@ -135,6 +167,12 @@ class BorderEditorClass {
       if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
+      if ( withColor ) {
+        cbText && marks.forEach(m => m.previewTextColor(null))
+        picker.value = colorVal.value = '#000000'
+        ;[cbText, cbStroke].forEach(cb => cb && (cb.input.checked = true))
+        colorTouched = false
+      }
     })
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;'})
     const btnOk     = DCreate('BUTTON', {class: 'btn-default', text: t('ui.buttons.ok')})
@@ -142,6 +180,7 @@ class BorderEditorClass {
     listen(btnOk, 'click', () => {
       mark.confirmBorder()
       textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
+      cbText && marks.forEach(m => m.confirmTextColor())
       // (« Valeur par défaut » : alignement d'origine de chaque marque)
       align && alignTouched && marks.forEach(m => {
         const v = alignReset ? null : align.value
@@ -163,6 +202,7 @@ class BorderEditorClass {
           , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
           , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
+          , ...(withColor ? [editorField(t('ui.panels.border.color'), [...[cbText, cbStroke].filter(Boolean).map(cb => cb.label), picker, colorVal])] : [])
           , editorField('', withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
@@ -196,7 +236,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

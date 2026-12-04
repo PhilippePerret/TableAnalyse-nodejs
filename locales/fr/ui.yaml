@@ -440,6 +440,9 @@ panels:
     pos_below:        "au-dessous"
     intensity:        "Intensité"
     default:          "Valeur par défaut"
+    color:            "Couleur"
+    color_text:       "texte"
+    color_stroke:     "traits"
   liaison:
     title:            "Liaison"
     type:             "Liaisons mémorisées"

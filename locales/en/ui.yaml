@@ -440,6 +440,9 @@ panels:
     pos_below:        "below"
     intensity:        "Intensity"
     default:          "Default value"
+    color:            "Color"
+    color_text:       "text"
+    color_stroke:     "lines"
   liaison:
     title:            "Link"
     type:             "Saved links"
