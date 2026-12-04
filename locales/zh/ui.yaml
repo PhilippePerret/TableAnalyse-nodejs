@@ -319,6 +319,7 @@ panels:
     title:            "导出分析"
     type:             "格式"
     color:            "彩色导出"
+    reduce:           "减小文件大小"
     document:         "文档类型"
     documents:
       normal:         "普通（KDP 类型）"

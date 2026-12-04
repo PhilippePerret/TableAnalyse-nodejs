@@ -17,6 +17,7 @@ import { AppPrefs } from './AppPrefs.js'
 import { createAnalyse, createAnalyseHere, newAnalyseError } from './createAnalyse.js'
 import { exportToHtml } from './exportHtml.js'
 import { exportToPdf, exportToSvg } from './exportPdfSvg.js'
+import { findGhostscript, setGhostscriptMissingForTests } from './pdfReduce.js'
 import { buildQuickScore, previewQuickScore, setLilypondMissingForTests } from './quickScore.js'
 import { runCutter } from './cutter/runCutter.js'
 import { Partage } from './Partage.js'
@@ -796,6 +797,7 @@ function registerIpc(){
     handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
     // Partition rapide : LilyPond rendu introuvable (#328)
     handle('test:noLilypond', ({on}) => setLilypondMissingForTests(!!on))
+    handle('test:noGhostscript', ({on}) => setGhostscriptMissingForTests(!!on))
     // Dossier de l'analyse courante renommé (#320), hors de l'application
     handle('test:renameAnalyseFolder', ({name}) => {
       const to = path.join(path.dirname(current.path), name)
@@ -1169,6 +1171,9 @@ function registerIpc(){
     showInFinder(pdfPath, true)
     return pdfPath
   })
+
+  // Réduction de la taille du PDF possible (Ghostscript présent, #367)
+  handle('export:canReduce', () => !!findGhostscript())
 
   handle('analyse:exportSvg', ({pages}) => {
     const folder = exportToSvg(requireCurrent(), pages)

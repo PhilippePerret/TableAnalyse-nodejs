@@ -252,6 +252,10 @@ class ExporterClass {
     // éléments sont en couleur (cf. detectColors)
     const colorBox = DCreate('INPUT', {type: 'checkbox', id: 'export_color'})
     colorBox.checked = !!pref('export_color')
+    // Réduire la taille du PDF (#367) : case accessible seulement si
+    // Ghostscript est présent (cf. main/pdfReduce.js)
+    const reduceBox = DCreate('INPUT', {type: 'checkbox', id: 'export_reduce', disabled: 'disabled'})
+    reduceBox.checked = !!pref('export_reduce')
     // Thème de la sortie (nomenclature…, #255)
     const selTheme = DCreate('SELECT', {id: 'export_theme', inner: EXPORT_THEMES.map(th => DCreate('OPTION', {value: th.id, text: t(`ui.export_themes.${th.id}`)}))})
     selTheme.value = exportTheme(pref('export_theme')).id
@@ -325,6 +329,7 @@ class ExporterClass {
           , row(T('document'), selDocument)
           , row(T('theme'), selTheme)
           , DCreate('DIV', {class: 'row export-color-row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [colorBox, DCreate('LABEL', {for: 'export_color', text: T('color')})]})]})
+          , DCreate('DIV', {class: 'row pdf-only export-reduce-row disabled', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [reduceBox, DCreate('LABEL', {for: 'export_reduce', text: T('reduce')})]})]})
           , DCreate('DIV', {class: 'row svg-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('svg_desc')})]})
           , DCreate('DIV', {class: 'row pdf-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
           , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
@@ -360,6 +365,11 @@ class ExporterClass {
     setMode()
     this.setColorBox(panel, false)
     this.colorsDetection = this.detectColors().then(has => this.panel === panel && this.setColorBox(panel, has))
+    this.reduceDetection = invoke('export:canReduce').then(can => {
+      if ( this.panel !== panel ) return
+      reduceBox.disabled = !can
+      reduceBox.closest('.row').classList.toggle('disabled', !can)
+    })
     const close = () => { this.closeCustom() ; panel.remove() ; this.panel = null }
     addPanelHead(panel, {title: T('title'), onClose: close})
     listen(panel, 'click', (e) => e.stopPropagation())
@@ -382,6 +392,7 @@ class ExporterClass {
         , gap:    toMm(num(gap), unit) / UNITS.pt
         , document: selDocument.value
         , colors:   colorBox.checked && !colorBox.disabled
+        , reduce:   reduceBox.checked && !reduceBox.disabled
         , theme:    selTheme.value
       }
       if ( gap.value == '' || !(opts.gap >= 0) ) return erreur(T('bad_gap'))
@@ -413,6 +424,7 @@ class ExporterClass {
       }
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
       colorBox.disabled || this.remember({export_color: colorBox.checked})
+      reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
       close()
       this.export(format, opts)
     })
@@ -505,7 +517,7 @@ class ExporterClass {
       opts.colors || stage.toGray()
       const layout = stage.layout(opts)
       const res = format == 'pdf'
-        ? await invoke('analyse:exportPdf', await stage.pdfData(layout))
+        ? await invoke('analyse:exportPdf', {...await stage.pdfData(layout), reduce: !!opts.reduce})
         : await invoke('analyse:exportSvg', {pages: await stage.svgPages(layout)})
       message(t(`messages.exported_${format}`, {path: Analyse.current.relativePath(res)}))
     } catch(err) {

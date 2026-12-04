@@ -7,13 +7,15 @@ import os from 'node:os'
 import path from 'node:path'
 import { BrowserWindow } from 'electron'
 import { head, exportPath } from './exportHtml.js'
+import { reducePdf } from './pdfReduce.js'
 
 /**
  * PDF des pages +code_html+ de +width+ × +height+ mm, produit par une
- * fenêtre cachée
+ * fenêtre cachée. +reduce+ : taille réduite si Ghostscript est présent
+ * (#367, cf. pdfReduce.js)
  * @return {String} le chemin du fichier produit
  */
-export async function exportToPdf(analyse, {code_html, width, height}){
+export async function exportToPdf(analyse, {code_html, width, height, reduce}){
   fs.mkdirSync(analyse.exportFolder, {recursive: true})
   const pageCss = `<style type="text/css">
   @page { size: ${width}mm ${height}mm; margin: 0; }
@@ -37,6 +39,7 @@ export async function exportToPdf(analyse, {code_html, width, height}){
     })
     const pdfPath = exportPath(analyse.exportFolder, '.pdf')
     fs.writeFileSync(pdfPath, pdf)
+    reduce && await reducePdf(pdfPath)
     return pdfPath
   } finally {
     win.destroy()

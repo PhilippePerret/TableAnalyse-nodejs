@@ -319,6 +319,7 @@ panels:
     title:            "分析を書き出す"
     type:             "形式"
     color:            "カラーで書き出す"
+    reduce:           "サイズを縮小"
     document:         "文書の種類"
     documents:
       normal:         "通常（KDP タイプ）"

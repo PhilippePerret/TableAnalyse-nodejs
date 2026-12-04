@@ -76,6 +76,7 @@ export const PreferencesAppData = {
   , export_type             :{type:'inputtext'    ,typeV:'string'   ,default:'pdf'      ,hidden:true}
   , export_document         :{type:'inputtext'    ,typeV:'string'   ,default:'normal'   ,hidden:true}
   , export_color            :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  , export_reduce           :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   , export_theme            :{type:'inputtext'    ,typeV:'string'   ,default:'classique',hidden:true} // (#255, cf. export_themes)
   // Saisie rapide : marque de chaque touche du clavier {lettre: données} (#260)
   , quick_keys              :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}

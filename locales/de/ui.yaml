@@ -319,6 +319,7 @@ panels:
     title:            "Analyse exportieren"
     type:             "Format"
     color:            "Farbexport"
+    reduce:           "Größe verringern"
     document:         "Dokumenttyp"
     documents:
       normal:         "Normal (KDP-Typ)"
