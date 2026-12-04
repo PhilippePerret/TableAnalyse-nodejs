@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "Verrouiller les marques"
   unlock_one:       "Déverrouiller la marque"
   unlock_many:      "Déverrouiller les marques"
-  change_type:      "Mettre le type à…"
   link:             "Relier"
   unlink:           "Délier"
 

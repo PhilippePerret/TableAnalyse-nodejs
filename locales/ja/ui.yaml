@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "マークをロック"
   unlock_one:       "マークのロックを解除"
   unlock_many:      "マークのロックを解除"
-  change_type:      "種類を設定…"
   link:             "つなぐ"
   unlink:           "つなぎを解除"
 

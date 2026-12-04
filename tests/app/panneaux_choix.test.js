@@ -80,16 +80,11 @@ T.test('niveau de titre : renoncer ramène aux sous-types de mise en page', asyn
   closedWell('titre', n)
 })
 
-T.test('changement de type par le menu : renoncer sans erreur', async () => {
+T.test('menu « Marques › Mettre le type à… » supprimé (#375)', async () => {
+  T.no(document.querySelector('#marks_tool option[value="changeType"], option[value="changeType"]'), 'option absente')
+  const tree = await T.invoke('test:appMenuTree')
+  const all = items => items.flatMap(i => [i.label, ...(i.submenu ? all(i.submenu) : [])])
+  T.no(all(tree).some(l => l && l.startsWith('Mettre le type')), 'absent du menu de l’application')
   const mod = await T.imp('MenuAMark')
-  const Menu = Object.values(mod).find(v => v && v.onActivate_changeType)
-  T.ok(Menu, 'menu « Marque »')
-  if ( !Menu ) return
-  const m = await T.mark({type: 'acc', content: 'C'})
-  AObjet.deselectAll() ; AObjet.addToSelection(m)
-  Menu.onActivate_changeType()
-  visibleGetters()[0].querySelector('.btn-close').click()
-  T.eq(m.type, 'acc', 'type inchangé')
-  T.eq(visibleGetters().length, 0, 'liste fermée')
-  AObjet.remove(m)
+  T.no(Object.values(mod).some(v => v && v.onActivate_changeType), 'action retirée')
 })

@@ -118,31 +118,11 @@ export class AmarkMenu extends MenusTool {
     this.setAllMenus(this.selection.length > 0)
   }
 
-  static onActivate_changeType(e){
-    // Le menu ne fournit pas de position : on place les listes de
-    // choix au milieu de la fenêtre.
-    const x = Math.round(window.innerWidth / 2), y = Math.round(window.innerHeight / 3)
-    const dataEdit = {
-        onReleaseMethod:  this.onTypeChosen.bind(this)
-      , event:            {clientX: x, clientY: y, pageX: x + window.scrollX, pageY: y + window.scrollY}
-      , onlyType:         true
-    }
-    const editor = new AMark_Editor(dataEdit)
-    editor.proceed()
-  }
-
-
-
   /* --- Functional Methods --- */
 
   static boucle(methode){
     AObjet.eachSelection(methode)
     setModified()
-  }
-
-  static onTypeChosen(data){
-    if ( !data ) return // abandon
-    this.boucle(tag => tag.changeType && tag.changeType(data.type, data.subtype))
   }
 
   static applyStyleText(css) {

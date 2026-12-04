@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "Bloquear las marcas"
   unlock_one:       "Desbloquear la marca"
   unlock_many:      "Desbloquear las marcas"
-  change_type:      "Cambiar el tipo a…"
   link:             "Unir"
   unlink:           "Separar"
 

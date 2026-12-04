@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "Lock Marks"
   unlock_one:       "Unlock Mark"
   unlock_many:      "Unlock Marks"
-  change_type:      "Set Type to…"
   link:             "Link"
   unlink:           "Unlink"
 

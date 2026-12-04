@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "Markierungen sperren"
   unlock_one:       "Markierung entsperren"
   unlock_many:      "Markierungen entsperren"
-  change_type:      "Typ setzen auf…"
   link:             "Verbinden"
   unlink:           "Trennen"
 

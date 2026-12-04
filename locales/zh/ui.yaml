@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "锁定标记"
   unlock_one:       "解锁标记"
   unlock_many:      "解锁标记"
-  change_type:      "将类型设为…"
   link:             "连接"
   unlink:           "取消连接"
 

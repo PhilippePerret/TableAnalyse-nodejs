@@ -127,7 +127,6 @@ mark_menu:
   lock_many:        "표시 잠그기"
   unlock_one:       "표시 잠금 해제"
   unlock_many:      "표시 잠금 해제"
-  change_type:      "종류 설정…"
   link:             "연결"
   unlink:           "연결 해제"
 
