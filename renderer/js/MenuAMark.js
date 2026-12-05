@@ -1,4 +1,4 @@
-import { DGet } from './dom.js'
+import { DGet, IS_MAC } from './dom.js'
 import { not } from './lib/common.js'
 import { MenusTool } from './MenusTool.js'
 import { AObjet } from './AObjet.js'
@@ -174,11 +174,25 @@ export class LockTypeMenu extends MenusTool {
  * Sous-menu « Marque > Saisie » : « Normal » ou « Rapide (clavier) »
  * (cf. QuickKeyboard, #260). Un seul choix coché.
  */
+export const QUICK_INPUT_ACCELERATOR = IS_MAC ? 'Cmd+Ctrl+Shift+K' : 'Ctrl+Shift+K'
+export function isQuickInputShortcut(e){
+  return String(e.key).toLowerCase() == 'k' && e.shiftKey && !e.altKey
+    && (IS_MAC ? (e.metaKey && e.ctrlKey) : (e.ctrlKey && !e.metaKey))
+}
+
 export class InputMenu extends MenusTool {
 
   static init(){
     super.init()
+    // Saisie rapide activée/désactivée : ⌘ + Ctrl + Maj + k (#379)
+    const quick = Array.from(this.menu.options).find(o => o.value == 'quick')
+    quick && (quick.dataset.accelerator = QUICK_INPUT_ACCELERATOR)
     this.check(QuickKeyboard.mode)
+  }
+
+  // Saisie rapide activée si elle ne l'est pas, désactivée sinon
+  static toggleQuick(){
+    this.onActivate(null, QuickKeyboard.mode == 'quick' ? 'normal' : 'quick')
   }
 
   static onActivate(e, value){

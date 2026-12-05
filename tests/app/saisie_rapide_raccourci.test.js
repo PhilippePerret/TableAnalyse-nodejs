@@ -1,0 +1,51 @@
+// Saisie rapide : ⌘ + Ctrl + Maj + k l'active ET la désactive ; activée,
+// le clavier s'affiche au milieu de la fenêtre (#379)
+const { QuickKeyboard } = await T.imp('QuickKeyboard')
+const { InputMenu } = await T.imp('MenuAMark')
+const { t } = await T.imp('i18n')
+
+const kb = () => document.querySelector('#quick_keyboard')
+const kev = (type, opts) => document.body.dispatchEvent(new KeyboardEvent(type, Object.assign({bubbles: true, cancelable: true, key: 'K', code: 'KeyK'}, opts)))
+const MODS = {metaKey: true, ctrlKey: true, shiftKey: true}
+const press = () => { kev('keydown', MODS) ; kev('keyup', MODS) }
+const quickOption = () => Array.from(InputMenu.menu.options).find(o => o.value == 'quick')
+
+T.test('accélérateur affiché dans le menu « Marques › Saisie › Rapide »', async () => {
+  T.eq(quickOption().dataset.accelerator, 'Cmd+Ctrl+Shift+K', 'data-accelerator')
+  const path = [t('ui.menu.mark'), t('ui.menu.input'), quickOption().textContent.trim()]
+  await T.until(async () => (await T.invoke('test:appMenu', {path})).accelerator == 'Cmd+Ctrl+Shift+K', 'menu natif')
+})
+
+T.test('le raccourci active puis désactive la saisie rapide', async () => {
+  InputMenu.onActivate(null, 'normal')
+  try {
+    press()
+    T.eq(QuickKeyboard.mode, 'quick', 'activée')
+    T.eq(quickOption().dataset.checked, 'true', 'menu « Rapide » coché')
+    T.ok(kb() && !kb().hidden, 'clavier affiché')
+    press()
+    T.eq(QuickKeyboard.mode, 'normal', 'désactivée')
+    T.eq(quickOption().dataset.checked, 'false', 'menu « Rapide » décoché')
+    T.ok(kb().hidden, 'clavier masqué')
+    // Sans Ctrl : rien
+    kev('keydown', {metaKey: true, shiftKey: true}) ; kev('keyup', {metaKey: true, shiftKey: true})
+    T.eq(QuickKeyboard.mode, 'normal', '⌘ + Maj + k : rien')
+  } finally { InputMenu.onActivate(null, 'normal') }
+})
+
+T.test('activée : clavier au milieu de la fenêtre, même déplacé avant', async () => {
+  InputMenu.onActivate(null, 'normal')
+  try {
+    press()
+    Object.assign(kb().style, {left: '10px', top: '10px'})
+    QuickKeyboard.savePosition()
+    press() ; press()
+    const r = kb().getBoundingClientRect()
+    T.ok(Math.abs(r.left + r.width / 2 - window.innerWidth / 2) <= 1, 'centré horizontalement')
+    T.ok(Math.abs(r.top + r.height / 2 - window.innerHeight / 2) <= 1, 'centré verticalement')
+    InputMenu.onActivate(null, 'normal')
+    InputMenu.onActivate(null, 'quick')
+    const r2 = kb().getBoundingClientRect()
+    T.ok(Math.abs(r2.left + r2.width / 2 - window.innerWidth / 2) <= 1, 'par le menu : centré aussi')
+  } finally { InputMenu.onActivate(null, 'normal') }
+})

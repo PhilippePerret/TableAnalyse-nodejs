@@ -17,6 +17,7 @@ import { Split } from './Split.js'
 import { Liaison } from './Liaison.js'
 import { onRelease, isCleanRelease } from './KeyRelease.js'
 import { invoke } from './api.js'
+import { InputMenu, isQuickInputShortcut } from './MenuAMark.js'
 
 // Saisie en cours dans un champ (panneaux) : touches laissées au champ
 export function inTextField(e){
@@ -162,6 +163,11 @@ export function onKeyDownUniversel(e){
 
   if ( isSplitShortcut(e) ) {
     return onRelease(e, () => Analyse.current && Split.toggle())
+  }
+
+  // Saisie rapide activée/désactivée : ⌘ + Ctrl + Maj + k (#379)
+  if ( isQuickInputShortcut(e) ) {
+    return onRelease(e, () => InputMenu.toggleQuick())
   }
 
   if ( cmdKey(e) ) {

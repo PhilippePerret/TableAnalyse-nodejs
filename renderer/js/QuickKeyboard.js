@@ -36,9 +36,12 @@ export const QuickKeyboard = {
     return this._mode
   },
   set mode(m){
+    const was = this.mode
     this._mode = m == 'quick' ? 'quick' : 'normal'
     try { localStorage.setItem(MODE_KEY, this._mode) } catch(err) {}
     this.update()
+    // Saisie rapide activée : clavier au milieu de la fenêtre (#379)
+    was != 'quick' && this.active && this.center()
   },
   get active(){ return this.mode == 'quick' && !!Current.analyse },
 
@@ -225,6 +228,15 @@ export const QuickKeyboard = {
 
   /* --- Position du clavier (mémorisée) --- */
 
+  center(){
+    const r = this.obj.getBoundingClientRect()
+    Object.assign(this.obj.style, {
+        left: px(Math.max(0, Math.round((window.innerWidth - r.width) / 2)))
+      , top:  px(Math.max(0, Math.round((window.innerHeight - r.height) / 2)))
+      , bottom: 'auto'
+    })
+    this.savePosition()
+  },
   savePosition(){
     const r = this.obj.getBoundingClientRect()
     try { localStorage.setItem(POS_KEY, JSON.stringify({left: Math.round(r.left), top: Math.round(r.top)})) } catch(err) {}

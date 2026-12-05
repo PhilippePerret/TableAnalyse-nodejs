@@ -6,7 +6,7 @@ export function unlisten(objet, eventType, method){
 }
 
 // Touche de commande du système : ⌘ sur macOS, Ctrl ailleurs
-const IS_MAC = (window.api && window.api.platform) == 'darwin'
+export const IS_MAC = (window.api && window.api.platform) == 'darwin'
 export function cmdKey(e){ return IS_MAC ? e.metaKey : e.ctrlKey }
 
 export function stopEvent(e){
