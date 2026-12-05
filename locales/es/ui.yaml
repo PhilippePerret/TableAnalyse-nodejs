@@ -110,9 +110,6 @@ options_menu:
   coordinates:      "Mostrar las coordenadas"
   form_names:       "Mostrar el nombre de las porciones"
   autosave:         "Guardado automático"
-  theme_A:          "Tema A — Sobrio"
-  theme_B:          "Tema B — ScoreAnalyse"
-  theme_C:          "Tema C — Oscuro"
 
 mark_menu:
   ungray_one:       "Sacar la marca del modo gris"

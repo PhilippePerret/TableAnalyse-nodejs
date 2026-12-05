@@ -110,9 +110,6 @@ options_menu:
   coordinates:      "Show Coordinates"
   form_names:       "Show Portion Names"
   autosave:         "Autosave"
-  theme_A:          "Theme A — Plain"
-  theme_B:          "Theme B — ScoreAnalyse"
-  theme_C:          "Theme C — Dark"
 
 mark_menu:
   ungray_one:       "Take the mark out of grey mode"

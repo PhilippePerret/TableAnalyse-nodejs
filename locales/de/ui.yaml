@@ -110,9 +110,6 @@ options_menu:
   coordinates:      "Koordinaten anzeigen"
   form_names:       "Namen der Formteile anzeigen"
   autosave:         "Automatisch speichern"
-  theme_A:          "Thema A — Schlicht"
-  theme_B:          "Thema B — ScoreAnalyse"
-  theme_C:          "Thema C — Dunkel"
 
 mark_menu:
   ungray_one:       "Markierung aus dem Graumodus nehmen"

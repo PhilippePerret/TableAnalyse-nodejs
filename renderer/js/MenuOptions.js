@@ -5,7 +5,6 @@ import { Cancel } from './CancelManager.js'
 import { Current } from './Current.js'
 import { Grid } from './Grid.js'
 import { UI } from './UI.js'
-import { Themes } from './Themes.js'
 import { Systeme } from './Systeme.js'
 import { on } from './events.js'
 import { t } from './i18n.js'
@@ -90,10 +89,6 @@ export class OptionsTool extends MenusTool {
     Preferences.set('autosave', option.dataset.checked != 'true')
     Preferences.saveData('autosave', pref('autosave'))
     Current.analyse.savePreferences()
-  }
-
-  static onActivate_theme(e, option){
-    Themes.apply(option.dataset.theme)
   }
 
   static onActivate_cancel(e, option){

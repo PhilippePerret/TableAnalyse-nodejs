@@ -74,3 +74,9 @@ test('menu « Marques › Ajuster » : « Horizontalement », « Verticalement �
   assert.equal(ui['adjust_menu.h'], 'Horizontalement')
   assert.equal(ui['adjust_menu.v'], 'Verticalement')
 })
+
+test('choix du thème supprimé (menu « Options »)', () => {
+  assert.equal(Object.keys(load('fr', 'ui')).filter(k => /theme_[ABC]$/.test(k)).length, 0)
+  const html = fs.readFileSync(path.join(DIR, '..', 'renderer', 'index.html'), 'utf8')
+  assert.ok(!html.includes('data-theme'))
+})

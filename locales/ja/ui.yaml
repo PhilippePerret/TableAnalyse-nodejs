@@ -110,9 +110,6 @@ options_menu:
   coordinates:      "座標を表示"
   form_names:       "部分の名前を表示"
   autosave:         "自動保存"
-  theme_A:          "テーマ A — シンプル"
-  theme_B:          "テーマ B — ScoreAnalyse"
-  theme_C:          "テーマ C — ダーク"
 
 mark_menu:
   ungray_one:       "マークをグレーモードから外す"
