@@ -24,6 +24,9 @@ L'opération suivante va consister à découper la partition en ses systèmes po
 
 Bravo, votre partition est prête à être analysée !
 
+==== Création dans un dossier existant ====
+
+Si vous choisissez un dossier contenant déjà un dossier `systems` avec ses systèmes, l'application vous demande s'il faut transformer ce dossier en analyse et le fait si vous répondez positivement.
 
 [[analyse-infos]]
 === Informations de l'analyse ===

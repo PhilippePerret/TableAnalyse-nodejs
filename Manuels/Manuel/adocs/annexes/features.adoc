@@ -14,6 +14,9 @@ pose de marques | type de la marque | Description
 |====
 | Fonctionnalité | Détail | Explication
 
+2+| <<form-building, Construction de la forme>>
+| La forme de la pièce (structure) peut se construire automatiquement à partir des indications des portions (parties) ainsi que des thèmes (sections ou segments), en respectant les proportions, pour donner une véritable image synthétique et juste de la pièce.
+
 2+| <<prefs, Réglage de tous les aspects>>
 | Dans le panneau des préférences, on trouve un réglage par défaut d'à peu près tous les paramètres de l'analyse, depuis la taille des numéros de mesure jusqu'à l'épaisse d'un cadre contenant un motif, en passant par la couleur des accords. Si un réglage utilse manque, n'hésitez pas à <<bug-issue, le signaler>>.
 
@@ -82,5 +85,8 @@ pose de marques | type de la marque | Description
 
 2+| Annulation/Rétablissement
 | Possibilité d'annuler ou de rétablir une annulation.
+
+2+| <<analyse-move-view, Déplacement rapides>>
+| Tout est fait dans l'application pour se déplacer le plus rapidement dans la pièce.
 
 |====

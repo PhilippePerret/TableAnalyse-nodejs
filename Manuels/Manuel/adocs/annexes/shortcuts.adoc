@@ -435,7 +435,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | `p`
 | Forme
 | Partie (borne)
-| Les bornes et les cadres proposés dépendent du menu « Forme > Marques ».
+| Les bornes et les cadres proposés dépendent du menu « Forme > Types de marques ».
 
 | `a`
 | Forme

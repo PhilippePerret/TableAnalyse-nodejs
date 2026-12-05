@@ -24,7 +24,7 @@ Pour procéder à l'export :
 | Format du papier  | Auto-explicatif. Pour une taille personnalisée, c'est l'unité ci-dessus qui sera utilisée.
 | Orientation       | En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)
 | Marge | Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c'est marge haute et basse, puis marge droite et gauche (`haute/basse droite/gauche`, séparateur = espace, rien d'autre), si QUATRE valeurs, c'est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d'une montre (`haute gauche basse droite`), toujours dans l'unité choisie plus haut.
-| Espace blanc maximal | En exportant l'analyse, l'application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document.
+| Espace blanc maximal | En exportant l'analyse, l'application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <<delete-white-spaces, Suppression des blancs>>.
 | Mémorisation des réglages | On peut consigner ces réglages pour qu'ils soient affichés par défaut chaque fois qu'on doit exporter.
 
 |====

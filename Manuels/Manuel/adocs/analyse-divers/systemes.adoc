@@ -17,6 +17,8 @@ Pour lancer la découpe de la partition — si vous ne l'avez pas demandé lors 
 
 La numérotation se fait de façon automatique après le découpage des systèmes. Elle peut parfois échouer sur certaines mesures, donc il convient de toujours vérifier cette numérotation avant de commencer et de la corriger au besoin.
 
+Cette numérotation peut aussi se faire après découpage sans numérotation grâce au menu « Outils > Numéroter la partition ».
+
 TIP: Pour vérifier rapidement la bonne numérotation des mesures, allez en bout de partition et comparez le numéro généré par l'application et celui indiqué sur la partition. En cas de divergence, remontez les systèmes jusqu'à trouver le premier où les numéros étaient encore synchronisés. C'est ce système qui contient fatalement une erreur. Le corriger en utilisant une des deux méthodes ci-dessous.
 
 ===== Ajout d'un numéro manquant =====
@@ -46,6 +48,17 @@ Vous pouvez définir manuellement la distance entre le système est sa **LNM** (
 * définissez la distance à l'aide du curseur en pouvant suivre l'effet en direct sur la table d'analyses.
 
 NOTE: La distance est automatiquement mémorisée.
+
+[[lock-num-mesures]]
+===== Verrouillage des numéros de mesures =====
+
+Pour éviter de bouger involontairement les numéros de mesure, on peut les verrouiller grâce :
+
+* « Options > Verrouiller les numéros de mesure »
+
+On les déverrouille avec le même menu renommé : 
+
+* « Options > Déverrouiller les numéros de mesure »
 
 [[systems-preparation]]
 === Nettoyage des systèmes ===
@@ -144,3 +157,20 @@ Bien entendu, le déplacement d'un système entraine le déplacement de tous ses
 | Pour **ne déplacer que le système** (donc seulement les portées), sans bouger aucune des autres marques.
 | Tenez la touche `ALT` (`OPTION`) et la touche `MAJ` appuyées.
 |====
+
+[[delete-white-spaces]]
+==== Suppression des blancs ====
+
+L'outil « Outils > Supprimer les blancs… » permet de ramener à leur valeur maximale tous les blancs sur la table afin d'obtenir un aspect esthétique correspondant au document qui sera exporté ou imprimé.
+
+Cela permet d'écarter grandement les espaces entre les systèmes (ou autre) et, à un moment, tous les ramener à des proportions plus raisonnables.
+
+[[system-open-image]]
+==== Ouvrir l'image ====
+
+On peut également ouvrir l'image du système dans le logiciel propre à l'ordinateur en choisissant l'item « Ouvrir l'image » du menu contextuel du système (clic-droit ou control+clic sur le système).
+
+[[system-show-in-finder]]
+==== Montrer dans le Finder ====
+
+On peut enfin montrer l'image du système dans le Finder (ou le bureau) en choisissant l'item « Montrer dans le Finder » du menu contextuel du système (clic-droit ou control+clic sur le système).

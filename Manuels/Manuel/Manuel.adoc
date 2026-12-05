@@ -6,33 +6,12 @@ TODO
 - DOCUMENTER: Couleur pour le panneau "Aspect…"
 - DOCUMENTER: Vérifier les raccourcis clavier
 - DOCUMENTER (fonctionnalités non trouvées dans le manuel, vérifiées par lecture complète) :
-  3. Annulation : Cmd+z / Cmd+Maj+z, « Options > Annuler : … », « Historique des annulations » (le manuel dit encore la suppression définitive)
-  4. Overlap : « Retirer de la liste (ne plus signaler) » (le voyant et la liste sont décrits)
-  5. Menu « Langue »
-  8. Notation américaine (le manuel ne cite que batave et italienne)
-  9. « Outils > Numéroter la partition » (menu seul, hors découpe)
-  10. « Outils > Supprimer les blancs »
-  11. « Forme > Voir la forme » et Options > « Afficher noms des portions »
-  12. « Forme > Aller à la portion » (Début / Fin) ; menu contextuel « Aller au début / à la fin de la portion » ; clic sur une portion de la forme construite
-  13. Construction de la forme : champs Type de forme, Précision, Description
-  14. Marques de forme (menu contextuel) : « Aligner à la mesure », « Replacer la marque à sa hauteur »
-  15. Menu contextuel : « Aligner sur les marques de même type », « Aligner avec l'harmonie », « Aligner sur l'accord »
-  17. Marques > « Mettre le type à… »
-  18. Menu Aligner : « Au centre vertical », « Au centre horizontal », « Annuler l'alignement »
-  19. Menu Ajuster : « Répartir verticalement / horizontalement », « Annuler l'ajustement »
-  20. Menu Bords : supprimer / remettre le bord gauche, droit, haut, bas
-  21. Menu Sélection : « Sélectionner des marques… », « Sélectionner même type », « Aller à la première sélection », « Sélection suivante / précédente », « Tout désélectionner »
   22. Options > « Version couleur » (affichage sur la table)
-  23. Options > « Verrouiller les numéros de mesure »
   24. Options > « Afficher les coordonnées »
   25. Options > thèmes « Thème A — Sobre », « Thème B — ScoreAnalyse », « Thème C — Sombre »
   26. Aspect de l'analyse « Discret » (seuls « Gris » et « Clair de gris » sont cités)
   27. Suggestions (valeurs déjà utilisées) : « Aucune », « Menu », « Panneau latéral »
-  28. Réglette : « Épingler »
   29. Saisie rapide : « Vider la touche »
-  30. Menu contextuel du système : « Ouvrir l'image », « Afficher dans le Finder »
-  31. Fenêtre scindée : « Actualiser la visualisation »
-  32. Création dans un dossier existant : proposition « Créer l'analyse dans ce dossier ? » (images de systèmes ou PDF présents)
 
 ANNULATIONS (Cmd+z) ET RÉTABLISSEMENTS (Cmd+Maj+z)
 - Actions annulables :
@@ -65,7 +44,6 @@ ANNULATIONS (Cmd+z) ET RÉTABLISSEMENTS (Cmd+Maj+z)
   18. Assemblage d'un extrait de partition
 - CORRECTION : J'en suis à Préférences
 
-TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
   * utilisation de la réglette des marques d'accord et d'harmonie
@@ -79,7 +57,17 @@ TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * copier-coller une marque ou un groupe de marques (Cmd+c)
   * Déplacement de la marque : à la souris ou aux flèches
   * ALIGNEMENT DES MARQUES : gros chapitre à faire (alignement naturel, utilisation de la grille, alignement accord/harmonie, etc.)
+  
+  TUTORIEL : Toutes les façons de se déplacer dans l'analyse
+    - Alt+g puis numéro mesure
+    - cmd/ctrl + ↑/↓ pour scroller
+    - + maj pour aller plus vite
+    - menu « Forme > Aller à la portion > ...
+    - clic sur forme dans la forme construite
+    - clic sur mesure dans forme construite
+    - division de fenêtre
 
+TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
 
 TUTORIEL : 
   * utilisation des variables
@@ -108,32 +96,12 @@ TUTORIEL : Faire des images de code
 
 ////
 
-include::adocs/introduction.adoc[]
-
-include::adocs/prise-en-main.adoc[]
-
-include::adocs/aide.adoc[]
-
-include::adocs/features.adoc[]
+include::adocs/introduction/_main.adoc[]
 
 include::adocs/analyse/_main.adoc[]
 
-include::adocs/systemes.adoc[]
-
-include::adocs/marques.adoc[]
-
-include::adocs/accords.adoc[]
-
-include::adocs/preferences.adoc[]
-
-include::adocs/forme.adoc[]
+include::adocs/analyse-divers/_main.adoc[]
 
 include::adocs/boite-a-outils/_main.adoc[]
 
-include::adocs/best-practices.adoc[]
-
-include::adocs/partage.adoc[]
-
-include::adocs/shortcuts.adoc[]
-
-include::adocs/annexes.adoc[]
+include::adocs/annexes/_main.adoc[]

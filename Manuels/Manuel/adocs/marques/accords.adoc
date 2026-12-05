@@ -3,7 +3,7 @@
 
 Une marque accord attend simplement la valeur de l'accord. Cette valeur doit respecter le <<chord-writing, format requis par l'application>>.
 
-On peut ajouter un trait de prolongation simplement en tirant sur le bord droit de la marque. On peut également ajouter ` --` après le nom de l'accord.
+On peut ajouter un trait de prolongation simplement en tirant sur le bord droit de la marque. On peut également ajouter ` --` après le nom de l'accord pour rendre ce trait obligatoire.
 
 [options="header"]
 |====
@@ -12,3 +12,9 @@ On peut ajouter un trait de prolongation simplement en tirant sur le bord droit 
 |====
 
 Voir <<chord-writing>> pour savoir comment écrire les accords de façon valide.
+
+===== aligner l'accord avec son harmonie =====
+
+Les marques d'accords sont régis par les <<tags-align, règles d'alignement>> de toutes les autres marques, mais elles peuvent en plus être alignées à leur fonction harmonique (__harmonie__) sous la portée. Pour aligner l'accord à son harmonie :
+
+* choisissez l'item « Aligner sur l'harmonie » de son <<tags-contextual, menu contextuel>>.

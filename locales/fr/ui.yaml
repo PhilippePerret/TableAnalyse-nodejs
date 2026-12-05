@@ -165,7 +165,7 @@ adjust_menu:
 selection_menu:
   group:            "Grouper les éléments sélectionnés"
   ungroup:          "Dégrouper les éléments sélectionnés"
-  select_all:       "Sélectionner des marques…"
+  select_all:       "Sélectionner les marques…"
   same_type:        "Sélectionner même type"
   goto_first:       "Aller à la première sélection"
   goto_next:        "Sélection suivante"

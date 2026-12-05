@@ -9,6 +9,8 @@ Débloquer l'application, sur MacOS avec le code fourni et sous Windows en la so
 
 À l'ouverture de l'application **__Table d’Analyse__**, aucune analyse n'est ouverte, il faut donc la créer.
 
+Vous pouvez commencer par **choisir la langue** de l'interface dans le menu « Analyse > Langue > ... ». Si votre langue s'y trouve, choisissez-la.
+
 // Note-lien vers la vidéo de prise en main si on préfère "voir"
 
 Pour ce faire, vous avez juste besoin d'une partition au format PDF, c'est tout.

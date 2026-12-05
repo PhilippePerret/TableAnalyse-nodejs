@@ -1,0 +1,12 @@
+[[annexes]]
+== Annexes ==
+
+include::shortcuts.adoc[]
+
+include::preferences.adoc[]
+
+include::annexes.adoc[]
+
+include::features.adoc[]
+
+include::best-practices.adoc[]

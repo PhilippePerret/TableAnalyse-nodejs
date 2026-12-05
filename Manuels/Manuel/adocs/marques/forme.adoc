@@ -1,6 +1,17 @@
 [[tags-form]]
 ==== Marque de forme ====
 
+****
+* <<tags-form-description>>
+* <<tags-form-limit>>
+* <<tags-form-names>>
+* <<tags-form-goto, Se rendre à une portion>>
+* <<tags-form-position-borne>>
+****
+
+[[tags-form-description]]
+===== Description =====
+
 Permet d'indiquer les parties, les sections et les segments de la partition pour révéler la forme de la pièce.
 
 Cette marque est particulièrement importante pour l'analyse puisque c'est elle qui permet de définir et de <<form-building, construire la forme de l'œuvre>>.
@@ -51,9 +62,42 @@ NOTE: Si une marque de fin n'est pas définie, l'application considère que la f
 
 Pour les versions cadre, on peut allonger leur hauteur en "tirant" sur le bord bas de l'image.
 
+[[tags-form-limit]]
+===== Limitation des types =====
 
-===== Limitation des types dans le menu des types =====
-
-Si on ne veut placer que des portions de type « Borne » ou « Cadre », on peut cocher ou décocher les items du menu « Forme > Marques > … ». De cette manière, seuls les sous-types cochés apparaitront dans le menu.
+Si on ne veut placer que des portions de type « Borne » ou « Cadre », on peut cocher ou décocher les items du menu « Forme > Types de marques > … ». De cette manière, seuls les sous-types cochés apparaitront dans le menu.
 
 NOTE: Notez que ce réglage n'affecte en rien l'affichage sur la table d'analyse, ni son exportation. Si le type « Cadre » est décoché, les portions de ce type resteront visibles.
+
+[[tags-form-names]]
+===== Affichage des noms des bornes =====
+
+Si l'on désire voir le nom des portions quand on utilise l'__affichage des portions par borne__, on peut cocher le menu « Options > Afficher le nom des portion ».
+
+On obtient le même effet avec le menu : « Forme > Voir la forme ».
+
+[[tags-form-goto]]
+===== Se rendre à une portion =====
+
+On peut se rendre très rapidement à un endroit de la partition en activant un menu : « Forme > Aller à la portion > ... » en choisissant le début ou la fin de la portion à voir.
+
+NOTE: Notez qu'on peut aussi se rendre directement au début d'une portion en cliquant sur elle dans la <<form-building, forme construite>> ou sur le numéro de mesure de début ou de fin de la même forme.
+
+[[tags-form-position-borne]]
+===== position des marques de type « Borne »
+
+**Hauteur**
+
+Les marques de type « borne » se placent automatiquement à leur hauteur dévolue par les <<prefs-forme, préférences>> (contrairement aux marques de type __Cadre__). Mais il est possible de les déplacer avec les flèches au besoin.
+
+Si vous voulez les remettre à leur position naturelle après déplacement :
+
+* activez l'item « Replacer la marque à sa hauteur » de son <<tags-contextual, menu contextuel>>.
+
+**Alignement**
+
+Vous pouvez également aligner parfaitement la borne à la mesure :
+
+* activez l'item « Aligner à la mesure » de son <<tags-contextual, menu contextuel>>.
+
+NOTE: Les __débuts__ de portion seront alignés au __début__ de la mesure tandis que les __fins__ de portion seront alignés à la __fin__ de la mesure. Ce __début__ et cette __fin__ de mesure sont déterminés par les numéros de mesure.

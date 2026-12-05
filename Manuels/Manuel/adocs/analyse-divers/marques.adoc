@@ -13,6 +13,7 @@ Voir <<tags-types, tous les types de marques>>.
 ** <<tags-move>>
 ** <<tags-contextual>>
 ** <<tags-edit>>
+** <<tags-align>>
 ** <<tags-delete>>
 ** <<tags-lock>>
 * <<tags-group, Regroupement de marques>>
@@ -40,7 +41,7 @@ Déteminez si vous voulez que la marque se crée au simple clic ou au double-cli
 * ouvrez les préférences en activant le menu « Analyse > Préférences… » ou en jouant le raccourcis-clavier `Cmd + ,` (Ctrl sous Windows),
 * choisissez la valeur de menu sur la ligne « Création d'une nouvelle marque » de la section « Marques », entre « simple clic » ou « double clic ».
 
-===== Notation des notes (entrée et sortie) ====
+===== Notation des notes (entrée et sortie) =====
 
 Déterminez ensuite le mode d'entrée et d'affichage des notes, en choisissant batave (par lettre de A à G) ou italien (par note de Do à Si) :
 
@@ -61,7 +62,7 @@ NOTE: Le choix entre le clic et le double-clic se fait dans les <<prefs, préfé
 
 S'ouvre ensuite le panneau des types de marques qui permet de choisir la marque à créer sur la table d'analyse. Tous les types sont décrits <<tags-types, ci-dessous>>.
 
-===== Six méthodes de pose (__+ aujourd'hui ?…__) =====
+===== Sept méthodes de pose (__+ aujourd'hui ?…__) =====
 
 Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq méthodes qui permettent d'accélérer considérable l'analyse d'une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.
 
@@ -158,6 +159,16 @@ C'est incontestablement la méthode la plus rapide (__pour les accords et les ha
 
 Pour le réglage de la réglette, voyez ses <<pref-reglette, préférences propres>>.
 
+**Épingler des marques**
+
+Si des marques vous sont absolument utiles tout le temps pour une analyse donnée, vous pouvez les __épingler__. Pour se faire : 
+
+* activez la réglette si elle ne l'est pas,
+* control-cliquez (ou clic droit) sur la marque,
+* choisissez l'item de menu « Épingler ».
+
+Pour désépingler la marque, choisissez l'item « Ne plus épingler » (ou similaire).
+
 [[duplique-method]]
 ===== Méthode __par duplication__ =====
 
@@ -212,12 +223,33 @@ On peut sélectionner **plusieurs marques** en utilisant une des méthodes décr
 [cols="1,3", options="header"]
 |====
 | À l'aide de… | Manipulation
+
 | **Rectangle de sélection**
 | Cliquez au-dessus et à gauche de la 1^re^ marque à sélectionner puis, la souris appuyée, glissez jusqu'à un point au-dessous et à droite de la dernière marque, puis relâcher la souris. 
 Notez que cette méthode ne sélectionne pas les <<tags-lock, marques verrouillées>>.
+
 | **Touche MAJ**
 | Désélectionnez toutes les marques, pressez la touche MAJ et cliquez sur toutes les marques à sélectionner.
+
+| **« Sélection > Sélectionner les marques… »**
+| Un panneau permet de sélectionner toutes les marques voulues, suivant leur type et leur contenu. +
+Pour les __expressions régulières__ voir un site consacré à ce sujet qui dépasse le cadre de ce manuel.
+
+| **« Sélection > Sélectionner même type »**
+| Sélectionne toutes les marques du même type que la marque sélectionnée.
+
+| **« Sélection > Aller à la première sélection »**
+| Permet de scroller la fenêtre pour afficher la première des marques sélectionnées.
+
+| **« Sélection > Sélection suivante »**
+| Permet de scroller la fenêtre pour afficher la marque sélectionnée suivante.
+
+| **« Sélection > Sélection précédente »**
+| Permet de scroller la fenêtre pour afficher la marque sélectionnée précédente.
+
 |====
+
+Bien entendu, le menu « Sélection > Tout désélectionner » permet de vider la sélection. Plus aucune marques n'est sélectionnée.
 
 ===== Désélection des marques =====
 
@@ -252,6 +284,100 @@ Vous pouvez modifiez complètement la marque, jusqu'à même changer son <<tags-
 | <<tags-select, Sélectionner>> la marque puis pressez la touche Entrée
 | <<tags-contextual, Ouvrez le menu contextuel>> et choisissez l'item « Éditer… »
 |====
+
+[[tags-align]]
+==== Alignement de la marque ====
+
+Quand on pose une marque __alignable__, et si la préférence « Ajuster marques de même type » est activtée, cette marque s'aligne automatiquement aux marques de même type déjà posées sur la table d'analyse si elle est à moins de la distance minimale de magnétisme définie par les <<prefs-magnet-tag, préférences (section « Grille et alignement »)>>.
+
+On peut cependant forcer l'alignement d'une marque avec les autres marques de même type. Pour ce faire : 
+
+* choisissez l'item « Aligner sur autres marques » du <<tags-contextual, menu contextuel>> de la marque à aligner.
+
+[cols="1,1", width="50%", options="header"]
+|====
+^| Marques alignées      
+^| Marques libres
+
+| Accords +
+  Harmonies/Cadences +
+  Modulations +
+  Emprunts +
+  Numéros de mesure +
+  Pédales +
+
+| Motifs +
+  Type de note +
+  Degré de la note +
+  Segments +
+  Images +
+  Extraits de partition
+  Cadres +
+  Textes +
+  Mises en page +
+  Cercles
+|====
+
+===== Aligner les marques quelconques entre elles =====
+
+Des marques quelconques peuvent être alignées entre elles grâce aux menus d'alignement « Marques > Aligner > ... ». Voici les différentes valeurs et leur effet (somme toute classique, rien de révolutionnaire en la matière) :
+
+NOTE: Dans le tableau ci-dessous, « les marques » désigne **toutes les marques sélectionnées** et « la marque » désigne **une des marques sélectionnées*.
+
+[cols="1,3", options="header"]
+|====
+| Menu | Effet
+
+| **haut**
+| Les marques s'alignent sur le bord haut de la marque le plus en haut.
+
+| **bas**
+| Les marques s'alignent sur le bord bas de la marque se trouvant le plus en bas.
+
+| **au centre vertical**
+| Les marques s'alignent sur le centre vertical de toute la sélection.
+
+| **à droite**
+| Les marques s'alignent sur le bord droit de la marque la plus à droite
+
+| **à gauche**
+| Les marques s'alignent sur le bord gauche de la marque la plus à gauche.
+
+| **au centre horizontal**
+| Les marques s'alignent sur le centre horizontal de l'ensemble des marques.
+|====
+
+Pour **annuler l'alignement** :
+
+* choisissez le menu « Marque > Aligner > Annuler l'alignement ».
+
+===== __Répartir__ des marques quelconques =====
+
+Outil classique également, on peut répartir horizontalement ou verticalement toutes les marques sélectionnées, quelle qu'elles soient à l'aide des menus :
+
+NOTE: Dans le tableau ci-dessous, « les marques » désigne **toutes les marques sélectionnées**.
+
+[cols="1,3", options="header"]
+|====
+| Menu | Effet
+
+| **Répartir verticalement**
+| Place les marques à égale distance selon l'axe vertical.
+
+| **Répartir horizontalement**
+| Place les marques à égale distance selon l'axe horizontal.
+
+| **Horizontalement**
+| Place les marques sur la même ligne horizontale.
+
+| **Verticalement**
+| Place les marques sur la même ligne verticale.
+
+| **Annuler l'alignement**
+| Annule l'alignement qui vient d'être effectué.
+
+|====
+
 
 [[tags-delete]]
 ==== Suppression de la marque ====
@@ -413,22 +539,22 @@ NOTE: Au début de l'utilisation de la table, on aura peut-être tendance à tro
 
 NOTE: Pour accélérer la pose des marques, on peut __bloquer__ un type (menu « Marques > Bloquer le type à … > ... ») et poser toutes les marques de ce type d'un coup. Par exemple, on peut poser toutes les marques d'accord d'un coup par ce biais, ce qui accélère considérablement l'analyse. Voir la description dans les <<best-practices, bonnes pratiques>>.
 
-include::marques/accords.adoc[]
-include::marques/harmonies.adoc[]
-include::marques/modulations.adoc[]
-include::marques/emprunts.adoc[]
-include::marques/cadences.adoc[]
-include::marques/cadres.adoc[]
-include::marques/forme.adoc[]
-include::marques/type-note.adoc[]
-include::marques/motifs.adoc[]
-include::marques/segment.adoc[]
-include::marques/images.adoc[]
-include::marques/textes.adoc[]
-include::marques/pedales.adoc[]
-include::marques/cercles.adoc[]
-include::marques/mise-en-page.adoc[]
-include::marques/extraits-partition.adoc[]
+include::../marques/accords.adoc[]
+include::../marques/harmonies.adoc[]
+include::../marques/modulations.adoc[]
+include::../marques/emprunts.adoc[]
+include::../marques/cadences.adoc[]
+include::../marques/cadres.adoc[]
+include::../marques/forme.adoc[]
+include::../marques/type-note.adoc[]
+include::../marques/motifs.adoc[]
+include::../marques/segment.adoc[]
+include::../marques/images.adoc[]
+include::../marques/textes.adoc[]
+include::../marques/pedales.adoc[]
+include::../marques/cercles.adoc[]
+include::../marques/mise-en-page.adoc[]
+include::../marques/extraits-partition.adoc[]
 
 ---
 
@@ -442,9 +568,9 @@ L'aspect de nombreuses marques peut se définir très précisément.
 
 Le menu « Aspect… » ouvre cette fenêtre :
 
-[cols="2,1,1"]
+[cols="3,1,2"]
 |====
-.9+| image:images/panneaux/aspect/boite.png[]
+.12+| image:images/panneaux/aspect/_boite.png[]
 | | **Boite « Aspect… »**
 
 | image:images/panneaux/aspect/epaisseur.png[]
@@ -454,7 +580,16 @@ Le menu « Aspect… » ouvre cette fenêtre :
 | **Intensité du trait**, de complètement blanc à noir intense.
 
 | image:images/panneaux/aspect/type-trait.png[]
-| **Type de trait**, qui peut être continu ou en pointillés.
+| **Type de trait**, qui peut être __continu__ ou en __pointillés__.
+
+| image:images/panneaux/aspect/traits.png[]
+| Définit les **traits visibles** ou masqués. Cliquez sur un trait pour le faire apparaitre ou disparaitre.
+
+| image:images/panneaux/aspect/courbure.png[]
+| Définit la **courbure** du trait plus ou moins marquée.
+
+| image:images/panneaux/aspect/rotation.png[]
+| Définit la **rotation** de la marque sur la table.
 
 | image:images/panneaux/aspect/taille-texte.png[]
 | **Taille du texte**, si la marque en contient un (<<tags-motifs, motif>>, <tags-segment, segment>>, etc.).
@@ -485,13 +620,39 @@ On peut « tirer un trait », une liaison, entre deux marques. Pour se faire, 
 
 image::images/liaison/relier.png[]
 
-Une liaison se marque entre les deux marques et s'ouvre la fenêtre de définition de la liaison.
+Une liaison se marque entre les deux marques et s'ouvre la fenêtre de définition de la liaison (ci-dessous, elle est présentée en son état à la date de la dernière version au moment de la rédaction de ce manuel).
 
-[cols="2,1,2"]
+[cols="2,2,2"]
 |====
-.2+| image:images/liaison/panneau-liaison.png[]
+.9+| image:images/liaison/panneau-liaison.png[]
 | image:images/liaison/liaisons-memorisees.png[]
 | Pour choisir un des types de liaison déjà mémorisé.
+
+| image:images/liaison/type-trait.png[]
+| Type du trait, entre continu et pointillé.
+
+| image:images/liaison/epaisseur.png[]
+| Réglage de l'épaisseur du trait.
+
+| image:images/liaison/courbure.png[]
+| Accentuation de la courbure, de plat à très courbée.
+
+| image:images/liaison/couleur.png[]
+| Couleur de la liaison, donc seulement pour les <<analyse-export, exports>> ou les impressions en couleur.
+
+| image:images/liaison/fleche-debut.png[]
+| Forme de la flèche de début du trait, s'il y a une flèche.
+
+| image:images/liaison/fleche-fin.png[]
+| Forme de la flèche de fin du trait, s'il y a une flèche.
+
+| image:images/liaison/eloignement.png[]
+| Éloignement du trait par rapport aux marques, pour régler encore mieux l'esthétisme.
+
+| image:images/liaison/memoriser.png[] +
+image:images/liaison/memoriser-2.png[]
+| Pour mémoriser l'aspect sous un nom qui pourra être rappelé plus tard (menu tout en haut) pour appliquer automatiquement les mêmes réglages. +
+Si le nom existe déjà, les réglages actuels remplacent les précédents.
 
 |====
 
@@ -508,6 +669,7 @@ Parfois, lorsque l'on passe de notation batave (A, B, C…) en notation italienn
 | Indicateur de chevauchement (le voyant rouge contenant un point d'interrogation).
 
 | image:images/fenetre/overlap-list.png[]
-| Pour trouver le chevauchement, cliquez sur le voyant puis choisissez la ligne voulue. Vous rejoindrez aussitôt la mesure en question et pourrez corriger ce chevauchement.
+| Pour trouver le chevauchement, cliquez sur le voyant puis choisissez la ligne voulue. Vous rejoindrez aussitôt la mesure en question et pourrez corriger ce chevauchement. +
+Vous pouvez supprimer de la liste un item en cliquant sur la croix.
 |====
 

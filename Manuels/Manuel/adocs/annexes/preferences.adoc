@@ -9,7 +9,25 @@ Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes pe
 
 Les préférences de **__Table d’Analyse__** présentent une particularité par rapport à la plupart des applications : on peut y définir les valeurs qui seront communes à toutes les analyses, mais aussi __fixer__ certains réglages (ceux qu'on veut) pour l'analyse courante, quand c'est utile. Pour __fixer__ un réglage différent pour l'analyse courante, réglez-le puis cochez la case présentant un cadenas avec « Analyse ».
 
-Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'application.
+[[prefs-analyse-ou-appli]]
+=== Préférences d'application ou d'analyse ===
+
+Dans les préférences de l'application (`Cmd + ,` — ou `Ctrl` sous Windows), il faut faire une différence entre les **préférences de l'application** et les **préférences de l'analyse**.
+
+[cols="1,1"]
+|====
+^| **Préférences de l'application**
+^| **Préférences de l'analyse**
+
+| Une préférence s'applique à l'application __donc aussi à toutes les analyses__ si le bouton image:images/pictos/pref-lock-analyse-off.png[] est décoché (grisé).
+| Une préférence s'applique à l'analyse __et seulement à l'analyse courante__ si l'on enclenche le bouton image:images/pictos/pref-lock-analyse-on.png[]. Les autres analyses conserveront les valeurs par défaut.
+
+| C'est le cas par exemple du format de fichier d'aide à ouvrir de préférence.
+| C'est le cas par exemple et typiquement pour la sauvegarde automatique ou l'entrée des notes dans la notation batave.
+|====
+
+[[prefs-liste-parametres]]
+=== Liste des paramètres ===
 
 [cols="1,2", options="header"]
 |====
@@ -68,7 +86,7 @@ Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'app
 | __Couleur des numéros de mesure__
 | Couleur héxadécimale des numéros de mesure. Vous pouvez utiliser un service comme https://htmlcolorcodes.com/fr/[Code couleur HTML] pour trouver votre couleur.
 
-2+| **Grille et alignement**
+2+| [[prefs-magnet-tag]]**Grille et alignement**
 2+| __Il est question dans cette partie de tout ce qui concerne l'alignement des marques, pour obtenir l'aspect le plus esthétique possible très rapidement.__
 
 | __Ajuster en hauteur les marques de même type__
@@ -108,7 +126,7 @@ Voyez maintenant toutes les valeurs de préférences, donc par défaut, de l'app
 | __Itérations minimales__
 | Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu'on puisse la trouver dans la réglette. Par exemple, si la valeur est 4 (valeur par défaut), une marque devra être répétée au moins 4 fois, à l'identique, pour apparaitre sur la réglette. Astuce : le mieux est d'augmenter ce chiffre à mesure que l'analyse se développe pour garder un nombre raisonnable de marques.
 
-2+| **Forme**
+2+| [[prefs-forme]]**Forme**
 2+| __Préférences concernant la forme, la structure de la pièce et sa construction sur la table d'analyse ainsi que l'aspect des marques au cours de la partition.
 
 | __Hauteur des marques de parties__

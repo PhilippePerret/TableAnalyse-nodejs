@@ -21,8 +21,14 @@ Comme pour l'<<tags-chord, accord>>, on peut également tirer le bord droit ou a
 | Accord de tonique __dominantisé__ | `I7` — marque particulière du système d'harmonisation de Philippe Perret pour indiquer un phénomène classique : la dominantisation provisoire de la tonique pour appeler la sous-dominante sans pourtant moduler.
 |====
 
+===== aligner une harmonie à son accord =====
+
+Les marques d'harmonie sont régis par les <<tags-align, règles d'alignement>> de toutes les autres marques, mais elles peuvent en plus être alignées à leur fonction accord au-dessus de la portée. Pour aligner l'harmonie à son accord :
+
+* choisissez l'item « Aligner sur l'accord » de son <<tags-contextual, menu contextuel>>.
 
 [[harmonies-valeurs-defaut]]
 ===== Valeurs par défaut des harmonies =====
 
 Contrairement aux <<tags-chord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
+

@@ -15,7 +15,7 @@ for ( const [type, content, top, left] of [['acc', 'C', 600, 300], ['acc', 'G7',
 const [c, g7, i, f, v] = marks
 
 T.test('menu principal « Sélection » : libellés exacts', async () => {
-  for ( const label of ['Sélectionner des marques…', 'Sélectionner même type', 'Aller à la première sélection', 'Sélection suivante', 'Sélection précédente', 'Tout désélectionner'] ) {
+  for ( const label of ['Sélectionner les marques…', 'Sélectionner même type', 'Aller à la première sélection', 'Sélection suivante', 'Sélection précédente', 'Tout désélectionner'] ) {
     const it = await item(label)
     T.eq(it && it.label, label, label)
   }

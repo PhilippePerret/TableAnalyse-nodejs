@@ -1,5 +1,3 @@
-== Annexes ==
-
 [[bug-issue]]
 === Signalement d'erreur ===
 

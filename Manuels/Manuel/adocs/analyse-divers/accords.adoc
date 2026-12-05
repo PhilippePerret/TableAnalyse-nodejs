@@ -20,6 +20,8 @@ Dans les textes, il faut indiquer un accord explicitement, surtout s'il est en n
 
 Cette exigence s'applique aux textes et de façon générale à tous les types de marques autres que : **Accord**, **Modulation**, **Emprunt**
 
+NOTE: L'écriture en **notation américaine** (3^e^ valeur du menu) permet aussi d'écrire tous les accords suivant cette langue, avec des lettres et des adjectifs __inversés__, par exemple `M7` au lieu de `7M` (pour 7^e^ majeure).
+
 [[chords-input]]
 === Entrée des accords ===
 

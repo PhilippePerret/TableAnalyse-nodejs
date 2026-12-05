@@ -5,6 +5,7 @@
 * <<scroll-fenetre>>
 * <<split-window>>
 * <<move-to-measure>>
+* <<move-to-portions>>
 * <<analyse-zoom>>
 ****
 
@@ -42,6 +43,18 @@ NOTE: Vous pouvez **appliquer le zoom** pour augmenter la partie visible (Cmd + 
 * jouez `Alt/Option + g` (« g » comme « go ») ou activez le menu « Forme > Aller à la mesure… »,
 * tapez le numéro de mesure à rejoindre,
 * cliquez « OK ».
+
+[[split-update-view]]
+===== Actualisation de la visualisation =====
+
+Pour le moment, la vue du haut (visualisation) ne s'actualise pas automatiquement. Pour forcer cette actualisation : 
+
+* activez le menu « Fenêtre > Actualiser la visualisation ». 
+
+[[move-to-portions]]
+==== Déplacement rapide dans la forme ====
+
+Cf. la partie <<tags-form-goto>>.
 
 [[analyse-zoom]]
 ==== Zoom de fenêtre ====

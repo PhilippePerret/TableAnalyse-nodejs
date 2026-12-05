@@ -25,6 +25,10 @@
 
 - **NE JAMAIS DÉPLACER UN MENU SANS DEMANDER** (Phil furieux 2026-11-29, #314) : cf. `.claude/feedback_menus.md`.
 
+- **JAMAIS DE TRAIT DÉCORATIF** (bordure gauche colorée des bandeaux, etc. : « l'affreux trait que tu ajoutes partout », Phil 2026-12-04, #370). Messages dans les panneaux : place DÉJÀ RÉSERVÉE, vide, rien ne bouge (`panelMessage`, Panneau.js).
+
+- Courbure « côté portée » (#371) : bouts vers la portée, milieu à l'opposé (Phil furieux de l'interprétation inverse, 2026-12-04).
+
 - **INTERLIGNE DES PRÉFÉRENCES FIGÉ** (Phil, 2026-11-29, #308) : 6 px entre lignes, 0,7 em au-dessus des titres. NE PLUS JAMAIS Y TOUCHER, ni à aucun espacement non demandé expressément.
 
 - **JAMAIS DE BARATIN DANS L'INTERFACE** (Phil furieux 2026-11-28, #282) : aucun texte explicatif, aide, note, description ajouté dans l'app (préférences, panneaux, menus) sans demande expresse. Libellés seuls.
@@ -52,7 +56,7 @@
 - Git : interdit en écriture sans autorisation expresse de Phil, SAUF commit obligatoire après chaque correction d'issue (un commit par issue, message contenant « Fixed #N » pour fermer l'issue au push).
   Modification hors issue : commit aussi, sans « Fixed » (2026-11-17).
   Gestion des issues = job de Claude, sans demander (2026-11-14) : jamais de commit d'issue sans « Fixed #N » ; issue corrigée restée ouverte → la fermer (`gh issue close N -c "Fixed by <sha>"`). Phil est le concepteur, ne touche pas au code.
-- Commande lancée par Phil lui-même (`!…`) : aucune réponse, aucun commentaire (même « Aucune nouvelle issue » jugé polluant, 2026-11-28 : après un push sans nouvelle issue, ne RIEN dire). Plus généralement (2026-11-23) : après toute chose « normale » (issue fermée par le push, vérification qui confirme l’attendu…), NE RIEN signaler — ne pas polluer l’espace de lecture.
+- Commande lancée par Phil lui-même (`!…`, p.e. `git push`) : AUCUNE réponse, AUCUN commentaire, AUCUNE vérification annoncée (Phil furieux 2026-12-04 : « Poussé ; aucune issue ouverte… »). Si une sortie est exigée : « . » seul. (même « Aucune nouvelle issue » jugé polluant, 2026-11-28 : après un push sans nouvelle issue, ne RIEN dire). Plus généralement (2026-11-23) : après toute chose « normale » (issue fermée par le push, vérification qui confirme l’attendu…), NE RIEN signaler — ne pas polluer l’espace de lecture.
 - Après une correction : « Fait. » SEUL. Même pour une grosse issue, même pour plusieurs issues (2026-11-14 : compte rendu de #115 jugé baratin).
 - Exception : signaler ce qui sort de la demande ET change ce que l'utilisateur vit (données supprimées/remplacées, confirmation ajoutée…). Jugés inutiles par Phil (2026-11-12) : placements de menus, détails d'implémentation, éléments laissés en place. Aussi (2026-11-13) : conséquences directes de ce que Phil a lui-même demandé (p.e. menu supprimé → ses éléments disparaissent).
   Aussi (2026-11-13) : la manière dont une retouche visuelle a été obtenue (p.e. flèche native remplacée par une flèche dessinée).

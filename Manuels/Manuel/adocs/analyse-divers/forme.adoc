@@ -37,16 +37,25 @@ Pour construire la forme, activez le menu « Forme > Construire… ». Choisis
 
 Les réglages permettent de définir ce qui doit être affiché dans la forme dessinée.
 
-[cols="1,3,3", options="header"]
+[cols="1,1,1"]
 |====
-| Paramètres | Description | Notes
+.6+| image:images/forme/panneau.png[]
+| image:images/forme/form-type.png[]
+| Pour choisir le type de forme à afficher. Pour le moment, ça n'est qu'une indication sous le titre « Forme de la pièce » pour indiquer la forme décelée.
 
-| Numéros de mesure
-| Si coché, la forme indique les numéros de mesure correspondant aux parties
-| Si vous cliquez sur ce numéro, vous pouvez rejoindre directement la mesure en question.
+| image:images/forme/precision.png[]
+| Simple précision explicite pour expliciter la forme choisie au-dessus.
 
-| Tonalités
+| image:images/forme/description.png[]
+| Description plus précise, toujours litérale, de la forme. Expliquant par exemple pourquoi cette forme a été choisie par l'analyste.
+
+| image:images/forme/emplacement.png[]
+| Pour savoir si la forme doit être placée avant ou après l'analyse. +
+Notez qu'une fois que la forme a été placée, elle gardera toujours la même place, même si des éléments sont ajoutés avant ou après. Pour la replacer vraiment, la détruire.
+
+| image:images/forme/mesures.png[]
+| Si coché, la forme indique les numéros de mesure correspondant aux parties. En cliquant sur ce numéro, vous pouvez rejoindre directement la mesure en question.
+
+| image:images/forme/tunes.png[]
 | Si coché, les tonalités et les modulations sont indiquées dans la forme.
-| Par défaut, elles ne sont pas affichées
-
 |====

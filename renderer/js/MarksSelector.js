@@ -9,7 +9,7 @@ import { t } from './i18n.js'
   MarksSelector
   -------------
   Panneau de sélection des marques par type (menu « Sélection >
-  Sélectionner des marques… »).
+  Sélectionner les marques… »).
 
   Pour chaque type de marque présent dans l'analyse (plus les numéros de
   mesure et les systèmes) : une case à cocher
