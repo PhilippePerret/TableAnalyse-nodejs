@@ -28,7 +28,7 @@ T.test('case « Mémoriser ces réglages dans l’analyse » : tout en bas (#341
   const rows = [...panel().querySelectorAll('div.rows > div.row')].filter(r => !r.hidden)
   T.ok(rows.pop().querySelector('#export_remember'), 'dernière ligne des réglages')
   const r = field('export_remember').getBoundingClientRect()
-  for ( const id of ['export_orientation', 'export_margin', 'export_gap'] ) {
+  for ( const id of ['export_orientation', 'export_margin', 'export_blanks'] ) {
     T.ok(field(id).getBoundingClientRect().bottom < r.top, `sous « ${id} »`)
   }
   closePanel()

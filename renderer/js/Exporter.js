@@ -299,13 +299,19 @@ class ExporterClass {
     })
     const selOrient = DCreate('SELECT', {id: 'export_orientation', inner: ['portrait', 'landscape'].map(o => DCreate('OPTION', {value: o, text: T(o)}))})
     selOrient.value = pref('export_page_orientation') || 'portrait'
-    // Marge (préférence en mm) et espace blanc vertical maximal (préférence en pt)
+    // Marge (préférence en mm)
     const margin = DCreate('INPUT', {type: 'text', id: 'export_margin', value: marginsText(pref('export_page_margin'), unit), style: 'width:140px;'})
-    const gap = DCreate('INPUT', {type: 'text', id: 'export_gap', value: decimal(fromMm(Number(pref('export_systems_gap')) * UNITS.pt, unit)), style: 'width:60px;'})
+    // Réduire les blancs (#385) : case, et hauteur maximale (préférence
+    // export_systems_gap, en pt), non modifiable ici
+    const blanksBox = DCreate('INPUT', {type: 'checkbox', id: 'export_blanks'})
+    blanksBox.checked = false !== pref('export_blanks')
+    const blanksMax = DCreate('SPAN', {class: 'export-blanks-max'})
+    const showBlanksMax = () => blanksMax.textContent = T('blanks_max', {value: `${decimal(fromMm(Number(pref('export_systems_gap')) * UNITS.pt, unit))} ${T(`units.${unit}`)}`})
+    showBlanksMax()
     listen(selUnit, 'change', () => {
       const old = unit
       unit = selUnit.value
-      ;[gap].forEach(f => { if ( num(f) >= 0 && f.value != '' ) f.value = decimal(fromMm(toMm(num(f), old), unit)) })
+      showBlanksMax()
       const mv = parseMargins(margin.value)
       if ( mv ) margin.value = marginsText({top: toMm(mv[0], old), right: toMm(mv[1], old), bottom: toMm(mv[2], old), left: toMm(mv[3], old)}, unit)
       unitSpans.forEach(span => span.textContent = T(`units.${unit}`))
@@ -341,8 +347,7 @@ class ExporterClass {
           , row(T('size'), selFormat)
           , row(T('orientation'), selOrient)
           , row(T('margin'), margin, unitSpan())
-          , row(T('gap'), gap, unitSpan())
-          , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('gap_desc')})]})
+          , DCreate('DIV', {class: 'row export-blanks-row', inner: [DCreate('LABEL', {for: 'export_blanks', text: T('blanks')}), DCreate('DIV', {class: 'fields', inner: [blanksBox, blanksMax]})]})
           , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
       , DCreate('DIV', {class: 'explication svg-only', text: T('fonts_notice')})
@@ -389,13 +394,13 @@ class ExporterClass {
           mode:   format == 'svg' || DGet('#export_mode_book', panel).checked ? 'book' : 'page'
         , width, height
         , margin: (mv => mv && {top: toMm(mv[0], unit), right: toMm(mv[1], unit), bottom: toMm(mv[2], unit), left: toMm(mv[3], unit)})(parseMargins(margin.value))
-        , gap:    toMm(num(gap), unit) / UNITS.pt
+        , gap:    Number(pref('export_systems_gap'))
+        , blanks: blanksBox.checked
         , document: selDocument.value
         , colors:   colorBox.checked && !colorBox.disabled
         , reduce:   reduceBox.checked && !reduceBox.disabled
         , theme:    selTheme.value
       }
-      if ( gap.value == '' || !(opts.gap >= 0) ) return panelMessage(panel, T('bad_gap'), {error: true})
       if ( DGet('#export_measures_some', panel).checked ) {
         const range = parseMeasures(measuresField.value)
         if ( !range ) return panelMessage(panel, T('bad_measures'), {error: true})
@@ -419,12 +424,12 @@ class ExporterClass {
           , export_page_unit:         unit
           , export_page_orientation:  selOrient.value
           , export_page_margin:       (m => m.top == m.right && m.top == m.bottom && m.top == m.left ? m.top : [m.top, m.right, m.bottom, m.left].join(' '))(opts.margin)
-          , export_systems_gap:       opts.gap
         })
       }
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
       colorBox.disabled || this.remember({export_color: colorBox.checked})
       reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
+      this.remember({export_blanks: blanksBox.checked})
       close()
       this.export(format, opts)
     })
@@ -683,7 +688,8 @@ export class Stage {
       let diff = 0
       if ( cursor !== null ) {
         if ( gap !== null ) diff = cursor + gap - b.top
-        else if ( gapPx !== null ) diff = Math.min(0, cursor + gapPx - b.top)
+        // (case « Réduire les blancs » décochée : aucun blanc réduit, #385)
+        else if ( gapPx !== null && opts.blanks !== false ) diff = Math.min(0, cursor + gapPx - b.top)
       }
       if ( diff ) b.items.forEach(i => { i.el.style.top = `${parseFloat(getComputedStyle(i.el).top) + diff}px` })
       between.some(s => s.kind == 'pag') && this.breaks.push(cursor === null ? b.top + diff : (cursor + b.top + diff) / 2)

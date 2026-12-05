@@ -58,10 +58,10 @@ T.test('panneau d’export : erreur de saisie dans le panneau', async () => {
   try {
     const zone = p.querySelector(':scope > div.panneau-msg')
     T.ok(zone && zone.textContent == '', 'zone vide réservée')
-    const gap = Array.from(p.querySelectorAll('input')).find(i => i.id && /gap/.test(i.id))
-    T.ok(gap, 'champ de l’espace blanc')
+    const margin = p.querySelector('#export_margin')
+    T.ok(margin, 'champ de la marge')
     const before = box(p)
-    gap.value = ''
+    margin.value = ''
     const ok = Array.from(p.querySelectorAll('button.btn-default')).find(b => b.offsetParent || b.getBoundingClientRect().width)
     ok.click()
     await T.wait(50)
