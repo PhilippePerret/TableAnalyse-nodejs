@@ -14,6 +14,7 @@ infos_not_found: "Les infos sont introuvables (%{path}) !"
 not_an_analyse_folder: "Ce dossier n'est pas un dossier d'analyse : il ne contient ni partition (PDF), ni images de systèmes."
 no_systems_to_number: "L'analyse ne contient aucun système à numéroter."
 cutting_failed: "La découpe a échoué."
+no_system_found: "La découpe n’a trouvé aucun système dans la partition."
 render_process_gone: "Processus de rendu interrompu : %{reason}"
 score_image_failed: "Problème : %{output}"
 

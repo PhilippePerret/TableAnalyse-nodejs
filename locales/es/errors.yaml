@@ -14,6 +14,7 @@ infos_not_found: "¡No se encuentra la información (%{path})!"
 not_an_analyse_folder: "Esta carpeta no es una carpeta de análisis: no contiene ni partitura (PDF) ni imágenes de sistemas."
 no_systems_to_number: "El análisis no contiene ningún sistema que numerar."
 cutting_failed: "El recorte ha fallado."
+no_system_found: "El recorte no encontró ningún sistema en la partitura."
 render_process_gone: "Proceso de renderizado interrumpido: %{reason}"
 score_image_failed: "Problema: %{output}"
 

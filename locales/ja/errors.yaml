@@ -14,6 +14,7 @@ infos_not_found: "情報が見つかりません（%{path}）！"
 not_an_analyse_folder: "このフォルダは分析フォルダではありません。楽譜（PDF）も段の画像も含まれていません。"
 no_systems_to_number: "分析に番号を付ける段がありません。"
 cutting_failed: "切り分けに失敗しました。"
+no_system_found: "切り分けで楽譜にシステムが見つかりませんでした。"
 render_process_gone: "レンダリングプロセスが中断されました：%{reason}"
 score_image_failed: "問題：%{output}"
 

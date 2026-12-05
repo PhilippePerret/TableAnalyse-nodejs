@@ -14,6 +14,7 @@ infos_not_found: "The information cannot be found (%{path})!"
 not_an_analyse_folder: "This folder is not an analysis folder: it contains neither a score (PDF) nor system images."
 no_systems_to_number: "The analysis contains no system to number."
 cutting_failed: "The cut failed."
+no_system_found: "The cut found no system in the score."
 render_process_gone: "Render process stopped: %{reason}"
 score_image_failed: "Problem: %{output}"
 

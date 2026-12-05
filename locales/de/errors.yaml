@@ -14,6 +14,7 @@ infos_not_found: "Die Informationen sind nicht auffindbar (%{path})!"
 not_an_analyse_folder: "Dieser Ordner ist kein Analyseordner: Er enthält weder eine Partitur (PDF) noch Systembilder."
 no_systems_to_number: "Die Analyse enthält kein zu nummerierendes System."
 cutting_failed: "Das Zerschneiden ist fehlgeschlagen."
+no_system_found: "Beim Zerschneiden wurde in der Partitur kein System gefunden."
 render_process_gone: "Renderprozess unterbrochen: %{reason}"
 score_image_failed: "Problem: %{output}"
 

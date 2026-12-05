@@ -8,12 +8,18 @@
  *
  * @return {Promise} résolue avec les lignes du journal
  */
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BrowserWindow } from 'electron'
 import { t } from '../i18n.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+
+// Nombre d'images de systèmes produites dans le dossier +folder+
+function systemsIn(folder){
+  try { return fs.readdirSync(folder).filter(f => /^system-\d+\.jpg$/.test(f)).length } catch(err) { return 0 }
+}
 
 export function runCutter(opts, onLog){
   return new Promise((resolve, reject) => {
@@ -33,7 +39,11 @@ export function runCutter(opts, onLog){
     const errors = []
     win.webContents.ipc.on('cutter:error', (e, msg) => errors.push(msg))
     win.webContents.ipc.on('cutter:done', (e, code) => {
-      if ( code === 0 ) return finish()
+      if ( code === 0 ) {
+        // Découpe sans aucun système trouvé : erreur signalée (#383)
+        if ( opts.mode != 'numerotation' && !systemsIn(opts.out) ) return finish(new Error(t('errors.no_system_found')))
+        return finish()
+      }
       finish(new Error(errors.length ? errors.join('\n') : t('errors.cutting_failed')))
     })
     win.webContents.on('render-process-gone', (e, details) => {

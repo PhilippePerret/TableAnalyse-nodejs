@@ -14,6 +14,7 @@ infos_not_found: "找不到信息（%{path}）！"
 not_an_analyse_folder: "此文件夹不是分析文件夹：既没有乐谱（PDF），也没有谱行图片。"
 no_systems_to_number: "分析中没有可编号的声部组。"
 cutting_failed: "切分失败。"
+no_system_found: "切分未在乐谱中找到任何系统。"
 render_process_gone: "渲染进程已中断：%{reason}"
 score_image_failed: "问题：%{output}"
 

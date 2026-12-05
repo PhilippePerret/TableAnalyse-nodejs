@@ -87,3 +87,12 @@ test('découpe : chiffrage en tête jamais pris pour une barre (#243)', () => {
     fs.rmSync(out, {recursive: true, force: true})
   }
 })
+
+test('découpe sans aucun système : erreur signalée (#383)', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sa-decoupe-'))
+  try {
+    const res = spawnSync(ELECTRON, [path.join(ROOT, 'main', 'cutter', 'cli.js'), path.join(ROOT, 'tests', 'fixtures', 'partition', 'vide.pdf'), '--out', out], {encoding: 'utf8', timeout: 120000})
+    assert.notEqual(res.status, 0, 'échec')
+    assert.match(res.stdout + res.stderr, /aucun système|no system/)
+  } finally { fs.rmSync(out, {recursive: true, force: true}) }
+})
