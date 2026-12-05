@@ -1,50 +1,13 @@
 [[code-mus]]
 === Code MUS ===
 
-==== Introduction
+==== Le langage MUS ====
 
-===== Note pour produire des images pour ce manuel
+Le langage `mus` (prononcez « Mousse ») est un langage permettant de produire très facilement et très rapidement des images de partitions simples (simple portée ou portée piano) en utilisant dans son moteur le langage http://www.lilypond.org[LilyPond]. C'est donc une espèce de langage de haut niveau entourant Lilypond.
 
-Pour produire facilement des images pour ce manuel :
+Un code en `mus` ressemble à :
 
-* ouvrir un Terminal au dossier des images du manuel,
-* jouer la commande :
-+
-....
-score-i[TAB] << 'MUS'
-# ici le code mus
-# dont :
-
--> <nom-a-donner-a-image>
-<code mus>
-MUS
-....
-* récupérer l’image dans le dossier `scores` du dossier images du manuel,
-* la glisser à l’endroit voulu dans ce manuel.
-
-____
-Note : Les apostrophes autour de « MUS » permettent de ne pas avoir d’évaluation du texte. Sans eux, on serait obligé d’échapper les caractères spéciaux, par exemple :
-
-....
-<< { c e } \\\\ { g g } >>
-....
-
-Grâce aux apostrophes, on peut écrire l’expression exacte :
-
-....
-<< { c e } \\ { g g } >>
-....
-____
-
-'''''
-
-===== Le langage music-score (`mus`)
-
-Le langage `music-score` (maintenant la commande *`score-image`* ) est un langage de programmation qui permet de produire très facilement des images de partitions simples (simple portée ou portée piano — pour le moment) en utilisant dans son moteur le langage http://www.lilypond.org[LiliPond].
-
-Une page en `music-score` (langage *mus*) peut ressembler à :
-
-[source,music-score]
+[source,mus]
 ----
 # Dans ma-musique.mus
 --barres
@@ -77,53 +40,14 @@ mes12<->15
 .partition-12a15
 image::images/mus/partition-12a15.svg[partition-12a15]
 
-====== Production de l’image
 
-Pour produire l’image issue de ce code, on a utilisé la commande *`score-image`* en ligne de commande avec un _heredoc_. Comme ceci :
+==== Détail du code ====
 
-....
-> score-image << MUS
---barres
---time
---piano
-
-mes12==
-a'8 b cis d cis4 cis
-<a, cis e>1
-
-mes13==
-b'8 cis d cis b4 a
-<b, d fis>1
-
-mes14==
-cis8 d cis b a4 g 
-<cis, e gis>1
-
-mes15==
-d8 e fis g fis4 fis
-<d, fis a>1
-
--> partition-12a15
---mesure 12
---proximity 7
-mes12<->15
-mes12<->15
-MUS
-....
-
-____
-Noter que pour taper *`score-image`* il suffit de taper `score-i` puis la touche tabulation. C’est valable pour toutes les applications de la suite Score (_Score-Builder_, _Score-Numbering_, etc.).
-____
-
-====== Détail du code
-
-[source,music-score]
+[source,mus]
 ----
 
 # Options préliminaires
 # ---------------------
-# Option pour ouvrir le fichier après fabrication
---open
 # Option pour afficher les barres de mesure
 --barres
 # Option pour afficher la métrique
@@ -160,7 +84,9 @@ etc.
 mes12<->15
 ----
 
-====== Code par paragraphe
+NOTE: Bien souvent, on n'a pas besoin d'un code aussi élaboré et précis dans **__Table d’Analyse__** puisqu'il est possible de produire un <<tags-extrait, extrait de partition>>, mais ça peut arriver.
+
+==== Code par paragraphe ====
 
 Il est important de comprendre que ce code fonctionne *par paragraphe*, ce qui signifie que les éléments sont considérés comme « entier » lorsqu’ils ne sont séparés par aucune ligne vierge.
 
@@ -178,10 +104,6 @@ d8 d d d d d
 
 .trio
 image::images/mus/trio-sans-staves-keys.svg[trio]
-
-____
-Tous les exemples de code donnés dans ce manuel font l’objet d’un test « checksum ». Pour lancer tous ces tests, il suffit de jouer en ligne de commande : *`score-image tests -dir=manuel`*.
-____
 
 Cela comporte quelques inconvénients :
 
@@ -215,13 +137,13 @@ a b c d
 mesure1
 ....
 
-===== Rognage automatique de l’image
+==== Rognage automatique de l’image ====
 
 Après la production du code, l’image est automatiquement rognée par *Inskape* pour ne laisser aucun air autour.
 
 '''''
 
-===== Images produites
+==== Images produites ====
 
 Un unique fichier `.mus` peut définir une ou plusieurs images. Par exemple, un fichier contenant le code suivant :
 
@@ -240,131 +162,13 @@ c1 d e f
 
 … produira 3 images contenant leur code respectif, `durees/image1.svg`, `durees/image2.svg` et `durees/image3.svg`.
 
-'''''
-
-===== Dossier et nom des images produites
-
-Par défaut (car il est possible de le déterminer explicitement), le nom des images et le dossier de leur destination sont définis par le nom du fichier `.mus` contenant le code music-score.
-
-Soit le nom de fichier *`partition.mus`* contenant le code _music-score_.
-
-Un dossier *`partition`* sera créé au même niveau que ce fichier, et contiendra les images produites. Chaque ligne contenant du code _mus_ produira une image.
-
-Les images porteront le nom *`partition-1.svg`*, *`partition-2.svg`*… *`partition-N.svg`* et seront placées dans le dossier `partition` ci-dessus.
-
-'''''
-
-[[mus-include]]
-
-==== Inclusions
-
-Dans les fichiers `.mus`, on peut inclure d’autres fichiers `.mus` à l’aide de la commande :
-
-....
-INCLUDE path/to/musFile
-....
-
-Le chemin `path/to/musFile` peut être relatif au fichier maitre ou relatif au dossier `libmus` de l’application *_Score-Image_* qui définit des librairies standards.
-
-La première librairie à avoir été créée est la librairie *`piano/Alberti.mus`* qui définit toutes les basses d’Alberti dans des variables.
-
-Un fichier inclus peut définir n’importe quoi, pourvu que ce soit du code `.mus` à commencer par :
-
-* des options,
-* des variables,
-* des partitions.
-
-Pour la gestion des variables, voir <<mus-dynamic-variable,Gestion dynamique des variables>>.
-
-'''''
-
-==== Statistiques
-
-Le programme permet aussi de faire des *statistiques sur les notes* (nombre et durée). Il suffit :
-
-* d’ajouter l’option `-s`/`--stats` à la ligne de commande (ou de mettre l’option `--stats` dans le fichier mus,
-* de definir l’option `-t`/`--tempo=<val>[T]` en ligne de commande ou dans le code mus, pour calculer les durées réelles.
-
-L’option et le tempo peut s’ajouter aussi directement dans le fichier *`.mus`* avec l’option :
-
-....
---stats
---tempo 60T
-....
-
-Pour le tempo, voir <<mus-tempo,ici>>.
-
-Ces options produisent un dossier *`stats`* contentant 4 fichiers avec toutes les notes classées 1) par ordre alphabétiques, 2) pour nombre, 3) par durée, 4) en fichier CSV pour travail avec excel.
-
-____
-Note : cette option peut s’utiliser aussi avec l’application `score-extract` (*ScoreExtraction*) avec les mêmes options.
-____
-
-===== Remarques sur les statistiques
-
-Les statistiques relèvent donc la fréquence d’utilisation de chaque note de la partition, ainsi que leur durée d’utilisation. Elles sortent le nombre de notes utilisées ainsi que la durée totale de chaque note mise bout-à-bout.
-
-Certains partis-pris ont été adoptés :
-
-* toutes *les répétitions* sont prises en compte (à l’avenir, si c’est nécessaire, on pourra imaginer une option qui permette de ne pas les prendre en compte)
-* pour *les ornements*, on ne compte que la note elle-même (sauf pour les « grace notes » — cf. ci-dessous). En effet, comment considérer une trille par exemple ? Elle devrait comporter deux notes (les deux notes utilisées pour triller) et un certain nombre d’itérations indéfinissable de façon stricte avec des durées tout aussi indéfinissables. On pourrait se retrouver aussi avec des statistiques faussées qui amplifieraient l’utilisation d’une note simplement parce qu’elle est produite par la trille (on pourrait objecter que cette note n’est pas « amplifiée » puisqu’elle est, de fait, jouée dans la musique…).[[mus-stats-petites-notes]]
-* on fait une exception pour *les _grace notes_* (les *_petites notes_*), donc, c’est-à-dire les notes explicitement écrites, avec une durée définie, qui seront prises en compte. Mais conformément à la tradition de jeu, pour l’appogiature « barrée » (petites notes barrées), on définit sa durée en fonction de la note qui la suit.
-+
-Nous avons dû prendre certains partis au cause des écritures différentes selon les compositeurs. Par exemple, on trouver chez Mozart et chez Haydn deux écritures différentes pour le même effet :
-+
-[width="100%",cols="34%,33%,33%",options="header",]
-|===
-|<span style=``display:inline-block;width:340px!important;'' >Mozart |Haydn |Effet
-|image:images/mus/grace_note_mozart.svg[grace_note_mozart,width=140] |image:images/mus/grace_note_haydn.svg[grace_note_haydn,width=140] |image:images/mus/grace_note_effet.svg[grace_note_effet,width=140]
-|_Remarquer la petite note en double-croche et la liaison_ |_Remarquer la petite note en croche sans liaison_ |_Mais les deux écriture produiront ce résultat avec deux double-croches._
-|===
-+
-L’option prise est la suivante : la durée de la petite note, quelle que soit sa durée écrite, sera la moitié de celle de la note qui la suit. Dans les deux exemples ci-dessus, la petite note sera donc une double-croche, et la note suivante sera raccourcie d’autant, pour se rapprocher de l’effet produit.
-+
-____
-Pour les <<mus-suppression-petites-notes,petites notes supprimées>>, le calcul n’est pas encore optimisé et il peut souvent survenir des erreurs de calculs (certaines petites notes n’étant pas retirées de la partition analysée).
-____
-
-*Certaines erreurs découlent de l’écriture* même et, pour le moment, ne peuvent pas être évitées. C’est le cas dans l’utilisation d’un arpège (ou similaire) conduisant à un accord, comme dans la partition suivante :
-
-.stats_erreur_normale
-image::images/mus/stats_erreur_normale.svg[stats_erreur_normale,width=180]
-
-Dans cette partition, on comptera 2 Sol (celui en noire pointée et en croche lié à l’accord), 2 Do (celui en noire et celui en croche lié à l’accord).
-
-[[mus-tempo]]
-
-===== Le Tempo
-
-Le tempo (qui sert aussi pour jouer le fichier MIDI) doit toujours se mettre *en valeur de noire* (même si le tempo n’est pas à la noire). Si le tempo est écrit dans une autre valeur (blanche, croche…), alors faire la transposition (diviser par deux si c’est en croche, multiplier par deux si c’est en blanche).
-
-On ajoute ``**T**'' au tempo lorsque c’est un rythtme ternaire (on met alors en tempo la valeur de la *noire pointée*).
-
-Par exemple, pour une 6/8 où la noire pointée (le temps) devra être joué à 100, on indiquera :
-
-....
---tempo 100T
-....
-
-Pour une mesure à 3/8 où les temps (donc la croche) doit être jouée à 100, on indiquera :
-
-....
---tempo 33T
-....
-
-Puisqu’une noire pointée, ici durera trois fois plus de temps qu’une croche.
-
-'''''
-
 [[mus-options]]
 
-==== Options principales
+==== Options principales ====
 
 Toutes les options dont nous allons parler peuvent être utilisées au début du code ou à n’importe quel endroit du fichier pour être modifiées à la volée. Par exemple, si on veut que les premières images soient produites sans barres de mesures, on ajoutera en haut du fichier l’option *`--barres OFF`* et si à partir d’une image on en veut, on pourra poser `--barres` et remettre plus loin `--barres OFF` pour spécifier qu’il faut à nouveau ne plus utiliser les barres de mesure.
 
-'''''
-
-===== Résumé des options
+==== Résumé des options ====
 
 ____
 Pour désactiver une option (après l’avoir activée ou pas), il faut utiliser : `--<option> OFF`
@@ -377,7 +181,7 @@ Par exemple :
 ____
 
 [width="100%",cols="34%,33%,33%",options="header",]
-|===
+|====
 |Effet recherché |Option |Notes
 |Tonalité de la pièce |*`--key <tune>`**`--tune <tune>`* |Se définit par le nom de la note (a-z) en majuscule ou minuscule, l’altération et le mode. Cf. <<mus-tune,Tonalité de la pièce>>
 |Suppression de la gravure des barres |*`--barres OFF`* |
@@ -402,15 +206,14 @@ ____
 |Arrêt de la fusion des silences |*`--merge_rests OFF`* |Cf. <<mus-merge-rests,Fusion des silences>>.
 |Suppression des doigtés |*`--no_fingers`* |Permet de supprimer l’écriture des doigtés.
 | | |
-|===
+|====
 
-'''''
 
-==== Détail des options
+==== Détail des options ====
 
 [[mus-tune]]
 
-===== Tonalité de la pièce
+==== Tonalité de la pièce ====
 
 L’option *`--tune`* ou *`--key`* permet de définir l’armure ou la tonalité de la pièce.
 
@@ -433,26 +236,9 @@ Voilà différentes formes valides de définitions :
 * `--tune bes-` = tonalité de Si bémol mineur
 * `--tune c-` = tonalité de Do mineur
 
-'''''
-
-===== Numérotation des pages
-
-On règle la numérotation des pages avec l’option *`page_numbers`*
-
-....
---page_numbers OFF                          # pas de numérotation
---page_numbers arabic                   # chiffres arabes (défaut)
---page_numbers roman-lower          # Romains minuscules
---page_numbers roman-upper          # Romains majuscules
---page_numbers roman-ij-lower       # Romains minuscules avec ligatures (*)
---page_numbers roman-ij-upper       # Romains majuscules avec ligatures (*)
-
-(*) Semble ne pas fonctionner, peut-être faut-il une police spéciale.
-....
 
 [[mus-options_portees]]
-
-===== Portées multiples
+==== Portées multiples ====
 
 On définit les portées multiples à l’aide de *`--staves_keys`* (pour les clés) et *`--staves_names`* (pour les noms — voir aussi <<mus-nommage-staff,Nommage des portées>>).
 
@@ -472,8 +258,7 @@ ____
 En fait, ci-dessus, la marque « Piano,Piano » (qui pourrait être aussi « PIANO,PIANO » indique à ImageScore qu’on a une portée de piano. Il produit alors deux portées reliées dans un système propre au piano, avec une accolade, et une portée de violon. On l’appelle une « sonate avec piano » (sonate with piano).
 
 [[mus-systems-vspace]]
-
-====== Espacement entre les systèmes
+==== Espacement entre les systèmes =====
 
 L’espace vertical entre les systèmes se définit à l’aide de l’option *`systems_vspace`*.
 
@@ -486,12 +271,9 @@ Par exemple :
 Pour l’espacement vertical entre les portées d’un système, cf. ci-dessous.
 
 [[mus-staves-vspace]]
+==== Espacement entre les portées ====
 
-====== Espacement entre les portées
-
-L’espace vertical entre les portées se définit à l’aide de l’option *`staves_vspace`*.
-
-Par exemple :
+L’espace vertical entre les portées se définit à l’aide de l’option *`staves_vspace`*. Par exemple :
 
 ....
 --staves_vspace 40
@@ -499,9 +281,7 @@ Par exemple :
 
 Pour l’espacement vertical entre les systèmes, cf. <<mus-systems-vspace,Espacement entre les systèmes>>.
 
-'''''
-
-====== Taille des portées
+==== Taille des portées ====
 
 La taille des portées se règle à l’aide de l’option *`--staff_size`* suivie de la valeur à lui donner. La valeur par défaut est 20.
 
@@ -510,12 +290,9 @@ La taille des portées se règle à l’aide de l’option *`--staff_size`* suiv
 ....
 
 [[mus-measure-number]]
+==== Numérotation des mesures ====
 
-====== Numérotation des mesures
-
-Par défaut, LilyPond et donc _ScoreImage_ numérote les mesures, au début de chaque système.
-
-Pour supprimer toute numération, utiliser l’option :
+Par défaut, LilyPond et donc _ScoreImage_ numérote les mesures, au début de chaque système. Pour supprimer toute numération, utiliser l’option :
 
 ....
 --mesure OFF
@@ -527,9 +304,7 @@ Pour forcer la numérotation de la première mesure, utiliser :
 --first_measure
 ....
 
-____
-Noter que c’est nécessaire seulement si la première mesure est la 1. Dans le cas contraire, on numérote toujours la première.
-____
+NOTE: Noter que c’est nécessaire seulement si la première mesure est la 1. Dans le cas contraire, on numérote toujours la première.
 
 Pour partir d’une autre mesure que 1, utiliser :
 
@@ -539,9 +314,7 @@ Pour partir d’une autre mesure que 1, utiliser :
 c d e f
 ....
 
-La numérotation pour le code ci-dessus commencera à partir de la mesure 12.
-
-Pour que les numéros se fassent *de 5 en 5* ajouter :
+La numérotation pour le code ci-dessus commencera à partir de la mesure 12. Pour que les numéros se fassent *de 5 en 5* ajouter :
 
 ....
 --number_per_5
@@ -561,14 +334,13 @@ Par défaut, les numéros de mesure se mettent au-dessus de la portée. Pour les
 ....
 
 [[mus-nommage-staff]]
-
-====== Nommage des portées
+==== Nommage des portées ====
 
 On peut nommer les portées à l’aide de l’option *`--staves_names`* (cf. <<mus-options_portees,Portées multiples>>).
 
 On peut ajouter un vrai dièse ou un vrai bémol dans le nom en utilisant *`_b_`* pour le bémol et *`_d_`* ou *`_#_`* pour le dièse. Ils seront remplacés par de vrais signes bémols et dièse, pour un affichage parfait.
 
-====== Groupement des portées
+==== Groupement des portées ====
 
 Il existe plusieurs façons de relier les portées et les barres de mesure. On trouve les valeurs suivantes :
 
@@ -660,7 +432,7 @@ Par exemple :
 
 … produira :
 
-====== Cas spécial du PIANO
+==== Cas spécial du PIANO ====
 
 Le cas du piano est spécial car il possède sa propre option :
 
@@ -704,7 +476,6 @@ On pourra cependant utiliser l’écriture normale :
 --barres
 --piano
 
-
 mesure1=
 c'4 d e f
 c,1
@@ -747,13 +518,10 @@ mesure1 mesure2 mesure3
 .score
 image::images/mus/piano-mesures-croized.svg[score]
 
-____
-Noter ci-dessus que c’est seulement la main gauche de la mesure 3 qui a été utilisé, alors que la main droite a été empruntée à la mesure 1, conformément à la définition de la partition.
-____
+NOTE: Notez ci-dessus que c’est seulement la main gauche de la mesure 3 qui a été utilisé, alors que la main droite a été empruntée à la mesure 1, conformément à la définition de la partition.
 
 [[mus-merge-rests]]
-
-===== Fusion (merge) des silences
+==== Fusion (merge) des silences ====
 
 Par défaut, _ScoreImage_ fusionne les silences (ce que ne fait pas LilyPond). Cela signifie qu’au lieu de graver :
 
@@ -776,7 +544,7 @@ On peut désactiver ce comportement par défaut en utilisant l’option *`--merg
 # => Les silences seront conservés comme ci-dessus
 ....
 
-====== Arrêt ponctuel de la fusion des silences
+==== Arrêt ponctuel de la fusion des silences ====
 
 *Pour le moment, ça ne fonctionne pas dans toutes les situation. Si c’est le cas, utiliser le <<mus-positionnement-silences,positionnement précis du silence>> p.e. `a'8\rest`*.
 
@@ -821,55 +589,8 @@ L’utilisation des variables, comme indiqué ci-dessus, permet de gérer ce pro
 
 '''''
 
-===== Fichier de sortie MIDI
-
-Grâce à l’option *`--midi`* dans le code mus on peut produire un fichier MIDI à écouter (dans VLC par exemple).
-
-Cette option marche de paire avec l’option *`--tempo`* qui détermine le tempo de l’écoute.
-
-Par exemple :
-
-[source,mus]
-----
-# ./score.mus
-
---midi
---tempo 120
-
-c d e f
-----
-
-… produira un fichier `./score/score.midi` qu’on pourra écouter dans VLC et qui jouera les notes au rythme de 120 à la noire.
-
-À voir aussi : <<mus-tempo,le tempo>>.
-
-*Pour produire le fichier MIDI seul* l’option `--midi` dans le code MUS ne suffit pas. Il faut l’utiliser dans la ligne de commande. Par exemple :
-
-....
-score-image moncode.mus -midi
-....
-
-____
-Bien noter que la commande ci-dessus ne produira QUE le fichier midi (à partir du code du fichier « moncode.mus »). Ce qui est très pratique pour les très longues partitions qui demandent plusieurs dizaines de secondes en gravure des partitions.
-____
-
-Si un tempo est ajouté à la ligne de commande, il supplante le tempo défini dans le fichier .mus :
-
-....
-score-image moncode.mus --midi --tempo=80
-....
-
-Cela permet de produire très rapidement des fichiers MIDI plus lents (pour contrôle des notes) ou plus rapides (pour le fun).
-
-____
-Concernant le traitement des _petites notes_ dans les fichiers MIDI, qui peuvent poser de gros problèmes, voir le chapitre <<mus-suppression-petites-notes,Suppression des petites notes>>.
-____
-
-'''''
-
 [[mus-proximity]]
-
-===== Espacement entre les notes (`proximity`)
+==== Espacement entre les notes (`proximity`) ====
 
 On peut jouer sur la proximité entre les notes à l’aide de l’option *`--proximity`* suivie de la valeur d’éloignement (ou de rapprochement, c’est selon).
 
@@ -912,13 +633,11 @@ notes
 
 '''''
 
-==== Commandes
+==== Commandes ====
 
-Le code `MUS` répond à quelques commandes permettant de jouer sur la compilation.
+Le code `MUS` répond à quelques commandes permettant de jouer sur la compilation. Ces commandes sont reconnaissables au fait qu’elles sont toujours en capitales.
 
-Ces commandes sont reconnaissables au fait qu’elles sont toujours en capitales.
-
-===== Commande de déclenchement de la compilation (START/STOP)
+==== Commande de déclenchement de la compilation (START/STOP) ====
 
 Lorsqu’un fichier est volumineux et contient de nombreuses images, on peut vouloir se concentrer parfois seulement sur quelques unes d’entre elles, sans avoir à les produire toutes à chaque fois, ou sans avoir à détruire celles qu’on veut revenir quand on utilise l’<<mus-options,option `only_new`>>.
 
@@ -954,9 +673,7 @@ Noter que la commande se trouve sur une lignes « isolée », conformément au
 Noter qu’il faut inclure la définition des variables dans le bloc « START … STOP ». Dans le cas contraire, une erreur de variable inconnue sera produite.
 ____
 
-'''''
-
-====== Nom du fichier de l’image (définition explicite)
+===== Nom du fichier de l’image (définition explicite) =====
 
 Si une ligne commençant par *`->`* est placée avant l’expression musicale, elle contiendra le nom du fichier de sortie.
 
@@ -971,11 +688,11 @@ c d e f
 
 '''''
 
-==== Notation LilyPond simplifiée
+==== Notation LilyPond simplifiée ====
 
 Cette section présente les notations de l’expression pseudo-lilypond qui diffèrent du langage original (toujours pour simplifier).
 
-===== Chiffrage/harmonisation/Analyse mélodique
+===== Chiffrage/harmonisation/Analyse mélodique =====
 
 Depuis la version de septembre 2025, on peut utiliser la librairie `chiffrage.ly` qui offre des fonctions pour marquer les accords et les notes.
 
@@ -998,7 +715,7 @@ Puis utiliser les fonctions :
 
 ​
 
-===== Répétitions
+===== Répétitions =====
 
 ====== Marque de répétition avec le signe pourcentage
 
@@ -1026,7 +743,7 @@ Produira :
 .repeat_with_mark_pourcent_4x
 image::images/mus/repeat_with_mark_pourcent_4x.svg[repeat_with_mark_pourcent_4x]
 
-====== Répétition d’une note avec `<note>*N`
+====== Répétition d’une note avec `<note>*N` ======
 
 De la même manière qu’on peut faire `r8*4` en pur Lilypond, on peut répéter n’importe quelle note avec durée à l’aide de l’astérisque. Par exemple :
 
@@ -1058,7 +775,7 @@ cis'16*4
 cis'16. cis16. cis16. cis16.
 ....
 
-====== Répétition d’un code avec `% ... %N`
+===== Répétition d’un code avec `% ... %N` =====
 
 On peut utiliser le gabarit :
 
@@ -1139,7 +856,7 @@ image::images/mus/repeat-unfold.svg[repeat-unfold]
 
 Cette section présente les notations de l’expression pseudo-lilypond qui diffèrent du langage original (toujours pour simplifier).
 
-===== Les Barres
+===== Les Barres =====
 
 [width="100%",cols="48%,6%,46%",options="header",]
 |===
@@ -1152,7 +869,7 @@ Cette section présente les notations de l’expression pseudo-lilypond qui diff
 |Séparation de partie ||| |
 |===
 
-====== 1re, 2e, etc. fois dans les reprises
+====== 1re, 2e, etc. fois dans les reprises ======
 
 Les premières, deuxième, etc. fois se gèrent à l’aide *`|<X>`* où `<x>` est le numéro de l’alternative :
 
@@ -1170,9 +887,8 @@ Note 2 :
 ​Il peut ne pas y avoir de barre de reprise de début, lorsqu’on revient au début pour faire la reprise.
 ____
 
-'''''
 
-===== Clé de l’expression
+===== Clé de l’expression =====
 
 On peut utiliser les marques normale de LilyPond mais il peut être plus pratique d’utiliser :
 
@@ -1190,7 +906,7 @@ On peut utiliser les marques normale de LilyPond mais il peut être plus pratiqu
 |image:images/mus/exemples/cle-ut-5e.svg[images/mus/exemples/cle-ut-5e,width=100] |*`\cle UT5`* |Clé d’UT 5e ligne
 |===
 
-===== Tonalité de l’expression (armure et changement)
+===== Tonalité de l’expression (armure et changement) =====
 
 Pour la définition de l’armure, voir <<mus-tune,Tonalité de la pièce>>.
 
@@ -1219,9 +935,7 @@ c d e f \key ees\minor ges f ees d ees2
 c d e f \key ges ges f ees d ees2
 ....
 
-____
-Noter que le `\minor` est « collé » à la note.
-____
+NOTE: Notez que le `\minor` est « collé » à la note.
 
 … produiront tous les deux :
 
@@ -1231,12 +945,9 @@ image::images/mus/change_tune_sans_dblbarres.svg[change_tune_sans_dblbarres]
 '''''
 
 [[mus-transposition]]
+===== Transposition =====
 
-===== Transposition
-
-On peut transposer tout un fragment à l’aide de l’option *`--transpose`* en indiquant la note/tonalité de référence (aka la note de départ) puis la note/tonalité d’arrivée.
-
-Par exemple :
+On peut transposer tout un fragment à l’aide de l’option *`--transpose`* en indiquant la note/tonalité de référence (aka la note de départ) puis la note/tonalité d’arrivée. Par exemple :
 
 ....
 --transpose c d
@@ -1264,9 +975,7 @@ d e fis g a b cis d
 .transpose_d_vers_c
 image::images/mus/transpose_d_vers_c.svg[transpose_d_vers_c]
 
-*NB*: Si vous voulez que l’armure tienne compte de la transposition quand la tonalité est Do majeur, il faut écrire explicitement cette tonalité à l’aide de l’option *`--tune c`*.
-
-Ainsi, le code :
+*NB*: Si vous voulez que l’armure tienne compte de la transposition quand la tonalité est Do majeur, il faut écrire explicitement cette tonalité à l’aide de l’option *`--tune c`*. Ainsi, le code :
 
 ....
 --transpose c d
@@ -1295,17 +1004,11 @@ c d e f g a b c
 .transpose_avec_tune
 image::images/mus/transpose_avec_tune.svg[transpose_avec_tune]
 
-____
-Si la tonalité de départ est auteur de Do majeur, elle sera indiquée donc elle sera traitée de la même manière.
-____
+NOTE: Si la tonalité de départ est auteur de Do majeur, elle sera indiquée donc elle sera traitée de la même manière.
 
-'''''
+====== Instruments transpositeurs ======
 
-====== Instruments transpositeurs
-
-Le traitement des instruments transpositeurs est extrêmement simple avec _music-score_ : il suffit d’indiquer *`\trans`* suivi de la note de transposition (telle quelle) pour produire les bonnes notes avec la bonne armure.
-
-Par exemple, pour une clarinette en La (A), il suffit d’indiquer *`\trans a`* :
+Le traitement des instruments transpositeurs est extrêmement simple avec _mus_ : il suffit d’indiquer *`\trans`* suivi de la note de transposition (telle quelle) pour produire les bonnes notes avec la bonne armure. Par exemple, pour une clarinette en La (A), il suffit d’indiquer *`\trans a`* :
 
 ....
 -> score
@@ -1342,9 +1045,7 @@ fl
 
 image:images/mus/instruments-transpositeurs.svg[images/mus/instruments-transpositeurs]   qui sonnera   image:images/mus/no-transposition.svg[images/mus/no-transposition]
 
-'''''
-
-===== Triolet, quintolet et septolet
+===== Triolet, quintolet et septolet =====
 
 On les notes `3{note<duree> note note}`
 
@@ -1361,7 +1062,7 @@ Pour s’assurer que le rythme soit bon (et que les statistiques soient bien cal
 # => pour que le Fa suivant soit bien compté en croche simple.
 ....
 
-===== Ornements et signes d’interprétation
+===== Ornements et signes d’interprétation =====
 
 [width="100%",cols="43%,2%,15%,40%",options="header",]
 |===
@@ -1403,24 +1104,21 @@ Pour d’autres ornements, voir https://lilypond.org/doc/v2.21/Documentation/not
 
 Voir aussi https://lilypond.org/doc/v2.24/Documentation/notation/expressive-marks-attached-to-notes[Marques d’expression].
 
-'''''
-
-===== Signes d’interprétation
+===== Signes d’interprétation =====
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |image:images/mus/point_orgue.svg[point_orgue] | |*`c'\fermata`*
 |image:images/mus/point_orgue_sous.svg[point_orgue_sous] | |*`c_\fermata`*
 | | |
-|===
+|====
 
-'''''
 
 ===== Trilles
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |image:images/mus/exemples/trille.svg[images/mus/exemples/trille,width=120] |*`\tr(c')`* |Noter la note trillée entre parenthèses.
 |image:images/mus/trille_au_dessous.svg[trille_au_dessous,width=120] |*`\_tr(c1')`* |Pour forcer la trille en dessous
@@ -1436,12 +1134,12 @@ Voir aussi https://lilypond.org/doc/v2.24/Documentation/notation/expressive-mark
 |image:images/mus/trille_avec_term_et_slur_courte.svg[trille_avec_term_et_slur_courte,width=240] |*`\tr(a'1)- (gis16( a))\-tr bes1`* |Même chose avec une liaison courte sur les deux petites notes
 |image:images/mus/exemples/trille_non_naturelle_et_notes_fins.svg[images/mus/exemples/trille_non_naturelle_et_notes_fins,width=240] |*`\tr(cis'1 dis)- (b16 cis)\-tr d1`* |On ajoute une note trillée avec une note étrangère
 | | |
-|===
+|====
 
-====== Petites notes (grace notes)
+====== Petites notes (grace notes) ======
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |*Non liées non barrées* |*`\gr(notes) note`* |
 |Exemple simple |*`\gr(b'16) a8 gis16 fais`* |image:images/mus/exemples/grace_simple.svg[images/mus/exemples/grace_simple,width=170]
@@ -1456,7 +1154,7 @@ Voir aussi https://lilypond.org/doc/v2.24/Documentation/notation/expressive-mark
 |Exemple |*`\gr(ais'16/-) b4`* |image:images/mus/exemples/acciaccatura.svg[images/mus/exemples/acciaccatura,width=90]
 |*Quand plusieurs notes* |*`\grace note[ note note note]`* |
 | | |
-|===
+|====
 
 [[mus-suppression-petites-notes]]
 
@@ -1466,14 +1164,12 @@ Certaines _petites notes_ peuvent poser problème dans les fichiers midi, en dé
 
 S’il s’agit juste d’un fichier MIDI pour contrôler la partition par exemple, on peut utiliser les options `no_grace` pour spécifier les _petites notes_ à supprimer (elles ne seront pas du tout jouées).
 
-____
-Dès à présent, précisons que ces options peuvent changer les octaves des notes et qu’il convient donc, par précaution, de préciser cette hauteur de façon explicite dans la note suivante, comme cela est expliqué dans la section <<mus-set-octave-after-grace-note,Indication de l’octave exacte après une petite note>>.
-____
+NOTE: Dès à présent, précisons que ces options peuvent changer les octaves des notes et qu’il convient donc, par précaution, de préciser cette hauteur de façon explicite dans la note suivante, comme cela est expliqué dans la section <<mus-set-octave-after-grace-note,Indication de l’octave exacte après une petite note>>.
 
 Voici le sens de ces options :
 
 [width="100%",cols="35%,33%,32%",options="header",]
-|===
+|====
 |Option |Description |Note
 |*`--no_grace`* |Dans le code mus ou en ligne de commande, cette option supprime toutes les _petites notes_, quel que soit leur type. |
 |*`--no_graces a`* |Dans le code mus, cette option supprime toutes les appogiatures |En ligne de commande, ajouter « a » à *`--no_graces=`*.
@@ -1481,7 +1177,7 @@ Voici le sens de ces options :
 |*`--no_graces g`* |Dans le code mus, cette option supprime toutes les _grace notes_ |En ligne de commande, ajouter « g » à *`--no_graces=`*.
 |*`--no_graces s`* |Dans le code mus, cette option supprime toutes les _petites notes_ barrées |En ligne de commande, ajouter « s » à *`--no_graces=`*.
 |*`--no_graces p`* |Ne supprimer les _petites notes_ que si elles sont entre parenthèses. |En ligne de commande, ajouter « p » à *`--no_graces=`* .
-|===
+|====
 
 En ligne de commande, avec `--no_graces`, les lettres doivent être mises bout à bout. Par exemple :
 
@@ -1492,11 +1188,9 @@ score-image --midi --no_graces=agp score.mus
 #                           p: entre parenthèses
 ....
 
-'''''
 
 [[mus-set-octave-after-grace-note]]
-
-====== Indication de l’octave exacte après une petite note
+====== Indication de l’octave exacte après une petite note ======
 
 Lorsque les _petites notes_ sont supprimées (cf. <<mus-suppression-petites-notes,ci-dessus>>) un problème d’octave peut se poser. Par exemple, le code :
 
@@ -1550,15 +1244,10 @@ Ce code produira :
 .grace_avec_no_grace_egal_octave0
 image::images/mus/grace_avec_no_grace_egal_octave0.svg[grace_avec_no_grace_egal_octave0]
 
-'''''
-
 [[mus-group-hampes]]
+===== Regroupement des hampes =====
 
-===== Regroupement des hampes
-
-On peut forcer le regroupement des hampes dans certains cas grâce à la marque simplifiée *`\subdiv`* qu’on interrompt à l’aide de *`\subdivOFF`*.
-
-Par exemple, le code :
+On peut forcer le regroupement des hampes dans certains cas grâce à la marque simplifiée *`\subdiv`* qu’on interrompt à l’aide de *`\subdivOFF`*. Par exemple, le code :
 
 ....
 --time 9/8
@@ -1576,9 +1265,7 @@ Notez le deuxième groupement de triples croches qui est affecté par la subdivi
 
 Voir aussi <<mus-attache-hampe,Attache des hampes>>.
 
-'''''
-
-===== Notes « mergées »
+===== Notes « mergées » =====
 
 « Merger » des notes signifie utiliser une seule tête pour deux notes. Ce merge permet de transformer :
 
@@ -1592,13 +1279,10 @@ image::images/mus/note_merge_on.svg[note_merge_on]
 
 On obtient ce merge en ajouant *`\mergeNotes`* avant les notes. Ce merge sera effectif jusqu’à la prochaine parenthèse de délimitation de groupe de note (donc c’est variable en fonction de la façon d’écrire la musique avec LilyPond).
 
-____
-Ce *`\mergeNotes`* provoque dans le moteur l’écriture de *`\mergeDifferentlyHeadedOn \mergeDifferentlyDottedOn`*. On pourra préférer utiliser ces deux marques, ou seulement l’une d’entre elles, dans le détail, pour un résultat différent attendu.
-____
+NOTE: Ce *`\mergeNotes`* provoque dans le moteur l’écriture de *`\mergeDifferentlyHeadedOn \mergeDifferentlyDottedOn`*. On pourra préférer utiliser ces deux marques, ou seulement l’une d’entre elles, dans le détail, pour un résultat différent attendu.
 
-'''''
 
-===== Arpège vers accord tenu
+===== Arpège vers accord tenu =====
 
 [[mus-arpege-to-chord]]
 
@@ -1623,9 +1307,7 @@ Donc on peut encore simplifier le code ci-dessus par :
 \tieWaitD aes’8~ c~ f~ <aes, c f aes>4
 ....
 
-____
-Note : Les liaisons ne semblent malheureusement pas obéir à tous les coups.
-____
+NOTE: Les liaisons ne semblent malheureusement pas obéir à tous les coups.
 
 *VERSION AVEC DURÉE DE NOTES*
 
@@ -1688,9 +1370,7 @@ Le mieux que nous puissions réussir :
 .arpege-to-chord
 image::images/mus/arpege-to-chord.svg[arpege-to-chord,width=250]
 
-____
-Notez ci-dessous la note Fa qui possède sa hampe doublée.
-____
+NOTE: Notez ci-dessous la note Fa qui possède sa hampe doublée.
 
 Pour obtenir ce code, nous devons utiliser le code très couteux suivant :
 
@@ -1698,9 +1378,7 @@ Pour obtenir ce code, nous devons utiliser le code très couteux suivant :
 \mergeNotes << { \stemUp aes’8 c f } \\ { \set tieWaitForNote = ##t << { \stemDown aes,4.~ } { s8 \tieDown \stemDown c4~ } { s4 \tieDown \stemDown f8~ } { s4. \stemUp <aes, c f aes>4 } >> } >>
 ....
 
-Il utilise notamment la propriété *`tieWaitForNote`* qui permet de lier des notes à un accord de façon simple.
-
-Si l’*on ne tient pas à donner explicitement la durée exacte de chaque note*, on peut simplement utiliser :
+Il utilise notamment la propriété *`tieWaitForNote`* qui permet de lier des notes à un accord de façon simple. Si l’*on ne tient pas à donner explicitement la durée exacte de chaque note*, on peut simplement utiliser :
 
 ....
 \set tieWaitForNote = ##t \stemUp aes’8~ \tieDown c~ f~ <aes, c f aes>4
@@ -1715,15 +1393,10 @@ Si l’*on ne tient pas à donner explicitement la durée exacte de chaque note*
 .arpege-to-chord-simple-step_2
 image::images/mus/arpege-to-chord-simple-step_3.svg[arpege-to-chord-simple-step_2,width=250]
 
-____
-Voir en annexe les <<mus-annexe-arpege-to-chord,étapes pour obtenir ce code>> pour bien le comprendre.
-____
-
-'''''
+NOTE: Voir en annexe les <<mus-annexe-arpege-to-chord,étapes pour obtenir ce code>> pour bien le comprendre.
 
 [[mus-change-staff]]
-
-===== Changement de portée
+===== Changement de portée =====
 
 Pour inscrire provisoirement les notes sur la portée au-dessus ou en dessous dans le mode « piano », utiliser `\up` et `\down`. Par exemple :
 
@@ -1765,29 +1438,23 @@ c8 e g \showStaffSwitch \up c e c \hideStaffSwitch \down g e c4 r r2
 .stop_change_staff
 image::images/mus/stop_change_staff.svg[stop_change_staff]
 
-'''''
-
-===== Note jouée par autre main (piano)
+===== Note jouée par autre main (piano) =====
 
 Pour indiquer, par exemple dans une partition pour piano, qu’une note de la portée supérieure est jouée par la main gauche ou qu’une note de la portée inférieure est jouée par la main droite, on utilise les marques simplifiées *`\md`* (pour « Main Droite » — ou *`rh`* si la langue n’est pas française) ou *`\mg`* (pour « Main Gauche » — ou *`\lh`* en anglais). Ou leur équivalent avec le texte en ajoutant « t » à la fin de la marque.
 
-____
-Note 1 : pour le moment, le crochet se trouve un peu trop près de la note précédente lorsque l’on ne met pas le texte (donc avec `md` ou `mg`). On conseille d’utiliser toujours le texte pour la clarté, pour éloigner la note précédente.
+NOTE: Pour le moment, le crochet se trouve un peu trop près de la note précédente lorsque l’on ne met pas le texte (donc avec `md` ou `mg`). On conseille d’utiliser toujours le texte pour la clarté, pour éloigner la note précédente.
 
-Note 2 : on ne peut pas utiliser cette marque avec les accords pour le moment.
-____
+NOTE: On ne peut pas utiliser cette marque avec les accords pour le moment.
 
 [width="100%",cols="28%,72%",options="header",]
-|===
+|====
 |Code |Image
 |*`c \mg c \md c c`* |image:images/mus/right_left_hand.svg[right_left_hand]
 |*`c \mgt c \mdt c c`* |image:images/mus/right_left_hand_text.svg[right_left_hand_text]
 | |
-|===
+|====
 
-'''''
-
-===== Marques d’octave
+===== Marques d’octave =====
 
 Pour inscrire la marque d’octave, on peut utiliser `\8ve` (descendra les notes d’une octave et ajoutera la marque), `\15ve` (descendra les notes de deux octaves et ajoutera la double marque).
 
@@ -1796,20 +1463,18 @@ On fait l’inverse avec `\-8ve` (pour remonter les notes d’une octave) et `\-
 On terminera toutes les marques précédentes avec `\0ve`.
 
 [width="100%",cols="39%,61%",options="header",]
-|===
+|====
 |Le code… |… produira :
 |*`\8ve c’’ d e f \0ve c, d e f`* |image:images/mus/mark_octave_up.svg[mark_octave_up]
 |*`\15ve c’’ d e f \0ve c, d e f`* |image:images/mus/mark_octave_up15.svg[mark_octave_up15]
 |*`\-8ve c, d e f \0ve c’ d e f`* |image:images/mus/mark-octave-down.svg[mark-octave-down]
 |*`\-15ve c,, d e f \0ve c’’ d e f`* |image:images/mus/mark-octave-down15.svg[mark-octave-down15]
 | |
-|===
-
-'''''
+|====
 
 [[mus-arpege-par-arp]]
 
-===== Arpèges
+===== Arpèges =====
 
 On peut simplifier la marque `\arpeggio` par la marque *`\arp`*.
 
@@ -1822,11 +1487,9 @@ On peut simplifier la marque `\arpeggio` par la marque *`\arp`*.
 .arpege-par-arp
 image::images/mus/arpege-par-arp.svg[arpege-par-arp]
 
-====== Notes connectés par 
+====== Notes connectés ======
 
-Lorsque plusieurs voix doivent être connectée par la même marque d’arpège, il faut utiliser la marque *`\connectArp`* au début de la mesure ou de la section.
-
-Par exemple :
+Lorsque plusieurs voix doivent être connectée par la même marque d’arpège, il faut utiliser la marque *`\connectArp`* au début de la mesure ou de la section. Par exemple :
 
 ....
 --tune Cm
@@ -1844,7 +1507,7 @@ Par exemple :
 .Arpètes connecté
 image::images/mus/arpeges-connected.svg[Arpètes connecté]
 
-===== Doigtés
+===== Doigtés =====
 
 Dans l’usage courant, les doigts en _mus_ se marquent comment en lilypond, à l’aide de *-*. Par exemple, pour un cinquième doigt sur un Do :
 
@@ -1880,14 +1543,14 @@ image::images/mus/doigte_dessous.svg[doigte_dessous]
 Si on doit forcer le doigté au-dessus, on utilise le *`^`* traditionnel. Cela se produit par exemple avec l’écriture à plusieurs voix :
 
 [width="100%",cols="50%,50%",options="header",]
-|===
+|====
 |Le code… |produira…
 |*`<< \stemDown f // \stemUp c'-5 >>`* alors que le « 5 » devrait être au-dessus du Do. |image:images/mus/doigte_bad_position.svg[doigte_bad_position]
 |On utilise alors le code *`<< \stemDown f // \stemUp c'^5 >>`* pour forcer la marque au-dessus du Do. |image:images/mus/doigte_force_dessus.svg[doigte_force_dessus]
 |Mais si on a deux doigts avec le code :*`<< \stemDown f-1 // \stemUp c'^5 >>`* on obtient une collision du 5 et du 1 au-dessus de la portée. |image:images/mus/doigte_force_dessus_collision.svg[doigte_force_dessus_collision]
 |Il faut donc utiliser le code *`<< \stemDown f // \stemUp c'^1^5 >>`* |image:images/mus/doigte_force_dessus_sans_collision.svg[doigte_force_dessus_sans_collision]
 | |
-|===
+|====
 
 *DOIGTÉ DE SUBSTITUTION*
 
@@ -1900,9 +1563,7 @@ c-1~5 c_2~4
 .doigte_substitutions
 image::images/mus/doigte_substitutions.svg[doigte_substitutions]
 
-____
-Note : On part du principe que le doigté est forcément un nombre de 1 à 5. Si pour une raison ou une autre (l’arrivée d’extraterrestres à mains de 8 doigts) le doigté devrait être différent, il faut écrire le code LilyPond explicite. Voir pour ça la page https://lilypond.org/doc/v2.23/Documentation/notation/inside-the-staff#fingering-instructions[Doigtés].
-____
+NOTE: On part du principe que le doigté est forcément un nombre de 1 à 5. Si pour une raison ou une autre (l’arrivée d’extraterrestres à mains de 8 doigts) le doigté devrait être différent, il faut écrire le code LilyPond explicite. Voir pour ça la page https://lilypond.org/doc/v2.23/Documentation/notation/inside-the-staff#fingering-instructions[Doigtés].
 
 *SUPPRESSION DES DOIGTÉS*
 
@@ -1932,9 +1593,7 @@ c-1~5 c_2~4
 .no_fingers
 image::images/mus/no_fingers.svg[no_fingers]
 
-'''''
-
-====== Parenthèses
+====== Parenthèses ======
 
 On peut ajouter des parenthèses autour d’un élément quelconque à l’aide du code générique :
 
@@ -1944,9 +1603,7 @@ Sans définir de taille ou de padding, le code donne simplement :
 
 `\(&lt;code>\)`
 
-____
-Ne oublier les balances « `\`» avant les parenthèses.
-____
+NOTE: Ne oublier les balances « `\`» avant les parenthèses.
 
 Par exemple :
 
@@ -1972,14 +1629,14 @@ c \(d e f\)  # :( PAS DE PARENTHÈSES
 On peut mettre entre parenthèses n’importe quel élément musical et non musical.
 
 [width="100%",cols="40%,21%,39%",options="header",]
-|===
+|====
 |Description |Code |Résultat
 |Un accord complet |*`\(<c e g>\)`* |image:images/mus/parent_autour_accord.svg[parent_autour_accord]
 |Des notes dans l’accord |*`<\(c\) e g \(c\)>`* |image:images/mus/parent_notes_dans_accord.svg[parent_notes_dans_accord]
 |À l’intérieur d’un accord, on ne peut pas mettre des tailles ou des paddings différents. C’est toujours le premier qui l’emportera sur tous les autres. |*`<-1\(-0.5 c\) e g 5\(5c\)>`* |image:images/mus/parent_notes_accord_custom.svg[parent_notes_accord_custom]
 |Pour des petites notes |*`\(\gr(b8)\) c`* |image:images/mus/parent_grace_notes.svg[parent_grace_notes]
 |Petites notes avec parenthèses personnalisées (ne fonctionne pas pour le moment) |*`5\(-0.5\gr(b8)\) c`* |image:images/mus/parent_grace_notes_custom.svg[parent_grace_notes_custom]
-|===
+|====
 
 *CAS PARTICULIER DES PETITES NOTES*
 
@@ -1991,78 +1648,16 @@ Pour les _petites notes_ (les _grace notes_), penser à bien mettre les parenth�
 \( \gr(b8) \) # :) OK !
 ....
 
-'''''
-
-[[mus-ruby]]
-
-===== Fonctions ruby (mode expert)
-
-En mode expert, on peut produire du code de toute pièce avec des fonctions ruby. On peut penser par exemple au premier prélude de Bach dans le premier clavier tempéré. Presque d’un bout à l’autre on retrouve le même motif qu’il serait laborieux de répéter. Il se présente dans la première mesure de cette manière, écrit de toutes notes :
-
-....
--> score
-r8 g'16 c e g, c e r8 g'16 c e g, c e
-<< r16 e8.~ e4 // c2 >> << r16 e8.~ e4 // c2 >>
-....
-
-Voilà la méthode qu’il est possible de créer dans un fichier qu’on appellera par exemple *`module_image.rb`* (peu importe son nom, c’est son extension qui fait qu’il sera chargé par ScoreImage.
-
-[source,ruby]
-----
-module ScoreImage # ce nom est impératif
-
-  def motif(basse, contrebasse, notes_sup)
-    ns = notes_sup.split(' ')
-    <<~TEXT
-    % #{ns[0]}'16 #{ns[1]} #{ns[2]} #{ns[0]}, #{ns[1]} #{ns[2]} %2
-    % << r16 #{contrebasse}8.~ #{contrebasse}4 // #{basse}2 >> %2
-    TEXT
-  end
-
-end
-----
-
-Il nous suffit maintenant d’appeler la méthode `#motif` dans le code `.mus` à l’aide du préfix *`fn_`* (« fn » comme « fonction »).
-
-[source,mus]
-----
--> score
-fn_motif("c", "e", "g c e")
-----
-
-____
-Noter que contrairement à du pur ruby, il faut obligatoirement utiliser les parenthèses pour délimiter les arguments *même lorsqu’il n’y en a pas*.
-____
-
-====== Constantes notes
-
-On peut utiliser les constantes au lieu de guillemets pour simplifier l’écriture :
-
-....
--> score
-fn_motif(c, e, g)
-....
-
-====== Parenthèses dans les arguments
-
-Si les arguments contiennent des parenthèses, pour éviter toute confusion, on utilise des double-parenthèses pour délimiter les arguments de la fonction :
-
-....
-fn_motif(( "a( b c d)" ))
-....
-
-'''''
 
 [[mus-syntaxe_lilypond]]
-
-==== Langage LilyPond (aide mémoire)
+==== Langage LilyPond (aide mémoire) =====
 
 Ci-dessous la syntaxe propre à Lilypond, pour mémoire.
 
-===== Altérations
+===== Altérations =====
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |`#` |*`is`* |Par exemple `fis` pour fa dièse
 |`b` |*`es`* |Par exemple `ees` pour mi bémol
@@ -2070,23 +1665,23 @@ Ci-dessous la syntaxe propre à Lilypond, pour mémoire.
 |`bb` |*`eses`* |Par exemple `aeses` pour la double bémols
 | |*`!`* |Altération de prudence. Par exemple `a!` pour forcer la marque du bécarre lorsque le La a été diésé dans la mesure précédente.
 | |*`?`* |Altération entre parenthèse. Par exemple *`a?`* pour mettre un bécarre avant le La entre parenthèses pour bien indiquer qu’il est bécarre.
-|===
+|====
 
-===== Accords
+===== Accords =====
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 | |*`<notes >duree`* |Bien noter que la durée est à l’extérieur de l’accord. Noter aussi que c’est la hauteur de la première note qui détermine la hauteur de référence pour la note suivante
 |Exemple |*2.* |image:images/mus/exemples/accord.svg[images/mus/exemples/accord,width=100]
 |Arpège |*`<c e g>\arp`* |Il suffit d’ajouter la marque `\arp` après l’accord (et la durée) pour obtenir un arpège.image:images/mus/arpege.svg[arpege]
 | | |
-|===
+|====
 
-===== Liaisons
+===== Liaisons =====
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |*Liaisons de jeu* |*`note1( autres notes)`* |
 |exemple |*`a'( b c d)`* |image:images/mus/exemples/liaison-de-jeu.svg[images/mus/exemples/liaison-de-jeu,width=150]
@@ -2102,14 +1697,13 @@ Ci-dessous la syntaxe propre à Lilypond, pour mémoire.
 |Forcer la liaison en bas |*`\tieDown`* |image:images/mus/tie_down.svg[tie_down]
 |Revenir au comportement par défaut |*`\tieOff`* |image:images/mus/tie_neutral.svg[tie_down]Dans l’exemple ci-dessus, le `\tieOff` est inséré entre les deux notes.*`\tieNeutral`* est la formule d’origine de LilyPond
 | | |
-|===
+|====
 
 [[mus-attache-hampe]]
-
-===== Attache des hampes des notes
+===== Attache des hampes des notes =====
 
 [width="100%",cols="34%,33%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
 |Forcer l’attache |*`note[ notes]`* |
 |Exemple |`a'16[ a a a a a a a]` |image:images/mus/exemples/hampes-accroched.svg[images/mus/exemples/hampes-accroched,width=200]
@@ -2125,13 +1719,13 @@ Ci-dessous la syntaxe propre à Lilypond, pour mémoire.
 |Forcer une hampe seule en bas |*`g4_[]`* |image:images/mus/exemples/hampes_vers_le_bas.svg[images/mus/exemples/hampes_vers_le_bas,width=80]
 | | |Pour plusieurs noires ou plusieurs blanches, cf. la note N1 ci-dessus.
 |Forcer le regroupement des notes | |cf. <<mus-group-hampes,Regroupement des hampes>>
-|===
+|====
 
 Voir la page suivante pour la gestion des deux en même temps : https://lilypond.org/doc/v2.19/Documentation/notation/beams.fr.html
 
 Il semble qu’il faille utiliser : `\override Beam.auto-knee-gap = #<INTEGER>`
 
-===== Anacrouse
+===== Anacrouse =====
 
 L’anacrouse peut se marquer simplement en ajoutant un trait de mesure pour indiquer le début du morceau. Par exemple :
 
@@ -2154,36 +1748,31 @@ Produira :
 .partial
 image::images/mus/partial.svg[partial]
 
-'''''
-
-===== Voix simultanées
+===== Voix simultanées =====
 
 [width="99%",cols="35%,32%,33%",options="header",]
-|===
+|====
 |Objet |Code |Description
-| |*`<< { note note note } \\ { note note note } >>`* |Le plus clair et le plus simple est d’utiliser des <<mus-definitions,variables>> à la place des notes. La hauteur de la première note du second membre est calculée à partir de la première note du premier membre
+| |*`<< { note note note } \\ { note note note } >>`* |Le plus clair et le plus simple est d’utiliser des variables à la place des notes. La hauteur de la première note du second membre est calculée à partir de la première note du premier membre
 |Version simplifiée |*`<< note note // note note >>`* |C’est la version simplifiée de la précédente.
 |Exemple |*`<< { e'2 f e f } \\ { c,4 g' d g a e' d c } >>`* |image:images/mus/exemples/voix-simultanees.svg[images/mus/exemples/voix-simultanees,width=250]
 |Snippet |*`2v`* |
-|===
+|====
 
 Dans cette formule, les deux voix auront leur propre `voice'. Mais il existe d’autres possibilités (cf. le mode d’emploi)
 
-'''''
-
-===== Silence sur mesure entière
+===== Silence sur mesure entière =====
 
 Avec LilyPond, on met un silence sur une mesure entière avec un « R » (« r majuscule »).
 
 [width="100%",cols="25%,26%,26%,23%",]
-|===
+|====
 | |*`r2.`* |*`--time 3/4``R2.`* |
 | |image:images/mus/silence_normal.svg[silence_normal] |image:images/mus/silence_mesure.svg[silence_mesure] |
-|===
+|====
 
 [[mus-positionnement-silences]]
-
-===== Placement des silences
+===== Placement des silences =====
 
 Avec LilyPond, on peut placer les silences de façon très précise avec la formule :
 
@@ -2196,11 +1785,11 @@ Le silence sera alors placé à l’endroit de la note (la « tête » du sile
 Par exemple, pour placer un silence sur le Do 4 (ou Do 5 en anglais)
 
 [width="100%",cols="^52%,^48%",options="header",]
-|===
+|====
 |Placement naturel |Placement précis
 |image:images/mus/rest_place_naturelle.svg[rest_place_naturelle] |image:images/mus/rest_sur_c4.svg[rest_sur_c4]
 |`r4` |`c'4\rest`
-|===
+|====
 
 La durée courante influe sur la durée du silence, comme on peut le voir avec le code :
 
@@ -2224,9 +1813,7 @@ a,4 a\rest a' a\rest a'' a\rest
 .rest_influenced_by_octave
 image::images/mus/rest_influenced_by_octave.svg[rest_influenced_by_octave]
 
-Il faut noter un point important : en matière d’octave, la note du silence est influencée par l’octave précédente et influe sur l’octave (les notes ou les silences) suivants.
-
-Ainsi, le code :
+Il faut noter un point important : en matière d’octave, la note du silence est influencée par l’octave précédente et influe sur l’octave (les notes ou les silences) suivants. Ainsi, le code :
 
 ....
 f16 e d d\rest a' b c d d\rest
@@ -2252,13 +1839,13 @@ image::images/mus/rest_influe_octave_duree.svg[rest_influe_octave_duree]
 
 '''''
 
-==== Variable (aka « Definitions » )
+==== Variable (aka « Definitions » ) ====
 
 On peut créer des « définitions » qui pourront être ensuite utilisées dans l’expression LilyPond fournie. Ceci permet d’écrire de façon plus modulaire et de pouvoir composer des segments différents très facilement.
 
 Typiquement, on peut faire une définition pour chaque mesure. Dans une partition pour piano du premier mouvement de la Sonate facile de Mozart, on pourrait avoir par exemple :
 
-[source,music-score]
+[source,mus]
 ----
 --piano
 --barres
@@ -2282,16 +1869,14 @@ mes1 mes2
 mes1 mes2
 ----
 
-===== Déclaration de la variable-définition
+===== Déclaration de la variable-définition =====
 
 Sur une seule ligne, un nom ne contenant que des lettres majuscules ou minuscules et des chiffres, terminé par un ou deux signes « égal ».
 
 * Avec *un seul signe égal*, c’est une *variable locale* (elle sera supprimée tout de suite après la réalisation de la première image).
 * Avec *deux signes « égal »*, c’est une *variable globale* qui restera utilisable jusqu’à la fin du fichier.
 
-La définition, qui peut tenir sur plusieurs lignes (une — monodie — ou deux — piano — pour le moment) et contenir des options, se termine à la première ligne vide rencontrée.
-
-Par exemple :
+La définition, qui peut tenir sur plusieurs lignes (une — monodie — ou deux — piano — pour le moment) et contenir des options, se termine à la première ligne vide rencontrée. Par exemple :
 
 ....
 
@@ -2303,12 +1888,11 @@ c b a g f e d c
 ....
 
 [[mus-dynamic-variable]]
-
-===== Variable dynamique
+===== Variable dynamique =====
 
 Depuis 2024, les variables sont « dynamique », c’est-à-dire qu’elles peuvent varier en fonction de paramètres. À commencer par leur hauteur.
 
-====== Hauteur de la variable
+====== Hauteur de la variable ======
 
 Par exemple, soit la variable `maVar` définie par :
 
@@ -2332,7 +1916,7 @@ Cela produira les notes :
 
 C’est-à-dire que les marques « `’` » et « `,` » , comme pour les notes, permettent de définir la hauteur où sera jouer la variable.
 
-====== Répétition de la variable
+====== Répétition de la variable ======
 
 De la même manière, on peut définir le nombre de fois où la variable doit être répétée avec `*N`. Par exemple :
 
@@ -2347,13 +1931,13 @@ Produira :
 \relative c' { c d e f g c d e f g c d e f g c d e f g }
 ....
 
-====== Utilisation d’un rang de variables
+====== Utilisation d’un rang de variables ======
 
 L’utilisation des variables-définitions prend tout son intérêt avec la *définition de l’expression par rang de variables*.
 
 Très simplement, cela signifie que si on déclare ces variables-définitions :
 
-[source,music-score]
+[source,mus]
 ----
 mes1==
 ... notes ...
@@ -2370,14 +1954,14 @@ mes4==
 
 … on peut déclarer facilement un segment (une image, donc) avec :
 
-[source,music-score]
+[source,mus]
 ----
 mes1<->4
 ----
 
 Cela signifie que le segment sera constitué des mesures 1 à 4.
 
-====== Définition par section
+====== Définition par section ======
 
 Comprendre avant tout qu’il y a deux façons d’utiliser les variables. On peut utiliser une variable pour définir les mesures d’un instrument particulier, monodique. On assemblera ensuite les variables pour former l’ensemble. Par exemple :
 
@@ -2413,9 +1997,7 @@ intro couplet couplet refrain couplet
 intro couplet couplet refrain couplet
 ....
 
-____
-Noter, ci-dessus, qu’en l’absence de la définition du nombre de voix, on doit répéter la ligne.
-____
+NOTE: Notez, ci-dessus, qu’en l’absence de la définition du nombre de voix, on doit répéter la ligne.
 
 On peut bien entendu utiliser les deux types de définition en même temps :
 
@@ -2466,9 +2048,7 @@ flute
 basse
 ....
 
-____
-Noter qu’on ne peut pas utiliser en même temps, en mode –piano, des définitions d’une seule main et des définitions des deux mains. Si on adopte un mode, il doit être utilisé pour tout l’extrait. Mais deux scores différents peuvent utiliser deux modes qui diffèrent, par exemple :
-____
+NOTE: Notez qu’on ne peut pas utiliser en même temps, en mode –piano, des définitions d’une seule main et des définitions des deux mains. Si on adopte un mode, il doit être utilisé pour tout l’extrait. Mais deux scores différents peuvent utiliser deux modes qui diffèrent, par exemple :
 
 ....
 # Un extrait avec définition d'une seule main
@@ -2493,13 +2073,13 @@ g8( a b c) c2
 mgd1
 ....
 
-====== NOTA BENE
+====== NOTA BENE ======
 
 Pour utiliser la fonctionnalité précédente avec autre chose que le piano, il faut définir explicitement le nombre de voix.
 
 L’exemple ci-dessous ne fonctionnera pas ou, plus exactement, ne produira que la voix supérieure.
 
-[source,music-score]
+[source,mus]
 ----
 md1=
 c2 e4 g
@@ -2548,106 +2128,10 @@ mg1 mg2
 tout <====== FONCTIONNE !!!
 ....
 
-==== Annexe
-
-===== Fichier de coloration syntaxique pour Sublime Text
-
-Ce code est à placer dans `/Library/Applications Support/Sublime Text 3/Packages/User/music-score.sublime-syntax`
-
-____
-Note : depuis le crash de 2021, ce fichier fait partie des backups universels.
-
-Mais il ne fonctionne plus bien non plus
-____
-
-....
-%YAML 1.2
----
-# See http://www.sublimetext.com/docs/3/syntax.html
-file_extensions:
-  - mus
-scope: source.music
-
-contexts:
-  # The prototype context is prepended to all contexts but those setting
-  # meta_include_prototype: false.
-  prototype:
-    - include: comments
-
-  main:
-    # The main context is the initial starting point of our syntax.
-    # Include other contexts from here (or specify them directly).
-    - include: numbers
-    - include: notes
-
-  numbers:
-    - match: '[^,a-g][0-9]+(\-[0-9]+)?\b'
-      scope: constant.numeric.example-c
-
-  notes:
-    # Les notes
-    - match: "\\b[a-gr](es|is)?(es|is)?[',](16|32|64|128|1|2|4|8)?"
-      scope: music.note
-    - match: "\\b[a-gr](es|is)?(es|is)?\\b?[',]?(16|32|64|128|1|2|4|8)?\\b"
-      scope: music.note
-    # Les accords
-    - match: '<.+?>(16|32|64|128|1|2|4|8)?'
-      scope: music.note.chord
-    # Les liaisons
-    - match: '\( .+?\)'
-      scope: music.note
-    # Les options qu'on peut trouver
-    - match: '\-\-(verbose|keep|barres|time|piano|only_new|stop|start|open|big-|mini-|biggest)(hspace)?( (OFF|ON))?\b'
-      scope: music.option
-    # Numéro de mesure et proximité
-    - match: '\-\-(mesure|proximity) [0-9]+\b'
-      scope: music.mesure.numero
-    # Tonalité
-    - match: '\-\-(tune|key) [a-zA-Z][#b]?'
-    # Format de page
-    - match: '\-\-page [a-zA-Z0-8]+'
-      scope: music.mesure.numero
-    # Définition (variable)
-    - match: '[a-zA-Z0-9_]+\=\=?'
-      scope: music.mesure.numero
-    # Nom de fichier
-    - match: '^\-> (.+)$'
-      scope: music.output.name
-    # Les clés
-    - match: '\\clef? ("(treble|bass|ut)"|G1|G|F3|F|UT1|UT2|UT3|UT4|UT5)'
-      scope: music.clef
-    # Les barres de mesure
-    - match: ':?\|:?'
-      scope: music.mesure.barre
-    # Special words
-    - match: '\\(trill|slashedGrace|grace|appoggiatura|acciaccatura|break) ?'
-      scope: music.clef
-
-  inside_string:
-    - meta_include_prototype: false
-    - meta_scope: string.quoted.double.example-c
-    - match: '\.'
-      scope: constant.character.escape.example-c
-    - match: '"'
-      scope: punctuation.definition.string.end.example-c
-      pop: true
-
-  comments:
-    # Comments begin with a '# ' and finish at the end of the line.
-    - match: '# '
-      scope: punctuation.definition.comment.example-c
-      push:
-        # This is an anonymous context push for brevity.
-        - meta_scope: comment.line.double-slash.example-c
-        - match: $\n?
-          pop: true
-....
-
-'''''
+===== Annexe =====
 
 [[mus-annexe-arpege-to-chord]]
-
-===== Étapes pour « arpège vers accord tenu »
+====== Étapes pour « arpège vers accord tenu » ======
 
 L’image suivante :
 
@@ -2660,9 +2144,7 @@ image::images/mus/arpege-to-chord-simple-step_3.svg[arpege-to-chord-simple-step_
 \set tieWaitForNote = ##t \stemUp aes’8~ \tieDown c~ f~ <aes, c f aes>4
 ....
 
-____
-Voir la <<mus-arpege-to-chord,version simplifiée>>.
-____
+NOTE: Voyez la <<mus-arpege-to-chord,version simplifiée>>.
 
 Pour obtenir ce code, nous avons procédé ainsi. Nous sommes partis de :
 
@@ -2697,50 +2179,8 @@ Et enfin nous avons mis les hampes dans le bon sens avec `\stemUp` :
 .arpege-to-chord-simple-step_2
 image::images/mus/arpege-to-chord-simple-step_3.svg[arpege-to-chord-simple-step_2,width=250]
 
-'''''
-
-===== Score Builder
+===== Score Builder =====
 
 L’application *_Score-Builder_* permet de produire très facilement du code Mus, en voyant le résultat immédiatement. En plus, elle permet aussi d’avoir une partition de référence contenant la partition à produire.
 
 Pour utiliser _ScoreBuilder_, si l’application est installée, il suffit d’ouvrir un Terminal à un dossier (contenant par exemple la partition originale) et de jouer `score-builder` (ou plus simplement `score-b` suivi de la touche tabulation). L’assistant prendra les choses en main pour vous faire commencer.
-
-'''''
-
-===== Tests
-
-*_Score-Image_* est testée par des comparaisons entre les images attendues et les images produites, pour être sûr d’un résultat optimum. Cf. le dossier `tests/checksums_tests` qui contient tous les fichiers.
-
-Pour lancer tous les tests :
-
-....
-score-image tests _
-....
-
-Pour filtrer les tests à jouer :
-
-....
-score-image tests /<filtre régulier>/
-....
-
-Pour ne lancer que les tests d’un dossier :
-
-....
-score-image tests _ -dir=dossier
-....
-
-Et en les filtrant :
-
-....
-score-image /ceuxla/ -dir=mon/dossier
-....
-
-En plus de l’image produite, les tests s’assurent aussi que toutes les statistiques soient correctes, ce qui permet un tour d’horizon parfait.
-
-Pour de plus amples informations, lire le fichier `tests/_ReadMe_.md`
-
-'''''
-
-===== Collisions verticales
-
-Cf. la page https://lilypond.org/doc/v2.25/Documentation/notation/vertical-collision-avoidance[dans le manuel LilyPond].
