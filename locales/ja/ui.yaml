@@ -158,8 +158,8 @@ align_menu:
 adjust_menu:
   spread_v:         "縦方向に均等配置"
   spread_h:         "横方向に均等配置"
-  h:                "…横方向"
-  v:                "…縦方向"
+  h:                "横方向"
+  v:                "縦方向"
   cancel:           "調整を取り消す"
 
 selection_menu:

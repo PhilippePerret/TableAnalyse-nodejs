@@ -68,3 +68,9 @@ test('clés utilisées dans le code présentes dans fr', () => {
 test('menu « Forme › Type de marques » (#377)', () => {
   assert.equal(load('fr', 'ui')['menu.form_marks'], 'Type de marques')
 })
+
+test('menu « Marques › Ajuster » : « Horizontalement », « Verticalement »', () => {
+  const ui = load('fr', 'ui')
+  assert.equal(ui['adjust_menu.h'], 'Horizontalement')
+  assert.equal(ui['adjust_menu.v'], 'Verticalement')
+})

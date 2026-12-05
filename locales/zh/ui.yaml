@@ -158,8 +158,8 @@ align_menu:
 adjust_menu:
   spread_v:         "垂直分布"
   spread_h:         "水平分布"
-  h:                "……水平"
-  v:                "……垂直"
+  h:                "水平"
+  v:                "垂直"
   cancel:           "撤销调整"
 
 selection_menu:

@@ -158,8 +158,8 @@ align_menu:
 adjust_menu:
   spread_v:         "Vertikal verteilen"
   spread_h:         "Horizontal verteilen"
-  h:                "… horizontal"
-  v:                "… vertikal"
+  h:                "Horizontal"
+  v:                "Vertikal"
   cancel:           "Anpassung widerrufen"
 
 selection_menu:

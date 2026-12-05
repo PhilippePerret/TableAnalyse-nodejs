@@ -158,8 +158,8 @@ align_menu:
 adjust_menu:
   spread_v:         "Distribuir verticalmente"
   spread_h:         "Distribuir horizontalmente"
-  h:                "… horizontalmente"
-  v:                "… verticalmente"
+  h:                "Horizontalmente"
+  v:                "Verticalmente"
   cancel:           "Deshacer el ajuste"
 
 selection_menu:

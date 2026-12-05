@@ -158,8 +158,8 @@ align_menu:
 adjust_menu:
   spread_v:         "세로로 분배"
   spread_h:         "가로로 분배"
-  h:                "… 가로로"
-  v:                "… 세로로"
+  h:                "가로로"
+  v:                "세로로"
   cancel:           "조정 실행 취소"
 
 selection_menu:
