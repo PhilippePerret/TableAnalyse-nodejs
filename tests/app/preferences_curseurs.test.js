@@ -91,3 +91,8 @@ T.test('valeur hors style (haut du premier système) : appliquée par les flèch
     if ( sys && sys.obj ) T.eq(Math.round(sys.top), before + 1, 'premier système déplacé tout de suite')
   } finally { c.minus.click() }
 })
+
+T.test('distance entre les systèmes : curseur de 0 à 1000 px (#384)', async () => {
+  const c = ctrl('distance_systemes')
+  T.eq([c.slider.min, c.slider.max], ['0', '1000'], 'bornes du curseur')
+})
