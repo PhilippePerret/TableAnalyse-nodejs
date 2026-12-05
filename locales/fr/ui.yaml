@@ -190,7 +190,7 @@ mark_context:
   border:           "Bord/trait…"
   aspect:           "Aspect…"
   align:            "Aligner sur les marques de même type"
-  align_harmony:    "Aligner avec l’harmonie"
+  align_harmony:    "Aligner sur l’harmonie"
   align_chord:      "Aligner sur l’accord"
   align_measure:    "Aligner à la mesure"
   form_height:      "Replacer la marque à sa hauteur"

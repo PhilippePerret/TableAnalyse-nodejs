@@ -49,7 +49,7 @@ T.test('alignements : même type (hauteur), sur l’accord, sur l’harmonie', a
   clean(a1, a2, h, h2)
 })
 
-T.test('plusieurs accords sélectionnés, « Aligner avec l’harmonie » : chacun sur la sienne (#324)', async () => {
+T.test('plusieurs accords sélectionnés, « Aligner sur l’harmonie » : chacun sur la sienne (#324)', async () => {
   const center = m => { const r = m.textRect ; return r.left + r.width / 2 }
   const pairs = []
   for ( const [x, acc, har] of [[0, 'C', 'I'], [400, 'G7', 'V'], [800, 'F', 'IV']] ) {

@@ -80,3 +80,7 @@ test('choix du thème supprimé (menu « Options »)', () => {
   const html = fs.readFileSync(path.join(DIR, '..', 'renderer', 'index.html'), 'utf8')
   assert.ok(!html.includes('data-theme'))
 })
+
+test('menu contextuel « Aligner sur l’harmonie » (#378)', () => {
+  assert.equal(load('fr', 'ui')['mark_context.align_harmony'], 'Aligner sur l’harmonie')
+})
