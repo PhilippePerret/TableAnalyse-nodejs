@@ -48,7 +48,6 @@ import { Variables } from './Variables.js'
  */
 
 
-const SUGGEST_MODE_KEY = 'marks_suggestions'
 export const SUGGEST_MODES = ['none', 'menu', 'panel']
 // Types/sous-types sans suggestions
 const NO_SUGGESTIONS = ['mes', 'ext', 'long']
@@ -73,19 +72,12 @@ static lockedType = null
 
 /**
  * Présentation des valeurs déjà utilisées à la création d'une marque
- * (menu « Marque > Suggestions ») : 'none', 'menu' ou 'panel' (panneau
- * latéral, par défaut). Choix mémorisé.
+ * (préférence « marks_suggestions », #380) : 'none', 'menu' ou 'panel'
+ * (panneau latéral, par défaut).
  */
 static get suggestMode(){
-  if ( !this._suggestmode ) {
-    try { this._suggestmode = localStorage.getItem(SUGGEST_MODE_KEY) } catch(err) {}
-    SUGGEST_MODES.includes(this._suggestmode) || (this._suggestmode = 'panel')
-  }
-  return this._suggestmode
-}
-static set suggestMode(mode){
-  this._suggestmode = mode
-  try { localStorage.setItem(SUGGEST_MODE_KEY, mode) } catch(err) {}
+  const mode = Preferences.get('marks_suggestions')
+  return SUGGEST_MODES.includes(mode) ? mode : 'panel'
 }
 
 constructor(data){

@@ -72,7 +72,6 @@ menu:
   align_text:       "Allinea il testo"
   lock_type:        "Blocca il tipo su…"
   input:            "Inserimento"
-  suggestions:      "Suggerimenti"
   adjust:           "Adatta"
   selection:        "Selezione"
   borders:          "Bordi"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "Collega"
   unlink:           "Scollega"
 
-suggest_menu:
+marks_suggestions:
   none:             "Nessuno"
   menu:             "Menu"
   panel:            "Pannello laterale"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "Aggiornamento automatico dell’applicazione"}
   help_format:            {label: "Guida aperta con la scorciatoia ⌘ + Maiusc + m"}
   mark_creation_click:    {label: "Creazione di un nuovo segno"}
+  marks_suggestions:      {label: "Suggerimenti"}
   animate:                {label: "Avviare l'animazione all'apertura"}
   notation_display:       {label: "Visualizzazione delle note degli accordi"}
   notation_input:         {label: "Inserimento delle note degli accordi"}

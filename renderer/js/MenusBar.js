@@ -22,7 +22,6 @@ const MENUS = [
   , {id: 'amark_menu',      label: 'mark'}
   , {id: 'lock_type_menu',  label: 'lock_type', parent: 'amark_menu'}
   , {id: 'input_menu',      label: 'input',     parent: 'amark_menu'}
-  , {id: 'suggest_menu',    label: 'suggestions', parent: 'amark_menu'}
   , {id: 'align_menu',      label: 'align',     parent: 'amark_menu'}
   , {id: 'text_align_menu', label: 'align_text', parent: 'amark_menu'}
   , {id: 'adjust_menu',     label: 'adjust',    parent: 'amark_menu'}

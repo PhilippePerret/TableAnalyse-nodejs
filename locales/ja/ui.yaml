@@ -72,7 +72,6 @@ menu:
   align_text:       "テキストの整列"
   lock_type:        "種類を固定…"
   input:            "入力"
-  suggestions:      "候補"
   adjust:           "調整"
   selection:        "選択"
   borders:          "枠線"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "つなぐ"
   unlink:           "つなぎを解除"
 
-suggest_menu:
+marks_suggestions:
   none:             "なし"
   menu:             "メニュー"
   panel:            "サイドパネル"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "アプリケーションの自動更新"}
   help_format:            {label: "⌘ + Shift + m で開くヘルプ"}
   mark_creation_click:    {label: "新しいマークの作成"}
+  marks_suggestions:      {label: "候補"}
   animate:                {label: "開くときにアニメーションを開始"}
   notation_display:       {label: "コードの音名の表示"}
   notation_input:         {label: "コードの音名の入力"}

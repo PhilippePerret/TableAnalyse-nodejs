@@ -72,7 +72,6 @@ menu:
   align_text:       "Text ausrichten"
   lock_type:        "Typ festlegen auf…"
   input:            "Eingabe"
-  suggestions:      "Vorschläge"
   adjust:           "Anpassen"
   selection:        "Auswahl"
   borders:          "Ränder"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "Verbinden"
   unlink:           "Trennen"
 
-suggest_menu:
+marks_suggestions:
   none:             "Keine"
   menu:             "Menü"
   panel:            "Seitenleiste"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "Automatische Aktualisierung der Anwendung"}
   help_format:            {label: "Mit ⌘ + Umschalt + m geöffnete Hilfe"}
   mark_creation_click:    {label: "Neue Markierung erstellen"}
+  marks_suggestions:      {label: "Vorschläge"}
   animate:                {label: "Animation beim Öffnen starten"}
   notation_display:       {label: "Anzeige der Akkordnoten"}
   notation_input:         {label: "Eingabe der Akkordnoten"}

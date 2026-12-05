@@ -128,6 +128,8 @@ export const PreferencesAppData = {
         {name: t('ui.mark_creation_click.simple'), value: 'simple'}
       , {name: t('ui.mark_creation_click.double'), value: 'double'}
     ]}
+  // Valeurs déjà utilisées proposées à la création d'une marque (#380)
+  , marks_suggestions       :{type:'select'       ,typeV:'string'   ,default:'panel', values: () => ['none', 'menu', 'panel'].map(v => ({name: t(`ui.marks_suggestions.${v}`), value: v}))}
   , animate                 :{type:'checkbox'     ,typeV:'boolean'  ,default:false}
   // Préférence de l'APPLICATION (app:true : enregistrée pour toutes les
   // analyses, cf. Preferences.saveData), #249

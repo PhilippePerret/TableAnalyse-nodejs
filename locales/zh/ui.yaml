@@ -72,7 +72,6 @@ menu:
   align_text:       "文本对齐"
   lock_type:        "锁定类型为…"
   input:            "输入"
-  suggestions:      "建议"
   adjust:           "调整"
   selection:        "选择"
   borders:          "边框"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "连接"
   unlink:           "取消连接"
 
-suggest_menu:
+marks_suggestions:
   none:             "无"
   menu:             "菜单"
   panel:            "侧边面板"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "自动更新应用程序"}
   help_format:            {label: "快捷键 ⌘ + Shift + m 打开的帮助"}
   mark_creation_click:    {label: "新建标记"}
+  marks_suggestions:      {label: "建议"}
   animate:                {label: "打开时启动动画"}
   notation_display:       {label: "和弦音名显示"}
   notation_input:         {label: "和弦音名输入"}

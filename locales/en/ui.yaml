@@ -72,7 +72,6 @@ menu:
   align_text:       "Align Text"
   lock_type:        "Lock Type To…"
   input:            "Input"
-  suggestions:      "Suggestions"
   adjust:           "Adjust"
   selection:        "Selection"
   borders:          "Borders"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "Link"
   unlink:           "Unlink"
 
-suggest_menu:
+marks_suggestions:
   none:             "None"
   menu:             "Menu"
   panel:            "Side Panel"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "Automatic application update"}
   help_format:            {label: "Help opened by the ⌘ + Shift + m shortcut"}
   mark_creation_click:    {label: "New mark creation"}
+  marks_suggestions:      {label: "Suggestions"}
   animate:                {label: "Start the animation on opening"}
   notation_display:       {label: "Chord note display"}
   notation_input:         {label: "Chord note input"}

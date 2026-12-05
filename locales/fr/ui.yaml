@@ -72,7 +72,6 @@ menu:
   align_text:       "Aligner le texte"
   lock_type:        "Bloquer le type à…"
   input:            "Saisie"
-  suggestions:      "Suggestions"
   adjust:           "Ajuster"
   selection:        "Sélection"
   borders:          "Bords"
@@ -127,7 +126,7 @@ mark_menu:
   link:             "Relier"
   unlink:           "Délier"
 
-suggest_menu:
+marks_suggestions:
   none:             "Aucune"
   menu:             "Menu"
   panel:            "Panneau latéral"
@@ -605,6 +604,7 @@ prefs:
   auto_update:            {label: "Actualisation automatique de l’application"}
   help_format:            {label: "Aide ouverte par le raccourci ⌘ + Maj + m"}
   mark_creation_click:    {label: "Création d’une nouvelle marque"}
+  marks_suggestions:      {label: "Suggestions"}
   animate:                {label: "Animer l’animation à l’ouverture"}
   notation_display:       {label: "Affichage des notes des accords"}
   notation_input:         {label: "Entrée des notes des accords"}
