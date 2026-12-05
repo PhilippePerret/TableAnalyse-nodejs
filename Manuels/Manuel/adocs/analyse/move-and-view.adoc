@@ -63,3 +63,12 @@ Par défaut, la fenêtre s'adapte à la taille de la partition sur la table d'an
 Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : 
 
 * utilisez les raccourcis `Cmd + "+"` ou `Cmd + "-"` (avec la touche `Control` sous Windows).
+
+[[analyse-couleur]]
+==== Affichage en couleur ====
+
+On peut afficher l'analyse en couleur : 
+
+* activez le menu « Options > Version couleur ».
+
+Les marques sont alors affichées en respectant les couleurs définies dans <<prefs-couleurs, les préférences (section « Couleurs »)>>.

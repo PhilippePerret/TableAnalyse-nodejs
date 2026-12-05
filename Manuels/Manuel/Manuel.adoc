@@ -6,9 +6,8 @@ TODO
 - DOCUMENTER: Couleur pour le panneau "Aspect…"
 - DOCUMENTER: Vérifier les raccourcis clavier
 - DOCUMENTER (fonctionnalités non trouvées dans le manuel, vérifiées par lecture complète) :
-  22. Options > « Version couleur » (affichage sur la table)
   24. Options > « Afficher les coordonnées »
-  25. Options > thèmes « Thème A — Sobre », « Thème B — ScoreAnalyse », « Thème C — Sombre »
+  25. ??? Options > thèmes « Thème A — Sobre », « Thème B — ScoreAnalyse », « Thème C — Sombre »
   26. Aspect de l'analyse « Discret » (seuls « Gris » et « Clair de gris » sont cités)
   27. Suggestions (valeurs déjà utilisées) : « Aucune », « Menu », « Panneau latéral »
   29. Saisie rapide : « Vider la touche »

@@ -163,7 +163,7 @@ Dans les préférences de l'application (`Cmd + ,` — ou `Ctrl` sous Windows), 
 | __Intensité__
 | Valeur de 0 à 100 permettant de définir précisément la « teinte » par défaut du trait, de 0 (blanc) à 100 (noir intense). La valeur peut être ajustée ensuite ponctuellement.
 
-2+| **Couleurs**
+2+| [[prefs-couleurs]]**Couleurs**
 2+| __Préférences pour régler toutes les couleurs__
 2+| Lorsque des éléments sont mis en couleur, il ne faut pas oublier de cocher la case « Export en couleur » dans le panneau de l'export pour que ces couleurs soient exportées.
 
