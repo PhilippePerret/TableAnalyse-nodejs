@@ -3,45 +3,7 @@
 
 ////
 TODO
-- DOCUMENTER: Couleur pour le panneau "Aspect…"
 - DOCUMENTER: Vérifier les raccourcis clavier
-- DOCUMENTER (fonctionnalités non trouvées dans le manuel, vérifiées par lecture complète) :
-  24. Options > « Afficher les coordonnées »
-  25. ??? Options > thèmes « Thème A — Sobre », « Thème B — ScoreAnalyse », « Thème C — Sombre »
-  26. Aspect de l'analyse « Discret » (seuls « Gris » et « Clair de gris » sont cités)
-  27. Suggestions (valeurs déjà utilisées) : « Aucune », « Menu », « Panneau latéral »
-  29. Saisie rapide : « Vider la touche »
-
-ANNULATIONS (Cmd+z) ET RÉTABLISSEMENTS (Cmd+Maj+z)
-- Actions annulables :
-  1. Déplacement d'une marque, d'une sélection ou d'un groupe à la souris (une seule annulation pour l'ensemble)
-  2. Déplacement de la sélection aux flèches (une annulation par appui)
-  3. Redimensionnement d'une marque (bord tiré : une annulation par dimension, largeur puis hauteur)
-  4. Menu Aligner (haut, bas, gauche, droite, centres) : une seule annulation
-  5. « Aligner à la mesure », « Replacer la marque à sa hauteur » (menu Aligner ou menu contextuel) : une annulation par marque et par coordonnée
-  6. Menu Ajuster (« Répartir verticalement / horizontalement ») : une annulation par marque
-  7. Déplacement d'un système : annulable, mais en plusieurs fois (le système puis chaque marque déplacée)
-  8. « Supprimer les blancs » : annulable, mais marque par marque
-- Actions qui sembleraient devoir l'être mais ne le sont pas :
-  1. Suppression d'une ou plusieurs marques (touche Effacement, menu contextuel « Supprimer »)
-  2. Création d'une marque (toutes méthodes : clic, lettre tenue, réglette, saisie rapide, copier-coller, duplication Alt + glisser)
-  3. Couper (Cmd+x)
-  4. Édition d'une marque (valeur, changement de type, variable)
-  5. Aspect (épaisseur, intensité, type de trait, taille et alignement du texte, position du nom du motif)
-  6. Menu Bords (supprimer / remettre un bord)
-  7. Segments : ouvrir / fermer à droite ou à gauche
-  8. Marques de forme : version cadre / version borne
-  9. Grouper / dégrouper, ajouter au groupe
-  10. Relier / délier (liaisons), édition et suppression d'une liaison
-  11. Verrouiller / déverrouiller une marque
-  12. Sortir du mode gris / remettre dans le mode gris
-  13. Mettre le type à…
-  14. Correction de l'image d'un système (masques), « Remettre l'image originale »
-  15. Numéros de mesure : ajout, suppression, modification, « Renuméroter les mesures »
-  16. Distance avec la numérotation (ligne des numéros de mesure)
-  17. Construction de la forme (et son déplacement de la partition)
-  18. Assemblage d'un extrait de partition
-- CORRECTION : J'en suis à Préférences
 
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées

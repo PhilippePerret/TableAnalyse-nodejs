@@ -9,6 +9,7 @@ Voir <<tags-types, tous les types de marques>>.
 * <<tags-handing, Manipulation des marques>>
 ** <<tags-prefs>>
 ** <<tags-pose>>
+** <<tag-value-panel>>
 ** <<tags-select>>
 ** <<tags-move>>
 ** <<tags-contextual>>
@@ -21,6 +22,7 @@ Voir <<tags-types, tous les types de marques>>.
 * <<tags-aspect, Aspect des marques (bords, tailles…)>>
 * <<tags-link, Lier deux marques>>
 * <<tags-overlap, Chevauchement des marques>>
+* <<tags-coordonates>>
 ****
 
 [[tags-handing]]
@@ -143,9 +145,9 @@ Avant d'aborder les méthodes plus rapides, qui demandent un peu d'habitude et d
 
 * Suivant les <<prefs, préférences>>, vous cliquez ou double-cliquez à l'endroit où l'on veut que la marque quelconque soit placée (accord, harmonie, texte, type de note, modulation, etc.).
 * S'ouvre alors un panneau, appelé « panneau des types » contenant la liste des types de marques possibles.
-* Soit vous cliquez sur le type de marque voulu, soit vous jouer son raccourci-clavier en regard du nom (par exemple « M » pour placer une modulation).
+* Soit vous cliquez sur le type de marque voulu, soit vous jouer son raccourci-clavier en regard du nom (par exemple « M » pour placer une modulation) — nous vous conseillons vivement d'apprendre ces raccourcis-clavier, dont la plupart se déduise du mot-même, pour gagner un temps précieux.
 * Si le type nécessite un sous-type, un second panneau s'ouvre avec les sous-types possibles (par exemple, pour une marque de type « Forme », vous pouvez choisir le sous-type « Partie », ou « Section » ou « Fin de section », etc.). Comme pour le type, vous pouvez cliquer à la souris sur le nom ou jouer le raccourcis-clavier en regard de ce nom.
-* La plupart des types de marques nécessitent une valeur précise (ce n'est pas le cas des __types de note__ par exemple). Vous pouvez soit l'entrer explicitement dans le champ qui s'affiche, soit choisir une valeur déjà donnée (là aussi, par clic sur cette valeur ou appui sur la touche de raccourci correspondant).
+* La plupart des types de marques nécessitent une valeur précise (ce n'est pas le cas des __types de note__ par exemple). Cette valeur est précisée dans le <<tag-value-panel, panneau de valeur>>. Vous pouvez soit l'entrer explicitement dans le champ qui s'affiche, soit choisir une valeur déjà donnée (là aussi, par clic sur cette valeur ou appui sur la touche de raccourci correspondant).
 * Il vous reste juste à placer la marque exactement où vous le désirez, à la souris ou avec les flèches.
 
 [[reglette-method]]
@@ -206,12 +208,43 @@ Cette méthode consiste à attribuer des marques aux 15 touches gauche du clavie
 
 NOTE: Notez que cette méthode a l'inconvénient d'être exclusive, c'est-à-dire que si la saisie rapide est activée, la <<touche-click-method, méthode par touche-clic>> n'est plus utilisable.
 
+Pour retirer une marque d'une touche, il suffit de choisir l'item « Vider la touche » du menu contextuel de la touche (ctrl-clic ou clic-droit souris sur la touche).
+
 [[block-type-method]]
 ===== Méthode par __blocage de type__ =====
 
 l'autre méthode un peu moins rapide que la précédente et plus contraignante consiste à **bloquer un type** grâce au menu « Marques > Bloquer le type à > …… » qui signifie que le click (ou le double-click) créeront toujours une marque du type bloqué. Si on bloque le type à « Accord », on créera toujours des accords en cliquant ou double-cliquant sur la table d'analyse.
 
 Notez que pour __sortir__ momentanément du blocage — i.e. pour ajouter une marque d'un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche Alt/Option appuyée.
+
+[[tag-value-panel]]
+==== Panneau d'entrée de la valeur de la marque ====
+
+La plupart des marques nécessitent une valeur propre. C'est l'accord et sa nature, c'est le degré harmonique, c'est le nom du motif, etc. Seules quelques marques (le type de la note, certaines marques de <<tags-mep, mise en forme>>) ne la nécessite pas.
+
+Ce panneau ressemble en génénal à ça : 
+
+[[tags-suggestions]]
+===== Valeurs suggérées =====
+
+Par défaut, pour beaucoup de marques, les valeurs déjà utilisées sont suggérées (en fonction de leur fréquence, sauf pour les harmonies) et peuvent être rapidement choisies. L'aspect de ces suggestions dépend de la préférence « <<pref-tag-suggestion, Aspect des suggestions>> ». Voici les trois « modes ».
+
+[cols="1,1"]
+|====
+| image:images/panneaux/tag-panel-value-sug.png[width="300"]
+| **Suggestions visibles** +
+Les valeurs sont assemblées, visibles, sous le champ et un numéro raccourci-clavier leur est attribué pour les choisir rapidement. Par exemple, ci-contre, on peut juste taper `g` pour sélectionner le Fa dièse 7^e^ diminuée.
+
+| image:images/panneaux/tag-panel-value-sug-menu.png[width="300"]
+| **Suggestions dans un menu** +
+Ici, les valeurs sont placées dans un menu pour être choisies. Pour les adeptes de la souris.
+
+| image:images/panneaux/tag-panel-value-no-sug.png[width="300"]
+| **Sans suggestions** +
+Dans ce mode, aucune valeur ne vous est suggérée.
+
+|====
+
 
 [[tags-select]]
 ==== Sélection de la marque ====
@@ -564,6 +597,7 @@ include::../marques/extraits-partition.adoc[]
 L'aspect de nombreuses marques peut se définir très précisément.
 
 * Il peut se définir de façon générale dans les <<prefs, préférences>> de l'application et s'appliqueront à toute nouvelle création de marque.
+* Il peut se définir avec le <<analyse-theme, choix du __thème__ de l'analyse>>.
 * Il peut se définir de façon individuelle pour toutes les marques qui possèdent un item « Aspect… » dans leur <<tags-contextual, menu contextuel>>.
 
 Le menu « Aspect… » ouvre cette fenêtre :
@@ -673,3 +707,7 @@ Parfois, lorsque l'on passe de notation batave (A, B, C…) en notation italienn
 Vous pouvez supprimer de la liste un item en cliquant sur la croix.
 |====
 
+[[tags-coordonates]]
+=== Coordonnées des marques ===
+
+Pour le moment, cette fonctionnalité ne sert à rien (c'est un reste de la version « dynosaure » de l'application), mais si ça vous chante, vous pouvez activer le menu « Options > Afficher les coordonnées » et voir les coordonnées précises de chaque marque en bas à gauche de la fenêtre.

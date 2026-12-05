@@ -483,6 +483,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#tags-aspect">Aspect des marques</a></li>
 <li><a href="#tags-link">Trait de liaison entre deux marques</a></li>
 <li><a href="#tags-overlap">Chevauchement des marques</a></li>
+<li><a href="#tags-coordonates">Coordonnées des marques</a></li>
 </ul>
 </li>
 <li><a href="#chords">Les Accords</a>
@@ -1719,6 +1720,9 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 <p><a href="#tags-pose">Pose de la marque</a></p>
 </li>
 <li>
+<p><a href="#tag-value-panel">Panneau d&#8217;entrée de la valeur de la marque</a></p>
+</li>
+<li>
 <p><a href="#tags-select">Sélection de la marque</a></p>
 </li>
 <li>
@@ -1756,6 +1760,9 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </li>
 <li>
 <p><a href="#tags-overlap">Chevauchement des marques</a></p>
+</li>
+<li>
+<p><a href="#tags-coordonates">Coordonnées des marques</a></p>
 </li>
 </ul>
 </div>
@@ -1985,13 +1992,13 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <p>S&#8217;ouvre alors un panneau, appelé « panneau des types » contenant la liste des types de marques possibles.</p>
 </li>
 <li>
-<p>Soit vous cliquez sur le type de marque voulu, soit vous jouer son raccourci-clavier en regard du nom (par exemple « M » pour placer une modulation).</p>
+<p>Soit vous cliquez sur le type de marque voulu, soit vous jouer son raccourci-clavier en regard du nom (par exemple « M » pour placer une modulation) — nous vous conseillons vivement d&#8217;apprendre ces raccourcis-clavier, dont la plupart se déduise du mot-même, pour gagner un temps précieux.</p>
 </li>
 <li>
 <p>Si le type nécessite un sous-type, un second panneau s&#8217;ouvre avec les sous-types possibles (par exemple, pour une marque de type « Forme », vous pouvez choisir le sous-type « Partie », ou « Section » ou « Fin de section », etc.). Comme pour le type, vous pouvez cliquer à la souris sur le nom ou jouer le raccourcis-clavier en regard de ce nom.</p>
 </li>
 <li>
-<p>La plupart des types de marques nécessitent une valeur précise (ce n&#8217;est pas le cas des <em>types de note</em> par exemple). Vous pouvez soit l&#8217;entrer explicitement dans le champ qui s&#8217;affiche, soit choisir une valeur déjà donnée (là aussi, par clic sur cette valeur ou appui sur la touche de raccourci correspondant).</p>
+<p>La plupart des types de marques nécessitent une valeur précise (ce n&#8217;est pas le cas des <em>types de note</em> par exemple). Cette valeur est précisée dans le <a href="#tag-value-panel">panneau de valeur</a>. Vous pouvez soit l&#8217;entrer explicitement dans le champ qui s&#8217;affiche, soit choisir une valeur déjà donnée (là aussi, par clic sur cette valeur ou appui sur la touche de raccourci correspondant).</p>
 </li>
 <li>
 <p>Il vous reste juste à placer la marque exactement où vous le désirez, à la souris ou avec les flèches.</p>
@@ -2146,6 +2153,9 @@ Notez que cette méthode a l&#8217;inconvénient d&#8217;être exclusive, c&#821
 </tr>
 </table>
 </div>
+<div class="paragraph">
+<p>Pour retirer une marque d&#8217;une touche, il suffit de choisir l&#8217;item « Vider la touche » du menu contextuel de la touche (ctrl-clic ou clic-droit souris sur la touche).</p>
+</div>
 </div>
 <div class="sect4">
 <h5 id="block-type-method">Méthode par <em>blocage de type</em></h5>
@@ -2155,6 +2165,44 @@ Notez que cette méthode a l&#8217;inconvénient d&#8217;être exclusive, c&#821
 <div class="paragraph">
 <p>Notez que pour <em>sortir</em> momentanément du blocage — i.e. pour ajouter une marque d&#8217;un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche Alt/Option appuyée.</p>
 </div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="tag-value-panel">Panneau d&#8217;entrée de la valeur de la marque</h4>
+<div class="paragraph">
+<p>La plupart des marques nécessitent une valeur propre. C&#8217;est l&#8217;accord et sa nature, c&#8217;est le degré harmonique, c&#8217;est le nom du motif, etc. Seules quelques marques (le type de la note, certaines marques de <a href="#tags-mep">mise en forme</a>) ne la nécessite pas.</p>
+</div>
+<div class="paragraph">
+<p>Ce panneau ressemble en génénal à ça :</p>
+</div>
+<div class="sect4">
+<h5 id="tags-suggestions">Valeurs suggérées</h5>
+<div class="paragraph">
+<p>Par défaut, pour beaucoup de marques, les valeurs déjà utilisées sont suggérées (en fonction de leur fréquence, sauf pour les harmonies) et peuvent être rapidement choisies. L&#8217;aspect de ces suggestions dépend de la préférence « <a href="#pref-tag-suggestion">Aspect des suggestions</a> ». Voici les trois « modes ».</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/tag-panel-value-sug.png" alt="tag panel value sug" width="300"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Suggestions visibles</strong><br>
+Les valeurs sont assemblées, visibles, sous le champ et un numéro raccourci-clavier leur est attribué pour les choisir rapidement. Par exemple, ci-contre, on peut juste taper <code>g</code> pour sélectionner le Fa dièse 7<sup>e</sup> diminuée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/tag-panel-value-sug-menu.png" alt="tag panel value sug menu" width="300"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Suggestions dans un menu</strong><br>
+Ici, les valeurs sont placées dans un menu pour être choisies. Pour les adeptes de la souris.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/tag-panel-value-no-sug.png" alt="tag panel value no sug" width="300"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sans suggestions</strong><br>
+Dans ce mode, aucune valeur ne vous est suggérée.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect3">
@@ -3602,6 +3650,9 @@ La taille de ces titres se règle dans les préférences, comme tous les autres 
 <p>Il peut se définir de façon générale dans les <a href="#prefs">préférences</a> de l&#8217;application et s&#8217;appliqueront à toute nouvelle création de marque.</p>
 </li>
 <li>
+<p>Il peut se définir avec le <a href="#analyse-theme">choix du <em>thème</em> de l&#8217;analyse</a>.</p>
+</li>
+<li>
 <p>Il peut se définir de façon individuelle pour toutes les marques qui possèdent un item « Aspect… » dans leur <a href="#tags-contextual">menu contextuel</a>.</p>
 </li>
 </ul>
@@ -3764,6 +3815,12 @@ Vous pouvez supprimer de la liste un item en cliquant sur la croix.</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="tags-coordonates">Coordonnées des marques</h3>
+<div class="paragraph">
+<p>Pour le moment, cette fonctionnalité ne sert à rien (c&#8217;est un reste de la version « dynosaure » de l&#8217;application), mais si ça vous chante, vous pouvez activer le menu « Options &gt; Afficher les coordonnées » et voir les coordonnées précises de chaque marque en bas à gauche de la fenêtre.</p>
+</div>
 </div>
 </div>
 </div>
@@ -5224,12 +5281,8 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cochée, la sauvegarde de l&#8217;analyse se fait automatiquement. Décochée, vous devez enregistrer manuellement l&#8217;analyse.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Création d&#8217;une nouvelle marque</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon de créer une marque sur la table, par clic simple ou double-clic.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Aspect de l&#8217;analyse</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit comment l&#8217;analyse doit s&#8217;afficher de façon générale. En mode « Gris » ou « Clair de gris », on peut <em>sortir</em> la marque de ce mode grâce à l&#8217;item « Sortir du mode gris » de son <a href="#tags-contextual">menu contextuel</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-analyse-theme"></a><em>Aspect de l&#8217;analyse</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit comment l&#8217;analyse doit s&#8217;afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que <em>clair de gris</em> mais plus clair que <em>commun</em>). En mode « Gris » ou « Clair de gris », on peut <em>sortir</em> la marque de ce mode grâce à l&#8217;item « Sortir du mode gris » de son <a href="#tags-contextual">menu contextuel</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Notation des accords</strong></p></td>
@@ -5327,11 +5380,19 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <td class="tableblock halign-left valign-top"><p class="tableblock">Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Valeurs des marques</strong></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-marques"></a><strong>Marques</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Création d&#8217;une nouvelle marque</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon de créer une marque sur la table, par clic simple ou double-clic.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-default-harmonies"></a><em>Valeurs par défaut des harmonies</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Liste des harmonies pour les valeurs suggérées. Notez qu&#8217;elle peut être propre à chaque analyse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-tag-suggestion"></a><em>Suggestions</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les trois modes pour suggérer les valeurs : par menu, par bouton/raccourci ou pas de suggestions du tout.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-reglette"></a><strong>Réglette des accords et harmonies</strong></p></td>
@@ -5688,7 +5749,7 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-05 07:33:38 +0100
+Last updated 2026-12-05 15:00:32 +0100
 </div>
 </div>
 </body>
