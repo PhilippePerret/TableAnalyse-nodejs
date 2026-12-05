@@ -15,11 +15,11 @@ export const TYPES_CADRE = {
 }
 
 export const TAILLES_TEXTE = {
-  'size1' : {name:t('ui.marks.texts.size1.name')              ,value:'size1'    ,shortcut:'4' ,default:t('ui.marks.texts.size1.default')}
-  , 'size2' : {name:t('ui.marks.texts.size2.name')             ,value:'size2'  ,shortcut:'3' ,default:t('ui.marks.texts.size2.default')}
-  , 'size3' : {name:t('ui.marks.texts.size3.name')             ,value:'size3'  ,shortcut:'2' ,default:t('ui.marks.texts.size3.default')}
-  , 'size4' : {name:t('ui.marks.texts.size4.name')              ,value:'size4'  ,shortcut:'1' ,default:t('ui.marks.texts.size4.default')}
-  , 'mes'   : {name:t('ui.marks.texts.mes.name')  ,value:'mes'    ,shortcut:'m' ,default: function(){return AObjet.lastMeasureNumber()}}
+  'size1' : {name:t('ui.marks.texts.size1.name')              ,value:'size1'    ,shortcut:'g' ,default:t('ui.marks.texts.size1.default')}
+  , 'size2' : {name:t('ui.marks.texts.size2.name')             ,value:'size2'  ,shortcut:'m' ,default:t('ui.marks.texts.size2.default')}
+  , 'size3' : {name:t('ui.marks.texts.size3.name')             ,value:'size3'  ,shortcut:'p' ,default:t('ui.marks.texts.size3.default')}
+  , 'size4' : {name:t('ui.marks.texts.size4.name')              ,value:'size4'  ,shortcut:'x' ,default:t('ui.marks.texts.size4.default')}
+  , 'mes'   : {name:t('ui.marks.texts.mes.name')  ,value:'mes'    ,shortcut:'n' ,default: function(){return AObjet.lastMeasureNumber()}}
   , 'long'  : {name:t('ui.marks.texts.long.name')        ,value:'long'   ,shortcut:'l' ,default:t('ui.marks.texts.long.default')}
   , 'idx'   : {name:t('ui.marks.texts.idx.name')  ,value:'idx'    ,shortcut:'i' ,default:t('ui.marks.texts.idx.default')}
 }

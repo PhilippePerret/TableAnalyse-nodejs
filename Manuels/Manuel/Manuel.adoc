@@ -3,7 +3,6 @@
 
 ////
 TODO
-- DOCUMENTER: Vérifier les raccourcis clavier
 
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
