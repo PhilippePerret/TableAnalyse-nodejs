@@ -34,4 +34,4 @@ Le code peut paraitre complexe, mais il ne l'est qu'en apparence et se limite au
 |====
  
 
-link:../Mus/Manuel_code_MUS.pdf[Manuel complet du langage Mus].
+<<code-mus, Code de l’écriture MUS>>.

@@ -9,8 +9,3 @@ Si vous êtes confronté(e) à un bogue ou si vous souhaitez voir une nouvelle f
 L'_anacrouse__, appelée aussi __levée__, est une note ou plus notes jouées avant le tout premier temps de la pièce. Par tradition, on ne compte pas, dans la numérotation des mesures, la mesure contenant ces premières notes.
 
 Le plus simple, si vous avez un doute sur la présence ou non d'une anacrouse, et que la partition originale est numérotée, est de regardre le premier numéro de mesure (souvent sur le système suivant, le deuxième). Remontez la numérotation en arrière et voyez quelle mesure est la première.
-
-[[code-mus]]
-=== Code Mus ===
-
-Cliquez sur link:../Mus/Manuel_code_MUS.pdf[Mode d'emploi du langage Mus^] pour charger le mode d'emploi du langage Mus (prononcer « Musse ») qui permet de créer des extraits dans <<toolbox, la boite à outils>>.
