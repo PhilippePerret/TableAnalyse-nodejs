@@ -306,13 +306,19 @@ static checkPositionAndAdjust(amark, exclude = []){
   let nearest = null, best = Infinity
   for (var aobj of this.items){
     if ( aobj === amark || aobj.type == 'systeme' || exclude.includes(aobj) ) continue
-    if ( this.areNotAjustable(aobj.type, amark.type) && this.areNotAjustable(aobj.subtype, amark.subtype)){ 
-      continue ;
-    }
+    if ( !this.isAdjustRef(aobj, amark) ) continue
     const ecart = Math.abs(aobj.top - amark.top)
     if ( ecart <= snap && ecart < best ) { best = ecart ; nearest = aobj }
   }
   if ( nearest ) amark.top = nearest.top
+}
+// +ref+ peut servir de référence à l'ajustement automatique de +amark+
+// (marque ajustable par son sous-type, p.e. numéro de mesure : même
+// sous-type seulement, jamais une autre marque de son type)
+static isAdjustRef(ref, amark){
+  const bySub = SUBTYPES_AJUSTABLES[amark.subtype]
+  if ( bySub ) return bySub.includes(ref.subtype)
+  return this.areAjustable(ref.type, amark.type) || this.areAjustable(ref.subtype, amark.subtype)
 }
 static areAjustable(type1, type2){
   if ( !type1 || !type2 ) {

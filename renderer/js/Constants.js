@@ -127,6 +127,8 @@ export const TYPES_AJUSTABLES = {
  , 'har':['har','cad']
  , 'mod':['mod']
  , 'cad':['cad','har']
+ , 'emp':['emp']
+ , 'ped':['ped']
 }
 export const SUBTYPES_AJUSTABLES = {
   'mes':['mes']
