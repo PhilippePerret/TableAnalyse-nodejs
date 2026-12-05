@@ -4,6 +4,8 @@
 ////
 TODO
 
+DOCUMENTER : La nouvelle CB "Réduire les blancs" du panneau export.
+
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
   * utilisation de la réglette des marques d'accord et d'harmonie

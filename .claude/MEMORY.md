@@ -63,6 +63,8 @@
 - `Manuels/Manuel/` : écrit par Phil, NE JAMAIS Y TOUCHER (2026-11-13). Les autres fichiers (dont `Manuel_AppData.js`, `Manuel_dev.md`) restent modifiables.
   Exception (2026-11-22) : `Manuels/Manuel/images/` = images du manuel faites par Claude, à la demande. LIRE son `README.md` (organisation en sous-dossiers, procédure de capture détourée). Aussi `Manuels/Manuel/macros.rb` (accord de Phil) : chargé par SuperBoard qui génère le manuel, il charge `_scripts/manuel/extensions/`.
 - Point laissé sans réponse par Phil = sujet clos : ne jamais le relancer.
+- **SUITE DE TESTS : UNE SEULE FOIS, QUAND TOUTES LES ISSUES DU LOT SONT TRAITÉES** (Phil furieux 2026-12-05 : « on perd un temps infernal »). Écrire les tests de chaque issue au fur et à mesure, mais lancer `npm test` une seule fois à la fin, puis commiter (un commit par issue).
+- **Issue qui touche l'interface : page de variantes AVANT TOUT CODE, en premier** (Phil furieux 2026-12-05, #385). Traiter d'abord ces propositions, puis le reste.
 - Question de Phil = répondre à CETTE question seule (Phil furieux 2026-12-05 : question sur les thèmes A/B/C → Claude a ajouté le contenu du menu « Options » et proposé de le supprimer). Une incise (« il ne faudrait pas qu'il existe ») n'est PAS une demande.
 - Jamais expliquer à Phil ce qu'il sait déjà (p.e. licences de polices, 2026-11-16 : « tu me prends pour un crétin »). Question de Phil = répondre seulement à ce qu'elle demande en pratique.
 - Aucune négation (« je n'ai pas fait… ») sauf si utile à la demande. JAMAIS signaler que ce n'est « pas poussé » : c'est Phil qui pousse (2026-11-13).
