@@ -30,7 +30,7 @@ menu:
     win32:          "Mostrar en el Explorador"
     linux:          "Mostrar en el gestor de archivos"
   form_menu:        "Forma"
-  form_marks:       "Marcas"
+  form_marks:       "Tipo de marcas"
   form_bounds:      "Mojones"
   form_frames:      "Marcos"
   goto_measure:     "Ir al compás…"

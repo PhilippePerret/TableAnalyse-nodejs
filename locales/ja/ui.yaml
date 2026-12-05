@@ -30,7 +30,7 @@ menu:
     win32:          "エクスプローラーに表示"
     linux:          "ファイルマネージャーに表示"
   form_menu:        "形式"
-  form_marks:       "マーク"
+  form_marks:       "マークの種類"
   form_bounds:      "境界石"
   form_frames:      "枠"
   goto_measure:     "小節へ移動…"

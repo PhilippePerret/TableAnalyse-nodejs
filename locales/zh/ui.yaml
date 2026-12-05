@@ -30,7 +30,7 @@ menu:
     win32:          "在资源管理器中显示"
     linux:          "在文件管理器中显示"
   form_menu:        "曲式"
-  form_marks:       "标记"
+  form_marks:       "标记类型"
   form_bounds:      "界碑"
   form_frames:      "框"
   goto_measure:     "转到小节…"

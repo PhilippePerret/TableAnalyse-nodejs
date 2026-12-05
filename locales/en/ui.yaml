@@ -30,7 +30,7 @@ menu:
     win32:          "Show in Explorer"
     linux:          "Show in File Manager"
   form_menu:        "Form"
-  form_marks:       "Marks"
+  form_marks:       "Mark types"
   form_bounds:      "Markers"
   form_frames:      "Frames"
   goto_measure:     "Go to Measure…"

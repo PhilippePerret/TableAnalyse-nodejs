@@ -1,4 +1,4 @@
-// Menu « Forme > Marques » : « Bornes », « Cadres » cochés ou non ;
+// Menu « Forme > Type de marques » : « Bornes », « Cadres » cochés ou non ;
 // seuls les sous-types cochés sont proposés (#280)
 const { AObjet } = await T.imp('AObjet')
 const { TYPES_FORME } = await T.imp('Constants')
