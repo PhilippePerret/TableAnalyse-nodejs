@@ -64,6 +64,9 @@ export async function reducePdf(pdfPath){
   ]
   const args = [
       '-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite'
+    // Images en RVB : profil ICC gardé, Aperçu (macOS) n'affiche plus
+    // les images recompressées (export vide)
+    , '-sColorConversionStrategy=RGB'
     , ...images('Color'), ...images('Gray')
     , `-dJPEGQ=${JPEG_QUALITY}`
     , `-sOutputFile=${tmp}`, pdfPath

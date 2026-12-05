@@ -67,4 +67,7 @@ T.test('PDF réduit à la place de l’original', async () => {
   T.ok(sizeFull > 0 && sizeRed > 0, `tailles lues (${sizeFull}, ${sizeRed})`)
   T.ok(sizeRed < sizeFull * 0.8, `PDF réduit (${sizeFull} → ${sizeRed} octets)`)
   T.eq(await T.invoke('test:fileHead', {path: pathRed, n: 5}), '%PDF-', 'PDF valide')
+  // Images en RVB (avec le profil ICC, Aperçu affichait une page vide)
+  const raw = await T.invoke('test:fileHead', {path: pathRed, n: sizeRed})
+  T.includes(raw, '/DeviceRGB', 'images en RVB')
 })
