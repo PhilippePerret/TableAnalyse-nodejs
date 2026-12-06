@@ -1583,7 +1583,8 @@ get hasSideSettings(){
 naturalSides(){
   const el = this.sideTarget, res = {}
   if ( !el || !this.obj ) return res
-  const classes = SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]).filter(c => this.obj.classList.contains(c))
+  // (côtés de la marque elle-même, hors sélection, #412)
+  const classes = [...SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]), 'selected'].filter(c => this.obj.classList.contains(c))
   classes.forEach(c => this.obj.classList.remove(c))
   const props = SIDES.flatMap(d => ['width', 'style', 'color'].map(k => `border-${d}-${k}`))
   const saved = props.map(p => [p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)])

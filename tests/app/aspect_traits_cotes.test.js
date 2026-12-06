@@ -117,3 +117,20 @@ T.test('marque à bords sur le contenu (cadre de forme) : côté retiré', async
     T.ok(drawn(f, 'bottom'), 'bas tracé')
   } finally { BorderEditor.close() ; AObjet.remove(f) }
 })
+
+T.test('cadence (sélectionnée ou non) : traits bas et droit seulement, réglages compris (#412)', async () => {
+  const cad = await T.mark({type: 'cad', content: 'I', top: 600, left: 400})
+  try {
+    for ( const sel of [false, true] ) {
+      AObjet.deselectAll() ; sel && AObjet.addToSelection(cad)
+      const tag = sel ? 'sélectionnée' : 'non sélectionnée'
+      T.eq(['top', 'right', 'bottom', 'left'].filter(d => drawn(cad, d)), ['right', 'bottom'], `${tag} : bas et droit`)
+      BorderEditor.open([cad])
+      T.eq(offs(), ['top', 'left'], `${tag} : rectangle des côtés : haut et gauche absents`)
+      BorderEditor.width.value = 7 ; cad.previewBorder({width: 7, intensity: 50, line: 'dashed'})
+      ok()
+      T.eq(['top', 'right', 'bottom', 'left'].filter(d => drawn(cad, d)), ['right', 'bottom'], `${tag} : réglée, toujours bas et droit`)
+      T.eq(getComputedStyle(cad.obj).borderRightWidth, '7px', `${tag} : épaisseur réglée`)
+    }
+  } finally { BorderEditor.close() ; AObjet.deselectAll() ; AObjet.remove(cad) }
+})
