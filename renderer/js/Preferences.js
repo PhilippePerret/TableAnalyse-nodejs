@@ -135,7 +135,7 @@ set(key,value){
         element.value = value
         break
     }
-  } else if ( !this.data[key].hidden ) { // préférence cachée : pas de champ
+  } else if ( !this.data[key].hidden && this.data[key].type != 'custom' ) { // préférence cachée : pas de champ
     console.error("L'élément préférences #%s est introuvable…", key)
   }
 

@@ -6,6 +6,7 @@
  *
  */
 import { DCreate, DGet } from './dom.js'
+import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
 import { not, isNil } from './lib/common.js'
 import { message, erreur, Message } from './lib/Message.js'
@@ -724,6 +725,7 @@ static async exportCurrentToHtml(){
     |  redimensionnement
     */
     content.querySelectorAll('.ui-resizable-handle').forEach(h => h.remove())
+    content.querySelectorAll('.col-guides').forEach(h => h.remove())
     // Aucune marque d'interface à l'export (sélection, verrouillage)
     content.querySelectorAll('.selected, .locked, .chord-overlap').forEach(e => e.classList.remove('selected', 'locked', 'chord-overlap'))
     /*
@@ -736,7 +738,7 @@ static async exportCurrentToHtml(){
     // (polices du dossier « fonts » de l'analyse utilisées, #390)
     const html = content.outerHTML
     const faces = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => html.includes(f)), fileDataUrl)
-    const code = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n</style>\n${html}`
+    const code = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n${TextStyles.scoped()}\n</style>\n${html}`
     const htmlPath = await invoke('analyse:exportHtml', {code_html: code})
     message(t('messages.exported_html', {path: Analyse.current.relativePath(htmlPath)}))
   } catch(err) {

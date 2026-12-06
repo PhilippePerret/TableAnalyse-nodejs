@@ -347,7 +347,9 @@ panels:
     orientation:      "Orientación"
     portrait:         "Vertical"
     landscape:        "Horizontal"
-    margin:           "Margen"
+    margin:           "Márgenes"
+    single_page:      "Página simple"
+    double_page:      "Doble página"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "Columnas"
     gutter:           "medianil"
     color_borders:    "bordes"
+    side_top:         "arriba"
+    side_right:       "derecha"
+    side_bottom:      "abajo"
+    side_left:        "izquierda"
+    side_inner:       "interior"
+    side_outer:       "exterior"
+    theme:            "Tema: %{name}"
+    page_margins_double: "márgenes: int. %{left} mm / ext. %{right} mm"
   liaison:
     title:            "Unión"
     type:             "Uniones memorizadas"
@@ -698,6 +708,7 @@ reglette:
   pinned: "Fijada"
 
 prefs_groups:
+  long_texts:             "Textos largos"
   animation:              "Animación"
   notation:               "Notación de los acordes"
   layout:                 "Maquetación"
@@ -967,3 +978,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "Vaciar la tecla"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "Fuente"
+  leading:          "Interlineado"
+  align:            "Alineación"
+  indent:           "Sangría primera línea"
+  hyphens:          "Guionado"
+  margins:          "Márgenes"
+  columns:          "Columnas"
+  gutter:           "medianil"
+  widows_orphans:   "Viudas y huérfanas"
+  widows:           "viudas"
+  orphans:          "huérfanas"
+  traits:           "Líneas"
+  color:            "Color"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "Estilos de texto…"
+  title:            "Estilos de texto"
+  button:           "Estilos…"

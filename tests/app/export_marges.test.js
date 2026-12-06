@@ -21,6 +21,10 @@ const submit = async () => {
   } finally { Exporter.export = orig }
   return got
 }
+// Marges : quatre champs [haut, bas, gauche (intérieure), droite (extérieure)]
+const mfields = () => [...panel().querySelectorAll('#export_margin input.range-value')]
+const getM = () => mfields().map(f => f.value)
+const setM = vs => mfields().forEach((f, i) => { f.value = String(vs[i]) ; f.dispatchEvent(new Event('input')) })
 const open = () => { closePanel() ; Exporter.ask() ; field('export_type').value = 'pdf' ; field('export_type').dispatchEvent(new Event('change')) }
 
 T.test('case « Mémoriser ces réglages dans l’analyse » : tout en bas (#341)', async () => {
@@ -49,28 +53,28 @@ T.test('panneau : marges transmises, contrôlées, mémorisées (#342)', async (
   const saved = Preferences.get('export_page_margin')
   try {
     open()
-    T.eq(field('export_margin').value, '10', 'valeur actuelle')
-    field('export_margin').value = '15 20'
+    T.eq(getM(), ['10', '10', '10', '10'], 'valeurs actuelles (haut, bas, gauche, droite)')
+    setM([15, 15, 20, 20])
     let got = await submit()
-    T.eq(got && got.opts.margin, {top: 15, right: 20, bottom: 15, left: 20}, 'deux valeurs')
+    T.eq(got && got.opts.margin, {top: 15, right: 20, bottom: 15, left: 20}, 'quatre champs')
     open()
-    field('export_margin').value = '5 10 15 20'
+    setM([5, 15, 20, 10])
     field('export_remember').checked = true
     got = await submit()
     T.eq(got && got.opts.margin, {top: 5, right: 10, bottom: 15, left: 20}, 'quatre valeurs')
     T.eq(Preferences.get('export_page_margin'), '5 10 15 20', 'mémorisées')
     T.eq(pageUsefulWidthMm(), 210 - 30, 'largeur utile : page moins gauche et droite')
     open()
-    T.eq(field('export_margin').value, '5 10 15 20', 'retrouvées à l’ouverture')
+    T.eq(getM(), ['5', '15', '20', '10'], 'retrouvées à l’ouverture')
     // Unité changée : chaque valeur convertie
     field('export_unit').value = 'cm' ; field('export_unit').dispatchEvent(new Event('change'))
-    T.eq(field('export_margin').value, '0,5 1 1,5 2', 'converties en cm')
+    T.eq(getM(), ['0,5', '1,5', '2', '1'], 'converties en cm')
     field('export_unit').value = 'mm' ; field('export_unit').dispatchEvent(new Event('change'))
     // Valeurs incorrectes : erreur, pas d'export
-    for ( const bad of ['1 2 3', 'x', '150 0', '0 110'] ) {
+    for ( const bad of [['', 1, 1, 1], ['x', 1, 1, 1], [150, 150, 0, 0], [0, 0, 110, 110]] ) {
       open()
-      field('export_margin').value = bad
-      T.eq(await submit(), null, `« ${bad} » refusé`)
+      setM(bad)
+      T.eq(await submit(), null, `« ${bad.join(' ')} » refusé`)
     }
     closePanel()
   } finally {
@@ -125,5 +129,33 @@ T.test('page unique : nomenclature juste au-dessus de l’analyse, même page, a
   } finally {
     stage.remove()
     notes.forEach(m => AObjet.remove(m))
+  }
+})
+
+T.test('page simple / double page : pictos sur « Orientation », noms des marges, pages paires inversées (#390)', async () => {
+  const saved = [Preferences.get('export_page_margin'), Preferences.get('export_double_page')]
+  try {
+    open()
+    const orient = field('export_orientation').closest('.row')
+    T.ok(orient.querySelector('#export_page_single') && orient.querySelector('#export_page_double'), 'pictos sur la ligne « Orientation »')
+    T.ok(orient.querySelectorAll('label.page-kind svg').length == 2, 'deux pictos')
+    const names = () => [...panel().querySelectorAll('#export_margin span.multi-name')].map(n => n.textContent)
+    T.eq(names(), ['haut', 'bas', 'gauche', 'droite'], 'page simple : gauche, droite')
+    T.eq(panel().querySelectorAll('#export_margin button.range-step').length, 2, 'un seul « < » et « > »')
+    const dbl = field('export_page_double') ; dbl.checked = true ; dbl.dispatchEvent(new Event('change'))
+    T.eq(names(), ['haut', 'bas', 'intérieure', 'extérieure'], 'double page : intérieure, extérieure')
+    setM([10, 10, 25, 5])
+    const got = await submit()
+    T.ok(got && got.opts.double, 'double page transmis')
+    T.eq(Preferences.get('export_double_page'), true, 'mémorisé')
+    const { pageMargins } = await T.imp('Exporter')
+    const layout = {margin: got.opts.margin, double: true}
+    T.eq([pageMargins(layout, 0).left, pageMargins(layout, 0).right], [25, 5], 'page 1 : intérieure à gauche')
+    T.eq([pageMargins(layout, 1).left, pageMargins(layout, 1).right], [5, 25], 'page 2 : intérieure à droite')
+    open()
+    T.ok(field('export_page_double').checked, 'retrouvé à l’ouverture')
+  } finally {
+    Preferences.saveData('export_page_margin', saved[0]) ; Preferences.saveData('export_double_page', saved[1])
+    closePanel()
   }
 })

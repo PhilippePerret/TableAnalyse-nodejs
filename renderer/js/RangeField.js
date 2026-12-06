@@ -19,10 +19,15 @@ import { t } from './i18n.js'
  * panneaux, #390). « < » et « > » collés au champ (span.range-stepper) ;
  * souris tenue sur l'un d'eux : la valeur défile (cf. holdRepeat).
  */
+// Nombre de pas à partir duquel une valeur a un curseur
+export const SLIDER_MIN_STEPS = 50
+
 export class RangeField {
 
-  constructor({min, max, step = 1, value, onInput, slider = true}){
-    this.withSlider = slider
+  constructor({min, max, step = 1, value, onInput, slider}){
+    // Curseur seulement pour les grandes plages de valeurs (charte des
+    // panneaux, #390), sauf choix explicite
+    this.withSlider = undefined === slider ? (max - min) / step >= SLIDER_MIN_STEPS : slider
     this.range = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(step), value: String(value)})
     // (champ texte : pas de flèches, « < » et « > » autour, #349)
     this.field = DCreate('INPUT', {type: 'text', inputmode: 'decimal', class: 'range-value', value: String(value)})
@@ -103,4 +108,64 @@ export function holdRepeat(btn, action){
     // (clic souris : déjà fait à l'appui ; clavier : detail 0)
     e.detail === 0 && action()
   })
+}
+
+/**
+ * MultiField
+ * ----------
+ * Plusieurs valeurs sur une ligne (p.e. marges : haut, droite, bas,
+ * gauche), charte des panneaux (#390) : nom de chaque valeur au-dessus
+ * de son champ, UN « < » au début et UN « > » à la fin, qui agissent sur
+ * le champ qui a (ou a eu en dernier) le focus — le premier au départ.
+ *
+ *    const f = new MultiField({names, values, min, max, step, onInput})
+ *    container.append(f.obj)
+ *    f.values = [10, 10, 10, 10]
+ *
+ * onInput(valeurs) : à chaque changement.
+ */
+export class MultiField {
+
+  constructor({names, values, min = 0, max = 1000, step = 1, onInput, width = '2.6em'}){
+    this.min = min ; this.max = max ; this.step = step ; this.onInput = onInput
+    this.fields = names.map((name, i) => {
+      const field = DCreate('INPUT', {type: 'text', inputmode: 'decimal', class: 'range-value', value: String(values[i]), style: `width:${width}`})
+      // (champ actif : celui qui a, ou a eu en dernier, le focus ou le clic)
+      ;['focus', 'pointerdown'].forEach(ev => listen(field, ev, () => this.current = i))
+      listen(field, 'input', () => { const v = Number(String(field.value).replace(',', '.')) ; '' !== field.value && !isNaN(v) && this.changed() })
+      listen(field, 'keydown', (e) => e.key == 'Enter' && onRelease(e, () => field.blur()))
+      return field
+    })
+    this.labels = names.map(name => DCreate('SPAN', {class: 'multi-name', text: name}))
+    this.current = 0
+    const btn = (text, d) => {
+      const b = DCreate('BUTTON', {type: 'button', class: 'range-step', text})
+      holdRepeat(b, () => this.stepBy(d))
+      return b
+    }
+    this.minus = btn('<', -1)
+    this.plus  = btn('>', +1)
+    this.obj = DCreate('SPAN', {class: 'multi-field', inner: [
+        this.minus
+      , ...this.fields.map((f, i) => DCreate('SPAN', {class: 'multi-value', inner: [this.labels[i], f]}))
+      , this.plus
+    ]})
+  }
+
+  // Valeur du champ courant changée de +d+ pas (dans les bornes)
+  stepBy(d){
+    const field = this.fields[this.current]
+    const cur = Number(String(field.value).replace(',', '.')) || 0
+    const v = Math.max(this.min, Math.min(this.max, Math.round((cur + d * this.step) * 1000) / 1000))
+    if ( v == cur ) return
+    field.value = String(v)
+    this.changed()
+  }
+
+  changed(){ this.onInput && this.onInput(this.values) }
+
+  get values(){ return this.fields.map(f => Number(String(f.value).replace(',', '.')) || 0) }
+  set values(vs){ this.fields.forEach((f, i) => f.value = String(vs[i])) }
+  // Noms des valeurs (p.e. gauche/droite → intérieure/extérieure)
+  set names(ns){ this.labels.forEach((l, i) => l.textContent = ns[i]) }
 }

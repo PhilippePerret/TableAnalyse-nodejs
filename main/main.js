@@ -965,6 +965,19 @@ function registerIpc(){
     return data
   })
 
+  // Feuille de styles des textes longs de l'analyse (#397) : styles.css
+  handle('analyse:getTextStyles', () => {
+    if ( !current ) return ''
+    const f = path.join(current.path, 'styles.css')
+    return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''
+  })
+  handle('analyse:saveTextStyles', ({css}) => {
+    const f = path.join(requireCurrent().path, 'styles.css')
+    String(css || '').trim() ? fs.writeFileSync(f, String(css)) : (fs.existsSync(f) && fs.rmSync(f))
+    written()
+    return true
+  })
+
   // Polices du dossier « fonts » de l'analyse (#390) : noms des fichiers
   handle('analyse:fonts', () => {
     if ( !current ) return []

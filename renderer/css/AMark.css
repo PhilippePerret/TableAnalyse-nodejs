@@ -570,27 +570,9 @@ div.amark.ext img.content {
     GESTION DES BORDS
 
 */
-/* Bord gauche */
-div.amark.no_left_border {border-left-color: transparent !important;}
-div.amark.no_left_border:before {
-  content:'…';
-  position:absolute;
-  font-size:24pt;
-  left: -30px;
-}
-div.amark.no_left_border.h-up:before {top: -29px}
-div.amark.no_left_border.h-down:before {bottom: -10px}
-/* Bord droit */
-div.amark.no_right_border { border-right-color: transparent !important;}
-div.amark.no_right_border:after {
-  display: block;
-  position: absolute;
-  content: '…';
-  right: -30px;
-  font-size: 24pt;
-}
-div.amark.no_right_border.h-up:after { top: -29px; }
-div.amark.no_right_border.h-down:after { bottom: -10px; }
+/* Bords retirés : transparents, sans rien à leur place (#389) */
+div.amark.no_left_border  { border-left-color: transparent !important; }
+div.amark.no_right_border { border-right-color: transparent !important; }
 
 div.amark.no_top_border {
   border-top-color: transparent !important;
@@ -1029,3 +1011,9 @@ div.amark.txt span.content.inline-edit {
   white-space: pre-wrap;
   outline: none;
 }
+
+/* Texte long en colonnes : bord du bloc et gouttières, pointillés très
+   légers, sur la table seulement (#393) */
+div.amark.txt.long div.col-guides { position: absolute; box-sizing: border-box; border: 1px dotted rgba(0,0,0,.3); pointer-events: none; }
+div.amark.txt.long div.col-guides span.col-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dotted rgba(0,0,0,.3); }
+@media print { div.col-guides { display: none !important; } }

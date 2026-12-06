@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Issues restantes : explications et choix</title>
+<style>
+body{background:#eee;margin:0;padding:24px 32px;font:15px/1.5 -apple-system,sans-serif;color:#222;max-width:1500px}
+h2{font-size:18px;margin:40px 0 6px}
+.issue{color:#555;margin:0 0 8px} .issue b{color:#222}
+p{margin:4px 0 10px;max-width:75em} img{display:block;max-width:100%;border-radius:6px;margin:8px 0}
+ol.choix{background:#fff;border-radius:6px;padding:10px 14px 10px 40px;margin:8px 0;max-width:72em}
+ol.choix li{margin:3px 0}
+.done{color:#3a925e}
+code{background:#fff;padding:0 4px;border-radius:3px}
+</style></head><body>
+<p>Réponse possible en une ligne, par numéros : p.ex. « 1.1 oui, 2.1 oui, 4.2, 6.1 non… ».</p>
+
+<h2>1. Préférences : section « Textes longs »</h2>
+<p class="issue">Issues : <b>« Aspect texte long, valeurs par défaut »</b> (marges 20 px, justifié, Times, définissables dans les préférences) et <b>« Texte long traité comme dans l'imprimerie »</b> (veuves, orphelines, interlignage, césures, indentation de la première ligne, réglables en préférence et fixables pour l'analyse).</p>
+<img src="prefs.png" width="1040">
+<ol class="choix">
+  <li>1.1 — Section telle que montrée (police et taille, interlignage, alignement par pictos, indentation première ligne, césures, 4 marges, colonnes, veuves et orphelines, traits, couleur), chaque réglage fixable pour l'analyse : oui / non ?</li>
+  <li>1.2 — « Traits » (type, épaisseur, 0 = sans bord) : garder / retirer ?</li>
+  <li>1.3 — « Couleur » : garder / retirer ?</li>
+  <li>1.4 — Panneau « Aspect » d'un texte long : « Marges » aussi en 4 champs (haut, droite, bas, gauche, nom au-dessus) : oui / non ?</li>
+</ol>
+
+<h2>2. Export : page simple / double page, quatre marges</h2>
+<p class="issue">Demande de cette session : marges intérieures/extérieures selon un réglage « Double page ».</p>
+<p>Pictos « page simple » et « double page » sur la ligne « Orientation ». Quatre champs, nom au-dessus. En double page : haut, bas, intérieure, extérieure ; en page simple : haut, bas, gauche, droite. « Pleine largeur » d'un texte long en tient compte.</p>
+<img src="export.png" width="741">
+<ol class="choix"><li>2.1 — Ainsi : oui / non ?</li></ol>
+
+<h2>3. Panneau « Aspect » : thème de l'analyse</h2>
+<p class="issue">Issue : <b>« Aspect : une intensité de 100 ne produit pas la couleur attendue »</b>. Dans les aspects « Gris » et « Clair de gris », les marques sont éclaircies : 100 n'y donne pas du noir. Le thème affiché permet de le comprendre.</p>
+<p>« Thème : Gris » dans la bande supérieure, tout à droite.</p>
+<img src="theme.png" width="530">
+<ol class="choix"><li>3.1 — Ainsi : oui / non ?</li></ol>
+
+<h2>4. Texte long en colonnes : gouttières visibles sur la table</h2>
+<p class="issue">Issue : <b>« Aspect texte long : visibilité des colonnes »</b>. Traits verticaux aux deux bords de chaque gouttière, sur la table seulement (jamais dans l'export).</p>
+<img src="colonnes.png" width="1340">
+<ol class="choix">
+  <li>4.1 — Traits pointillés (à gauche sur l'image)</li>
+  <li>4.2 — Traits continus très légers (à droite sur l'image)</li>
+</ol>
+
+<h2>5. Rotation</h2>
+<p class="issue">Issue <b>« Aspect texte long, valeurs par défaut »</b> : la rotation devrait valoir 0 sans rotation, négative à gauche, positive à droite (aujourd'hui : 0 à 180, 90 = droit).</p>
+<ol class="choix"><li>5.1 — Pour toutes les marques : −90 à +90, 0 = droit ; rotations déjà enregistrées converties à l'ouverture (même aspect) : oui / non ?</li></ol>
+
+<h2>6. Styles des textes longs</h2>
+<p class="issue">Issue : <b>« Longs textes : pouvoir styliser + commander le style »</b>. Ton choix : feuille de styles en code CSS, propre à l'analyse, éditée dans l'application.</p>
+<p>Dans le texte : styles asciidoc (<code>_italique_</code>, <code>*gras*</code>, <code>^exposant^</code>, <code>~indice~</code>, <code>#surligné#</code>…), paragraphe stylé <code>{.citation}Le texte.</code>, style dans la ligne <code>{.rouge}#un style#</code>, variables <code>{title}</code>…, ⌘ + i et ⌘ + b (Ctrl + i, Ctrl + b sous Windows et Linux) seulement pendant l'édition du texte sur la table.</p>
+<ol class="choix">
+  <li>6.1 — Panneau « Styles des textes » (champ de code CSS) ouvert par le menu « Marques » : oui / non ?</li>
+  <li>6.2 — Et par un bouton « Styles… » dans le panneau « Aspect » d'un texte long : oui / non ?</li>
+</ol>
+
+<h2>7. Unités</h2>
+<p class="issue">Issue : <b>« Charte à améliorer : unités trop loin »</b>. Ton choix : 6 px entre champ et unité, partout. Rien à choisir.</p>
+
+<h2>8. Export vide</h2>
+<p class="issue">Issue : <b>« Export vide »</b> (Bee-sonate-1-mvt-1 : document avec seulement les numéros de mesure). Rien à choisir : je cherche la cause.</p>
+
+<h2>9. Déplacement d'un texte long « Pleine largeur »</h2>
+<p class="issue">Issues : <b>déplacement vertical seulement</b> (sinon il sort des marges) et <b>annulation du déplacement replacée au mauvais endroit</b>. Rien à choisir : en cours.</p>
+
+<h2>10. Déjà faits (pas encore commités)</h2>
+<ol class="choix done">
+  <li>« Aspect… » juste sous « Verrouiller » dans le menu contextuel des marques.</li>
+  <li>Plus de « … » quand on retire un côté d'un segment.</li>
+  <li>Épaisseur des traits réglable à 0.</li>
+  <li>Texte long : jamais d'éditeur au double-clic ; édition sur la table au clic ; « Éditer… » du menu contextuel aussi sur la table. Autres textes : double-clic = éditeur.</li>
+</ol>
+</body></html>

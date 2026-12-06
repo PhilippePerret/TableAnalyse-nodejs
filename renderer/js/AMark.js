@@ -5,6 +5,8 @@ import { px, escapeLt } from './handies.js'
 import { analyseUrl, invoke } from './api.js'
 import { draggable, resizable } from './lib/interact.js'
 import { AObjet } from './AObjet.js'
+import { IS_MAC } from './dom.js'
+import { onRelease } from './KeyRelease.js'
 import { Cancel } from './CancelManager.js'
 import { Current, setModified } from './Current.js'
 import { pref } from './Preferences.js'
@@ -200,6 +202,8 @@ static cleanUp(){
 constructor(analyse, data){
   super(analyse, data)
   this.type = data.type
+  // Rotation à l'ancienne (0 à 180) : convertie, analyse à enregistrer
+  AMark.migrateRotation(data)
 }
 
 get prolong(){
@@ -218,14 +222,10 @@ onDoubleClick(e){
   // double-clic, suivant la préférence) crée une marque, comme sur la
   // table (cf. TableAnalyse.onClick et onDblClick)
   if ( this.isLocked ) { e.preventDefault() ; return }
-  // (texte : édition sur la table commencée par le premier clic, abandonnée
-  // pour l'éditeur, #390)
-  // (édition déjà en cours : double-clic dans le texte, p.e. sélection
-  // d'un mot)
-  if ( this.inlineEditing ) {
-    if ( Date.now() - this._inlineStart > 600 ) { e.stopPropagation() ; return }
-    this._inlineFinish(false)
-  }
+  // Texte long : jamais édité par le double-clic (édition sur la table,
+  // par un clic) ; en cours d'édition, le double-clic reste au texte (p.e.
+  // sélection d'un mot)
+  if ( this.isLongText ) { e.stopPropagation() ; return }
   try{
     this.edit()
   } catch(err){
@@ -243,7 +243,6 @@ editInPlace(){
   const span = this.contentSpan
   if ( !span || this.inlineEditing ) return
   this.inlineEditing = true
-  this._inlineStart = Date.now()
   const raw = String(this.content || '').replace(/__RET__/g, '\n')
   span.classList.add('inline-edit')
   span.textContent = raw
@@ -254,6 +253,15 @@ editInPlace(){
   events.forEach(ev => span.addEventListener(ev, stop))
   const onKey = (e) => {
     e.stopPropagation()
+    // ⌘ + i / ⌘ + b (Ctrl ailleurs) : italique / gras autour de la
+    // sélection (asciidoc), seulement ici (#397)
+    const mod = IS_MAC ? e.metaKey : e.ctrlKey
+    const mark = mod && !e.altKey && {i: '_', b: '*'}[String(e.key).toLowerCase()]
+    if ( mark ) {
+      e.preventDefault()
+      e.type == 'keydown' && onRelease(e, () => wrapSelection(span, mark))
+      return
+    }
     e.type == 'keyup' && e.key == 'Enter' && (e.metaKey || e.ctrlKey) && finish()
   }
   ;['keydown', 'keyup'].forEach(ev => span.addEventListener(ev, onKey))
@@ -618,6 +626,7 @@ build(){
   this.applyTextSize()
   this.applyTextIntensity()
   this.applyTextLayout()
+  this.observeColumns()
   this.applyOpenSides()
   this.applySides()
   this.isBorne && (o.title = this.content)
@@ -663,6 +672,9 @@ get formated_content(){
   }
   // Variables (`{title}`, motif…) remplacées par leur valeur
   const content = Variables.replaceIn(this.content)
+  // Texte long : paragraphes et styles (asciidoc, styles de la feuille de
+  // l'analyse), #396, #397
+  if ( this.isLongText && content ) return longMarkup(this.tunize(escapeLt(content)))
   if ( this.hasFormatedText && content ) {
     return this.markdownize(this.tunize(escapeLt(content)))
   } else {
@@ -895,8 +907,9 @@ observe(){
     , drag:function(e,ui){
         // Maj : un seul axe, celui du plus grand déplacement
         e.shiftKey && keepOneAxis(ui, this.debLeft, this.debTop)
-        // Saut de page, délimitation : déplacement vertical seulement
-        my.isLayoutLine && (ui.position.left = this.debLeft)
+        // Saut de page, délimitation, texte pleine largeur (#395) :
+        // déplacement vertical seulement
+        ;(my.isLayoutLine || my.isFullWidth) && (ui.position.left = this.debLeft)
         // Copie d'un groupe (Alt, #269) : les copies des autres marques
         // du groupe suivent
         if ( this.forDuplication && this.groupGhosts ) {
@@ -974,7 +987,7 @@ observe(){
           return
         }
         e.shiftKey && keepOneAxis(ui, this.debLeft, this.debTop)
-        my.isLayoutLine && (ui.position.left = this.debLeft)
+        ;(my.isLayoutLine || my.isFullWidth) && (ui.position.left = this.debLeft)
         const diffTop   = this.debTop - ui.position.top
         const diffLeft  = this.debLeft - ui.position.left
         // console.log("diffLeft = %i / diffTop = %i", diffLeft, diffTop)
@@ -1016,7 +1029,8 @@ observe(){
             // (calée sur les marques déjà posées, pas sur celles déplacées
             // avec elle, #305)
             const moved = my.isSelected ? (AObjet.selection || []).slice() : []
-            my.ajustePosition(ui.position.left, ui.position.top, moved)
+            // (pleine largeur : position horizontale propre gardée, #395)
+            my.ajustePosition(my.isFullWidth ? my.left : ui.position.left, ui.position.top, moved)
             // Marque de forme : toujours à sa hauteur
             my.isBorne && my.placeAtHeight()
             my.justMoved = true // pour empêcher le re-select
@@ -1062,9 +1076,10 @@ onClick(e){
   if ( this.inlineEditing ) return stopEvent(e)
   if ( this.justMoved ) {
     this.justMoved = false
-  } else if ( !e.shiftKey && e.detail <= 1 && this.isTextAspect && (AObjet.selection || []).length == 1 && AObjet.selection[0] === this ) {
-    // Clic (simple) dans un texte déjà sélectionné : édition sur la table, en
-    // texte brut (styles, variables), #390
+  } else if ( !e.shiftKey && this.isLongText && (AObjet.selection || []).length == 1 && AObjet.selection[0] === this ) {
+    // Clic dans un texte long déjà sélectionné : édition sur la table, en
+    // texte brut (styles, variables), #390 ; les autres textes s'éditent
+    // par le double-clic (éditeur)
     this.editInPlace()
   } else if ( e.shiftKey ) {
     this.toggleFromSelection(/* keep_other = */ true)
@@ -1096,10 +1111,15 @@ get contextMenuItems(){
   const T = (k) => t(`ui.mark_context.${k}`)
   const items = [
       {label: T(this.isLocked ? 'unlock' : 'lock'), value: 'lock'}
-    , {label: T('edit'), value: 'edit'}
+  ]
+  // « Aspect… » juste sous « Verrouiller » (#388) : bord, taille et
+  // alignement du texte (#287, #348)
+  ;(this.borderTarget || this.textAligns) && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
+  items.push(
+      {label: T('edit'), value: 'edit'}
     , {type: 'separator'}
     , {label: T('align'), value: 'align'}
-  ]
+  )
   this.type == 'acc' && items.push({label: T('align_harmony'), value: 'alignHarmony'})
   this.type == 'har' && items.push({label: T('align_chord'),   value: 'alignChord'})
   this.isBorne && items.push({label: T('align_measure'), value: 'alignMeasure'}, {label: T('form_height'), value: 'formHeight'})
@@ -1115,9 +1135,6 @@ get contextMenuItems(){
       , {label: T(this.data.open_left  ? 'close_left'  : 'open_left'),  value: 'toggleOpenLeft'}
     )
   }
-  // Trait et texte : « Aspect » (bord et taille du texte, #287 ;
-  // alignement du texte, #348)
-  ;(this.borderTarget || this.textAligns) && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
   // Mode gris : sortir la marque du mode gris (ou l'y remettre)
   Aspect.isGray && !this.isLongText && items.push({label: T(this.isUngray ? 'regray' : 'ungray'), value: 'toggleGray'})
   this.type == 'ext' && items.push({type: 'separator'}, {label: t('ui.system_menu.open_image'), value: 'openImage'}, {label: T('reload_image'), value: 'reloadImage', enabled: !!this.data.file})
@@ -1138,7 +1155,8 @@ onContextChoice(choice){
       targets.forEach(m => lock ? m.lock() : m.unlock())
       setModified()
       break
-    case 'edit':          return this.edit()
+    // (texte long : édition sur la table, jamais l'éditeur)
+    case 'edit':          return this.isLongText ? this.editInPlace() : this.edit()
     case 'toggleGray':
       const out = !this.isUngray
       targets.forEach(m => m.setUngray(out))
@@ -1218,6 +1236,8 @@ get textAligns(){
 }
 // Alignement du texte sans réglage (aspect d'origine de la marque)
 get defaultTextAlign(){
+  // Texte long : alignement des préférences (« Textes longs », #391)
+  if ( this.isLongText ) return pref('long_text_align') || 'left'
   return ['mot', 'seg'].includes(this.type) || (this.type == 'bbx' && this.subtype == 'bxt') ? 'center' : 'left'
 }
 // Alignement courant du texte (réglé, sinon celui par défaut)
@@ -1317,11 +1337,14 @@ applyTextLayout(){
   if ( !span || !this.obj || !this.isTextAspect ) return
   const L = this.textLayout
   L.font ? span.style.setProperty('font-family', `"${L.font}"`, 'important') : span.style.removeProperty('font-family')
-  null != L.padding ? span.style.setProperty('padding', px(Number(L.padding))) : span.style.removeProperty('padding')
+  const pads = AMark.paddingsOf(L.padding)
+  pads ? span.style.setProperty('padding', pads.map(v => px(v)).join(' ')) : span.style.removeProperty('padding')
   const cols = Number(L.columns) > 1 ? Number(L.columns) : 0
   this.obj.classList.toggle('txt-cols', !!cols)
   cols ? span.style.setProperty('column-count', String(cols)) : span.style.removeProperty('column-count')
   cols && null != L.gutter ? span.style.setProperty('column-gap', px(Number(L.gutter))) : span.style.removeProperty('column-gap')
+  // (colonnes visibles sur la table, #393)
+  this.updateColumnGuides()
   this.obj.classList.toggle('full-width', !!L.full_width)
   if ( L.full_width ) {
     this.obj.style.setProperty('left', px(AMark.systemsLeft), 'important')
@@ -1331,6 +1354,51 @@ applyTextLayout(){
     this.setLeft(this.left)
     this.data.width && this.applyWidth(this.width)
   }
+}
+get isFullWidth(){ return this.isTextAspect && !!this.textLayout.full_width }
+// Position horizontale : pleine largeur, toujours au bord des systèmes
+// (annulation d'un déplacement comprise, #394)
+setLeft(v){
+  super.setLeft(v)
+  this.isFullWidth && this.applyTextLayout()
+}
+/**
+ * Texte long en colonnes : bord du bloc et gouttières montrés sur la
+ * table (pointillés très légers), jamais à l'export (#393). Suivent la
+ * taille du texte.
+ */
+observeColumns(){
+  if ( !this.isLongText || !this.contentSpan || this._colObserver ) return
+  this._colObserver = new ResizeObserver(() => this.updateColumnGuides())
+  this._colObserver.observe(this.contentSpan)
+}
+updateColumnGuides(){
+  const span = this.contentSpan
+  if ( !this.obj || !span ) return
+  let g = this.obj.querySelector(':scope > div.col-guides')
+  const cs = getComputedStyle(span)
+  const n = parseInt(cs.columnCount, 10) || 1
+  if ( !this.isLongText || n < 2 ) { g && g.remove() ; return }
+  g || (g = DCreate('DIV', {class: 'col-guides'}), this.obj.appendChild(g))
+  const W = span.offsetWidth, H = span.offsetHeight
+  Object.assign(g.style, {left: px(span.offsetLeft), top: px(span.offsetTop), width: px(W), height: px(H)})
+  const num = k => parseFloat(cs[k]) || 0
+  const x0 = num('paddingLeft') + num('borderLeftWidth')
+  const inner = W - x0 - num('paddingRight') - num('borderRightWidth')
+  const gap = parseFloat(cs.columnGap) || 0
+  const c = (inner - (n - 1) * gap) / n
+  const xs = []
+  for ( let k = 0 ; k < n - 1 ; ++k ) { const x = x0 + k * (c + gap) + c ; xs.push(x, x + gap) }
+  g.replaceChildren(...xs.map(x => DCreate('SPAN', {class: 'col-line', style: `left:${x}px`})))
+}
+
+// Marges intérieures [haut, droite, bas, gauche] de +v+ (nombre : les
+// quatre ; liste de 4), null si aucune
+static paddingsOf(v){
+  if ( null == v || '' === v ) return null
+  if ( Array.isArray(v) ) return v.length == 4 && v.every(x => !isNaN(Number(x))) ? v.map(Number) : null
+  const n = Number(v)
+  return isNaN(n) ? null : [n, n, n, n]
 }
 // Bord gauche des systèmes sur la table (pleine largeur)
 static get systemsLeft(){
@@ -1359,7 +1427,8 @@ cancelTextLayout(){ if ( !this.textLayoutPreview ) return ; delete this.textLayo
  */
 get border(){
   const st = Object.assign({}, this.data.border, this.borderPreview)
-  st.width || (st.width = (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
+  // (0 : sans trait, #392)
+  null != st.width && '' !== st.width || (st.width = (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
   const cs = getComputedStyle(this.borderTarget == 'content' ? this.contentSpan : this.obj)
   const sides = ['top', 'right', 'bottom', 'left'].filter(s => parseFloat(cs.getPropertyValue(`border-${s}-width`)) > 0)
   st.line || (st.line = sides.some(s => cs.getPropertyValue(`border-${s}-style`) == 'dashed') ? 'dashed' : 'solid')
@@ -1397,26 +1466,37 @@ confirmCurve(){
 }
 cancelCurve(){ delete this.curvePreview ; this.applyCurve() }
 
-// Rotation : 0 à 180 degrés, 90 = droit (sans rotation). Sous 90 : la
-// marque penche vers la droite. Autour du centre de la marque.
+// Rotation : −90 à +90 degrés, 0 = droit (sans rotation), négatif : la
+// marque penche à gauche, positif : à droite. Autour du centre de la
+// marque. (Anciennes valeurs, 0 à 180 avec 90 = droit : converties, cf.
+// migrateRotation.)
 get rotation(){
-  const v = this.rotationPreview !== undefined ? this.rotationPreview : this.data.rotation
-  return null == v || isNaN(Number(v)) ? 90 : Math.max(0, Math.min(180, Number(v)))
+  const v = this.rotationPreview !== undefined ? this.rotationPreview : this.data.rot
+  return null == v || isNaN(Number(v)) ? 0 : Math.max(-90, Math.min(90, Number(v)))
 }
 applyRotation(){
   if ( !this.obj ) return
   const r = this.rotation
-  this.obj.style.transform = r == 90 ? '' : `rotate(${90 - r}deg)`
+  this.obj.style.transform = r == 0 ? '' : `rotate(${r}deg)`
 }
-// (valeur null : celle par défaut, 90)
+// (valeur null : celle par défaut, 0)
 previewRotation(v){ this.rotationPreview = v ; this.applyRotation() }
 confirmRotation(){
   if ( this.rotationPreview === undefined ) return
   const v = this.rotationPreview
   delete this.rotationPreview
-  null == v || Number(v) == 90 ? delete this.data.rotation : (this.data.rotation = Math.max(0, Math.min(180, Number(v))))
+  null == v || Number(v) == 0 ? delete this.data.rot : (this.data.rot = Math.max(-90, Math.min(90, Number(v))))
   this.applyRotation()
   setModified()
+}
+// Ancienne rotation (data.rotation : 0 à 180, 90 = droit, sous 90 penchée
+// à droite) convertie en data.rot (même aspect)
+static migrateRotation(data){
+  if ( !data || !('rotation' in data) ) return false
+  const r = Number(data.rotation)
+  delete data.rotation
+  if ( !isNaN(r) && r != 90 ) data.rot = Math.max(-90, Math.min(90, 90 - r))
+  return true
 }
 cancelRotation(){ delete this.rotationPreview ; this.applyRotation() }
 
@@ -1441,15 +1521,17 @@ static intensityOf(color){
 applyBorder(){
   const target = this.borderTarget
   const st = Object.assign({}, target && this.data.border, this.borderPreview)
-  const width = target && st.width, line = target && st.line
+  // (épaisseur 0 : réglée, sans trait, #392)
+  const width = target && null != st.width ? Number(st.width) : null, line = target && st.line
   // (couleur des traits, #366 : modulée par l'intensité, cf. colorAt)
   const color = target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
-  this.obj.classList.toggle('cb-obj', !!(width || line || color) && target == 'obj')
-  this.obj.classList.toggle('cb-content', !!(width || line || color) && target == 'content')
-  this.obj.classList.toggle('cbw', !!width)
+  const hasW = null != width
+  this.obj.classList.toggle('cb-obj', !!(hasW || line || color) && target == 'obj')
+  this.obj.classList.toggle('cb-content', !!(hasW || line || color) && target == 'content')
+  this.obj.classList.toggle('cbw', hasW)
   this.obj.classList.toggle('cbl', !!line)
   this.obj.classList.toggle('cbc', !!color)
-  width ? this.obj.style.setProperty('--cb-width', px(width)) : this.obj.style.removeProperty('--cb-width')
+  hasW ? this.obj.style.setProperty('--cb-width', px(width)) : this.obj.style.removeProperty('--cb-width')
   line  ? this.obj.style.setProperty('--cb-line', line)       : this.obj.style.removeProperty('--cb-line')
   color ? this.obj.style.setProperty('--cb-color', color)     : this.obj.style.removeProperty('--cb-color')
   target == 'content' && this.applyTextIntensity()
@@ -1499,7 +1581,7 @@ naturalSides(){
 // continu, couleur du texte
 sideRefWithoutSides(cs){
   const st = Object.assign({}, this.data.border, this.borderPreview)
-  const width = Number(st.width) || (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1
+  const width = null != st.width ? Number(st.width) : ((this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
   const color = st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity)
     : (null != st.intensity ? `hsl(0 0% ${100 - Number(st.intensity)}%)` : cs.getPropertyValue('color'))
   return {width: px(width), style: st.line || 'solid', color}
@@ -2486,3 +2568,62 @@ edit(){
 }
 
 }// class AMExtrait
+
+
+/**
+ * Texte long mis en forme (#396, #397) : +str+ déjà échappé.
+ *
+ * - Paragraphes : séparés par une ligne vide (div.para) ; retour simple :
+ *   à la ligne. Espace entre paragraphes en marge (jamais de ligne vide
+ *   en haut d'une colonne).
+ * - « {.style}Le paragraphe. » : style « .style » (feuille de styles de
+ *   l'analyse) appliqué au paragraphe.
+ * - Dans la ligne (asciidoc) : *gras*, **gras**, _italique_, __italique__,
+ *   `code`, ^exposant^, ~indice~, #surligné#, {.style}#texte stylé#
+ *   (ou [.style]#…#).
+ * - Titres « = Titre = » (niveaux 1 à 3).
+ */
+const STYLE_NAME = '[A-Za-z][\\w-]*'
+export function longMarkup(str){
+  const inline = (line) => line
+    .replace(new RegExp(`(?:\\{|\\[)\\.(${STYLE_NAME})(?:\\}|\\])#(.+?)#`, 'g'), '<span class="$1">$2</span>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/__(.+?)__/g, '<i>$1</i>')
+    .replace(/(^|[^\p{L}\p{N}*])\*(?!\s)(.+?)(?<!\s)\*(?![\p{L}\p{N}*])/gu, '$1<b>$2</b>')
+    .replace(/(^|[^\p{L}\p{N}_])_(?!\s)(.+?)(?<!\s)_(?![\p{L}\p{N}_])/gu, '$1<i>$2</i>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/~(\S+?)~/g, '<sub>$1</sub>')
+    .replace(/(^|[^\w#&])#(?!\s)([^#<>]+?)(?<!\s)#(?![\w#])/g, '$1<mark>$2</mark>')
+  const title = (line) => {
+    const m = line.match(/^\s*(={1,3})\s+(.+?)\s+\1\s*$/)
+    return m && `<span class="txt-title t${m[1].length}">${inline(m[2])}</span>`
+  }
+  const paras = []
+  let cur = []
+  String(str).split('__RET__').forEach(line => {
+    if ( '' === line.trim() ) { cur.length && paras.push(cur) ; cur = [] }
+    else cur.push(line)
+  })
+  cur.length && paras.push(cur)
+  return paras.map(lines => {
+    let cls = ''
+    const m = lines[0].match(new RegExp(`^\\{\\.(${STYLE_NAME})\\}(?!#)`))
+    if ( m ) { cls = ' ' + m[1] ; lines[0] = lines[0].slice(m[0].length) }
+    const html = lines.map(l => title(l) || supize(inline(l))).join('<br>')
+    return `<div class="para${cls}">${html}</div>`
+  }).join('')
+}
+
+// Sélection du texte édité (+span+) entourée de +mark+ (« _ », « * ») ;
+// sans sélection : les deux marques, curseur entre elles
+function wrapSelection(span, mark){
+  const sel = window.getSelection()
+  if ( !sel.rangeCount || !span.contains(sel.anchorNode) ) return
+  const text = sel.toString()
+  document.execCommand('insertText', false, `${mark}${text}${mark}`)
+  if ( !text ) {
+    const r = sel.getRangeAt(0)
+    r.setStart(r.startContainer, Math.max(0, r.startOffset - mark.length)) ; r.collapse(true)
+    sel.removeAllRanges() ; sel.addRange(r)
+  }
+}

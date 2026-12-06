@@ -23,7 +23,7 @@ T.test('taille des marques : une ligne par marque, parties, sections, segments',
   rows.forEach(l => T.ok(labels.includes(l), `ligne « ${l} »`))
   for ( const k of ['accords', 'harmonie', 'partie', 'section', 'segment'] ) {
     const c = ctrl(`marque_${k}_size`)
-    T.ok(c.slider && c.minus && c.plus, `${k} : curseur et flèches`)
+    T.ok(c.minus && c.plus, `${k} : flèches`)
   }
 })
 
@@ -73,9 +73,13 @@ T.test('curseur, flèches, champ : effet immédiat, et dans l’export', async (
 T.test('toutes les valeurs numériques : curseur, aucun bouton « Appliquer »', async () => {
   const keys = Object.values(PreferencesAppData).filter(dp => !dp.hidden && dp.type == 'inputtext' && dp.typeV == 'number' && panel().querySelector(`#pref-${dp.id}`)).map(dp => dp.id)
   T.ok(keys.length > 30, `valeurs numériques (${keys.length})`)
+  const { SLIDER_MIN_STEPS } = await T.imp('RangeField')
   for ( const k of keys ) {
     const c = ctrl(k)
-    T.ok(c.slider && c.minus && c.plus, `${k} : curseur et flèches`)
+    // (curseur seulement pour les grandes plages de valeurs, charte #390)
+    T.ok(c.minus && c.plus, `${k} : flèches`)
+    const sl = c.slider
+    if ( sl ) T.ok((Number(sl.max) - Number(sl.min)) / Number(sl.step || 1) >= SLIDER_MIN_STEPS, `${k} : curseur pour une grande plage`)
     T.no(panel().querySelector(`#pref-${k}`).closest('tr, .div-data').querySelector('button.btn-apply'), `${k} : pas de bouton « Appliquer »`)
   }
 })
@@ -95,4 +99,13 @@ T.test('valeur hors style (haut du premier système) : appliquée par les flèch
 T.test('distance entre les systèmes : curseur de 0 à 1000 px (#384)', async () => {
   const c = ctrl('distance_systemes')
   T.eq([c.slider.min, c.slider.max], ['0', '1000'], 'bornes du curseur')
+})
+
+T.test('curseur seulement pour les grandes plages ; petites plages : « < [valeur] > » seul (charte, #390)', async () => {
+  const { SLIDER_MIN_STEPS } = await T.imp('RangeField')
+  const small = ctrl('thiness_segment_line'), large = ctrl('systeme_width')
+  T.no(small.slider, 'épaisseur (0 à 10) : pas de curseur')
+  T.ok(small.minus && small.plus, 'épaisseur : « < » et « > »')
+  T.ok(large.slider, 'largeur des systèmes : curseur')
+  T.eq(SLIDER_MIN_STEPS, 50, 'seuil : 50 pas')
 })

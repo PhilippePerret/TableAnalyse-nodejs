@@ -95,16 +95,17 @@ T.test('export : « Mémoriser ces réglages dans l’analyse » verrouille la p
     Exporter.ask()
     const p = document.querySelector('#export_panel')
     p.querySelector('#export_type').value = 'pdf' ; p.querySelector('#export_type').dispatchEvent(new Event('change'))
-    p.querySelector('#export_margin').value = margin
+    // (champs : haut, bas, gauche, droite)
+    p.querySelectorAll('#export_margin input.range-value').forEach((f, i) => f.value = String([margin].flat()[i] ?? margin))
     p.querySelector('#export_remember').checked = remember
     const orig = Exporter.export
     Exporter.export = () => {}
     try { p.querySelector('button.btn-default').click() ; await T.wait(50) } finally { Exporter.export = orig }
   }
-  await submit(false, '12')
+  await submit(false, [12, 12, 12, 12])
   T.no(EXPORT_PAGE_PREFS.some(k => Preferences.isLocked(k)), 'décochée : non verrouillés')
   T.eq(String((await defaults()).export_page_margin), '12', 'marges : réglage de l’application')
-  await submit(true, '7 9')
+  await submit(true, [7, 7, 9, 9])
   T.ok(EXPORT_PAGE_PREFS.every(k => Preferences.isLocked(k)), 'cochée : verrouillés pour l’analyse')
   T.eq(String((await defaults()).export_page_margin), '12', 'application inchangée')
   T.eq(Preferences.get('export_page_margin'), '7 9 7 9', 'marges de l’analyse')

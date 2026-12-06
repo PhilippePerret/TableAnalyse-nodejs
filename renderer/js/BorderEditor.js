@@ -1,12 +1,15 @@
 import { DCreate, listen } from './dom.js'
+import { TextStyles } from './TextStyles.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
 import { t } from './i18n.js'
 import { editorField } from './LiaisonEditor.js'
-import { RangeField, toPrefsButton } from './RangeField.js'
+import { RangeField, MultiField, toPrefsButton } from './RangeField.js'
 import { Preferences } from './Preferences.js'
 import { PreferencesPanel } from './PreferencesPanel.js'
 import { setModified } from './Current.js'
-import { SIDES } from './AMark.js'
+import { SIDES, AMark } from './AMark.js'
+import { Aspect } from './Aspect.js'
+import { alignPicto } from './pictos.js'
 import { Fonts } from './Fonts.js'
 import { pref } from './Preferences.js'
 import { marginsOf } from './Exporter.js'
@@ -22,36 +25,28 @@ import { marginsOf } from './Exporter.js'
  * liaison (cf. LiaisonEditor.js). « Valeur par défaut » : bords des
  * préférences.
  */
-// Pictos de l'alignement du texte (#299)
-const PICTO = {
-    left:    [[2, 14], [2, 10], [2, 14], [2, 8]]
-  , center:  [[2, 14], [5, 11], [2, 14], [6, 10]]
-  , right:   [[2, 14], [6, 14], [2, 14], [8, 14]]
-  , justify: [[2, 14], [2, 14], [2, 14], [2, 9]]
-}
-function picto(v){
-  const NS = 'http://www.w3.org/2000/svg'
-  const svg = document.createElementNS(NS, 'svg')
-  svg.setAttribute('viewBox', '0 0 16 16') ; svg.setAttribute('width', '16') ; svg.setAttribute('height', '16')
-  svg.setAttribute('class', 'align-picto')
-  PICTO[v].forEach(([x1, x2], i) => {
-    const l = document.createElementNS(NS, 'line')
-    Object.entries({x1, x2, y1: 3 + i * 3.5, y2: 3 + i * 3.5, stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round'}).forEach(([k, val]) => l.setAttribute(k, String(val)))
-    svg.appendChild(l)
-  })
-  return svg
-}
 // Choix de l'alignement : bouton radio et picto seul (mot en infobulle,
 // charte des panneaux)
 function alignChoice(v, checked, onChange){
   const input = DCreate('INPUT', {type: 'radio', name: 'mark-align', value: v})
   input.checked = checked
   listen(input, 'change', () => input.checked && onChange(v))
-  return DCreate('LABEL', {class: `align-choice align-${v}`, title: t(`ui.panels.border.align_${v}`), inner: [input, picto(v)]})
+  return DCreate('LABEL', {class: `align-choice align-${v}`, title: t(`ui.panels.border.align_${v}`), inner: [input, alignPicto(v)]})
 }
 // Rangée des boutons « Valeurs par défaut » et « Définir comme
 // préférence » (à droite, charte des panneaux)
 const buttonsRow = (buttons) => DCreate('DIV', {class: 'row buttons-row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: buttons})]})
+
+// « Thème : <aspect de l'analyse> » dans la bande supérieure, à droite
+// (une intensité de 100 n'y donne pas forcément du noir, #387)
+function addThemeToHead(panel){
+  const head = panel.querySelector('div.panneau-head')
+  if ( !head ) return
+  const id = Aspect.current
+  const theme = (Preferences.themesAsMenu() || []).find(th => th.value == id)
+  const name = theme ? theme.name : (id || '')
+  name && head.appendChild(DCreate('SPAN', {class: 'panneau-theme', text: t('ui.panels.border.theme', {name})}))
+}
 
 class BorderEditorClass {
 
@@ -131,7 +126,7 @@ class BorderEditorClass {
     const line  = DCreate('SELECT', {inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: T('lines')[v]}))})
     line.value = st.line
     // (épaisseur sur la ligne « Traits », sans curseur ni unité : px)
-    const width = new RangeField({min: 1, max: 20, value: st.width, slider: false, onInput: v => v > 0 && mark.previewBorder({width: v})})
+    const width = new RangeField({min: 0, max: 20, value: st.width, slider: false, onInput: v => v >= 0 && mark.previewBorder({width: v})})
     const intensity = new RangeField({min: 0, max: 100, value: st.intensity, onInput: v => v >= 0 && v <= 100 && mark.previewBorder({intensity: v})})
     this.width = width
     this.intensity = intensity
@@ -139,10 +134,10 @@ class BorderEditorClass {
     // marque), #371
     const withCurve = marks.every(m => m.isSegmentHorizontal)
     const curve = withCurve && new RangeField({min: 0, max: 100, value: marks[0].curve, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewCurve(v))})
-    const rotation = new RangeField({min: 0, max: 180, value: marks[0].rotation, onInput: v => v >= 0 && v <= 180 && marks.forEach(m => m.previewRotation(v))})
+    const rotation = new RangeField({min: -90, max: 90, value: marks[0].rotation, onInput: v => v >= -90 && v <= 90 && marks.forEach(m => m.previewRotation(v))})
     const curveRows = [
         ...(curve ? [editorField(t('ui.panels.border.curve'), curve.elements)] : [])
-      , editorField(t('ui.panels.border.rotation'), [...rotation.elements, DCreate('SPAN', {text: t('ui.panels.border.degrees')})])
+      , editorField(t('ui.panels.border.rotation'), [...rotation.elements, DCreate('SPAN', {class: 'unit', text: t('ui.panels.border.degrees')})])
     ]
     listen(line, 'change', () => mark.previewBorder({line: line.value}))
     // Côtés tracés (#376) : rectangle dont on clique les côtés (état de la
@@ -195,7 +190,7 @@ class BorderEditorClass {
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
       if ( sidesBox ) { marks.forEach(m => m.previewNaturalSides()) ; sidesBox.refresh() }
       if ( curve ) { marks.forEach(m => m.previewCurve(null)) ; curve.value = 0 }
-      marks.forEach(m => m.previewRotation(null)) ; rotation.value = 90
+      marks.forEach(m => m.previewRotation(null)) ; rotation.value = 0
       if ( withColor ) {
         cbText && marks.forEach(m => m.previewTextColor(null))
         picker.value = colorVal.value = '#000000'
@@ -229,7 +224,7 @@ class BorderEditorClass {
               , editorField(t('ui.panels.border.strokes'), [line, ...width.elements, sidesBox.obj])
               , ...curveRows
             ] : [])
-          , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {text: 'px'})])] : [])
+          , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])] : [])
           , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
           , ...(withBorder ? [] : curveRows)
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
@@ -243,6 +238,7 @@ class BorderEditorClass {
     document.body.appendChild(panel)
     this.panel = panel
     addPanelHead(panel, {title: t(withText || !withBorder ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj), messages: true})
+    addThemeToHead(panel)
   }
 
   /**
@@ -281,9 +277,11 @@ class BorderEditorClass {
     const previewAlign = v => each(m => ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == (v || m.defaultTextAlign))))
     const radios = ALIGNS.map(v => alignChoice(v, v == alignValue, () => { alignValue = v ; alignTouched = true ; previewAlign(v) }))
     this.restoreAlign = () => each(m => ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == m.textAlign)))
-    // Marges intérieures (px)
-    const padding0 = null != m0.data.padding ? Number(m0.data.padding) : Math.round(parseFloat(getComputedStyle(m0.contentSpan).paddingLeft) || 0)
-    const padding = new RangeField({min: 0, max: 200, value: padding0, slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({padding: v}))})
+    // Marges intérieures (px) : haut, droite, bas, gauche (charte : un
+    // seul « < » et « > » pour le champ actif)
+    const cs0 = getComputedStyle(m0.contentSpan)
+    const padding0 = AMark.paddingsOf(m0.data.padding) || ['Top', 'Right', 'Bottom', 'Left'].map(k => Math.round(parseFloat(cs0[`padding${k}`]) || 0))
+    const padding = new MultiField({names: ['top', 'right', 'bottom', 'left'].map(k => B(`side_${k}`)), values: padding0, min: 0, max: 300, onInput: vs => each(m => m.previewTextLayout({padding: vs}))})
     // Pleine largeur (marges de la page d'export en gris)
     const cb = (text, checked, cls) => {
       const input = DCreate('INPUT', {type: 'checkbox', class: cls || ''})
@@ -293,8 +291,9 @@ class BorderEditorClass {
     const full = cb(B('full_width'), m0.data.full_width, 'full-width')
     listen(full.input, 'change', () => each(m => m.previewTextLayout({full_width: full.input.checked})))
     const mg = marginsOf(pref('export_page_margin'))
-    const dec = v => String(Math.round(v * 100) / 100).replace('.', t('decimal_separator'))
-    const marginsHint = span(B('page_margins').replace('%{left}', dec(mg.left)).replace('%{right}', dec(mg.right)), 'hint')
+    const dec = v => String(Math.round(v * 100) / 100).replace('.', t('ui.decimal_separator'))
+    // (double page : intérieure = gauche, extérieure = droite, cf. Exporter)
+    const marginsHint = span(B(pref('export_double_page') ? 'page_margins_double' : 'page_margins').replace('%{left}', dec(mg.left)).replace('%{right}', dec(mg.right)), 'hint')
     // Colonnes et gouttière (px)
     const columns = new RangeField({min: 1, max: 12, value: Number(m0.data.columns) || 1, slider: false, onInput: v => v >= 1 && each(m => m.previewTextLayout({columns: v}))})
     const gutter  = new RangeField({min: 0, max: 200, value: null != m0.data.gutter ? Number(m0.data.gutter) : 20, slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({gutter: v}))})
@@ -303,7 +302,7 @@ class BorderEditorClass {
     const line = DCreate('SELECT', {inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
     line.value = st.line
     listen(line, 'change', () => each(m => m.previewBorder({line: line.value})))
-    const width = new RangeField({min: 1, max: 20, value: st.width, slider: false, onInput: v => v > 0 && each(m => m.previewBorder({width: v}))})
+    const width = new RangeField({min: 0, max: 20, value: st.width, slider: false, onInput: v => v >= 0 && each(m => m.previewBorder({width: v}))})
     const sidesBox = this.buildSidesBox(marks)
     // Couleur : texte et/ou bords
     const textColor0 = m0.data.text_color, strokeColor0 = m0.data.border && m0.data.border.color
@@ -323,7 +322,7 @@ class BorderEditorClass {
     ;[cbText, cbStroke].forEach(c => listen(c.input, 'change', () => { colorTouched = true ; applyColor() }))
     // Intensité (texte et bords) et rotation
     const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, slider: false, onInput: v => v >= 0 && v <= 100 && each(m => { m.previewTextIntensity(v) ; m.previewBorder({intensity: v}) })})
-    const rotation  = new RangeField({min: 0, max: 180, value: m0.rotation, slider: false, onInput: v => v >= 0 && v <= 180 && each(m => m.previewRotation(v))})
+    const rotation  = new RangeField({min: -90, max: 90, value: m0.rotation, slider: false, onInput: v => v >= -90 && v <= 90 && each(m => m.previewRotation(v))})
     // Valeurs par défaut
     const btnDefault = DCreate('BUTTON', {class: 'btn-defaults', text: B('default')})
     listen(btnDefault, 'click', () => {
@@ -337,7 +336,7 @@ class BorderEditorClass {
       size.value = Math.round(m0.textSize * PT)
       alignValue = m0.defaultTextAlign ; alignTouched = true ; previewAlign(null)
       radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == alignValue })
-      padding.value = Math.round(parseFloat(getComputedStyle(m0.contentSpan).paddingLeft) || 0)
+      { const c = getComputedStyle(m0.contentSpan) ; padding.values = ['Top', 'Right', 'Bottom', 'Left'].map(k => Math.round(parseFloat(c[`padding${k}`]) || 0)) }
       full.input.checked = false
       columns.value = 1 ; gutter.value = 20
       const b = m0.border ; line.value = b.line ; width.value = b.width
@@ -345,10 +344,13 @@ class BorderEditorClass {
       picker.value = colorVal.value = '#000000'
       cbText.input.checked = cbStroke.input.checked = true
       colorTouched = false
-      intensity.value = m0.textIntensity ; rotation.value = 90
+      intensity.value = m0.textIntensity ; rotation.value = 0
     })
     Fonts.systemFamilies().then(fams => this._families = fams)
-    const btnPrefs = toPrefsButton(() => this.textToPrefs(size.value / PT))
+    const btnPrefs = toPrefsButton(() => this.textToPrefs(size.value / PT, {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value}))
+    // Texte long : feuille de styles de l'analyse (#397)
+    const btnStyles = marks.every(m => m.isLongText) && DCreate('BUTTON', {class: 'btn-styles', text: t('ui.text_styles.button')})
+    btnStyles && listen(btnStyles, 'click', () => TextStyles.open())
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;'})
     const btnOk     = DCreate('BUTTON', {class: 'btn-default', text: t('ui.buttons.ok')})
     listen(btnCancel, 'click', this.close.bind(this))
@@ -363,29 +365,46 @@ class BorderEditorClass {
     })
     const panel = DCreate('DIV', {id: 'border_editor', class: 'text-aspect', inner: [
         DCreate('DIV', {class: 'rows', inner: [
-            editorField('', [font, ...size.elements, span('pt')])
+            editorField('', [font, ...size.elements, span('pt', 'unit')])
           , editorField('', radios)
-          , editorField(B('margins'), [...padding.elements, span('px')])
+          , editorField(B('margins'), [padding.obj, span('px', 'unit')])
           , editorField('', [full.label, marginsHint])
-          , editorField(B('columns'), [...columns.elements, span(B('gutter')), ...gutter.elements, span('px')])
+          , editorField(B('columns'), [...columns.elements, span(B('gutter')), ...gutter.elements, span('px', 'unit')])
           , editorField(B('strokes'), [line, ...width.elements, sidesBox.obj])
           , editorField('', [picker, colorVal, cbText.label, cbStroke.label])
-          , editorField(B('intensity'), [...intensity.elements, DCreate('LABEL', {class: 'inline-label', text: B('rotation')}), ...rotation.elements, span(B('degrees'))])
-          , buttonsRow([btnDefault, btnPrefs])
+          , editorField(B('intensity'), [...intensity.elements, DCreate('LABEL', {class: 'inline-label', text: B('rotation')}), ...rotation.elements, span(B('degrees'), 'unit')])
+          , buttonsRow([...(btnStyles ? [btnStyles] : []), btnDefault, btnPrefs])
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
     ]})
     document.body.appendChild(panel)
     this.panel = panel
     addPanelHead(panel, {title: B('aspect'), onClose: this.close.bind(this), target: marks.map(m => m.obj), messages: true})
+    addThemeToHead(panel)
   }
 
   /**
    * « Définir comme préférence » des textes : taille (px) devenue celle
    * des préférences de leur taille (Gros, Moyen…)
    */
-  async textToPrefs(sizePx){
+  async textToPrefs(sizePx, values = {}){
     if ( !(sizePx > 0) ) return
+    // Textes longs : tous les réglages deviennent ceux de la section
+    // « Textes longs » des préférences (#390)
+    if ( this.marks.every(m => m.isLongText) ) {
+      const pads = values.padding || [0, 0, 0, 0]
+      const set = {
+          font: values.font, size: Math.round(sizePx * 0.75 * 100) / 100, align: values.align
+        , padding: pads.every(v => v == pads[0]) ? pads[0] : pads.join(' ')
+        , columns: values.columns, gutter: values.gutter, line: values.line, border: values.border
+        , color: String(values.color || '#000000').replace(/^#/, '').toUpperCase()
+      }
+      Object.entries(set).forEach(([k, v]) => { if ( undefined === v ) return ; Preferences.set(`long_text_${k}`, v) ; Preferences.saveData(`long_text_${k}`, v) })
+      PreferencesPanel.updateStylesInHead()
+      PreferencesPanel.refreshLongTextRows()
+      this.marks.forEach(m => { m.previewTextSize(null) ; m.previewTextLayout({font: null, padding: null, columns: null, gutter: null}) ; m.previewBorder({width: null, line: null, color: null}) ; m.previewTextColor(null) })
+      return panelMessage(this.panel, t('messages.border_to_prefs'))
+    }
     const keys = [...new Set(this.marks.map(m => /^size[1-4]$/.test(m.subtype) && `marque_texte_size_${m.subtype.slice(4)}`).filter(Boolean))]
     for ( const key of keys ) {
       const old = Preferences.get(key)
@@ -427,7 +446,7 @@ class BorderEditorClass {
    */
   async toPrefs(){
     const values = {width: this.width.value, intensity: this.intensity.value}
-    if ( !(values.width > 0) || !(values.intensity >= 0 && values.intensity <= 100) ) return
+    if ( !(values.width >= 0) || !(values.intensity >= 0 && values.intensity <= 100) ) return
     for ( const prop of ['width', 'intensity'] ) {
       const keys = [...new Set(this.marks.map(m => m.borderPrefKeyOf(prop)))]
       for ( const key of keys ) {

@@ -72,6 +72,26 @@ export const PreferencesAppData = {
   , export_page_unit        :{type:'inputtext'    ,typeV:'string'   ,default:'mm'       ,hidden:true}
   , export_page_orientation :{type:'inputtext'    ,typeV:'string'   ,default:'portrait' ,hidden:true}
   , export_page_margin      :{type:'inputtext'    ,typeV:'string'   ,default:10         ,hidden:true}
+  // Double page (#390) : marges gauche/droite = intérieure/extérieure,
+  // inversées sur les pages paires
+  , export_double_page      :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  // Textes longs (#390, #391, #396) : valeurs par défaut (section « Textes
+  // longs », cf. PreferencesPanel.buildLongTextRows ; règles CSS, cf.
+  // longTextCss)
+  , long_text_font          :{type:'custom'       ,typeV:'string'   ,default:'Times'}
+  , long_text_size          :{type:'custom'       ,typeV:'number'   ,default:12      ,unite:'pt'}
+  , long_text_leading       :{type:'custom'       ,typeV:'number'   ,default:1.4}
+  , long_text_align         :{type:'custom'       ,typeV:'string'   ,default:'justify'}
+  , long_text_indent        :{type:'custom'       ,typeV:'number'   ,default:0       ,unite:'px'}
+  , long_text_hyphens       :{type:'custom'       ,typeV:'boolean'  ,default:true}
+  , long_text_padding       :{type:'custom'       ,typeV:'string'   ,default:'20'}
+  , long_text_columns       :{type:'custom'       ,typeV:'number'   ,default:1}
+  , long_text_gutter        :{type:'custom'       ,typeV:'number'   ,default:20      ,unite:'px'}
+  , long_text_widows        :{type:'custom'       ,typeV:'number'   ,default:2}
+  , long_text_orphans       :{type:'custom'       ,typeV:'number'   ,default:2}
+  , long_text_line          :{type:'custom'       ,typeV:'string'   ,default:'solid'}
+  , long_text_border        :{type:'custom'       ,typeV:'number'   ,default:0       ,unite:'px'}
+  , long_text_color         :{type:'custom'       ,typeV:'color'    ,default:'000000'}
   , export_systems_gap      :{type:'inputtext'    ,typeV:'number'   ,default:20         ,unite:'pt'}
   , export_type             :{type:'inputtext'    ,typeV:'string'   ,default:'pdf'      ,hidden:true}
   , export_document         :{type:'inputtext'    ,typeV:'string'   ,default:'normal'   ,hidden:true}
@@ -209,7 +229,7 @@ export const ANALYSE_ONLY_PREFS = [
 ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
 // Réglages de l'export verrouillés par la case « Mémoriser ces réglages
 // dans l'analyse » du panneau d'export
-export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_systems_gap']
+export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_double_page', 'export_systems_gap']
 
 // Ajout de l'identifiant aux données
 // et de ses textes (locales/<lang>/ui.yaml, prefs)

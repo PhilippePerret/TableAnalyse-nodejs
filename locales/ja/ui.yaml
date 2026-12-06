@@ -348,6 +348,8 @@ panels:
     portrait:         "縦"
     landscape:        "横"
     margin:           "余白"
+    single_page:      "単ページ"
+    double_page:      "見開き"
     format:           "%{name}（%{width} × %{height} %{unit}）"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "段"
     gutter:           "段間"
     color_borders:    "枠"
+    side_top:         "上"
+    side_right:       "右"
+    side_bottom:      "下"
+    side_left:        "左"
+    side_inner:       "内側"
+    side_outer:       "外側"
+    theme:            "テーマ：%{name}"
+    page_margins_double: "余白：内 %{left} mm / 外 %{right} mm"
   liaison:
     title:            "連結線"
     type:             "保存された連結線"
@@ -698,6 +708,7 @@ reglette:
   pinned: "固定済み"
 
 prefs_groups:
+  long_texts:             "長いテキスト"
   animation:              "アニメーション"
   notation:               "コード表記"
   layout:                 "レイアウト"
@@ -966,3 +977,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "キーを空にする"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "フォント"
+  leading:          "行間"
+  align:            "揃え"
+  indent:           "1行目のインデント"
+  hyphens:          "ハイフネーション"
+  margins:          "余白"
+  columns:          "段"
+  gutter:           "段間"
+  widows_orphans:   "ウィドウとオーファン"
+  widows:           "ウィドウ"
+  orphans:          "オーファン"
+  traits:           "線"
+  color:            "色"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "テキストスタイル…"
+  title:            "テキストスタイル"
+  button:           "スタイル…"

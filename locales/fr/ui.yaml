@@ -347,7 +347,9 @@ panels:
     orientation:      "Orientation"
     portrait:         "Portrait"
     landscape:        "Paysage"
-    margin:           "Marge"
+    margin:           "Marges"
+    single_page:      "Page simple"
+    double_page:      "Double page"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "Colonnes"
     gutter:           "gouttière"
     color_borders:    "bords"
+    side_top:         "haut"
+    side_right:       "droite"
+    side_bottom:      "bas"
+    side_left:        "gauche"
+    side_inner:       "intérieure"
+    side_outer:       "extérieure"
+    theme:            "Thème : %{name}"
+    page_margins_double: "marges : int. %{left} mm / ext. %{right} mm"
   liaison:
     title:            "Liaison"
     type:             "Liaisons mémorisées"
@@ -698,6 +708,7 @@ reglette:
   pinned: "Épinglée"
 
 prefs_groups:
+  long_texts:             "Textes longs"
   animation:              "Animation"
   notation:               "Notation des accords"
   layout:                 "Mise en page"
@@ -968,3 +979,25 @@ input_menu:
 quick_keyboard:
   rows: "azert qsdfg wxcvb"
   clear: "Vider la touche"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "Police"
+  leading:          "Interlignage"
+  align:            "Alignement"
+  indent:           "Indentation première ligne"
+  hyphens:          "Césures"
+  margins:          "Marges"
+  columns:          "Colonnes"
+  gutter:           "gouttière"
+  widows_orphans:   "Veuves et orphelines"
+  widows:           "veuves"
+  orphans:          "orphelines"
+  traits:           "Traits"
+  color:            "Couleur"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "Styles des textes…"
+  title:            "Styles des textes"
+  button:           "Styles…"

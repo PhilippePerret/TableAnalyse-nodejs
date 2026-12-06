@@ -347,7 +347,9 @@ panels:
     orientation:      "Ausrichtung"
     portrait:         "Hochformat"
     landscape:        "Querformat"
-    margin:           "Rand"
+    margin:           "Ränder"
+    single_page:      "Einzelseite"
+    double_page:      "Doppelseite"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "Spalten"
     gutter:           "Spaltenabstand"
     color_borders:    "Rahmen"
+    side_top:         "oben"
+    side_right:       "rechts"
+    side_bottom:      "unten"
+    side_left:        "links"
+    side_inner:       "innen"
+    side_outer:       "außen"
+    theme:            "Thema: %{name}"
+    page_margins_double: "Ränder: innen %{left} mm / außen %{right} mm"
   liaison:
     title:            "Verbindung"
     type:             "Gespeicherte Verbindungen"
@@ -698,6 +708,7 @@ reglette:
   pinned: "Angeheftet"
 
 prefs_groups:
+  long_texts:             "Lange Texte"
   animation:              "Animation"
   notation:               "Akkordnotation"
   layout:                 "Seitenlayout"
@@ -967,3 +978,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg yxcvb"
   clear: "Taste leeren"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "Schrift"
+  leading:          "Zeilenabstand"
+  align:            "Ausrichtung"
+  indent:           "Einzug erste Zeile"
+  hyphens:          "Silbentrennung"
+  margins:          "Ränder"
+  columns:          "Spalten"
+  gutter:           "Abstand"
+  widows_orphans:   "Hurenkinder und Schusterjungen"
+  widows:           "Hurenkinder"
+  orphans:          "Schusterjungen"
+  traits:           "Linien"
+  color:            "Farbe"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "Textstile…"
+  title:            "Textstile"
+  button:           "Stile…"

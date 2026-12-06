@@ -36,7 +36,7 @@ class MeasureOffsetEditorClass {
     })
     const panel = DCreate('DIV', {id: 'measure_offset_editor', inner: [
         DCreate('DIV', {class: 'rows', inner: [
-            editorField(t('ui.panels.measure_offset.distance'), [...field.elements, DCreate('SPAN', {text: 'px'})])
+            editorField(t('ui.panels.measure_offset.distance'), [...field.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
     ]})

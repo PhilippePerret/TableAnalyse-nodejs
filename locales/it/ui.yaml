@@ -347,7 +347,9 @@ panels:
     orientation:      "Orientamento"
     portrait:         "Verticale"
     landscape:        "Orizzontale"
-    margin:           "Margine"
+    margin:           "Margini"
+    single_page:      "Pagina singola"
+    double_page:      "Pagine affiancate"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "Colonne"
     gutter:           "spaziatura"
     color_borders:    "bordi"
+    side_top:         "alto"
+    side_right:       "destra"
+    side_bottom:      "basso"
+    side_left:        "sinistra"
+    side_inner:       "interno"
+    side_outer:       "esterno"
+    theme:            "Tema: %{name}"
+    page_margins_double: "margini: int. %{left} mm / est. %{right} mm"
   liaison:
     title:            "Collegamento"
     type:             "Collegamenti memorizzati"
@@ -698,6 +708,7 @@ reglette:
   pinned: "Fissata"
 
 prefs_groups:
+  long_texts:             "Testi lunghi"
   animation:              "Animazione"
   notation:               "Notazione degli accordi"
   layout:                 "Impaginazione"
@@ -967,3 +978,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "Svuota il tasto"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "Carattere"
+  leading:          "Interlinea"
+  align:            "Allineamento"
+  indent:           "Rientro prima riga"
+  hyphens:          "Sillabazione"
+  margins:          "Margini"
+  columns:          "Colonne"
+  gutter:           "spaziatura"
+  widows_orphans:   "Vedove e orfane"
+  widows:           "vedove"
+  orphans:          "orfane"
+  traits:           "Linee"
+  color:            "Colore"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "Stili dei testi…"
+  title:            "Stili dei testi"
+  button:           "Stili…"

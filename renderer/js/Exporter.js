@@ -1,5 +1,7 @@
 import { DCreate, DGet, listen } from './dom.js'
+import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
+import { MultiField } from './RangeField.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
@@ -142,14 +144,17 @@ export function marginsOf(v){
   const m = parseMargins(v) || [0, 0, 0, 0]
   return {top: m[0], right: m[1], bottom: m[2], left: m[3]}
 }
+/**
+ * Marges de la page +index+ (0 : première) : double page (#390), gauche
+ * = intérieure sur les pages impaires (recto, à droite du livre ouvert),
+ * inversées sur les pages paires (verso)
+ */
+export function pageMargins(layout, index){
+  const m = marginsOf(layout.margin)
+  return layout.double && index % 2 == 1 ? Object.assign({}, m, {left: m.right, right: m.left}) : m
+}
 const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
 const vMargins = (v) => { const m = marginsOf(v) ; return m.top + m.bottom }
-// Marges en texte (unité +unit+) : une, deux ou quatre valeurs
-function marginsText(v, unit){
-  const m = marginsOf(v), f = x => decimal(Math.round(fromMm(x, unit) * 1000) / 1000)
-  if ( m.top == m.bottom && m.left == m.right ) return m.top == m.left ? f(m.top) : `${f(m.top)} ${f(m.left)}`
-  return [m.top, m.right, m.bottom, m.left].map(f).join(' ')
-}
 
 /**
  * Mm (à l'export) par px de la table : taille de page enregistrée
@@ -239,7 +244,7 @@ class ExporterClass {
     selUnit.value = UNITS[pref('export_page_unit')] ? pref('export_page_unit') : 'mm'
     let unit = selUnit.value
     const unitSpans = []
-    const unitSpan = () => { const span = DCreate('SPAN', {text: T(`units.${unit}`)}) ; unitSpans.push(span) ; return span }
+    const unitSpan = () => { const span = DCreate('SPAN', {class: 'unit', text: T(`units.${unit}`)}) ; unitSpans.push(span) ; return span }
     const num = (field) => Number(field.value.replace(',', '.'))
     const radio = (value, checked) => {
       const input = DCreate('INPUT', {type: 'radio', name: 'export_mode', id: `export_mode_${value}`, value})
@@ -300,8 +305,38 @@ class ExporterClass {
     })
     const selOrient = DCreate('SELECT', {id: 'export_orientation', inner: ['portrait', 'landscape'].map(o => DCreate('OPTION', {value: o, text: T(o)}))})
     selOrient.value = pref('export_page_orientation') || 'portrait'
-    // Marge (préférence en mm)
-    const margin = DCreate('INPUT', {type: 'text', id: 'export_margin', value: marginsText(pref('export_page_margin'), unit), style: 'width:140px;'})
+    // Page simple / double page (#390) : pictos sur la ligne
+    // « Orientation » ; double page : marges gauche/droite = intérieure/
+    // extérieure (inversées sur les pages paires)
+    const NS = 'http://www.w3.org/2000/svg'
+    const pagePicto = rects => {
+      const svg = document.createElementNS(NS, 'svg')
+      svg.setAttribute('viewBox', '0 0 26 18') ; svg.setAttribute('width', '26') ; svg.setAttribute('height', '18')
+      rects.forEach(([x, w]) => { const r = document.createElementNS(NS, 'rect') ; Object.entries({x, y: 1, width: w, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4'}).forEach(([k, v]) => r.setAttribute(k, String(v))) ; svg.appendChild(r) })
+      return svg
+    }
+    const pageChoice = (value, rects, checked) => {
+      const input = DCreate('INPUT', {type: 'radio', name: 'export_page_kind', id: `export_page_${value}`, value})
+      input.checked = checked
+      return DCreate('LABEL', {class: 'page-kind', title: T(`${value}_page`), inner: [input, pagePicto(rects)]})
+    }
+    const isDouble = !!pref('export_double_page')
+    const pageKinds = [pageChoice('single', [[7, 12]], !isDouble), pageChoice('double', [[1, 12], [13, 12]], isDouble)]
+    // Marges (préférence en mm) : haut, bas, gauche/intérieure,
+    // droite/extérieure ; un seul « < » et « > » (charte)
+    const mm0 = marginsOf(pref('export_page_margin'))
+    const sideNames = dbl => ['top', 'bottom', dbl ? 'inner' : 'left', dbl ? 'outer' : 'right'].map(k => t(`ui.panels.border.side_${k}`))
+    const marginsIn = (m, u) => [m.top, m.bottom, m.left, m.right].map(v => decimal(Math.round(fromMm(v, u) * 1000) / 1000))
+    const margin = new MultiField({names: sideNames(isDouble), values: marginsIn(mm0, unit), min: 0, max: 1000, step: 1, width: '3em'})
+    margin.obj.id = 'export_margin'
+    pageKinds.forEach(l => listen(l.querySelector('input'), 'change', () => margin.names = sideNames(DGet('#export_page_double', panel).checked)))
+    // Marges saisies, en mm {top, right, bottom, left}, ou null
+    const marginsMm = () => {
+      const vs = margin.fields.map(f => Number(String(f.value).replace(',', '.')))
+      if ( vs.some(v => '' === String(v) || isNaN(v) || v < 0) || margin.fields.some(f => '' === f.value.trim()) ) return null
+      const [top, bottom, left, right] = vs.map(v => toMm(v, unit))
+      return {top, right, bottom, left}
+    }
     // Réduire les blancs (#385) : case, et hauteur maximale (préférence
     // export_systems_gap, en pt), non modifiable ici
     const blanksBox = DCreate('INPUT', {type: 'checkbox', id: 'export_blanks'})
@@ -313,8 +348,8 @@ class ExporterClass {
       const old = unit
       unit = selUnit.value
       showBlanksMax()
-      const mv = parseMargins(margin.value)
-      if ( mv ) margin.value = marginsText({top: toMm(mv[0], old), right: toMm(mv[1], old), bottom: toMm(mv[2], old), left: toMm(mv[3], old)}, unit)
+      const vs = margin.fields.map(f => Number(String(f.value).replace(',', '.')))
+      vs.every(v => !isNaN(v)) && (margin.values = vs.map(v => decimal(Math.round(fromMm(toMm(v, old), unit) * 1000) / 1000)))
       unitSpans.forEach(span => span.textContent = T(`units.${unit}`))
       updateFormatLabels()
     })
@@ -346,8 +381,8 @@ class ExporterClass {
           , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('measures_desc')})]})
           , row(T('unit'), selUnit)
           , row(T('size'), selFormat)
-          , row(T('orientation'), selOrient)
-          , row(T('margin'), margin, unitSpan())
+          , row(T('orientation'), selOrient, ...pageKinds)
+          , row(T('margin'), margin.obj, unitSpan())
           , DCreate('DIV', {class: 'row export-blanks-row', inner: [DCreate('LABEL', {for: 'export_blanks', text: T('blanks')}), DCreate('DIV', {class: 'fields', inner: [blanksBox, blanksMax]})]})
           , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
@@ -394,7 +429,8 @@ class ExporterClass {
       const opts = {
           mode:   format == 'svg' || DGet('#export_mode_book', panel).checked ? 'book' : 'page'
         , width, height
-        , margin: (mv => mv && {top: toMm(mv[0], unit), right: toMm(mv[1], unit), bottom: toMm(mv[2], unit), left: toMm(mv[3], unit)})(parseMargins(margin.value))
+        , margin: marginsMm()
+        , double: DGet('#export_page_double', panel).checked
         , gap:    Number(pref('export_systems_gap'))
         , blanks: blanksBox.checked
         , document: selDocument.value
@@ -425,6 +461,7 @@ class ExporterClass {
           , export_page_unit:         unit
           , export_page_orientation:  selOrient.value
           , export_page_margin:       (m => m.top == m.right && m.top == m.bottom && m.top == m.left ? m.top : [m.top, m.right, m.bottom, m.left].join(' '))(opts.margin)
+          , export_double_page:       opts.double
         })
       }
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
@@ -548,6 +585,9 @@ export class Stage {
     // le texte, etc.)
     this.holder = DCreate('DIV', {style: `position:absolute;left:-${table.scrollWidth + 50000}px;top:0;width:${table.scrollWidth}px;`})
     this.content = table.cloneNode(true)
+    // (repères de l'écran : jamais à l'export, p.e. colonnes des textes
+    // longs, #393)
+    this.content.querySelectorAll('.col-guides').forEach(e => e.remove())
     this.content.querySelectorAll(EXCLUDED).forEach(e => e.remove())
     this.content.querySelectorAll(UI_CLASSES.map(c => '.' + c).join(',')).forEach(e => e.classList.remove(...UI_CLASSES))
     this.holder.appendChild(this.content)
@@ -828,7 +868,7 @@ export class Stage {
       width  = contentW * scale + mh
       height = (b0 - t0) * scale + mv
       const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
-      return {width, height, margin, scale, x0, contentW, slices: [[t0, b0]], crop}
+      return {width, height, margin, scale, x0, contentW, slices: [[t0, b0]], crop, double: !!opts.double}
     }
     // Forme : pages à elle seule, avant ou après la partition. En mode
     // livre, à sa propre échelle : sa largeur (construite sur celle de
@@ -851,7 +891,7 @@ export class Stage {
     // Document pour imprimeur : page agrandie d'une bande où sont posées
     // les hirondelles (traits de coupe), cf. cropMarks
     const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
-    return {width, height, margin, scale, x0, contentW, slices, crop}
+    return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double}
   }
 
   /**
@@ -935,9 +975,9 @@ export class Stage {
     // Aspect de l'analyse (modes gris, cf. Aspect.js)
     const aspect = Array.from(this.content.classList).filter(c => c.startsWith('aspect-')).join(' ')
     const {width, height, crop = 0} = layout
-    const margin = marginsOf(layout.margin)
     const marks = crop ? cropMarksSvg(width, height, crop, 'position:absolute;left:0;top:0;') : ''
-    const pages = layout.slices.map(slice => {
+    const pages = layout.slices.map((slice, index) => {
+      const margin = pageMargins(layout, index)
       const [y0, y1] = slice
       const {scale, x0, contentW} = Object.assign({}, layout, slice.scale ? slice : {})
       const s = scale * PX_PER_MM // px de page par px de table
@@ -960,7 +1000,7 @@ ${inner}
     // Polices du dossier « fonts » de l'analyse utilisées (#390)
     const html = pages.join('\n')
     const faces = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => html.includes(f)), dataUrl)
-    const styles = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n${colorCss}\n${this.grayCss || ''}\n</style>`
+    const styles = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n${TextStyles.scoped()}\n${colorCss}\n${this.grayCss || ''}\n</style>`
     return {code_html: styles + pages.join('\n'), width: width + 2 * crop, height: height + 2 * crop}
   }
 
@@ -970,7 +1010,7 @@ ${inner}
     this.prepareForSvg()
     this.images = new Map()
     const pages = []
-    for ( const slice of layout.slices ) pages.push(await this.svgPage(layout, slice))
+    for ( const [index, slice] of layout.slices.entries() ) pages.push(await this.svgPage(layout, slice, index))
     return pages
   }
 
@@ -1007,10 +1047,10 @@ ${inner}
     this.transforms.forEach((v, el) => el.style.setProperty('transform', 'none', 'important'))
   }
 
-  async svgPage(layout, slice){
+  async svgPage(layout, slice, index = 0){
     const [y0, y1] = slice
     const {crop = 0} = layout
-    const width = layout.width + 2 * crop, height = layout.height + 2 * crop, margin = marginsOf(layout.margin)
+    const width = layout.width + 2 * crop, height = layout.height + 2 * crop, margin = pageMargins(layout, index)
     const {scale, x0, contentW} = Object.assign({}, layout, slice.scale ? slice : {})
     const parts = []
     for ( const item of this.itemsIn(slice) ) parts.push(await this.svgOf(item.el))

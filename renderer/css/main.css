@@ -844,3 +844,8 @@ div.partage-said p { font-size: 16px; max-width: 30em; margin: 0 0 10px; }
 div#border_editor select.font-menu { width: 13em; }
 /* Informations : libellés comme ceux des rangées (charte des panneaux, #390) */
 div#panneau_infos table#table_metadata td:first-child { font-weight: 550; text-align: right; padding-right: 14px; white-space: nowrap; }
+/* Export : page simple / double page (pictos, ligne « Orientation », #390) */
+div#export_panel label.page-kind { display: inline-flex; align-items: center; gap: 4px; color: #444; cursor: pointer; }
+/* Styles des textes (#397) : feuille CSS de l'analyse */
+div#text_styles_panel { position: fixed; top: 100px; left: calc(50% - 320px); z-index: 4500; width: 640px; }
+div#text_styles_panel textarea.text-styles-code { box-sizing: border-box; width: 100%; height: 340px; margin-top: 20px; font-family: Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }

@@ -64,7 +64,11 @@
   Exception (2026-11-22) : `Manuels/Manuel/images/` = images du manuel faites par Claude, à la demande. LIRE son `README.md` (organisation en sous-dossiers, procédure de capture détourée). Aussi `Manuels/Manuel/macros.rb` (accord de Phil) : chargé par SuperBoard qui génère le manuel, il charge `_scripts/manuel/extensions/`.
 - Point laissé sans réponse par Phil = sujet clos : ne jamais le relancer.
 - **SUITE DE TESTS : UNE SEULE FOIS, QUAND TOUTES LES ISSUES DU LOT SONT TRAITÉES** (Phil furieux 2026-12-05 : « on perd un temps infernal »). Écrire les tests de chaque issue au fur et à mesure, mais lancer `npm test` une seule fois à la fin, puis commiter (un commit par issue).
+  ET tests ciblés (`npm test -- <nom>`) sur ce qui est modifié, PENDANT le travail (Phil furieux 2026-12-06 : « c'est du bon sens »).
 - **PAGE DE VARIANTES OUVERTE = AUCUN RÉSUMÉ DANS LE MESSAGE** (Phil furieux 2026-12-06, #390 : « à quoi il sert bordel ? »). Message : « Variantes ouvertes. » et RIEN d'autre ; tout ce qui est dans la page n'est jamais répété.
+- **TEXTE LONG ≠ AUTRES TEXTES** (Phil, 2026-12-06) : distinction stricte ; un texte long ne s'édite JAMAIS par double-clic (édition sur la table, clic).
+- **NUMÉROS D'ISSUE ET LETTRES A/B/C NE DISENT RIEN À PHIL** (furieux 2026-12-06) : dans toute page de variantes et tout message, décrire en clair ce que règle l'issue et ce que montre chaque variante (libellé descriptif).
+- **PAGE DE CHOIX : SEULEMENT CE QUI DEMANDE UNE RÉPONSE** (Phil furieux 2026-12-06) : jamais les points déjà décidés, faits ou « rien à choisir ». Tout ce qui n'est pas critiqué dans sa réponse = validé.
 - **CHARTE DES PANNEAUX** : `.claude/charte_panneaux.md` (Phil, 2026-12-06), obligatoire pour tout panneau, nouveau ou existant. Maquettes : TOUJOURS montées dans l'app (vrais composants, capture SA_SMOKE_SHOT), jamais imitées en HTML.
 - **Issue qui touche l'interface : page de variantes AVANT TOUT CODE, en premier** (Phil furieux 2026-12-05, #385). Traiter d'abord ces propositions, puis le reste.
 - Question de Phil = répondre à CETTE question seule (Phil furieux 2026-12-05 : question sur les thèmes A/B/C → Claude a ajouté le contenu du menu « Options » et proposé de le supprimer). Une incise (« il ne faudrait pas qu'il existe ») n'est PAS une demande.

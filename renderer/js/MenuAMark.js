@@ -12,6 +12,7 @@ import { AMARQUES_TYPES } from './Constants.js'
 import { Groups } from './Groups.js'
 import { Liaison } from './Liaison.js'
 import { BorderEditor } from './BorderEditor.js'
+import { TextStyles } from './TextStyles.js'
 import { Aspect } from './Aspect.js'
 import { Systeme } from './Systeme.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
@@ -77,6 +78,9 @@ export class AmarkMenu extends MenusTool {
     setModified()
     this.setAllMenus(this.selection.length > 0)
   }
+
+  // Feuille de styles des textes longs de l'analyse (#397)
+  static onActivate_textStyles(){ TextStyles.open() }
 
   static onActivate_border(){
     BorderEditor.open(this.selection)

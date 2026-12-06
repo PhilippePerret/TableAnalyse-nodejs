@@ -23,6 +23,9 @@ const ok = () => P().querySelector('.btn-default').click()
 const cancel = () => P().querySelector('.btn-close').click()
 const btn = text => [...P().querySelectorAll('button')].find(b => b.textContent == text)
 const sizeField = () => rows()[0].querySelector('input.range-value')
+// Marges : quatre champs (haut, droite, bas, gauche)
+const padFields = () => [...rowOf('Marges').querySelectorAll('input.range-value')]
+const setPads = vs => padFields().forEach((f, i) => setField(f, vs[i]))
 const span = m => m.contentSpan
 const cs = m => getComputedStyle(span(m))
 const paint = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
@@ -63,8 +66,20 @@ T.test('rangées du panneau, sans curseur, charte (#390)', async () => {
     T.eq(getComputedStyle(rowOf('Colonnes').querySelector('.fields')).columnGap, '14px', '14 px entre les éléments')
     const fieldsR = last.querySelector('.fields').getBoundingClientRect().right
     T.ok(Math.abs(last.querySelector('button:last-child').getBoundingClientRect().right - fieldsR) <= 1, 'boutons à droite')
-    const st = rowOf('Marges').querySelector('span.range-stepper')
+    const st = rowOf('Colonnes').querySelector('span.range-stepper')
     T.ok(st.children[1].getBoundingClientRect().left - st.children[0].getBoundingClientRect().right <= 4, '« < » collé au champ')
+    // Marges : 4 champs nommés au-dessus, un seul « < » et « > » (charte)
+    const mf = rowOf('Marges').querySelector('span.multi-field')
+    T.eq([...mf.querySelectorAll('span.multi-name')].map(n => n.textContent), ['haut', 'droite', 'bas', 'gauche'], 'marges : 4 champs nommés')
+    T.eq(mf.querySelectorAll('button.range-step').length, 2, 'un seul « < » et un seul « > »')
+    T.eq([mf.firstElementChild.textContent, mf.lastElementChild.textContent], ['<', '>'], '« < » au début, « > » à la fin')
+    // Unité à 6 px de son champ
+    const u = rowOf('Marges').querySelector('span.unit')
+    T.ok(Math.abs(u.getBoundingClientRect().left - mf.getBoundingClientRect().right - 6) <= 1, 'unité à 6 px')
+    // Thème dans la bande supérieure, à droite
+    const th = P().querySelector('.panneau-head span.panneau-theme')
+    T.ok(th && /^Thème : /.test(th.textContent), `thème dans la bande supérieure (${th && th.textContent})`)
+    T.ok(th && th.getBoundingClientRect().right > P().querySelector('.panneau-head').getBoundingClientRect().right - 30, 'tout à droite')
     T.eq(getComputedStyle(rows()[3].querySelector('input[type="checkbox"]')).appearance, 'none', 'case à cocher de la charte')
     T.eq(document.querySelector('#border_editor span.panneau-title').textContent, 'Aspect', 'titre')
   } finally { BorderEditor.close() ; AObjet.remove(txt) }
@@ -74,13 +89,13 @@ T.test('police, taille, marges, colonnes, pleine largeur : aperçu, Renoncer, OK
   const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Un texte assez long pour être réparti sur deux colonnes, avec encore des mots.', top: 600, left: 500})
   try {
     AObjet.deselectAll()
-    const font0 = cs(txt).fontFamily, size0 = cs(txt).fontSize, left0 = txt.obj.getBoundingClientRect().left
+    const font0 = cs(txt).fontFamily, size0 = cs(txt).fontSize, pad0 = cs(txt).paddingLeft, left0 = txt.obj.getBoundingClientRect().left
     BorderEditor.open([txt])
     const menu = P().querySelector('select.font-menu')
     await T.until(() => [...menu.options].some(o => o.value == 'Georgia'), 'polices du système dans le menu')
     menu.value = 'Georgia' ; menu.dispatchEvent(new Event('change'))
     setField(sizeField(), 24)
-    setField(rowOf('Marges').querySelector('input.range-value'), 10)
+    setPads([10, 10, 10, 10])
     const [cols, gutter] = rowOf('Colonnes').querySelectorAll('input.range-value')
     setField(cols, 2) ; setField(gutter, 30)
     check(rows()[3].querySelector('input[type="checkbox"]'), true)
@@ -92,22 +107,22 @@ T.test('police, taille, marges, colonnes, pleine largeur : aperçu, Renoncer, OK
     T.eq(Math.round(txt.obj.getBoundingClientRect().left), Math.round(sys.getBoundingClientRect().left), 'pleine largeur : bord gauche des systèmes')
     T.eq(Math.round(txt.obj.getBoundingClientRect().width), Math.round(sys.getBoundingClientRect().width), 'pleine largeur : largeur des systèmes')
     cancel()
-    T.eq([cs(txt).fontFamily, cs(txt).fontSize, cs(txt).paddingLeft, cs(txt).columnCount], [font0, size0, '0px', 'auto'], 'Renoncer : texte d’origine')
+    T.eq([cs(txt).fontFamily, cs(txt).fontSize, cs(txt).paddingLeft, cs(txt).columnCount], [font0, size0, pad0, 'auto'], 'Renoncer : texte d’origine')
     T.eq(Math.round(txt.obj.getBoundingClientRect().left), Math.round(left0), 'Renoncer : position reprise')
     BorderEditor.open([txt])
     const menu2 = P().querySelector('select.font-menu')
     await T.until(() => [...menu2.options].some(o => o.value == 'Georgia'), 'menu rempli')
     menu2.value = 'Georgia' ; menu2.dispatchEvent(new Event('change'))
     setField(sizeField(), 24)
-    setField(rowOf('Marges').querySelector('input.range-value'), 10)
+    setPads([10, 10, 10, 10])
     const [c2, g2] = rowOf('Colonnes').querySelectorAll('input.range-value')
     setField(c2, 2) ; setField(g2, 30)
     check(rows()[3].querySelector('input[type="checkbox"]'), true)
     ok()
-    T.eq([txt.data.font, txt.data.text_size, txt.data.padding, txt.data.columns, txt.data.gutter, txt.data.full_width], ['Georgia', 32, 10, 2, 30, true], 'données')
+    T.eq([txt.data.font, txt.data.text_size, txt.data.padding, txt.data.columns, txt.data.gutter, txt.data.full_width], ['Georgia', 32, [10, 10, 10, 10], 2, 30, true], 'données')
     await AnalyseSaver.save()
     const yaml = await T.readFile('analyse_tags.yaml')
-    ;['font: Georgia', 'padding: 10', 'columns: 2', 'gutter: 30', 'full_width: true'].forEach(x => T.includes(yaml, x, `enregistré (${x})`))
+    ;['font: Georgia', 'padding:', 'columns: 2', 'gutter: 30', 'full_width: true'].forEach(x => T.includes(yaml, x, `enregistré (${x})`))
     txt.rebuild()
     T.eq([cs(txt).columnCount, cs(txt).paddingLeft], ['2', '10px'], 'reconstruite')
     T.ok(txt.obj.classList.contains('full-width'), 'reconstruite : pleine largeur')
@@ -198,14 +213,14 @@ T.test('intensité, rotation ; Valeurs par défaut ; Définir comme préférence
     T.eq(AMark.intensityOf(cs(txt).color), 30, 'aperçu : intensité')
     T.ok(getComputedStyle(txt.obj).transform != 'none', 'aperçu : rotation')
     setField(sizeField(), 18)
-    setField(rowOf('Marges').querySelector('input.range-value'), 8)
+    setPads([8, 8, 8, 8])
     btn('Valeurs par défaut').click()
     T.eq(AMark.intensityOf(cs(txt).color) > 30, true, 'défaut : intensité reprise')
     T.eq(getComputedStyle(txt.obj).transform, 'none', 'défaut : droit')
     T.eq(cs(txt).paddingLeft, '0px', 'défaut : marges')
-    T.eq(Number(rowOf('Marges').querySelector('input.range-value').value), 0, 'champ remis')
+    T.eq(padFields().map(f => Number(f.value)), [0, 0, 0, 0], 'champs remis')
     ok()
-    ;['text_intensity', 'rotation', 'padding', 'text_size', 'font'].forEach(k => T.no(k in txt.data, `défaut : pas de ${k}`))
+    ;['text_intensity', 'rot', 'padding', 'text_size', 'font'].forEach(k => T.no(k in txt.data, `défaut : pas de ${k}`))
     // Définir comme préférence : taille des textes moyens
     BorderEditor.open([txt])
     setField(sizeField(), 27)
@@ -232,10 +247,10 @@ T.test('menu « Marques » : « Aspect… » pour un texte', async () => {
   } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
 })
 
-T.test('clic dans un texte sélectionné : édition sur la table, texte brut', async () => {
+T.test('clic dans un texte long sélectionné : édition sur la table, texte brut', async () => {
   window.scrollTo(0, 0)
   const raw = 'Du **gras** pour {title}'
-  const txt = await T.mark({type: 'txt', subtype: 'size2', content: raw, top: 300, left: 400})
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: raw, top: 300, left: 400})
   try {
     AObjet.deselectAll()
     await paint()
@@ -283,7 +298,7 @@ T.test('charte : épaisseur sur la ligne « Traits » des liaisons, sans curseur
   } finally { LiaisonEditor.close() ; l && l.remove() ; AObjet.deselectAll() ; [a, b].forEach(m => AObjet.remove(m)) }
 })
 
-T.test('double-clic sur un texte : éditeur (pas d’édition sur la table)', async () => {
+T.test('texte (pas long) : double-clic = éditeur ; clic sur le texte sélectionné : rien', async () => {
   window.scrollTo(0, 0)
   const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Double', top: 300, left: 400})
   try {
@@ -291,17 +306,33 @@ T.test('double-clic sur un texte : éditeur (pas d’édition sur la table)', as
     await paint()
     await T.invoke('test:realClick', center(span(txt)))
     await new Promise(r => setTimeout(r, 600))
+    await T.invoke('test:realClick', center(span(txt)))
+    await new Promise(r => setTimeout(r, 300))
+    T.no(txt.inlineEditing, 'clic : pas d’édition sur la table')
+    await new Promise(r => setTimeout(r, 400))
     await T.invoke('test:realClick', Object.assign(center(span(txt)), {clickCount: 2}))
-    await T.until(() => txt.editor && !txt.editor.obj.classList.contains('hidden'), 'éditeur ouvert')
-    T.no(txt.inlineEditing, 'pas d’édition sur la table')
+    await T.until(() => txt.editor && !txt.editor.obj.classList.contains('hidden'), 'double-clic : éditeur ouvert')
     T.eq(span(txt).textContent, 'Double', 'texte rendu intact')
     txt.editor.onClickCancel()
   } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
 })
 
+T.test('texte long : jamais d’éditeur au double-clic', async () => {
+  window.scrollTo(0, 0)
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Texte long', top: 300, left: 400})
+  try {
+    AObjet.deselectAll()
+    await paint()
+    await T.invoke('test:realClick', Object.assign(center(span(txt)), {clickCount: 2}))
+    await new Promise(r => setTimeout(r, 400))
+    T.no(txt.editor && !txt.editor.obj.classList.contains('hidden'), 'aucun éditeur')
+    txt.inlineEditing && txt._inlineFinish(false)
+  } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
+})
+
 T.test('texte en cours d’édition sur la table : double-clic sans éditeur', async () => {
   window.scrollTo(0, 0)
-  const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Deux mots', top: 300, left: 400})
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Deux mots', top: 300, left: 400})
   try {
     AObjet.deselectAll()
     await paint()
@@ -344,3 +375,99 @@ T.test('charte sur tous les panneaux : marges 32 px, préférences « <curseur> 
   }
 })
 
+
+T.test('menu contextuel : « Aspect… » juste sous « Verrouiller » (#388) ; « Éditer… » d’un texte long : sur la table', async () => {
+  const mot = await T.mark({type: 'mot', content: 'M', top: 400, left: 300})
+  const long = await T.mark({type: 'txt', subtype: 'long', content: 'Long', top: 600, left: 300})
+  try {
+    for ( const m of [mot, long] ) {
+      const vals = m.contextMenuItems.map(i => i.value)
+      T.eq(vals.slice(0, 2), ['lock', 'border'], `${m.type} : Verrouiller puis Aspect`)
+    }
+    long.onContextChoice('edit')
+    T.ok(long.inlineEditing, 'texte long : édition sur la table')
+    T.no(long.editor && !long.editor.obj.classList.contains('hidden'), 'texte long : pas d’éditeur')
+    long._inlineFinish(false)
+  } finally { [mot, long].forEach(m => AObjet.remove(m)) }
+})
+
+T.test('côtés retirés : aucun « … » (#389)', async () => {
+  const seg = await T.mark({type: 'seg', subtype: 'h-up', content: '', top: 500, left: 300})
+  try {
+    seg.setSide('left', false) ; seg.setSide('right', false)
+    ;['::before', '::after'].forEach(p => {
+      const c = getComputedStyle(seg.obj, p).content
+      T.no(/…/.test(c), `${p} : pas de « … » (${c})`)
+    })
+  } finally { AObjet.remove(seg) }
+})
+
+T.test('épaisseur des traits réglable à 0 (#392)', async () => {
+  const mot = await T.mark({type: 'mot', content: 'SansTrait', top: 500, left: 300})
+  try {
+    BorderEditor.open([mot])
+    const f = rowOf('Traits').querySelector('input.range-value')
+    const minus = rowOf('Traits').querySelector('button.range-step')
+    setField(f, 1) ; minus.click()
+    T.eq(f.value, '0', '« < » descend jusqu’à 0')
+    const w = () => ['top', 'right', 'bottom', 'left'].map(d => getComputedStyle(mot.obj).getPropertyValue(`border-${d}-width`))
+    T.ok(w().every(x => x == '0px'), `aperçu : aucun trait (${w()})`)
+    ok()
+    T.eq(mot.data.border && mot.data.border.width, 0, 'enregistré : 0')
+    mot.rebuild()
+    T.ok(w().every(x => x == '0px'), 'reconstruite : aucun trait')
+    BorderEditor.open([mot])
+    T.eq(rowOf('Traits').querySelector('input.range-value').value, '0', 'réouverture : 0')
+  } finally { BorderEditor.close() ; AObjet.remove(mot) }
+})
+
+T.test('texte long pleine largeur : déplacement vertical seulement (#395), annulation à la bonne place (#394)', async () => {
+  const { Cancel } = await T.imp('CancelManager')
+  window.scrollTo({top: 0, behavior: 'instant'})
+  const m = await T.mark({type: 'txt', subtype: 'long', content: 'Pleine largeur déplacée', top: 520, left: 600})
+  try {
+    AObjet.deselectAll()
+    m.data.full_width = true ; m.applyTextLayout()
+    await paint()
+    const sys = document.querySelector('img.systeme')
+    const L = () => Math.round(m.obj.getBoundingClientRect().left)
+    const S0 = Math.round(sys.getBoundingClientRect().left)
+    T.eq(L(), S0, 'au bord des systèmes')
+    const top0 = m.top, left0 = m.left
+    // (prise au milieu de la marque, loin de la réglette à gauche)
+    const r = m.obj.getBoundingClientRect()
+    const gx = Math.round(r.left + r.width / 2), gy = Math.round(r.top + r.height / 2)
+    const at = document.elementFromPoint(gx, gy)
+    T.ok(m.obj.contains(at), 'prise sur la marque')
+    await T.invoke('test:realDrag', {x: gx, y: gy, dx: 250, dy: 80})
+    T.ok(m.top - top0 > 40, 'déplacé vers le bas')
+    T.eq(L(), S0, 'pas de déplacement horizontal')
+    T.eq(m.left, left0, 'position horizontale propre gardée')
+    await T.invoke('test:realKey', {key: 'z', cmd: true})
+    await T.until(() => m.top == top0, 'annulation : hauteur d’origine')
+    T.eq(L(), S0, 'annulation : toujours au bord des systèmes')
+    T.eq(Math.round(m.obj.getBoundingClientRect().width), Math.round(sys.getBoundingClientRect().width), 'annulation : pleine largeur')
+  } finally { AObjet.deselectAll() ; AObjet.get(m.id) && AObjet.remove(m) }
+})
+
+T.test('marges d’un texte : quatre valeurs ; « < » et « > » sur le champ actif, souris tenue', async () => {
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Marges', top: 900, left: 300})
+  try {
+    AObjet.deselectAll()
+    BorderEditor.open([txt])
+    const [top, right, bottom, left] = padFields()
+    const [minus, plus] = rowOf('Marges').querySelectorAll('span.multi-field > button.range-step')
+    setPads([0, 0, 0, 0])
+    plus.click()
+    T.eq(cs(txt).paddingTop, '1px', 'sans focus : premier champ (haut)')
+    await paint()
+    await T.invoke('test:realClick', center(left)) ; plus.click() ; plus.click()
+    T.eq([cs(txt).paddingLeft, cs(txt).paddingTop], ['2px', '1px'], 'champ actif : gauche')
+    await T.invoke('test:realClick', center(right)) ; setField(right, 12) ; minus.click()
+    T.eq(cs(txt).paddingRight, '11px', '« < » sur le champ actif')
+    ok()
+    T.eq(txt.data.padding, [1, 11, 0, 2], 'enregistré [haut, droite, bas, gauche]')
+    txt.rebuild()
+    T.eq([cs(txt).paddingTop, cs(txt).paddingRight, cs(txt).paddingBottom, cs(txt).paddingLeft], ['1px', '11px', '0px', '2px'], 'reconstruite')
+  } finally { BorderEditor.close() ; AObjet.remove(txt) }
+})

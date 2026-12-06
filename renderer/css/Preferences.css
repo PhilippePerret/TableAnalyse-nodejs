@@ -57,7 +57,7 @@ section#preferences-panel label.sublab span.sub { margin-left: auto; font-size: 
 section#preferences-panel span.pref-field { display: flex; align-items: center; gap: 10px; justify-self: start; }
 section#preferences-panel span.pref-field.with-current { flex-direction: column; align-items: flex-start; gap: 10px; }
 section#preferences-panel span.pref-field span.pref-line { display: flex; align-items: center; gap: 10px; }
-section#preferences-panel span.pref-unit { font-size: 14px; color: #777; min-width: 1.4em; }
+section#preferences-panel span.pref-unit { font-size: 14px; color: #777; min-width: 1.4em; margin-left: -4px; /* 6 px du champ (#398) */ }
 section#preferences-panel div.type-valeur > select { width: auto; justify-self: start; }
 section#preferences-panel div.type-valeur input[type="text"] { width: 50px; text-align: center; }
 section#preferences-panel div.type-valeur input[id$="_font"] { width: 120px; text-align: left; }
@@ -96,3 +96,10 @@ section#preferences-panel label.pref-lock input.lock-cb { display: none; }
 section#preferences-panel label.pref-lock.locked { color: #cc4870; }
 section#preferences-panel label.pref-lock:hover { color: #666; }
 section#preferences-panel label.pref-lock.locked:hover { color: #a8385a; }
+/* Textes longs (#390) : nom d'un champ dans sa ligne (« gouttière »,
+   « veuves »…), à 6 px du champ */
+section#preferences-panel span.lt-name { font-size: 15px; color: #444; margin-right: -4px; }
+section#preferences-panel span.lt-name:not(:first-child) { margin-left: 8px; }
+section#preferences-panel select#pref-long_text_font { width: 13em; }
+section#preferences-panel span.multi-field + span.pref-unit { align-self: flex-end; line-height: 30px; }
+section#preferences-panel span.multi-field input.range-value { width: 2.8em !important; }

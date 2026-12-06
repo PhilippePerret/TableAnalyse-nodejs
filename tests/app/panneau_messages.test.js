@@ -58,7 +58,7 @@ T.test('panneau d’export : erreur de saisie dans le panneau', async () => {
   try {
     const zone = p.querySelector(':scope > div.panneau-msg')
     T.ok(zone && zone.textContent == '', 'zone vide réservée')
-    const margin = p.querySelector('#export_margin')
+    const margin = p.querySelector('#export_margin input.range-value')
     T.ok(margin, 'champ de la marge')
     const before = box(p)
     margin.value = ''

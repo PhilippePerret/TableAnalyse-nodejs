@@ -91,6 +91,11 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
 })
 
 T.test('alignement réglé dans « Aspect » : aperçu, Renoncer, OK, défaut, enregistré, export (#348)', async () => {
+  // (textes longs : alignement par défaut des préférences, ici à gauche)
+  const { Preferences } = await T.imp('Preferences')
+  const { PreferencesPanel } = await T.imp('PreferencesPanel')
+  const align0 = Preferences.get('long_text_align')
+  Preferences.set('long_text_align', 'left') ; PreferencesPanel.updateStylesInHead()
   window.scrollTo(0, 400)
   const y = window.scrollY
   const specs = {
@@ -139,7 +144,9 @@ T.test('alignement réglé dans « Aspect » : aperçu, Renoncer, OK, défaut, e
     const tops = [...new Set(ls.map(r => Math.round(r.top)))]
     T.ok(tops.length >= 3, `texte sur plusieurs lignes (${tops.length})`)
     const lineEnds = tops.slice(0, -1).map(t => Math.max(...ls.filter(r => Math.round(r.top) == t).map(r => r.right)))
-    T.ok(lineEnds.every(r => Math.abs(f.right - r) <= 3), 'justifié : lignes jusqu’au bord droit')
+    // (bord droit du texte : marge intérieure des textes longs déduite)
+    const padR = parseFloat(getComputedStyle(ms.txt.contentSpan).paddingRight) || 0
+    T.ok(lineEnds.every(r => Math.abs(f.right - padR - r) <= 3), 'justifié : lignes jusqu’au bord droit')
     // Enregistrement
     BorderEditor.open([ms.seg]) ; await pick('right') ; await ok()
     await AnalyseSaver.save()
@@ -164,5 +171,6 @@ T.test('alignement réglé dans « Aspect » : aperçu, Renoncer, OK, défaut, e
     BorderEditor.close()
     Object.values(ms).filter(Boolean).forEach(m => AObjet.remove(m))
     window.scrollTo(0, 0)
+    Preferences.set('long_text_align', align0) ; PreferencesPanel.updateStylesInHead()
   }
 })

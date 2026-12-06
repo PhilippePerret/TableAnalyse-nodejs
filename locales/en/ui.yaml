@@ -347,7 +347,9 @@ panels:
     orientation:      "Orientation"
     portrait:         "Portrait"
     landscape:        "Landscape"
-    margin:           "Margin"
+    margin:           "Margins"
+    single_page:      "Single page"
+    double_page:      "Facing pages"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "Columns"
     gutter:           "gutter"
     color_borders:    "borders"
+    side_top:         "top"
+    side_right:       "right"
+    side_bottom:      "bottom"
+    side_left:        "left"
+    side_inner:       "inside"
+    side_outer:       "outside"
+    theme:            "Theme: %{name}"
+    page_margins_double: "margins: in. %{left} mm / out. %{right} mm"
   liaison:
     title:            "Link"
     type:             "Saved links"
@@ -698,6 +708,7 @@ reglette:
   pinned: "Pinned"
 
 prefs_groups:
+  long_texts:             "Long texts"
   animation:              "Animation"
   notation:               "Chord notation"
   layout:                 "Layout"
@@ -967,3 +978,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "Clear key"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "Font"
+  leading:          "Line spacing"
+  align:            "Alignment"
+  indent:           "First-line indent"
+  hyphens:          "Hyphenation"
+  margins:          "Margins"
+  columns:          "Columns"
+  gutter:           "gutter"
+  widows_orphans:   "Widows and orphans"
+  widows:           "widows"
+  orphans:          "orphans"
+  traits:           "Lines"
+  color:            "Color"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "Text styles…"
+  title:            "Text styles"
+  button:           "Styles…"

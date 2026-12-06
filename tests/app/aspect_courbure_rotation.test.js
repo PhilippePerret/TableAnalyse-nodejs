@@ -24,12 +24,12 @@ T.test('segment au-dessus : « Courbure » et « Rotation » sous « Traits »',
     BorderEditor.open([seg])
     const l = labels()
     T.eq(l.slice(0, 4), ['Intensité', 'Traits', 'Courbure', 'Rotation'], 'ordre des rangées (épaisseur sur « Traits », #390)')
-    T.eq(row('Rotation').querySelector('input.range-value').value, '90', 'rotation : 90 par défaut')
+    T.eq(row('Rotation').querySelector('input.range-value').value, '0', 'rotation : 0 par défaut')
     T.eq(row('Courbure').querySelector('input.range-value').value, '0', 'courbure : 0 par défaut')
     T.includes(row('Rotation').textContent, 'degrés', 'unité « degrés »')
     T.no(row('Rotation').textContent.includes('°'), 'pas de « ° »')
     const rg = row('Rotation').querySelector('input[type="range"]')
-    T.eq([rg.min, rg.max], ['0', '180'], 'rotation : 0 à 180')
+    T.eq([rg.min, rg.max], ['-90', '90'], 'rotation : −90 à +90')
     BorderEditor.close()
   } finally { BorderEditor.close() ; AObjet.remove(seg) }
 })
@@ -75,23 +75,26 @@ T.test('courbure seulement pour les segments au-dessus / en dessous', async () =
   } finally { BorderEditor.close() ; [v, mot, txt].forEach(m => AObjet.remove(m)) }
 })
 
-T.test('rotation : sous 90 penche à droite, autour du centre ; gardée par OK', async () => {
+T.test('rotation : positive penche à droite, négative à gauche, autour du centre ; gardée par OK', async () => {
   const txt = await T.mark({type: 'txt', content: 'Penché', top: 600, left: 400})
   const seg = await T.mark({type: 'seg', subtype: 'h-up', content: '', top: 900, left: 400})
   try {
     const c0 = (r => [r.left + r.width / 2, r.top + r.height / 2].map(Math.round))(txt.obj.getBoundingClientRect())
-    BorderEditor.open([txt]) ; setRange('Rotation', 60)
-    T.eq(angle(txt.obj), 30, 'aperçu : 30° dans le sens des aiguilles')
+    BorderEditor.open([txt]) ; setRange('Rotation', 30)
+    T.eq(angle(txt.obj), 30, 'aperçu : 30 = 30° dans le sens des aiguilles')
     const c1 = (r => [r.left + r.width / 2, r.top + r.height / 2].map(Math.round))(txt.obj.getBoundingClientRect())
     T.ok(Math.abs(c1[0] - c0[0]) <= 1 && Math.abs(c1[1] - c0[1]) <= 1, 'autour du centre')
     ok()
-    T.eq(txt.data.rotation, 60, 'OK : rotation gardée')
-    BorderEditor.open([seg]) ; setRange('Rotation', 135) ; cancel()
+    T.eq(txt.data.rot, 30, 'OK : rotation gardée')
+    BorderEditor.open([txt]) ; setRange('Rotation', -20)
+    T.eq(angle(txt.obj), -20, 'négative : à gauche')
+    cancel()
+    BorderEditor.open([seg]) ; setRange('Rotation', -45) ; cancel()
     T.eq(getComputedStyle(seg.obj).transform, 'none', 'Renoncer : droit')
-    T.no('rotation' in seg.data, 'Renoncer : rien gardé')
-    BorderEditor.open([txt]) ; setRange('Rotation', 90) ; ok()
-    T.no('rotation' in txt.data, '90 : rien enregistré')
-    T.eq(getComputedStyle(txt.obj).transform, 'none', '90 : droit')
+    T.no('rot' in seg.data, 'Renoncer : rien gardé')
+    BorderEditor.open([txt]) ; setRange('Rotation', 0) ; ok()
+    T.no('rot' in txt.data, '0 : rien enregistré')
+    T.eq(getComputedStyle(txt.obj).transform, 'none', '0 : droit')
   } finally { BorderEditor.close() ; [txt, seg].forEach(m => AObjet.remove(m)) }
 })
 
@@ -100,12 +103,12 @@ T.test('exports : segment courbé et marque tournée', async () => {
   const txt = await T.mark({type: 'txt', content: 'Tourné', top: 900, left: 400})
   try {
     BorderEditor.open([seg]) ; setRange('Courbure', 50) ; ok()
-    BorderEditor.open([txt]) ; setRange('Rotation', 45) ; ok()
+    BorderEditor.open([txt]) ; setRange('Rotation', -45) ; ok()
     // PDF : copie de la table
     let s = await stage()
     const pdf = (await s.pdfData({width: 210, height: 297, margin: 10, slices: [[0, 2000]], scale: 0.2, x0: 0, contentW: 1000})).code_html
     T.ok(new RegExp(`id="${seg.obj.id}"[^>]*class="[^"]*curved|class="[^"]*curved[^"]*"[^>]*id="${seg.obj.id}"`).test(pdf), 'PDF : segment courbé')
-    T.includes(pdf, 'rotate(45deg)', 'PDF : marque tournée')
+    T.includes(pdf, 'rotate(-45deg)', 'PDF : marque tournée')
     s.remove()
     // SVG : arcs et rotation
     s = await stage()
@@ -117,4 +120,17 @@ T.test('exports : segment courbé et marque tournée', async () => {
     T.ok(/<g transform="translate\([^)]*\) matrix\(/.test(txtSvg), 'SVG : rotation')
     s.remove()
   } finally { BorderEditor.close() ; [seg, txt].forEach(m => AObjet.remove(m)) }
+})
+
+T.test('anciennes rotations (0 à 180, 90 = droit) converties : même aspect', async () => {
+  const { AMark } = await T.imp('AMark')
+  const d1 = {rotation: 60}, d2 = {rotation: 90}, d3 = {rotation: 135}
+  ;[d1, d2, d3].forEach(d => AMark.migrateRotation(d))
+  T.eq([d1.rot, 'rot' in d2, d3.rot], [30, false, -45], '60 → 30, 90 → rien, 135 → −45')
+  T.no(['rotation' in d1, 'rotation' in d2, 'rotation' in d3].some(Boolean), 'ancienne clé retirée')
+  const m = await T.mark({type: 'txt', content: 'Ancienne', top: 600, left: 400, rotation: 60})
+  try {
+    T.eq(angle(m.obj), 30, 'marque construite : 30° à droite, comme avant')
+    T.eq(m.data.rot, 30, 'donnée convertie')
+  } finally { AObjet.remove(m) }
 })

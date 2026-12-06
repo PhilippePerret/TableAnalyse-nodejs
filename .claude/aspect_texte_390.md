@@ -10,3 +10,11 @@
 - (3e passe) Épaisseur sur la ligne « Traits », sans curseur ni unité. Texte long : Intensité et Rotation sans curseur. Libellés un peu plus gras. Boutons alignés à droite.
 - (4e passe) Pleine largeur sous l'alignement. Texte long : Intensité et Rotation sur une même ligne. Rangée « Marge intérieure » (padding).
 - (5e passe) « Marges » (px) sous l'alignement, puis Pleine largeur, Colonnes, Traits, Couleur, Intensité/Rotation.
+
+## Décisions du 2026-12-06 (issues restantes)
+- Préférences « Textes longs » : police+taille, interlignage, alignement (pictos), indentation première ligne, césures, marges (4 champs, nom au-dessus, un seul < >), colonnes+gouttière, veuves et orphelines, traits, couleur ; fixables pour l'analyse. Pas de rotation ni d'intensité par défaut.
+- Panneau « Aspect » texte long : marges en 4 champs aussi ; « Thème : <aspect> » dans la bande supérieure, à droite.
+- Export : pictos page simple / double page sur la ligne « Orientation » ; 4 marges (haut, bas, intérieure/extérieure ou gauche/droite), nom au-dessus, un seul < >.
+- Colonnes visibles sur la table (pas à l'export) : bord du bloc + traits verticaux des gouttières, pointillés très légers.
+- Rotation : −90 à +90, 0 = droit, négatif à gauche ; conversion des anciennes valeurs.
+- Styles : feuille CSS de l'analyse, panneau « Styles des textes » (menu « Marques » + bouton « Styles… » dans « Aspect » d'un texte long) ; asciidoc, {.sel}Paragraphe, {.sel}#inline#, ⌘ i / ⌘ b en édition seulement.

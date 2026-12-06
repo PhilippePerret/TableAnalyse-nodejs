@@ -4,6 +4,7 @@
  * Pour écrire sur la table d'analyse une analyse
  */
 import { PreferencesAppData } from './Preferences_AppData.js'
+import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
 import { Preferences } from './Preferences.js'
 import { Analyse, setWindowTitle } from './Analyse.js'
@@ -58,6 +59,8 @@ static display(analyse){
   Variables.refresh()
   // Polices du dossier « fonts » de l'analyse (#390)
   Fonts.loadAnalyseFonts()
+  // Feuille de styles des textes longs (#397)
+  TextStyles.load()
   // Anciens groupes de marques (cf. Groups.js)
   Groups.migrate()
   Systeme.placeMeasureNumbers() // si les images sont déjà chargées

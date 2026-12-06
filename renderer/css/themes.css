@@ -325,6 +325,12 @@ body.theme-A .panneau-ui button.btn-danger:not(:disabled):active {
    =================================================================== */
 /* Marges gauche/droite du contenu : 32 px (padding des panneaux, thèmes
    A, B, C ci-dessus) */
+/* Rangées de réglages (editorField) : libellés à droite dans leur
+   colonne, réglages alignés dans la suivante */
+.panneau-ui div.rows { display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: .5em; align-items: center; }
+.panneau-ui div.rows > div.row { display: contents; }
+.panneau-ui div.rows > div.row > label { text-align: right; white-space: nowrap; }
+.panneau-ui div.rows > div.row > div.fields { display: flex; align-items: center; }
 /* Libellés : même taille, un peu plus gras */
 .panneau-ui div.row > label,
 .panneau-ui label.inline-label { font-weight: 550; }
@@ -358,3 +364,15 @@ body.theme-A .panneau-ui span.range-stepper input.range-value { width: 2.6em; ma
 .panneau-ui div.fields > input[type="checkbox"] { margin-right: -8px; }
 /* Libellés des réglages (tableaux de champs) : comme les rangées */
 .panneau-ui table td.label, .panneau-ui table th { font-weight: 550; }
+/* Unité à 6 px de son champ (#398) */
+.panneau-ui div.fields > span.unit { margin-left: -8px; }
+/* Plusieurs valeurs (MultiField, #390) : nom au-dessus de chaque champ,
+   un « < » au début, un « > » à la fin */
+.panneau-ui span.multi-field { display: inline-flex; align-items: flex-end; gap: 8px; }
+.panneau-ui span.multi-field span.multi-value { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.panneau-ui span.multi-field span.multi-name { color: #777; font-size: .75em; line-height: 1.1; }
+.panneau-ui span.multi-field input.range-value { margin: 0; text-align: center; }
+.panneau-ui span.multi-field > button.range-step { margin-bottom: 4px; }
+/* Thème de l'analyse dans la bande supérieure, à droite (« Aspect », #387) */
+.panneau-ui div.panneau-head span.panneau-theme { position: absolute; right: 16px; color: #999; font-size: 13px; font-weight: normal; }
+.panneau-ui span.multi-field + span.unit { align-self: flex-end; line-height: 30px; }

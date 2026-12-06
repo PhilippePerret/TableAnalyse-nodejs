@@ -348,6 +348,8 @@ panels:
     portrait:         "세로"
     landscape:        "가로"
     margin:           "여백"
+    single_page:      "단면"
+    double_page:      "양면"
     format:           "%{name} (%{width} × %{height} %{unit})"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "단"
     gutter:           "단 간격"
     color_borders:    "테두리"
+    side_top:         "위"
+    side_right:       "오른쪽"
+    side_bottom:      "아래"
+    side_left:        "왼쪽"
+    side_inner:       "안쪽"
+    side_outer:       "바깥쪽"
+    theme:            "테마: %{name}"
+    page_margins_double: "여백: 안 %{left} mm / 바깥 %{right} mm"
   liaison:
     title:            "연결선"
     type:             "저장된 연결선"
@@ -698,6 +708,7 @@ reglette:
   pinned: "고정됨"
 
 prefs_groups:
+  long_texts:             "긴 텍스트"
   animation:              "애니메이션"
   notation:               "코드 표기법"
   layout:                 "페이지 구성"
@@ -966,3 +977,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "키 비우기"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "글꼴"
+  leading:          "줄 간격"
+  align:            "정렬"
+  indent:           "첫 줄 들여쓰기"
+  hyphens:          "하이픈 넣기"
+  margins:          "여백"
+  columns:          "단"
+  gutter:           "단 간격"
+  widows_orphans:   "과부와 고아"
+  widows:           "과부"
+  orphans:          "고아"
+  traits:           "선"
+  color:            "색"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "텍스트 스타일…"
+  title:            "텍스트 스타일"
+  button:           "스타일…"

@@ -348,6 +348,8 @@ panels:
     portrait:         "纵向"
     landscape:        "横向"
     margin:           "边距"
+    single_page:      "单页"
+    double_page:      "双页"
     format:           "%{name}（%{width} × %{height} %{unit}）"
     formats:
       A3:             "A3"
@@ -454,6 +456,14 @@ panels:
     columns:          "栏"
     gutter:           "栏间距"
     color_borders:    "边框"
+    side_top:         "上"
+    side_right:       "右"
+    side_bottom:      "下"
+    side_left:        "左"
+    side_inner:       "内侧"
+    side_outer:       "外侧"
+    theme:            "主题：%{name}"
+    page_margins_double: "边距：内 %{left} mm / 外 %{right} mm"
   liaison:
     title:            "连线"
     type:             "已保存的连线"
@@ -698,6 +708,7 @@ reglette:
   pinned: "已固定"
 
 prefs_groups:
+  long_texts:             "长文本"
   animation:              "动画"
   notation:               "和弦记法"
   layout:                 "版面"
@@ -966,3 +977,25 @@ input_menu:
 quick_keyboard:
   rows: "qwert asdfg zxcvb"
   clear: "清空按键"
+
+# Section « Textes longs » des préférences (#390)
+prefs_long_text:
+  font:             "字体"
+  leading:          "行距"
+  align:            "对齐"
+  indent:           "首行缩进"
+  hyphens:          "断字"
+  margins:          "边距"
+  columns:          "栏"
+  gutter:           "栏间距"
+  widows_orphans:   "孤行与寡行"
+  widows:           "寡行"
+  orphans:          "孤行"
+  traits:           "线条"
+  color:            "颜色"
+
+# Styles des textes longs (#397)
+text_styles:
+  menu:             "文本样式…"
+  title:            "文本样式"
+  button:           "样式…"
