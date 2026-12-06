@@ -8,7 +8,7 @@ T.test('Aide > PDF : manuel PDF ouvert', async () => {
   await T.until(async () => (await opened()).length > before, 'manuel ouvert', 60000)
   const file = (await opened()).pop()
   T.no(file.startsWith('introuvable'), `manuel trouvé (${file})`)
-  T.ok(file.endsWith('.pdf'), 'PDF')
+  T.ok(file.endsWith('/Manuel_Table_Analyse.pdf'), `nom du fichier (${file})`)
   T.eq(await T.invoke('test:fileHead', {path: file, n: 5}), '%PDF-', 'vrai fichier PDF')
   T.ok(await T.invoke('test:fileSize', {path: file}) > 50000, 'tout le manuel')
   // Deuxième ouverture : même fichier, déjà fait

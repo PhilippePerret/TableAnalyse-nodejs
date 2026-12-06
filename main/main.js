@@ -450,8 +450,11 @@ async function manualPdf(){
   if ( !fs.existsSync(html) ) throw new Error(t('errors.manual_not_found', {path: html}))
   const st = fs.statSync(html)
   const folder = path.join(app.getPath('userData'), 'manuel')
-  const pdf = path.join(folder, `Manuel-${APP_VERSION}-${st.size}-${Math.round(st.mtimeMs)}.pdf`)
-  if ( fs.existsSync(pdf) ) return pdf
+  const pdf = path.join(folder, 'Manuel_Table_Analyse.pdf')
+  // Clé (version, taille et date du manuel HTML) gardée à côté du PDF
+  const keyFile = path.join(folder, 'Manuel_Table_Analyse.key')
+  const key = `${APP_VERSION}-${st.size}-${Math.round(st.mtimeMs)}`
+  if ( fs.existsSync(pdf) && fs.existsSync(keyFile) && fs.readFileSync(keyFile, 'utf8') == key ) return pdf
   fs.mkdirSync(folder, {recursive: true})
   const win = new BrowserWindow({show: false, width: 1000, height: 1400, webPreferences: {offscreen: false}})
   try {
@@ -459,8 +462,10 @@ async function manualPdf(){
     // (images chargées)
     await win.webContents.executeJavaScript('Promise.all(Array.from(document.images).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r })))')
     const data = await win.webContents.printToPDF({pageSize: 'A4', printBackground: true, margins: {marginType: 'default'}})
+    // (anciens PDF nommés d'après la clé)
     fs.readdirSync(folder).filter(n => /^Manuel-.*\.pdf$/.test(n)).forEach(n => fs.rmSync(path.join(folder, n), {force: true}))
     fs.writeFileSync(pdf, data)
+    fs.writeFileSync(keyFile, key)
   } finally {
     win.destroy()
   }
