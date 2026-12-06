@@ -54,12 +54,16 @@ class MarksClipboardClass {
       , width:  m.obj.offsetWidth
       , height: m.obj.offsetHeight
     }))
+    // (copie : sans variable, #406 ; coupée, la marque garde la sienne au
+    // premier collage, c'est un déplacement)
+    this.keepVariables = false
     this.updateMenu()
     return true
   }
 
   cut(){
     if ( !this.copy() ) return false
+    this.keepVariables = true
     AObjet.removeCurrentSelection()
     setModified()
     return true
@@ -95,10 +99,12 @@ class MarksClipboardClass {
     const news = this.items.map(i => {
       const data = JSON.parse(JSON.stringify(i.data))
       delete data.grp
+      this.keepVariables || delete data.variable
       data.groups && (data.groups = data.groups.map(g => newGroups[g] || (newGroups[g] = Groups.newId(Object.values(newGroups)))))
       Object.assign(data, {left: data.left + dx, top: data.top + dy})
       return AMark.createNew(null, data)
     }).filter(Boolean)
+    this.keepVariables = false
     AObjet.deselectAll()
     news.forEach(m => AObjet.addToSelection(m))
     setModified()
