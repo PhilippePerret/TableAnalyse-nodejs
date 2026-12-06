@@ -34,7 +34,7 @@ export const PreferencesAppData = {
   , border_circle           :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cir' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_box              :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.box' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_emprunt          :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.emp' ,selector_value:'border-top-width:__VALUE__px;border-left-width:__VALUE__px;border-right-width:__VALUE__px;' ,border:'width',apply:true}
-  , border_cadence          :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cad:not(.selected)' ,selector_value:'border-right-width:__VALUE__px;border-bottom-width:__VALUE__px;' ,border:'width',apply:true}
+  , border_cadence          :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cad' ,selector_value:'border-right-width:__VALUE__px;border-bottom-width:__VALUE__px;' ,border:'width',apply:true}
   , border_note             :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.not span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_form             :{type:'inputtext'    ,typeV:'number'   ,default:4  ,unite:'px' ,selector:'div.amark.bbx.prt span.content, div.amark.bbx.prtz span.content, div.amark.bbx.sec span.content, div.amark.bbx.secz span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_measure          :{type:'inputtext'    ,typeV:'number'   ,default:1  ,unite:'px' ,selector:'div.amark.txt.mes.on-line span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
@@ -201,7 +201,7 @@ const BORDER_KINDS = {
   , motif:   {width: 'thiness_motif_line',   selector: 'div.amark.mot'}
   , segment: {width: 'thiness_segment_line', selector: 'div.amark.seg'}
   , emprunt: {width: 'border_emprunt',       selector: 'div.amark.emp'}
-  , cadence: {width: 'border_cadence',       selector: 'div.amark.cad:not(.selected)'}
+  , cadence: {width: 'border_cadence',       selector: 'div.amark.cad'}
   , note:    {width: 'border_note',          selector: 'div.amark.not span.content'}
   , form:    {width: 'border_form',          selector: 'div.amark.bbx.prt span.content, div.amark.bbx.prtz span.content, div.amark.bbx.sec span.content, div.amark.bbx.secz span.content'}
   , measure: {width: 'border_measure',       selector: 'div.amark.txt.mes.on-line span.content'}

@@ -189,10 +189,6 @@ div.amark.cad {
   overflow: unset; /* il faut montrer ce qui dépasse */
   z-index: 1;
 }
-div.amark.cad.selected {
-  border-width: 2px;
-  border-color: unset;
-}
 div.amark.cad span.content {
   display: inline-block;
   padding: unset;

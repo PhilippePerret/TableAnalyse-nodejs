@@ -75,3 +75,25 @@ T.test('Préférences > Traits : intensité non réglée = celle des traits affi
     }
   } finally { PreferencesPanel.panneau.isOpened && PreferencesPanel.toggle() }
 })
+
+T.test('cadence créée (sélectionnée) : épaisseur de la préférence affichée et dans le champ ; « > » : +1', async () => {
+  const { PreferencesPanel } = await T.imp('PreferencesPanel')
+  const old = Preferences.get('border_cadence')
+  Preferences.set('border_cadence', 4) ; PreferencesPanel.updateStylesInHead()
+  const cad = await T.mark({type: 'cad', content: 'I', top: 600, left: 400})
+  try {
+    AObjet.deselectAll() ; AObjet.addToSelection(cad)
+    const w = () => { const c = getComputedStyle(cad.obj) ; return [c.borderRightWidth, c.borderBottomWidth] }
+    T.eq(w(), ['4px', '4px'], 'sélectionnée : 4 px affichés')
+    BorderEditor.open([cad])
+    T.eq(BorderEditor.width.value, 4, 'champ : 4')
+    BorderEditor.width.plus.dispatchEvent(new PointerEvent('pointerdown', {button: 0, bubbles: true}))
+    BorderEditor.width.plus.dispatchEvent(new PointerEvent('pointerup', {button: 0, bubbles: true}))
+    T.eq(BorderEditor.width.value, 5, '« > » : 5')
+    T.eq(w(), ['5px', '5px'], 'aperçu : 5 px')
+    BorderEditor.close()
+    T.eq(w(), ['4px', '4px'], 'Renoncer : 4 px')
+    AObjet.deselectAll()
+    T.eq(w(), ['4px', '4px'], 'désélectionnée : 4 px')
+  } finally { BorderEditor.close() ; AObjet.deselectAll() ; AObjet.remove(cad) ; Preferences.set('border_cadence', old) ; PreferencesPanel.updateStylesInHead() }
+})
