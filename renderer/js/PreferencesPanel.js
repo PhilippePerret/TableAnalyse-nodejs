@@ -25,6 +25,7 @@ import { AObjet } from './AObjet.js'
 import { setModified } from './Current.js'
 import { Aspect } from './Aspect.js'
 import { Reglette } from './Reglette.js'
+import { holdRepeat } from './RangeField.js'
 
 // Groupes du panneau (titres : ui.prefs_groups.<id>)
 // Traits (tableau de la section « Traits ») : [nom, préférence d'épaisseur]
@@ -692,16 +693,19 @@ buildNumberControl(params, field){
   listen(field,  'change', () => set(field.value, true))
   listen(slider, 'input',  () => set(slider.value, false))
   listen(slider, 'change', () => set(slider.value, true))
-  const step = d => (e) => {
-    stopEvent(e)
+  const step = d => () => {
     const v = Math.round((Number(field.value) || 0) / stepSize) * stepSize + d * stepSize
     const r = Math.round(v * 1000) / 1000
     // (pas propre : bornes du curseur respectées)
     set(params.step ? Math.max(min, Math.min(max, r)) : r, true)
   }
-  listen(minus, 'click', step(-1))
-  listen(plus,  'click', step(+1))
-  return DCreate('SPAN', {class: 'pref-slider', inner: [minus, slider, plus]})
+  // (souris tenue : la valeur défile, cf. holdRepeat)
+  holdRepeat(minus, step(-1))
+  holdRepeat(plus,  step(+1))
+  // (charte des panneaux, #390 : curseur, puis « < [valeur] > » collés)
+  minus.classList.add('range-step') ; plus.classList.add('range-step')
+  field.classList.add('range-value')
+  return DCreate('SPAN', {class: 'pref-slider', inner: [slider, DCreate('SPAN', {class: 'range-stepper', inner: [minus, field, plus]})]})
 }
 
 buildInputText(params){
@@ -734,8 +738,10 @@ buildInputText(params){
   div.appendChild(cell)
   // Valeur numérique : curseur entre « < » et « > » (pas de 1), effet
   // immédiat sur l'analyse (#281)
+  // (« <curseur> < [valeur] > unité », charte des panneaux, #390)
   if ( params.typeV == 'number' ) {
-    cell.appendChild(this.buildNumberControl(params, field))
+    const unit = cell.querySelector('span.pref-unit')
+    cell.insertBefore(this.buildNumberControl(params, field), unit || null)
   } else {
   // Bouton « Appliquer » (méthode onApply_<id>) pour régler tout de
   // suite l'analyse ouverte. Inutile pour les styles (taille,

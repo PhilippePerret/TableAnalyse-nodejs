@@ -16,19 +16,20 @@ const target = m => m.borderTarget == 'content' ? m.contentSpan : m.obj
 const drawn = (m, d) => { const cs = getComputedStyle(target(m)) ; return parseFloat(cs.getPropertyValue(`border-${d}-width`)) > 0 && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.getPropertyValue(`border-${d}-color`)) }
 const b = e => e.getBoundingClientRect()
 
-T.test('motif : rangée « Traits » (type, menu, rectangle aligné sur les champs des nombres), zone de message', async () => {
+T.test('motif : rangée « Traits » (type, épaisseur, rectangle des côtés), zone de message', async () => {
   const m = await T.mark({type: 'mot', content: 'Motif', top: 500, left: 300})
   try {
     BorderEditor.open([m])
     const l = labels()
-    T.eq(l.slice(0, 4), ['Épaisseur', 'Intensité', 'Traits', 'Rotation'], 'ordre des rangées')
+    T.eq(l.slice(0, 3), ['Intensité', 'Traits', 'Rotation'], 'ordre des rangées')
+    T.no(l.includes('Épaisseur'), 'plus de rangée « Épaisseur » (#390)')
     T.no(l.includes('Type de trait'), 'plus de « Type de trait »')
     const row = [...P().querySelectorAll('.rows > div.row')].find(r => r.querySelector('label').textContent == 'Traits')
-    T.eq(row.querySelector('span.stroke-type').textContent, 'type', '« type »')
-    T.ok(row.querySelector('select'), 'menu du type')
-    const box = row.querySelector('.sides-box')
-    T.ok(box, 'rectangle')
-    T.ok(Math.abs(b(box).left - b(P().querySelector('input.range-value')).left) <= 1, 'rectangle aligné sur les champs des nombres')
+    const items = [...row.querySelector('.fields').children].map(e => e.tagName == 'SELECT' ? 'select' : e.className)
+    T.eq(items, ['select', 'range-stepper', 'sides-box'], '« Traits » : type, épaisseur, côtés (#390)')
+    T.no(row.querySelector('input[type="range"]'), 'épaisseur sans curseur')
+    T.no(/px/.test(row.textContent), 'épaisseur sans unité')
+    T.eq(row.querySelector('input.range-value').value, String(m.border.width), 'épaisseur de départ')
     T.eq(offs(), [], 'tous les côtés tracés')
     const zone = P().querySelector(':scope > div.panneau-msg')
     T.ok(zone && zone.textContent == '', 'zone de message vide')
@@ -62,7 +63,7 @@ T.test('côté cliqué : aperçu ; Renoncer rend ; OK garde (même classe que le
     T.ok(document.querySelector('#borders_tool option[value="remove"][data-css="no_right_border"], option[value="remove"][data-css="no_right_border"]').disabled === false, 'menu « Bords » : « Remettre le bord droit » accessible')
     BorderEditor.open([m])
     T.eq(offs(), ['right'], 'réouverture : côté droit gris')
-    P().querySelectorAll('button').forEach(x => x.textContent == 'Valeur par défaut' && x.click())
+    P().querySelectorAll('button').forEach(x => x.textContent == 'Valeurs par défaut' && x.click())
     T.eq(offs(), [], 'Valeur par défaut : tous les côtés')
     ok()
     T.ok(drawn(m, 'right') && !(m.data.css || []).includes('no_right_border'), 'Valeur par défaut gardée')

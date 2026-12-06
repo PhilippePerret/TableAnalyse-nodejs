@@ -6,6 +6,7 @@
  *
  */
 import { DCreate, DGet } from './dom.js'
+import { Fonts } from './Fonts.js'
 import { not, isNil } from './lib/common.js'
 import { message, erreur, Message } from './lib/Message.js'
 import { raise, escapeLt } from './handies.js'
@@ -732,7 +733,10 @@ static async exportCurrentToHtml(){
     /*
     |  Il faut ajouter le code CSS en dur (préférences)
     */
-    const code = `<style type="text/css">\n${PreferencesPanel.buildSelectorsInHead()}\n</style>\n${content.outerHTML}`
+    // (polices du dossier « fonts » de l'analyse utilisées, #390)
+    const html = content.outerHTML
+    const faces = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => html.includes(f)), fileDataUrl)
+    const code = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n</style>\n${html}`
     const htmlPath = await invoke('analyse:exportHtml', {code_html: code})
     message(t('messages.exported_html', {path: Analyse.current.relativePath(htmlPath)}))
   } catch(err) {
@@ -842,4 +846,15 @@ const HtmlImages = {
       reader.readAsDataURL(webp)
     })
   }
+}
+
+// Contenu du fichier +src+ (URL) en data URL (polices de l'export HTML)
+async function fileDataUrl(src){
+  const blob = await (await fetch(src)).blob()
+  return await new Promise((ok, ko) => {
+    const reader = new FileReader()
+    reader.onload = () => ok(reader.result)
+    reader.onerror = () => ko(reader.error)
+    reader.readAsDataURL(blob)
+  })
 }

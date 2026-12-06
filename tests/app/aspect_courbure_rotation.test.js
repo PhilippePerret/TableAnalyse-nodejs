@@ -9,7 +9,10 @@ const { Stage } = await T.imp('Exporter')
 const rows = () => [...document.querySelectorAll('#border_editor .rows > div.row')]
 const labels = () => rows().map(r => r.querySelector('label').textContent).filter(Boolean)
 const row = name => rows().find(r => r.querySelector('label').textContent == name)
-const setRange = (name, v) => { const f = row(name).querySelector('input.range-value') ; f.value = String(v) ; f.dispatchEvent(new Event('input')) }
+// (textes, #390 : « Rotation » sur la ligne « Intensité »)
+const inlineField = name => { const l = [...document.querySelectorAll('#border_editor label.inline-label')].find(l => l.textContent == name) ; return l && l.nextElementSibling.querySelector('input.range-value') }
+const field = name => { const r = row(name) ; return r ? r.querySelector('input.range-value') : inlineField(name) }
+const setRange = (name, v) => { const f = field(name) ; f.value = String(v) ; f.dispatchEvent(new Event('input')) }
 const ok = () => document.querySelector('#border_editor .btn-default').click()
 const cancel = () => document.querySelector('#border_editor .btn-close').click()
 const angle = el => { const m = new DOMMatrix(getComputedStyle(el).transform) ; return Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI) }
@@ -20,7 +23,7 @@ T.test('segment au-dessus : « Courbure » et « Rotation » sous « Traits »',
   try {
     BorderEditor.open([seg])
     const l = labels()
-    T.eq(l.slice(0, 5), ['Épaisseur', 'Intensité', 'Traits', 'Courbure', 'Rotation'], 'ordre des rangées')
+    T.eq(l.slice(0, 4), ['Intensité', 'Traits', 'Courbure', 'Rotation'], 'ordre des rangées (épaisseur sur « Traits », #390)')
     T.eq(row('Rotation').querySelector('input.range-value').value, '90', 'rotation : 90 par défaut')
     T.eq(row('Courbure').querySelector('input.range-value').value, '0', 'courbure : 0 par défaut')
     T.includes(row('Rotation').textContent, 'degrés', 'unité « degrés »')
@@ -52,7 +55,7 @@ T.test('courbure : bouts vers la portée, milieu à l’opposé ; OK garde, Reno
     T.eq(getComputedStyle(down.obj).borderTopLeftRadius, '0px', 'haut droit')
     // « Valeur par défaut » : droit
     BorderEditor.open([up])
-    ;[...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeur par défaut').click()
+    ;[...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeurs par défaut').click()
     ok()
     T.no('curve' in up.data, 'valeur par défaut : droit')
   } finally { BorderEditor.close() ; [up, down].forEach(m => AObjet.remove(m)) }
@@ -66,7 +69,7 @@ T.test('courbure seulement pour les segments au-dessus / en dessous', async () =
     for ( const m of [v, mot, txt] ) {
       BorderEditor.open([m])
       T.no(row('Courbure'), `${m.type} ${m.subtype || ''} : pas de « Courbure »`)
-      T.ok(row('Rotation'), `${m.type} ${m.subtype || ''} : « Rotation »`)
+      T.ok(field('Rotation'), `${m.type} ${m.subtype || ''} : « Rotation »`)
       BorderEditor.close()
     }
   } finally { BorderEditor.close() ; [v, mot, txt].forEach(m => AObjet.remove(m)) }

@@ -81,7 +81,7 @@ section#preferences-panel div.description { margin-left: 2em; font-size: 0.75em;
 section#preferences-panel div.pref-disabled { opacity: .4; pointer-events: none; }
 
 /* Valeurs numériques : champ, unité, puis « < curseur > » (#281) */
-section#preferences-panel span.pref-slider { display: inline-flex; align-items: center; gap: 4px; }
+section#preferences-panel span.pref-slider { display: inline-flex; align-items: center; gap: 14px; }
 section#preferences-panel span.pref-slider input[type="range"] { width: 120px; accent-color: #3a925e; }
 section#preferences-panel button.pref-step { width: 22px; height: 22px; padding: 0; font-size: 13px; line-height: 1; border: 1px solid #bbb; background: #f7f7f7; border-radius: 4px; color: #444; }
 section#preferences-panel button.pref-step:hover { background: #e6e6e6; }

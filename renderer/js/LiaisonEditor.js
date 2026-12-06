@@ -37,7 +37,9 @@ class LiaisonEditorClass {
     const arrows = t('ui.panels.liaison.arrows')
     this.fields = {
         line:  select('line', ['solid', 'dashed'], t('ui.panels.liaison.lines'))
-      , width: new RangeField({min: 1, max: 20, value: st.width, onInput: v => liaison.previewStyle({width: v})})
+      // (épaisseur sur la ligne « Traits », sans curseur ni unité : px ;
+      // charte des panneaux, #390)
+      , width: new RangeField({min: 1, max: 20, value: st.width, slider: false, onInput: v => liaison.previewStyle({width: v})})
       , curve: new RangeField({min: -100, max: 100, value: st.curve, onInput: v => liaison.previewStyle({curve: v})})
       , color: DCreate('INPUT', {type: 'color', value: st.color})
       , start: select('start', ARROW_TYPES, arrows)
@@ -68,8 +70,7 @@ class LiaisonEditorClass {
     const panel = DCreate('DIV', {id: 'liaison_editor', inner: [
         DCreate('DIV', {class: 'rows', inner: [field(T('type'), this.typesMenu)]})
       , DCreate('DIV', {class: 'rows', inner: [
-            field(T('line'),  F.line)
-          , field(T('width'), F.width.elements)
+            field(t('ui.panels.border.strokes'), [F.line, ...F.width.elements])
           , field(T('curve'), F.curve.elements)
           , field(T('color'), F.color)
           , field(T('start'), F.start)

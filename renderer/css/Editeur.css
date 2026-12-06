@@ -138,12 +138,12 @@ div.mini_editeur div.variable-row input[type="text"] {
 /* Aspect « carte à entête », aéré (#262) : marges généreuses, entête
    avec le titre (à gauche) et le bouton du type (à droite) */
 body div.panneau-ui.mini_editeur {
-  padding: 0 26px 24px;
+  padding: 0 32px 24px; /* charte des panneaux */
 }
 body div.panneau-ui.mini_editeur > div.panneau-head {
   height: auto;
   min-height: 44px;
-  margin: 0 -26px 24px;
+  margin: 0 -32px 24px;
   padding: 8px 16px;
   gap: 12px;
 }
@@ -173,7 +173,7 @@ body div.panneau-ui.mini_editeur textarea {
   line-height: 1.45;
 }
 body div.panneau-ui.mini_editeur > div.panneau-foot {
-  margin: 24px -26px -24px;
+  margin: 24px -32px -24px;
   bottom: -24px;
   padding: 14px 20px;
   display: flex;

@@ -10,7 +10,7 @@ const { Stage } = await T.imp('Exporter')
 const LONG = 'Texte assez long pour passer tout seul à la ligne dans sa largeur fixée, avec encore quelques mots ici.'
 const labels = m => m.contextMenuItems.map(i => i.label).filter(Boolean)
 const rows = () => [...document.querySelectorAll('#border_editor .rows > .row')].map(r => r.querySelector('label').textContent)
-const alignRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.startsWith('Alignement'))
+const alignRow = () => { const i = document.querySelector('#border_editor input[name="mark-align"]') ; return i && i.closest('.row') }
 const choices = () => alignRow() ? [...alignRow().querySelectorAll('input[type="radio"]')].map(i => i.value) : []
 const paint = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
 const realClick = async el => { await paint() ; const r = el.getBoundingClientRect() ; await T.invoke('test:realClick', {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)}) }
@@ -64,12 +64,12 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
       T.eq(choices(), ['txt', 'long'].includes(k) ? ['left', 'center', 'right', 'justify'] : ['left', 'center', 'right'], `${k} : choix d’alignement`)
       BorderEditor.close()
     }
-    // Textes : taille, intensité et alignement (pas de bord, #360),
-    // titre « Aspect »
+    // Textes : panneau propre (#390), titre « Aspect »
     BorderEditor.open([ms.txt])
-    T.eq(rows(), ['Texte', 'Intensité', 'Rotation', 'Alignement', 'Couleur', ''], 'texte : taille, intensité, rotation (#371), alignement, couleur (+ Valeur par défaut)')
+    T.eq(rows(), ['', '', 'Marges', '', 'Colonnes', 'Traits', '', 'Intensité', ''], 'texte : rangées du panneau des textes (#390)')
     T.eq(document.querySelector('#border_editor .panneau-title, #border_editor span.panneau-title').textContent, 'Aspect', 'titre « Aspect »')
-    T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.textContent.trim()), ['gauche', 'centre', 'droite', 'justifié'], 'libellés')
+    T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.textContent.trim()), ['', '', '', ''], 'pictos seuls, sans mot (#390)')
+    T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.title), ['gauche', 'centre', 'droite', 'justifié'], 'mots en infobulle')
     T.ok([...alignRow().querySelectorAll('label.align-choice')].every(l => l.querySelector('svg.align-picto')), 'pictos')
     BorderEditor.close()
     for ( const [k, m] of Object.entries(none) ) {
@@ -125,7 +125,7 @@ T.test('alignement réglé dans « Aspect » : aperçu, Renoncer, OK, défaut, e
       T.eq(sideOf(m), 'right', `${k} : reconstruite, à droite`)
       // Valeur par défaut
       BorderEditor.open([m])
-      await realClick([...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeur par défaut'))
+      await realClick([...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeurs par défaut'))
       T.eq(sideOf(m), def, `${k} : Valeur par défaut (aperçu)`)
       await ok()
       T.no(m.data.align, `${k} : Valeur par défaut, OK : rien dans les données`)

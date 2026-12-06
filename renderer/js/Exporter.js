@@ -1,4 +1,5 @@
 import { DCreate, DGet, listen } from './dom.js'
+import { Fonts } from './Fonts.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
@@ -956,7 +957,10 @@ ${inner}
     // (couleurs exactes des préférences, même si l'écran est en noir et
     // blanc, #321)
     const colorCss = this.colors && Analyse.current ? Analyse.current.stylesForModeColor(true) : ''
-    const styles = `<style type="text/css">\n${PreferencesPanel.buildSelectorsInHead()}\n${colorCss}\n${this.grayCss || ''}\n</style>`
+    // Polices du dossier « fonts » de l'analyse utilisées (#390)
+    const html = pages.join('\n')
+    const faces = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => html.includes(f)), dataUrl)
+    const styles = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n${colorCss}\n${this.grayCss || ''}\n</style>`
     return {code_html: styles + pages.join('\n'), width: width + 2 * crop, height: height + 2 * crop}
   }
 
@@ -1028,13 +1032,16 @@ ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
    */
   async svgFonts(code){
     const used = APP_FONTS.filter(f => new RegExp(`font-family="'?${f.family}['",]`).test(code) && (f.weight == 'normal' || /font-weight="(bold|[6-9]00)"/.test(code)))
-    if ( !used.length ) return ''
+    // (polices du dossier « fonts » de l'analyse, #390)
+    const own = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => code.includes(f)), dataUrl)
+    if ( !used.length ) return own ? `<style type="text/css"><![CDATA[\n${own}\n]]></style>` : ''
     this.fontData || (this.fontData = new Map())
     const faces = []
     for ( const f of used ) {
       if ( !this.fontData.has(f.file) ) this.fontData.set(f.file, await dataUrl(`assets/fonts/${f.file}`))
       faces.push(`@font-face { font-family: ${f.family}; font-weight: ${f.weight}; src: url(${this.fontData.get(f.file)}) format('opentype'); }`)
     }
+    own && faces.push(own)
     return `<style type="text/css"><![CDATA[\n${faces.join('\n')}\n]]></style>`
   }
 

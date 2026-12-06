@@ -507,6 +507,10 @@ div.amark.secz span.vline {border-right-width:4px}
 */
 /* Largeur indépendante de la position sur la table (#368) */
 div.amark.txt { width: max-content; }
+/* Pleine largeur, colonnes (« Aspect », #390) : le texte occupe la
+   largeur de la marque */
+div.amark.txt.full-width span.content,
+div.amark.txt.txt-cols span.content { display: block; box-sizing: border-box; }
 div.amark.txt.mes {
   /* défini en dur */
 /*  color:blue; *//* Pour les distinguer */
@@ -680,7 +684,7 @@ div#ext_composer_panel p.help {
 div#ext_composer_panel div.row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px; /* charte des panneaux */
   margin-bottom: 12px;
 }
 div#ext_composer_panel div.row input[type="text"] {
@@ -814,14 +818,14 @@ div#ext_composer_panel div.ext-size-box {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px; /* charte des panneaux */
   padding: 12px 16px;
   background-color: white;
   border: 1px solid #999;
   border-radius: 6px;
   box-shadow: 0 2px 10px rgba(0,0,0,.25);
 }
-div#ext_composer_panel div.ext-size-box input {
+div#ext_composer_panel div.ext-size-box input:not(.range-value):not([type="range"]) {
   width: 5em;
 }
 
@@ -875,7 +879,7 @@ div#sys_image_panel p.help {
 div#sys_image_panel div.row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px; /* charte des panneaux */
   margin-bottom: 12px;
 }
 div#sys_image_panel span.sie-all { margin: 0 14px; display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
@@ -1016,3 +1020,12 @@ div.amark.cel span.content.center { left: 50%; right: auto; transform: translate
 div.amark.cel span.content.right  { left: auto; right: 0; }
 div.amark.bxt:has(> span.content.left)  { justify-content: flex-start; }
 div.amark.bxt:has(> span.content.right) { justify-content: flex-end; }
+
+/* Texte édité sur la table (#390) : texte brut, sélectionnable */
+div.amark.txt span.content.inline-edit {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+  white-space: pre-wrap;
+  outline: none;
+}

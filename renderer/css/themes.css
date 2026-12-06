@@ -87,11 +87,11 @@ body.theme-A .panneau-ui {
   border:           1px solid #d0d0d0;
   border-radius:    10px;
   box-shadow:       0 8px 30px rgba(0,0,0,.18);
-  padding:          0 18px 16px;
+  padding:          0 32px 16px;
 }
 body.theme-A .panneau-ui div.panneau-head {
   height:           38px;
-  margin:           0 -18px 12px;
+  margin:           0 -32px 12px;
   padding:          0 14px;
   background-color: #f7f7f7;
   border-bottom:    1px solid #e0e0e0;
@@ -136,7 +136,7 @@ body.theme-A .panneau-ui select:not([multiple]) {
   background-position: right 12px center;
 }
 body.theme-A .panneau-ui > div.panneau-foot {
-  margin:           16px -18px -16px;
+  margin:           16px -32px -16px;
   bottom:           -16px;
   padding:          10px 14px;
   border-top:       1px solid #e0e0e0;
@@ -167,11 +167,11 @@ body.theme-B .panneau-ui {
   background-color: white;
   border-radius:    6px;
   box-shadow:       0 6px 24px rgba(20,60,40,.25);
-  padding:          0 20px 18px;
+  padding:          0 32px 18px;
 }
 body.theme-B .panneau-ui div.panneau-head {
   height:           40px;
-  margin:           0 -20px 14px;
+  margin:           0 -32px 14px;
   padding:          0 12px;
   background-color: #3a925e;
   color:            white;
@@ -216,7 +216,7 @@ body.theme-B .panneau-ui select:not([multiple]) {
   background-position: right 12px center;
 }
 body.theme-B .panneau-ui > div.panneau-foot {
-  margin:           18px -20px -18px;
+  margin:           18px -32px -18px;
   bottom:           -18px;
   padding:          10px 16px;
   border-top:       1px solid #cfe3d6;
@@ -235,11 +235,11 @@ body.theme-C .panneau-ui {
   border:           1px solid #44474d;
   border-radius:    8px;
   box-shadow:       0 10px 40px rgba(0,0,0,.45);
-  padding:          0 20px 18px;
+  padding:          0 32px 18px;
 }
 body.theme-C .panneau-ui div.panneau-head {
   height:           44px;
-  margin:           0 -20px 8px;
+  margin:           0 -32px 8px;
   padding:          0 20px;
   background-color: #2b2d31;
   border-radius:    8px 8px 0 0;
@@ -283,7 +283,7 @@ body.theme-C .panneau-ui select:not([multiple]) {
   background-position: right 12px center;
 }
 body.theme-C .panneau-ui > div.panneau-foot {
-  margin:           18px -20px -18px;
+  margin:           18px -32px -18px;
   bottom:           -18px;
   padding:          10px 16px;
   border-top:       1px solid #44474d;
@@ -314,3 +314,47 @@ body.theme-A .panneau-ui button.btn-danger:not(:disabled):active {
   box-shadow:       inset 0 0 0 1px #d0342c;
   font-weight:      600;
 }
+
+
+/* ===================================================================
+    CHARTE DES PANNEAUX (#390)
+    Commune à tous les panneaux (.panneau-ui) : réglages en rangées
+    (div.rows > div.row > label + div.fields), valeurs « < [n] > »
+    (span.range-stepper, cf. RangeField.js), cases à cocher.
+    Écarts verticaux entre réglages : jamais modifiés ici.
+   =================================================================== */
+/* Marges gauche/droite du contenu : 32 px (padding des panneaux, thèmes
+   A, B, C ci-dessus) */
+/* Libellés : même taille, un peu plus gras */
+.panneau-ui div.row > label,
+.panneau-ui label.inline-label { font-weight: 550; }
+.panneau-ui label.inline-label { margin-left: 4px; }
+/* Éléments d'une ligne : 14 px entre eux */
+.panneau-ui div.row > div.fields { gap: 14px; }
+/* « < » et « > » collés au champ ; champ à la largeur des valeurs */
+.panneau-ui span.range-stepper { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.panneau-ui span.range-stepper input.range-value,
+body.theme-A .panneau-ui span.range-stepper input.range-value { width: 2.6em; margin: 0; padding-left: 2px; padding-right: 2px; text-align: center; }
+.panneau-ui div.fields input[type="range"] { width: 120px; margin: 0; }
+/* Indication en gris (p.e. marges de la page) */
+.panneau-ui span.hint { color: #999; font-size: .85em; }
+/* Boutons « Valeurs par défaut », « Définir comme préférence » : à droite */
+.panneau-ui div.row.buttons-row > div.fields { justify-content: flex-end; margin-top: .6em; }
+/* Cases à cocher (comme les préférences, #306) */
+.panneau-ui input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  flex: none;
+  width: 20px; height: 20px; margin: 0 6px 0 0;
+  border: 1.5px solid #9a9a9a; border-radius: 4px; background: white;
+  position: relative; cursor: pointer; vertical-align: middle;
+}
+.panneau-ui input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px;
+  border: solid #222; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.panneau-ui input[type="checkbox"]:disabled { opacity: .45; cursor: default; }
+/* Case suivie de son libellé dans une ligne de réglages : 6 px entre
+   elles, pas l'écart des éléments (14 px) */
+.panneau-ui div.fields > input[type="checkbox"] { margin-right: -8px; }
+/* Libellés des réglages (tableaux de champs) : comme les rangées */
+.panneau-ui table td.label, .panneau-ui table th { font-weight: 550; }

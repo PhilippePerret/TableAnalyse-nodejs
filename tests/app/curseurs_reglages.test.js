@@ -16,7 +16,8 @@ T.test('curseur : « <curseur> < [valeur] > », champ sans flèches, petits bout
     document.querySelectorAll('#border_editor .rows > *').forEach(row => {
       const fields = row.querySelector('.fields')
       if ( !fields || !fields.querySelector('input[type="range"]') ) return
-      const kids = Array.from(fields.children).filter(c => c.tagName != 'SPAN')
+      // (« < [valeur] > » dans span.range-stepper, #390)
+      const kids = Array.from(fields.children).flatMap(c => c.classList.contains('range-stepper') ? [...c.children] : [c]).filter(c => c.tagName != 'SPAN')
       T.eq(kids.map(c => c.tagName == 'INPUT' ? c.type : c.textContent), ['range', '<', 'text', '>'], `ordre (${row.querySelector('label').textContent})`)
       const xs = kids.map(c => c.getBoundingClientRect().left)
       T.ok(xs.every((x, i) => i == 0 || x > xs[i - 1]), 'de gauche à droite, sur une ligne')
@@ -44,4 +45,32 @@ T.test('curseur : « <curseur> < [valeur] > », champ sans flèches, petits bout
     document.querySelector('#border_editor .btn-default').click()
     T.eq(mot.data.text_size, 6, 'OK : valeur gardée')
   } finally { BorderEditor.close() ; AObjet.remove(mot) ; window.scrollTo(0, 0) }
+})
+
+T.test('« < » et « > » collés au champ ; souris tenue : la valeur défile (#390)', async () => {
+  window.scrollTo(0, 300)
+  const mot = await T.mark({type: 'mot', content: 'Défilement', top: window.scrollY + 200, left: 300})
+  try {
+    AObjet.deselectAll()
+    BorderEditor.open([mot])
+    const row = textRow()
+    const field = row.querySelector('input.range-value')
+    const [minus, plus] = row.querySelectorAll('button.range-step')
+    const gapL = field.getBoundingClientRect().left - minus.getBoundingClientRect().right
+    const gapR = plus.getBoundingClientRect().left - field.getBoundingClientRect().right
+    T.ok(gapL <= 4 && gapR <= 4, `boutons collés au champ (${gapL}, ${gapR})`)
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
+    const before = Number(field.value)
+    const r = plus.getBoundingClientRect()
+    await T.invoke('test:realHold', {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), ms: 1000})
+    const after = Number(field.value)
+    T.ok(after - before >= 5, `souris tenue sur « > » : défilement (${before} → ${after})`)
+    T.eq(fontPx(mot), after, 'aperçu suivi')
+    await new Promise(r => setTimeout(r, 300))
+    T.eq(Number(field.value), after, 'souris relâchée : arrêt')
+    // Un clic : un seul pas
+    const r2 = minus.getBoundingClientRect()
+    await T.invoke('test:realClick', {x: Math.round(r2.left + r2.width / 2), y: Math.round(r2.top + r2.height / 2)})
+    T.eq(Number(field.value), after - 1, 'clic : un seul pas')
+  } finally { BorderEditor.close() ; AObjet.remove(mot) }
 })

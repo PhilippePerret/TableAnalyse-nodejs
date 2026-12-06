@@ -860,6 +860,16 @@ function registerIpc(){
       for ( let i = 0 ; i < 5 ; ++i ) wc.sendInputEvent({type: 'mouseWheel', x, y, deltaX: 0, deltaY: -dy / 5, canScroll: true})
       await new Promise(r => setTimeout(r, 300))
     })
+    // Souris tenue +ms+ millisecondes au même endroit (défilement des
+    // valeurs, cf. holdRepeat)
+    handle('test:realHold', async ({x, y, ms = 1000}) => {
+      const wc = mainWindow.webContents
+      wc.sendInputEvent({type: 'mouseMove', x, y})
+      wc.sendInputEvent({type: 'mouseDown', x, y, button: 'left', clickCount: 1})
+      await new Promise(r => setTimeout(r, ms))
+      wc.sendInputEvent({type: 'mouseUp', x, y, button: 'left', clickCount: 1})
+      await new Promise(r => setTimeout(r, 150))
+    })
     handle('test:realMove', async ({x, y}) => {
       mainWindow.webContents.sendInputEvent({type: 'mouseMove', x, y})
       await new Promise(r => setTimeout(r, 100))
@@ -882,11 +892,25 @@ function registerIpc(){
       wc.sendInputEvent({type: 'keyUp', keyCode: key, modifiers: mods})
       await new Promise(r => setTimeout(r, 150))
     })
+    // Texte tapé (caractères), dans l'élément qui a le focus
+    handle('test:realType', async ({text}) => {
+      const wc = mainWindow.webContents
+      for ( const ch of String(text) ) wc.sendInputEvent({type: 'char', keyCode: ch})
+      await new Promise(r => setTimeout(r, 150))
+    })
     handle('test:pressAndHold', () => process.platform == 'darwin' ? systemPreferences.getUserDefault('ApplePressAndHoldEnabled', 'boolean') : null)
     handle('test:latestVersion', ({version}) => forceLatestVersion(version))
     handle('test:openedUrls', () => openedUrls)
     handle('test:clipboard', () => smokeClipboard)
     handle('test:realClipboard', () => clipboard.readText())
+    // Fichier de l'application (+from+) copié dans le dossier de l'analyse
+    // (+to+), p.e. une police dans « fonts »
+    handle('test:copyToAnalyse', ({from, to}) => {
+      const dest = path.join(requireCurrent().path, to)
+      fs.mkdirSync(path.dirname(dest), {recursive: true})
+      fs.copyFileSync(path.join(app.getAppPath(), from), dest)
+      return true
+    })
     handle('test:listFiles', ({rel}) => {
       const p = path.join(requireCurrent().path, rel || '')
       return fs.existsSync(p) ? fs.readdirSync(p) : null
@@ -939,6 +963,14 @@ function registerIpc(){
     data.partage = Partage.readOnlyInfo
     written()
     return data
+  })
+
+  // Polices du dossier « fonts » de l'analyse (#390) : noms des fichiers
+  handle('analyse:fonts', () => {
+    if ( !current ) return []
+    const dir = path.join(current.path, 'fonts')
+    if ( !fs.existsSync(dir) ) return []
+    return fs.readdirSync(dir).filter(n => /\.(ttf|otf|woff2?)$/i.test(n) && !n.startsWith('.')).sort()
   })
 
   handle('analyse:saveInfos', ({infos}) => {

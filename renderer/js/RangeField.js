@@ -15,10 +15,14 @@ import { t } from './i18n.js'
  *    f.value = 12
  *
  * onInput(valeur) : à chaque changement (curseur ou champ).
+ * slider: false : sans curseur, « < [valeur] > » seul (charte des
+ * panneaux, #390). « < » et « > » collés au champ (span.range-stepper) ;
+ * souris tenue sur l'un d'eux : la valeur défile (cf. holdRepeat).
  */
 export class RangeField {
 
-  constructor({min, max, step = 1, value, onInput}){
+  constructor({min, max, step = 1, value, onInput, slider = true}){
+    this.withSlider = slider
     this.range = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(step), value: String(value)})
     // (champ texte : pas de flèches, « < » et « > » autour, #349)
     this.field = DCreate('INPUT', {type: 'text', inputmode: 'decimal', class: 'range-value', value: String(value)})
@@ -38,12 +42,12 @@ export class RangeField {
     // valeur déjà au-delà, dans ce sens)
     const btn = (text, d) => {
       const b = DCreate('BUTTON', {type: 'button', class: 'range-step', text})
-      listen(b, 'click', (e) => {
-        e.preventDefault() ; e.stopPropagation()
+      holdRepeat(b, () => {
         const cur = Number(this.field.value) || 0
         let v = Math.round((Math.round(cur / step) * step + d * step) * 1000) / 1000
         if ( d < 0 && cur >= min ) v = Math.max(min, v)
         if ( d > 0 && cur <= max ) v = Math.min(max, v)
+        if ( v == cur ) return
         this.value = v
         onInput && onInput(v)
       })
@@ -53,7 +57,8 @@ export class RangeField {
     this.plus  = btn('>', +1)
   }
 
-  get elements(){ return [this.range, this.minus, this.field, this.plus] }
+  get stepper(){ return this._stepper || (this._stepper = DCreate('SPAN', {class: 'range-stepper', inner: [this.minus, this.field, this.plus]})) }
+  get elements(){ return this.withSlider ? [this.range, this.stepper] : [this.stepper] }
 
   get value(){ return Number(this.field.value) }
   set value(v){
@@ -71,4 +76,31 @@ export function toPrefsButton(onClick){
   const btn = DCreate('BUTTON', {class: 'to-prefs', text: t('ui.buttons.to_prefs'), title: t('ui.buttons.to_prefs_title')})
   listen(btn, 'click', (e) => { e.stopPropagation() ; btn.blur() ; onClick() })
   return btn
+}
+
+/**
+ * Bouton +btn+ qui répète +action+ tant que la souris reste appuyée
+ * dessus (« < » et « > » des valeurs numériques) : une fois à l'appui,
+ * puis en continu après un court délai. Clavier (Espace, Entrée) : une
+ * fois.
+ */
+export function holdRepeat(btn, action){
+  let delay = null, timer = null
+  const stop = () => { clearTimeout(delay) ; clearInterval(timer) ; delay = timer = null }
+  listen(btn, 'pointerdown', (e) => {
+    if ( e.button !== 0 ) return
+    e.preventDefault() ; e.stopPropagation()
+    stop()
+    action()
+    delay = setTimeout(() => { timer = setInterval(action, 60) }, 400)
+    const up = () => { stop() ; window.removeEventListener('pointerup', up, true) ; window.removeEventListener('pointercancel', up, true) }
+    window.addEventListener('pointerup', up, true)
+    window.addEventListener('pointercancel', up, true)
+  })
+  listen(btn, 'pointerleave', stop)
+  listen(btn, 'click', (e) => {
+    e.preventDefault() ; e.stopPropagation()
+    // (clic souris : déjà fait à l'appui ; clavier : detail 0)
+    e.detail === 0 && action()
+  })
 }

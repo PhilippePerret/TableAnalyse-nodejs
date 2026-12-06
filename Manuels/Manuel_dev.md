@@ -181,6 +181,14 @@ Export en couleur (#247, case du panneau d'export, préférence cachée `export_
 Panneau des préférences (#239) : position mémorisée (`panneauFixedPosition` du propriétaire d'un `Panneau`, `localStorage`), jamais placé près du clic.
 
 
+## Panneaux : charte (#390)
+
+Règles dans `renderer/css/themes.css` (section « CHARTE DES PANNEAUX »), communes à tous les `.panneau-ui` : rangées `div.rows > div.row > label + div.fields` (`editorField`, LiaisonEditor.js), marges gauche/droite 32 px, 14 px entre les éléments d'une ligne, libellés `font-weight: 550`, « < [valeur] > » collés (`span.range-stepper`, `RangeField` ; `slider: false` : sans curseur), souris tenue sur « < » / « > » : la valeur défile (`holdRepeat`, aussi dans les préférences), cases à cocher des préférences, boutons « Valeurs par défaut » / « Définir comme préférence » à droite (`buttonsRow`, BorderEditor.js). Traits : type, épaisseur (sans curseur ni unité), côtés sur une seule ligne « Traits ». Écarts verticaux : jamais touchés par la charte.
+
+## Aspect des textes (#390)
+
+Panneau propre aux textes (`BorderEditor.openText`) : police (`data.font` ; polices du système par `queryLocalFonts`, polices du dossier `fonts/` de l'analyse chargées par `Fonts.js`, famille = nom du fichier, intégrées aux exports PDF, SVG et HTML), taille en points (enregistrée en px, `data.text_size`), alignement, marges intérieures (`data.padding`), pleine largeur (`data.full_width` : bord gauche et largeur des systèmes), colonnes (`data.columns`, `data.gutter`), bords (`borderTarget` = `content`, sans préférence : 1 px), couleur, intensité, rotation. Clic simple dans un texte déjà sélectionné : édition sur la table en texte brut (`AMark#editInPlace`), fin par clic ailleurs ou ⌘ + Entrée.
+
 ## Groupement des marques
 
 `renderer/js/Groups.js` (menus « Marque > Grouper » Cmd/Ctrl+G, « Dégrouper » Cmd/Ctrl+Maj+G, « Ajouter au groupe »).

@@ -448,6 +448,12 @@ panels:
     degrees:          "度"
     strokes:          "線"
     stroke_type:      "種類"
+    margins:          "余白"
+    full_width:       "全幅"
+    page_margins:     "余白：%{left} mm / %{right} mm"
+    columns:          "段"
+    gutter:           "段間"
+    color_borders:    "枠"
   liaison:
     title:            "連結線"
     type:             "保存された連結線"

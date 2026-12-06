@@ -448,6 +448,12 @@ panels:
     degrees:          "도"
     strokes:          "선"
     stroke_type:      "종류"
+    margins:          "여백"
+    full_width:       "전체 너비"
+    page_margins:     "여백: %{left} mm / %{right} mm"
+    columns:          "단"
+    gutter:           "단 간격"
+    color_borders:    "테두리"
   liaison:
     title:            "연결선"
     type:             "저장된 연결선"

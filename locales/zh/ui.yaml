@@ -448,6 +448,12 @@ panels:
     degrees:          "度"
     strokes:          "线条"
     stroke_type:      "类型"
+    margins:          "边距"
+    full_width:       "全宽"
+    page_margins:     "边距：%{left} mm / %{right} mm"
+    columns:          "栏"
+    gutter:           "栏间距"
+    color_borders:    "边框"
   liaison:
     title:            "连线"
     type:             "已保存的连线"

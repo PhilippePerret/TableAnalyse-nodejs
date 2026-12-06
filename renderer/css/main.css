@@ -217,7 +217,7 @@ div#panneau_infos table#table_metadata td.with-button input { flex: 1; width: au
 div#panneau_infos table#table_metadata td.with-button button { margin-top: 0; flex: none; }
 div#panneau_infos table#table_metadata td { vertical-align: middle; }
 div#panneau_infos sup.required { font-size: 1.1em; font-weight: bold; color: #cc4870; margin-left: 2px; }
-div#panneau_infos > div {
+div#panneau_infos > div:not(.panneau-head):not(.panneau-foot):not(.panneau-msg) {
   width: 100%;
 }
 div#panneau_infos > div > input[type="text"] {
@@ -340,7 +340,7 @@ div#export_panel div.rows,
 div#export_custom_size div.rows {
   display: grid;
   grid-template-columns: max-content auto;
-  column-gap: 10px;
+  column-gap: 14px; /* charte des panneaux */
   row-gap: .5em;
   align-items: center;
 }
@@ -352,7 +352,7 @@ div#export_panel div.row.disabled { opacity: .4; pointer-events: none; }
 div#export_panel div.row > label,
 div#export_custom_size div.row > label { text-align: right; white-space: nowrap; }
 div#export_panel div.fields,
-div#export_custom_size div.fields { display: flex; align-items: center; gap: 6px; }
+div#export_custom_size div.fields { display: flex; align-items: center; }
 div#export_panel div.fields.column { flex-direction: column; align-items: flex-start; gap: .2em; }
 div#export_panel div.fields.explication { display: block; }
 /* « Réduire les blancs » : hauteur maximale (préférence), non modifiable (#385) */
@@ -385,7 +385,7 @@ div#border_editor div.rows,
 div#measure_offset_editor div.rows {
   display: grid;
   grid-template-columns: max-content auto;
-  column-gap: 10px;
+  column-gap: 14px; /* charte des panneaux */
   row-gap: .5em;
   align-items: center;
 }
@@ -417,13 +417,13 @@ div#border_editor div.row > label,
 div#measure_offset_editor div.row > label { text-align: right; white-space: nowrap; }
 div#liaison_editor div.fields,
 div#border_editor div.fields,
-div#measure_offset_editor div.fields { display: flex; align-items: center; gap: 6px; }
+div#measure_offset_editor div.fields { display: flex; align-items: center; }
 
 /* « Aspect » d'un motif : alignement du nom, boutons radio à picto (#299) */
-div#border_editor label.align-choice { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; cursor: pointer; }
+div#border_editor label.align-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 div#border_editor label.align-choice svg.align-picto { color: #444; }
 /* « Aspect » : couleur du texte et/ou des traits (#366) */
-div#border_editor input.color-value { width: 6em; }
+div#border_editor input.color-value { width: 5.5em; }
 div#border_editor label.color-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 
 /* Boite de contrôle de l'animation (cf. Animation.js) */
@@ -840,3 +840,7 @@ div#partage-sidebar button.partage-sb-stop {
 }
 div#partage-sidebar button.partage-sb-stop:hover { background-color: #b02a24; }
 div.partage-said p { font-size: 16px; max-width: 30em; margin: 0 0 10px; }
+/* « Aspect » des textes (#390) : menu des polices de largeur fixe */
+div#border_editor select.font-menu { width: 13em; }
+/* Informations : libellés comme ceux des rangées (charte des panneaux, #390) */
+div#panneau_infos table#table_metadata td:first-child { font-weight: 550; text-align: right; padding-right: 14px; white-space: nowrap; }

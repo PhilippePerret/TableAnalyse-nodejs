@@ -6,7 +6,7 @@ const { AnalyseSaver } = await T.imp('AnalyseSaver')
 const { Stage } = await T.imp('Exporter')
 
 const RED = 'rgb(255, 0, 0)', BLUE = 'rgb(0, 0, 255)'
-const colorRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.querySelector('label') && r.querySelector('label').textContent == 'Couleur')
+const colorRow = () => { const p = document.querySelector('#border_editor input.color-picker') ; return p && p.closest('.row') }
 const box = key => document.querySelector(`#border_editor input.color-${key}`)
 const setValue = v => { const f = document.querySelector('#border_editor input.color-value') ; f.value = v ; f.dispatchEvent(new Event('input')) }
 const setPicker = v => { const f = document.querySelector('#border_editor input.color-picker') ; f.value = v ; f.dispatchEvent(new Event('input')) }
@@ -39,10 +39,10 @@ T.test('rangée « Couleur » : sélecteur, valeur, cases selon la marque (#366)
     T.ok(colorRow().querySelector('input.color-value'), 'champ de valeur')
     T.eq([...colorRow().querySelectorAll('label.color-choice')].map(l => l.textContent), ['texte', 'traits'], 'cases « texte » et « traits »')
     const order = [...colorRow().querySelector('.fields').children].map(e => e.className)
-    T.eq(order, ['color-choice', 'color-choice', 'color-picker', 'color-value'], 'cases avant le sélecteur et la valeur')
+    T.eq(order, ['color-picker', 'color-value', 'color-choice', 'color-choice'], 'cases après le sélecteur et la valeur (charte, #390)')
     BorderEditor.close()
     BorderEditor.open([txt])
-    T.eq([...colorRow().querySelectorAll('label.color-choice')].map(l => l.textContent), ['texte'], 'texte : case « texte » seule')
+    T.eq([...colorRow().querySelectorAll('label.color-choice')].map(l => l.textContent), ['texte', 'bords'], 'texte : cases « texte » et « bords » (#390)')
     BorderEditor.close()
     BorderEditor.open([cir])
     T.eq([...colorRow().querySelectorAll('label.color-choice')].map(l => l.textContent), ['traits'], 'cercle : case « traits » seule')
@@ -86,7 +86,7 @@ T.test('motif : aperçu, Renoncer, OK, cases, enregistrement, export, Valeur par
     // Valeur par défaut
     BorderEditor.open([mot])
     T.ok(!box('text').checked && box('stroke').checked, 'seule « traits » cochée')
-    ;[...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeur par défaut').click()
+    ;[...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Valeurs par défaut').click()
     ok()
     T.eq([textColor(mot), strokeColor(mot)], [text0, stroke0], 'Valeur par défaut : couleurs d’origine')
     T.no(mot.data.border && 'color' in mot.data.border, 'couleur des traits retirée')

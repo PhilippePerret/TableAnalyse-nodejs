@@ -218,12 +218,78 @@ onDoubleClick(e){
   // double-clic, suivant la préférence) crée une marque, comme sur la
   // table (cf. TableAnalyse.onClick et onDblClick)
   if ( this.isLocked ) { e.preventDefault() ; return }
+  // (texte : édition sur la table commencée par le premier clic, abandonnée
+  // pour l'éditeur, #390)
+  // (édition déjà en cours : double-clic dans le texte, p.e. sélection
+  // d'un mot)
+  if ( this.inlineEditing ) {
+    if ( Date.now() - this._inlineStart > 600 ) { e.stopPropagation() ; return }
+    this._inlineFinish(false)
+  }
   try{
     this.edit()
   } catch(err){
     console.error(err)
   }
   return stopEvent(e)// important
+}
+
+/**
+ * Édition du texte sur la table (#390) : le texte brut (balises de
+ * style, variables) remplace le rendu, à sa place ; en sortant (clic
+ * ailleurs, ⌘ + Entrée), il est enregistré et le rendu revient.
+ */
+editInPlace(){
+  const span = this.contentSpan
+  if ( !span || this.inlineEditing ) return
+  this.inlineEditing = true
+  this._inlineStart = Date.now()
+  const raw = String(this.content || '').replace(/__RET__/g, '\n')
+  span.classList.add('inline-edit')
+  span.textContent = raw
+  span.contentEditable = 'plaintext-only'
+  const stop = (e) => e.stopPropagation()
+  // (double-clic laissé à la marque : éditeur, cf. onDoubleClick)
+  const events = ['mousedown', 'pointerdown', 'click']
+  events.forEach(ev => span.addEventListener(ev, stop))
+  const onKey = (e) => {
+    e.stopPropagation()
+    e.type == 'keyup' && e.key == 'Enter' && (e.metaKey || e.ctrlKey) && finish()
+  }
+  ;['keydown', 'keyup'].forEach(ev => span.addEventListener(ev, onKey))
+  // (clic hors du texte : fin de l'édition, même sans perte du focus)
+  // Ce clic ne fait rien d'autre (pas de création de marque sur la table)
+  const outside = (e) => {
+    if ( span.contains(e.target) ) return
+    finish()
+    const swallow = (ev) => { ev.stopPropagation() ; ev.preventDefault() }
+    document.addEventListener('click', swallow, {capture: true, once: true})
+    setTimeout(() => document.removeEventListener('click', swallow, {capture: true}), 600)
+  }
+  const onBlur = () => finish()
+  // (+commit+ false : texte d'origine remis, rien d'enregistré)
+  const finish = (commit = true) => {
+    if ( !this.inlineEditing ) return
+    this._inlineFinish = null
+    span.removeEventListener('blur', onBlur)
+    document.removeEventListener('pointerdown', outside, true)
+    events.forEach(ev => span.removeEventListener(ev, stop))
+    ;['keydown', 'keyup'].forEach(ev => span.removeEventListener(ev, onKey))
+    const value = span.innerText.replace(/\n$/, '')
+    span.contentEditable = 'false'
+    span.removeAttribute('contenteditable')
+    span.classList.remove('inline-edit')
+    this.inlineEditing = false
+    commit && value != raw ? this.setValue(value) : (span.innerHTML = this.formated_content)
+    this.applyTextIntensity()
+  }
+  this._inlineFinish = finish
+  span.addEventListener('blur', onBlur)
+  document.addEventListener('pointerdown', outside, true)
+  span.focus()
+  const sel = window.getSelection(), range = document.createRange()
+  range.selectNodeContents(span) ; range.collapse(false)
+  sel.removeAllRanges() ; sel.addRange(range)
 }
 
 /**
@@ -551,6 +617,7 @@ build(){
   this.applyRotation()
   this.applyTextSize()
   this.applyTextIntensity()
+  this.applyTextLayout()
   this.applyOpenSides()
   this.applySides()
   this.isBorne && (o.title = this.content)
@@ -991,8 +1058,14 @@ memoriseTailleAvantResize(widthOnly){
 onClick(e){
   // Marque verrouillée : le clic remonte jusqu'à la table (création)
   if ( this.isLocked ) return
+  // (texte en cours d'édition sur la table : le clic place le curseur)
+  if ( this.inlineEditing ) return stopEvent(e)
   if ( this.justMoved ) {
     this.justMoved = false
+  } else if ( !e.shiftKey && e.detail <= 1 && this.isTextAspect && (AObjet.selection || []).length == 1 && AObjet.selection[0] === this ) {
+    // Clic (simple) dans un texte déjà sélectionné : édition sur la table, en
+    // texte brut (styles, variables), #390
+    this.editInPlace()
   } else if ( e.shiftKey ) {
     this.toggleFromSelection(/* keep_other = */ true)
   } else {
@@ -1114,6 +1187,8 @@ onContextChoice(choice){
 get borderTarget(){
   if ( this.isFormeCadre || this.type == 'not' ) return 'content'
   if ( this.type == 'txt' && this.subtype == 'mes' && this.data.line ) return 'content'
+  // Textes : bords réglables (« Aspect », #390)
+  if ( this.isTextAspect ) return 'content'
   if ( ['cir', 'mot', 'seg', 'emp', 'cad'].includes(this.type) ) return 'obj'
   if ( this.type == 'bbx' && ['box', 'cel', 'bxt'].includes(this.subtype) ) return 'obj'
   return null
@@ -1220,6 +1295,63 @@ confirmTextColor(){
 }
 cancelTextColor(){ delete this.textColorPreview ; this.applyTextIntensity() }
 
+/* --- Mise en forme des textes (#390) ---
+   Police (data.font), marges intérieures (data.padding, px), colonnes
+   (data.columns, gouttière data.gutter, px), pleine largeur
+   (data.full_width : largeur des systèmes, soit la largeur de la page
+   hors marges à l'export). Aperçu dans textLayoutPreview (gardé par
+   confirmTextLayout). */
+static TEXT_LAYOUT_PROPS = ['font', 'padding', 'columns', 'gutter', 'full_width']
+get isTextAspect(){ return this.type == 'txt' && !['mes', 'idx'].includes(this.subtype) }
+get textLayout(){
+  const res = {}
+  AMark.TEXT_LAYOUT_PROPS.forEach(k => {
+    const pv = this.textLayoutPreview
+    const v = pv && k in pv ? pv[k] : this.data[k]
+    null != v && false !== v && '' !== v && (res[k] = v)
+  })
+  return res
+}
+applyTextLayout(){
+  const span = this.contentSpan
+  if ( !span || !this.obj || !this.isTextAspect ) return
+  const L = this.textLayout
+  L.font ? span.style.setProperty('font-family', `"${L.font}"`, 'important') : span.style.removeProperty('font-family')
+  null != L.padding ? span.style.setProperty('padding', px(Number(L.padding))) : span.style.removeProperty('padding')
+  const cols = Number(L.columns) > 1 ? Number(L.columns) : 0
+  this.obj.classList.toggle('txt-cols', !!cols)
+  cols ? span.style.setProperty('column-count', String(cols)) : span.style.removeProperty('column-count')
+  cols && null != L.gutter ? span.style.setProperty('column-gap', px(Number(L.gutter))) : span.style.removeProperty('column-gap')
+  this.obj.classList.toggle('full-width', !!L.full_width)
+  if ( L.full_width ) {
+    this.obj.style.setProperty('left', px(AMark.systemsLeft), 'important')
+    this.obj.style.setProperty('width', px(Number(pref('systeme_width'))), 'important')
+  } else {
+    this.obj.style.removeProperty('left') ; this.obj.style.removeProperty('width')
+    this.setLeft(this.left)
+    this.data.width && this.applyWidth(this.width)
+  }
+}
+// Bord gauche des systèmes sur la table (pleine largeur)
+static get systemsLeft(){
+  const img = document.querySelector('img.systeme')
+  return img ? img.offsetLeft : 0
+}
+// (+values+ : {prop: valeur}, null = valeur par défaut)
+previewTextLayout(values){
+  this.textLayoutPreview = Object.assign(this.textLayoutPreview || {}, values)
+  this.applyTextLayout()
+}
+confirmTextLayout(){
+  const pv = this.textLayoutPreview
+  if ( !pv ) return
+  Object.entries(pv).forEach(([k, v]) => null == v || false === v || '' === v ? delete this.data[k] : (this.data[k] = v))
+  delete this.textLayoutPreview
+  this.applyTextLayout()
+  setModified()
+}
+cancelTextLayout(){ if ( !this.textLayoutPreview ) return ; delete this.textLayoutPreview ; this.applyTextLayout() }
+
 /**
  * Bords de la marque {width, line, intensity} : réglés (data.border,
  * aperçu en cours), sinon ceux des préférences et de son style.
@@ -1227,13 +1359,13 @@ cancelTextColor(){ delete this.textColorPreview ; this.applyTextIntensity() }
  */
 get border(){
   const st = Object.assign({}, this.data.border, this.borderPreview)
-  st.width || (st.width = Number(pref(this.borderPrefKey)))
+  st.width || (st.width = (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
   const cs = getComputedStyle(this.borderTarget == 'content' ? this.contentSpan : this.obj)
   const sides = ['top', 'right', 'bottom', 'left'].filter(s => parseFloat(cs.getPropertyValue(`border-${s}-width`)) > 0)
   st.line || (st.line = sides.some(s => cs.getPropertyValue(`border-${s}-style`) == 'dashed') ? 'dashed' : 'solid')
   if ( null == st.intensity ) {
-    const p = pref(this.borderPrefKeyOf('intensity'))
-    st.intensity = '' !== p ? Number(p) : (st.color ? 100 : AMark.intensityOf(cs.getPropertyValue(`border-${sides[0] || 'top'}-color`)))
+    const key = this.borderPrefKeyOf('intensity'), p = key ? pref(key) : ''
+    st.intensity = '' !== p && null != p ? Number(p) : (st.color ? 100 : AMark.intensityOf(cs.getPropertyValue(`border-${sides[0] || 'top'}-color`)))
   }
   return st
 }
@@ -1357,10 +1489,20 @@ naturalSides(){
   const ref = SIDES.find(d => res[d])
   this._sideRef = ref
     ? {width: cs.getPropertyValue(`border-${ref}-width`), style: cs.getPropertyValue(`border-${ref}-style`), color: cs.getPropertyValue(`border-${ref}-color`)}
-    : {width: px(Number(pref(this.borderPrefKey)) || 1), style: 'solid', color: cs.getPropertyValue('color')}
+    : this.sideRefWithoutSides(cs)
   saved.forEach(([p, v, prio]) => v && el.style.setProperty(p, v, prio))
   classes.forEach(c => this.obj.classList.add(c))
   return res
+}
+// Trait d'un côté ajouté à une marque sans côté par nature (p.e. texte,
+// #390) : épaisseur, trait et couleur réglés, sinon préférence (1 px),
+// continu, couleur du texte
+sideRefWithoutSides(cs){
+  const st = Object.assign({}, this.data.border, this.borderPreview)
+  const width = Number(st.width) || (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1
+  const color = st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity)
+    : (null != st.intensity ? `hsl(0 0% ${100 - Number(st.intensity)}%)` : cs.getPropertyValue('color'))
+  return {width: px(width), style: st.line || 'solid', color}
 }
 // Côtés tracés {top, right, bottom, left} (réglage, aperçu compris)
 get sides(){
@@ -1424,6 +1566,7 @@ get borderPrefKey(){
   if ( !this.borderTarget ) return null
   if ( this.isFormeCadre ) return 'border_form'
   if ( this.type == 'bbx' ) return {box: 'border_box', cel: 'thiness_cellule_line', bxt: 'thiness_border'}[this.subtype]
+  if ( this.isTextAspect ) return null // (textes : aucune préférence de bord, #390)
   return {cir: 'border_circle', mot: 'thiness_motif_line', seg: 'thiness_segment_line', emp: 'border_emprunt', cad: 'border_cadence', not: 'border_note', txt: 'border_measure'}[this.type]
 }
 // Préférence de la propriété +prop+ ('width', 'intensity') du bord
@@ -1434,7 +1577,7 @@ borderPrefKeyOf(prop){
 
 // Intensité des traits par défaut (préférence, 100 si vide)
 get borderPrefIntensity(){
-  const p = pref(this.borderPrefKeyOf('intensity'))
+  const key = this.borderPrefKeyOf('intensity'), p = key && pref(key)
   return '' === p || null == p ? 100 : Number(p)
 }
 

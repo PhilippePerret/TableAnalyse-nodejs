@@ -71,7 +71,8 @@ T.test('Aspect d’un motif : « Alignement » (à gauche, au centre, à droite)
     BorderEditor.open([mot])
     const radios = () => [...alignRow().querySelectorAll('label.align-choice')]
     T.ok(alignRow(), 'motif : réglage « Alignement »')
-    T.eq(radios().map(l => l.textContent.trim()), ['gauche', 'centre', 'droite'], 'boutons radio : gauche, centre, droite (#299)')
+    T.eq(radios().map(l => l.title), ['gauche', 'centre', 'droite'], 'boutons radio : gauche, centre, droite, en infobulle (#299, #390)')
+    T.ok(radios().every(l => l.textContent.trim() == '' && l.querySelector('svg.align-picto')), 'pictos seuls (#390)')
     T.ok(radios().every(l => l.querySelector('input[type="radio"]') && l.querySelector('svg.align-picto')), 'chacun avec son picto (#299)')
     const pick = v => { const i = alignRow().querySelector(`input[value="${v}"]`) ; i.click() }
     T.eq(alignRow().querySelector('input:checked').value, 'center', 'au centre par défaut')
