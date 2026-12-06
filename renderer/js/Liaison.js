@@ -323,7 +323,8 @@ function render(svg, b1, b2, st){
   // Chemins (coordonnées du <svg>)
   const tr = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${f(Number(x) - x0)} ${f(Number(y) - y0)}`)
   const curve = tr(`M ${f(e1.q.x)} ${f(e1.q.y)} Q ${f(ctrl.x)} ${f(ctrl.y)} ${f(e2.q.x)} ${f(e2.q.y)}`)
-  const color = st.color || DEFAULT_STYLE.color
+  // (trait transparent : liaison invisible, flèches comprises, #402)
+  const color = st.line == 'transparent' ? 'none' : (st.color || DEFAULT_STYLE.color)
   const paths = [
       {class: 'lia-hit', d: curve, fill: 'none', stroke: 'transparent', 'stroke-width': w + 10}
     , {class: 'lia-line', d: curve, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': st.line == 'dashed' ? 'butt' : 'round'

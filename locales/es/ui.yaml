@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "Continuo"
       dashed:         "Discontinuo"
+      transparent:    "Transparente"
     width:            "Grosor"
     color:            "Color"
     start:            "Flecha al inicio"

@@ -1524,9 +1524,12 @@ applyBorder(){
   const target = this.borderTarget
   const st = Object.assign({}, target && this.data.border, this.borderPreview)
   // (épaisseur 0 : réglée, sans trait, #392)
-  const width = target && null != st.width ? Number(st.width) : null, line = target && st.line
+  const width = target && null != st.width ? Number(st.width) : null
+  // (trait transparent : invisible, sa place gardée, #402)
+  const transparent = target && st.line == 'transparent'
+  const line = target && (transparent ? 'solid' : st.line)
   // (couleur des traits, #366 : modulée par l'intensité, cf. colorAt)
-  const color = target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
+  const color = transparent ? 'transparent' : target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
   const hasW = null != width
   this.obj.classList.toggle('cb-obj', !!(hasW || line || color) && target == 'obj')
   this.obj.classList.toggle('cb-content', !!(hasW || line || color) && target == 'content')
@@ -1586,7 +1589,7 @@ sideRefWithoutSides(cs){
   const width = null != st.width ? Number(st.width) : ((this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
   const color = st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity)
     : (null != st.intensity ? `hsl(0 0% ${100 - Number(st.intensity)}%)` : cs.getPropertyValue('color'))
-  return {width: px(width), style: st.line || 'solid', color}
+  return st.line == 'transparent' ? {width: px(width), style: 'solid', color: 'transparent'} : {width: px(width), style: st.line || 'solid', color}
 }
 // Côtés tracés {top, right, bottom, left} (réglage, aperçu compris)
 get sides(){

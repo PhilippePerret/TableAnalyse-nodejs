@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "Solid"
       dashed:         "Dashed"
+      transparent:    "Transparent"
     width:            "Thickness"
     color:            "Color"
     start:            "Start arrow"

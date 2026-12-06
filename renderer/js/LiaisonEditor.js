@@ -1,4 +1,5 @@
 import { DCreate, listen } from './dom.js'
+import { LINE_TYPES } from './pictos.js'
 import { invoke } from './api.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
 import { t } from './i18n.js'
@@ -36,7 +37,7 @@ class LiaisonEditorClass {
     }
     const arrows = t('ui.panels.liaison.arrows')
     this.fields = {
-        line:  select('line', ['solid', 'dashed'], t('ui.panels.liaison.lines'))
+        line:  select('line', LINE_TYPES, t('ui.panels.liaison.lines'))
       // (épaisseur sur la ligne « Traits », sans curseur ni unité : px ;
       // charte des panneaux, #390)
       , width: new RangeField({min: 1, max: 20, value: st.width, slider: false, onInput: v => liaison.previewStyle({width: v})})

@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "实线"
       dashed:         "虚线"
+      transparent:    "透明"
     width:            "粗细"
     color:            "颜色"
     start:            "起点箭头"

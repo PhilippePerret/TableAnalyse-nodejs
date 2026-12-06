@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "Durchgezogen"
       dashed:         "Gestrichelt"
+      transparent:    "Transparent"
     width:            "Stärke"
     color:            "Farbe"
     start:            "Pfeil am Anfang"

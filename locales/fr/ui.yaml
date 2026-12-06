@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "Continu"
       dashed:         "Pointillé"
+      transparent:    "Transparent"
     width:            "Épaisseur"
     color:            "Couleur"
     start:            "Flèche au début"

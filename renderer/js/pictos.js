@@ -20,3 +20,7 @@ export function alignPicto(v){
   })
   return svg
 }
+
+// Types de trait (menus « Traits » : bords, liaisons, textes longs),
+// « transparent » : trait invisible qui garde sa place (#402)
+export const LINE_TYPES = ['solid', 'dashed', 'transparent']

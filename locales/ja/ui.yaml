@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "実線"
       dashed:         "破線"
+      transparent:    "透明"
     width:            "太さ"
     color:            "色"
     start:            "始点の矢印"

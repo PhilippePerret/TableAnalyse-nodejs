@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "실선"
       dashed:         "점선"
+      transparent:    "투명"
     width:            "두께"
     color:            "색"
     start:            "시작 화살표"

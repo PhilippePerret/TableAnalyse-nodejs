@@ -9,7 +9,7 @@ import { PreferencesPanel } from './PreferencesPanel.js'
 import { setModified } from './Current.js'
 import { SIDES, AMark } from './AMark.js'
 import { Aspect } from './Aspect.js'
-import { alignPicto } from './pictos.js'
+import { alignPicto, LINE_TYPES } from './pictos.js'
 import { Fonts } from './Fonts.js'
 import { pref } from './Preferences.js'
 import { marginsOf } from './Exporter.js'
@@ -123,7 +123,7 @@ class BorderEditorClass {
     const T = (k) => t(`ui.panels.liaison.${k}`)
     // (sans bord : réglages de bord non montrés)
     const st = withBorder ? mark.border : {line: 'solid', width: 1, intensity: 100}
-    const line  = DCreate('SELECT', {inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: T('lines')[v]}))})
+    const line  = DCreate('SELECT', {inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: T('lines')[v]}))})
     line.value = st.line
     // (épaisseur sur la ligne « Traits », sans curseur ni unité : px)
     const width = new RangeField({min: 0, max: 20, value: st.width, slider: false, onInput: v => v >= 0 && mark.previewBorder({width: v})})
@@ -299,7 +299,7 @@ class BorderEditorClass {
     const gutter  = new RangeField({min: 0, max: 200, value: null != m0.data.gutter ? Number(m0.data.gutter) : 20, slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({gutter: v}))})
     // Traits : type, épaisseur (px), côtés
     const st = m0.border
-    const line = DCreate('SELECT', {inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
+    const line = DCreate('SELECT', {inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
     line.value = st.line
     listen(line, 'change', () => each(m => m.previewBorder({line: line.value})))
     const width = new RangeField({min: 0, max: 20, value: st.width, slider: false, onInput: v => v >= 0 && each(m => m.previewBorder({width: v}))})

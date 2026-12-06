@@ -474,6 +474,7 @@ panels:
     lines:
       solid:          "Continua"
       dashed:         "Tratteggiata"
+      transparent:    "Trasparente"
     width:            "Spessore"
     color:            "Colore"
     start:            "Freccia iniziale"
