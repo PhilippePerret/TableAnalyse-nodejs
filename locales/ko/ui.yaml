@@ -1009,3 +1009,8 @@ variables_panel:
   copy:             "클립보드에 복사"
   add:              "변수 추가"
   remove:           "삭제"
+
+# Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
+variables:
+  measures_abbr:    "마디"
+  and:              "및"

@@ -19,7 +19,7 @@ T.test('forme : champ « Variable », variable utilisée dans les textes ; titre
     T.includes(txt.contentSpan.textContent, 'Début de Exposition', 'texte : variable remplacée')
     T.includes(Variables.names.motifs, 'expo', 'menu des variables')
     const mot = await T.mark({type: 'mot', content: 'M', top: 1000, left: 300})
-    T.no(mot.setVariable('expo'), 'nom déjà pris par la forme : refusé')
+    T.ok(mot.setVariable('expo'), 'même variable sur une autre marque : permise (multi-marques, #401)')
     AObjet.remove(mot)
   } finally { frm.editor && frm.editor.onClickCancel && !frm.editor.obj.classList.contains('hidden') && frm.editor.onClickCancel() ; [frm, txt].forEach(m => AObjet.get(m.id) && AObjet.remove(m)) }
 })

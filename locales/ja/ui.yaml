@@ -1009,3 +1009,8 @@ variables_panel:
   copy:             "クリップボードにコピー"
   add:              "変数を追加"
   remove:           "削除"
+
+# Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
+variables:
+  measures_abbr:    "小節"
+  and:              "と"

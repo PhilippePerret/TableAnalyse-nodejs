@@ -4,7 +4,6 @@ import { invoke } from './api.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
 import { Variables } from './Variables.js'
 import { AObjet } from './AObjet.js'
-import { VARIABLE_TYPES } from './Variables.js'
 /**
  * VariablesPanel
  * --------------
@@ -94,7 +93,7 @@ class VariablesPanelClass {
     if ( bad ) return panelMessage(this.panel, t('errors.variable_bad_name', {name: bad.raw}), {error: true})
     const seen = new Set()
     const motifVars = new Set()
-    AObjet.each(ao => VARIABLE_TYPES.includes(ao.type) && ao.data.variable && motifVars.add(ao.data.variable))
+    AObjet.each(ao => ao.isMark && ao.data.variable && motifVars.add(ao.data.variable))
     for ( const v of list ) {
       if ( seen.has(v.name) || Variables.isReserved(v.name) || motifVars.has(v.name) ) {
         return panelMessage(this.panel, t('errors.variable_duplicate', {name: v.name}), {error: true})

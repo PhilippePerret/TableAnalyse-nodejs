@@ -60,7 +60,7 @@ T.test('variables des textes : infos de l’analyse et motifs', async () => {
   T.eq(txt.obj.querySelector('span.content').textContent, 'Sonate : Thème B et {inconnue}', 'texte actualisé quand le motif change')
   T.no(mot.setVariable('title'), 'nom réservé refusé')
   const mot2 = await T.mark({type: 'mot', content: 'X', top: 1300, left: 300})
-  T.no(mot2.setVariable('theme'), 'variable déjà utilisée refusée')
+  T.ok(mot2.setVariable('theme'), 'même variable sur une autre marque : permise (multi-marques, #401)')
   ;[mot, mot2, txt].forEach(m => AObjet.remove(m))
 })
 

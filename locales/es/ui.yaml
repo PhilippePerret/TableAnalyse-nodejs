@@ -1010,3 +1010,8 @@ variables_panel:
   copy:             "Copiar al portapapeles"
   add:              "Añadir una variable"
   remove:           "Eliminar"
+
+# Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
+variables:
+  measures_abbr:    "comp."
+  and:              "y"

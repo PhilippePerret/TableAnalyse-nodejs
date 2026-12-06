@@ -1,5 +1,4 @@
 import { DCreate, DGet, listen, stopEvent, cmdKey } from './dom.js'
-import { VARIABLE_TYPES } from './Variables.js'
 import { onRelease, isCleanRelease } from './KeyRelease.js'
 import { px, uiZoom, keepInView, escapeLt } from './handies.js'
 import { UI } from './UI.js'
@@ -138,8 +137,8 @@ export class Editeur {
   get markType(){
     return this.isAMark ? this.owner.type : this.owner._amark_type
   }
-  // Marque qui définit une variable : motif, forme (#400)
-  get isMotif(){ return VARIABLE_TYPES.includes(this.markType) }
+  // Champ « Variable » : toute marque (#401)
+  get isMotif(){ return !!this.markType }
 
   /**
    * Champ « Variable » du motif : affiché pour un motif seulement,

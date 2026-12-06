@@ -1,4 +1,7 @@
 import { AObjet } from './AObjet.js'
+import { on } from './events.js'
+import { Forme } from './Forme.js'
+import { Systeme } from './Systeme.js'
 import { Current } from './Current.js'
 import { invoke } from './api.js'
 import { message, erreur } from './lib/Message.js'
@@ -23,9 +26,12 @@ const INFOS_VARIABLES = {
   , 'analyst':        'analyst'
 }
 
-// Types de marque qui peuvent définir une variable (nom de la marque) :
-// motif, forme (#400)
-export const VARIABLE_TYPES = ['mot', 'frm']
+// Toute marque peut définir une variable (son texte) : motif, forme…
+// (#400, #401) ; plusieurs marques peuvent avoir la même (variable
+// « multi-marques »)
+const hasVariable = ao => ao.isMark && !!ao.data.variable
+// Suffixes des variables de mesure (#401) : {<variable>-start}…
+const MEASURE_SUFFIX = /^(.+)-(start|end|mesures|measures|length)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
 
@@ -35,7 +41,19 @@ export class Variables {
   // (fichier variables.yaml, panneau « Variables », cf. VariablesPanel)
   static custom = []
 
+  // Variables de mesure (#401) : textes actualisés quand les marques
+  // bougent (analyse modifiée)
+  static watchChanges(){
+    if ( this._watching ) return
+    this._watching = true
+    on('analyse:modified', () => {
+      clearTimeout(this._refreshTimer)
+      this._refreshTimer = setTimeout(() => this.refresh(), 300)
+    })
+  }
+
   static async loadCustom(){
+    this.watchChanges()
     try { this.custom = await invoke('analyse:getVariables') || [] } catch(err) { console.error(err) ; this.custom = [] }
     this.refresh()
     return this.custom
@@ -61,9 +79,60 @@ export class Variables {
     return name in INFOS_VARIABLES
   }
 
-  // @return le motif qui définit la variable +name+ (autre que +except+)
+  // @return la (première) marque qui définit la variable +name+ (autre
+  // que +except+)
   static motifOf(name, except){
-    return AObjet.selectFirst(ao => VARIABLE_TYPES.includes(ao.type) && ao.data.variable == name && ao !== except)
+    return this.marksOf(name, except)[0]
+  }
+  // @return les marques de la variable +name+, dans l'ordre de la
+  // partition (système, puis de gauche à droite)
+  static marksOf(name, except){
+    const marks = AObjet.select(ao => hasVariable(ao) && ao.data.variable == name && ao !== except)
+    const sysIndex = m => { const s = Systeme.getSystemeAssociated(m) ; return s ? s.index : Infinity }
+    return marks.sort((a, b) => (sysIndex(a) - sysIndex(b)) || (a.left - b.left))
+  }
+
+  /**
+   * Valeur d'une variable de mesure (#401) : {<v>-start}, {<v>-end},
+   * {<v>-mesures} (ou -measures), {<v>-length}.
+   * - Une marque de forme (portion) : première et dernière mesures de la
+   *   portion, « mes. 12-30 », nombre de mesures.
+   * - Une autre marque : sa mesure.
+   * - Plusieurs marques (même variable) : mesure de la première, de la
+   *   dernière, liste « mes. 3, 7 et 12 », longueur vide.
+   * @return undefined si +name+ n'en est pas une
+   */
+  static measureValueOf(name){
+    const m = String(name).match(MEASURE_SUFFIX)
+    if ( !m ) return undefined
+    const [, base, kind] = m
+    const marks = this.marksOf(base)
+    if ( !marks.length ) return undefined
+    const abbr = t('ui.variables.measures_abbr')
+    if ( marks.length == 1 ) {
+      const mark = marks[0]
+      const start = mark.isForme && Forme.portionStartOf(mark)
+      const range = start ? Forme.rangeOf(start) : (n => null === n ? null : {first: n, last: n})(Forme.measureOf(mark))
+      if ( !range ) return ''
+      switch(kind){
+        case 'start':  return String(range.first)
+        case 'end':    return String(range.last)
+        case 'length': return String(range.last - range.first + 1)
+        default:       return `${abbr} ${range.first == range.last ? range.first : `${range.first}-${range.last}`}`
+      }
+    }
+    const nums = marks.map(mk => Forme.measureOf(mk)).filter(n => null !== n)
+    if ( !nums.length ) return ''
+    switch(kind){
+      case 'start':  return String(nums[0])
+      case 'end':    return String(nums[nums.length - 1])
+      case 'length': return ''
+      default: {
+        const list = [...new Set(nums)]
+        const txt = list.length == 1 ? String(list[0]) : `${list.slice(0, -1).join(', ')} ${t('ui.variables.and')} ${list[list.length - 1]}`
+        return `${abbr} ${txt}`
+      }
+    }
   }
 
   // @return la valeur de la variable +name+, ou undefined (inconnue)
@@ -75,7 +144,8 @@ export class Variables {
     const own = this.customOf(name)
     if ( own ) return String(own.value ?? '')
     const motif = this.motifOf(name)
-    return motif ? String(motif.content || '') : undefined
+    if ( motif ) return String(motif.content || '')
+    return this.measureValueOf(name)
   }
 
   // @return +str+ dont les variables connues sont remplacées
@@ -93,7 +163,7 @@ export class Variables {
    */
   static refresh(){
     AObjet.each(ao => {
-      if ( ao.isMark && ao.contentSpan && String(ao.content || '').includes('{') ) {
+      if ( ao.isMark && ao.contentSpan && !ao.inlineEditing && String(ao.content || '').includes('{') ) {
         ao.contentSpan.innerHTML = ao.formated_content
       }
     })
@@ -106,7 +176,7 @@ export class Variables {
    */
   static get names(){
     const motifs = new Set()
-    AObjet.each(ao => VARIABLE_TYPES.includes(ao.type) && ao.data.variable && motifs.add(ao.data.variable))
+    AObjet.each(ao => hasVariable(ao) && motifs.add(ao.data.variable))
     return {general: Object.keys(INFOS_VARIABLES), custom: this.custom.map(v => v.name).sort((a, b) => a.localeCompare(b)), motifs: [...motifs].sort((a, b) => a.localeCompare(b))}
   }
 

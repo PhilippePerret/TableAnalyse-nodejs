@@ -13,7 +13,7 @@ import { AObjet } from './AObjet.js'
 import { Preferences } from './Preferences.js'
 import { Forme } from './Forme.js'
 import { t } from './i18n.js'
-import { Variables, VARIABLE_TYPES } from './Variables.js'
+import { Variables } from './Variables.js'
 /**
  * AMark_Editor
  * ------------
@@ -147,8 +147,8 @@ get amark_data(){
   // Titre de mise en page : son niveau (1 à 3)
   this.isLayoutTitle && (data.level = this._amark_level)
   // Motif : sa variable
-  // Motif, forme (#400) : sa variable
-  VARIABLE_TYPES.includes(this.amark_type) && this._amark_variable && (data.variable = this._amark_variable)
+  // Sa variable (toute marque, #401)
+  this._amark_variable && (data.variable = this._amark_variable)
   // Marque de forme : endroit du clic, pour la placer sur sa mesure
   // (non enregistré, cf. AMark.createNew)
   this.amark_type == 'frm' && (data.clickX = this.event.pageX)
@@ -163,7 +163,9 @@ get amark_type()    {return this._amark_type}
  */
 setVariable(v){
   v = Variables.clean(v)
-  if ( v && (Variables.isReserved(v) || Variables.customOf(v) || Variables.motifOf(v)) ) {
+  // (même variable sur plusieurs marques : permis, « multi-marques »,
+  // #401)
+  if ( v && (Variables.isReserved(v) || Variables.customOf(v)) ) {
     erreur(t('errors.marks.variable_used', {name: v}))
     return false
   }

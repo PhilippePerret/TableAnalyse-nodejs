@@ -1010,3 +1010,8 @@ variables_panel:
   copy:             "In die Zwischenablage kopieren"
   add:              "Variable hinzufügen"
   remove:           "Löschen"
+
+# Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
+variables:
+  measures_abbr:    "T."
+  and:              "und"
