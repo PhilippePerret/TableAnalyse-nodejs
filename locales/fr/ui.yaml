@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "Les systèmes de la partition seront extraits pour commencer l'analyse."
   cut_now_yes:           "Découper"
   replace_liaison:       "Une liaison mémorisée « %{name} » existe déjà. La remplacer ?"
-  border_own:            "Faut-il appliquer ce bord aux marques qui définissent leur propre valeur ?"
   replace:               "Remplacer"
   unsaved:               "L'analyse n'est pas enregistrée."
   unsaved_detail:        "Les dernières modifications seront perdues si vous quittez sans enregistrer."

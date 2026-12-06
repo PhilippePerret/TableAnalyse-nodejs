@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "I sistemi della partitura verranno estratti per iniziare l'analisi."
   cut_now_yes:           "Taglia"
   replace_liaison:       "Esiste già un collegamento memorizzato « %{name} ». Sostituirlo?"
-  border_own:            "Applicare questo bordo ai segni che definiscono un proprio valore?"
   replace:               "Sostituisci"
   unsaved:               "L'analisi non è salvata."
   unsaved_detail:        "Le ultime modifiche andranno perse se esci senza salvare."

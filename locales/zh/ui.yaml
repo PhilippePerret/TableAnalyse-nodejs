@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "将提取乐谱的声部组以开始分析。"
   cut_now_yes:           "切分"
   replace_liaison:       "已存在名为“%{name}”的已保存连线。是否替换？"
-  border_own:            "是否将此边框应用于自定义了数值的标记？"
   replace:               "替换"
   unsaved:               "分析尚未保存。"
   unsaved_detail:        "如果不保存就退出，最近的修改将会丢失。"

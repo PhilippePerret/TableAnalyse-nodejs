@@ -112,20 +112,11 @@ apply(key, old){
 
 /**
  * Épaisseur ou intensité de bord par défaut +key+ (cf. :border, la
- * propriété) passée de +old+ à sa nouvelle valeur : marques qui suivent
- * la valeur par défaut, et celles qui ont la leur seulement si
- * l'utilisateur le veut (« Non » par défaut). Une marque dont la valeur
- * propre est l'ancienne valeur par défaut la suit.
+ * propriété) changée : appliquée aux marques de ce type qui suivent la
+ * valeur par défaut ; celles qui ont leur propre valeur la gardent (#410)
  */
 async applyBorder(key, old){
-  const prop = PreferencesAppData[key].border
-  const marks = AObjet.items.filter(m => m.borderPrefKeyOf && m.borderPrefKeyOf(prop) == key && m.data.border && null != m.data.border[prop])
-  const own = marks.filter(m => String(m.data.border[prop]) != String(old))
-  const all = own.length > 0 && await invoke('prefs:confirmBorderOwn')
-  const follow = all ? marks : marks.filter(m => !own.includes(m))
-  follow.forEach(m => m.resetBorder(prop))
   this.updateStylesInHead()
-  follow.length && setModified()
 }
 
 // +old+ (valeur précédente) : tout ce qui suit la ligne de chaque système

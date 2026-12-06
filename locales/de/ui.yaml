@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "Die Systeme der Partitur werden für den Beginn der Analyse extrahiert."
   cut_now_yes:           "Zerschneiden"
   replace_liaison:       "Eine gespeicherte Verbindung „%{name}“ existiert bereits. Ersetzen?"
-  border_own:            "Diesen Rand auch auf Markierungen mit eigenem Wert anwenden?"
   replace:               "Ersetzen"
   unsaved:               "Die Analyse ist nicht gespeichert."
   unsaved_detail:        "Die letzten Änderungen gehen verloren, wenn Sie ohne Speichern beenden."

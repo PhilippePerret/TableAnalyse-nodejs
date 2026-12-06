@@ -1439,6 +1439,9 @@ get border(){
   const st = Object.assign({}, this.data.border, this.borderPreview)
   // (0 : sans trait, #392)
   null != st.width && '' !== st.width || (st.width = (this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
+  // (bords lus hors sélection, qui les change, p.e. cadence, #410)
+  const selected = this.obj.classList.contains('selected')
+  selected && this.obj.classList.remove('selected')
   const cs = getComputedStyle(this.borderTarget == 'content' ? this.contentSpan : this.obj)
   const sides = ['top', 'right', 'bottom', 'left'].filter(s => parseFloat(cs.getPropertyValue(`border-${s}-width`)) > 0)
   st.line || (st.line = sides.some(s => cs.getPropertyValue(`border-${s}-style`) == 'dashed') ? 'dashed' : 'solid')
@@ -1446,6 +1449,7 @@ get border(){
     const key = this.borderPrefKeyOf('intensity'), p = key ? pref(key) : ''
     st.intensity = '' !== p && null != p ? Number(p) : (st.color ? 100 : AMark.intensityOf(cs.getPropertyValue(`border-${sides[0] || 'top'}-color`)))
   }
+  selected && this.obj.classList.add('selected')
   return st
 }
 

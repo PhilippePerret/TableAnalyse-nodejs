@@ -1,0 +1,54 @@
+// « Définir comme préférence » des traits (panneau « Aspect », #410) :
+// intensité lue hors sélection ; préférence appliquée aux seules marques
+// du même type sans valeur propre, sans question ; les marques éditées
+// suivent la préférence ; champs inchangés
+const { BorderEditor } = await T.imp('BorderEditor')
+const { AObjet } = await T.imp('AObjet')
+const { Preferences } = await T.imp('Preferences')
+
+const P = () => document.querySelector('#border_editor')
+const field = () => P().querySelector('.range-value')
+
+T.test('cadence sélectionnée : intensité des traits visible, comme non sélectionnée', async () => {
+  const cad = await T.mark({type: 'cad', content: 'I', top: 600, left: 400})
+  try {
+    AObjet.deselectAll()
+    BorderEditor.open([cad]) ; const i0 = BorderEditor.intensity.value ; BorderEditor.close()
+    AObjet.addToSelection(cad)
+    BorderEditor.open([cad])
+    T.ok(i0 > 50, `intensité visible (${i0})`)
+    T.eq(BorderEditor.intensity.value, i0, 'sélectionnée : même intensité')
+  } finally { BorderEditor.close() ; AObjet.deselectAll() ; AObjet.remove(cad) }
+})
+
+T.test('« Définir comme préférence » : même type, valeurs propres gardées, champs inchangés', async () => {
+  const cad    = await T.mark({type: 'cad', content: 'I', top: 600, left: 300})
+  const suit   = await T.mark({type: 'cad', content: 'IV', top: 600, left: 700})
+  const propre = await T.mark({type: 'cad', content: 'V', top: 600, left: 1100})
+  const cir    = await T.mark({type: 'cir', top: 900, left: 300})
+  propre.data.border = {width: 7, intensity: 20} ; propre.applyBorder()
+  cad.data.border = {width: 2, intensity: 30} ; cad.applyBorder()
+  const cirBefore = JSON.stringify(cir.border)
+  const old = {w: Preferences.get('border_cadence'), i: Preferences.get('intensity_cadence')}
+  try {
+    AObjet.deselectAll() ; AObjet.addToSelection(cad)
+    BorderEditor.open([cad])
+    BorderEditor.width.value = 6
+    BorderEditor.intensity.value = 65
+    await BorderEditor.toPrefs()
+    T.eq([BorderEditor.width.value, BorderEditor.intensity.value], [6, 65], 'champs inchangés')
+    T.eq([Number(Preferences.get('border_cadence')), Number(Preferences.get('intensity_cadence'))], [6, 65], 'préférences des cadences')
+    T.eq(cad.data.border && cad.data.border.intensity, undefined, 'cadence éditée : sans valeur propre')
+    T.eq([cad.border.width, cad.border.intensity], [6, 65], 'cadence éditée : la préférence')
+    T.eq([suit.border.width, suit.border.intensity], [6, 65], 'autre cadence sans valeur propre : la préférence')
+    T.eq([propre.border.width, propre.border.intensity], [7, 20], 'cadence à valeur propre : la garde')
+    T.eq(getComputedStyle(suit.obj).borderRightWidth, '6px', 'appliquée à l’affichage')
+    T.eq(JSON.stringify(cir.border), cirBefore, 'autre type (cercle) : inchangé')
+    BorderEditor.close()
+    T.eq([cad.border.width, cad.border.intensity], [6, 65], 'après fermeture : la préférence')
+  } finally {
+    BorderEditor.close() ; AObjet.deselectAll()
+    Preferences.set('border_cadence', old.w) ; Preferences.set('intensity_cadence', old.i)
+    ;[cad, suit, propre, cir].forEach(m => AObjet.remove(m))
+  }
+})

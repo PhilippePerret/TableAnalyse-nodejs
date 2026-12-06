@@ -440,9 +440,9 @@ class BorderEditorClass {
 
   /**
    * « → préfs » : épaisseur et intensité réglées devenues celles des
-   * préférences de chaque type des marques éditées, appliquées (cf.
-   * PreferencesPanel#applyBorder) ; ces marques suivent désormais les
-   * préférences
+   * préférences de chaque type des marques éditées, appliquées aux marques
+   * de ce type sans valeur propre (cf. PreferencesPanel#applyBorder) ;
+   * les marques éditées suivent désormais les préférences
    */
   async toPrefs(){
     const values = {width: this.width.value, intensity: this.intensity.value}
@@ -456,7 +456,9 @@ class BorderEditorClass {
         await PreferencesPanel.applyBorder(key, old)
       }
     }
-    this.marks && this.marks.forEach(m => m.previewBorder({width: null, intensity: null}))
+    // (marques éditées : désormais la préférence, sans valeur propre)
+    this.marks && this.marks.forEach(m => { m.previewBorder({width: null, intensity: null}) ; ['width', 'intensity'].forEach(p => m.data.border && null != m.data.border[p] && m.resetBorder(p)) })
+    this.marks && this.marks.length && setModified()
     panelMessage(this.panel, t('messages.border_to_prefs'))
   }
 

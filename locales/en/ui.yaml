@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "The systems of the score will be extracted to start the analysis."
   cut_now_yes:           "Cut"
   replace_liaison:       "A saved link “%{name}” already exists. Replace it?"
-  border_own:            "Apply this border to marks that define their own value?"
   replace:               "Replace"
   unsaved:               "The analysis is not saved."
   unsaved_detail:        "The latest changes will be lost if you quit without saving."

@@ -528,7 +528,6 @@ dialogs:
   cut_now_detail:        "Los sistemas de la partitura se extraerán para empezar el análisis."
   cut_now_yes:           "Recortar"
   replace_liaison:       "Ya existe una unión memorizada « %{name} ». ¿Reemplazarla?"
-  border_own:            "¿Aplicar este borde a las marcas que definen su propio valor?"
   replace:               "Reemplazar"
   unsaved:               "El análisis no está guardado."
   unsaved_detail:        "Los últimos cambios se perderán si sale sin guardar."
