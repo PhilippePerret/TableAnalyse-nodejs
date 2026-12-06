@@ -56,29 +56,31 @@ if ( T.phase == 1 ) {
     } finally { AObjet.get(mot.id) && AObjet.remove(mot) }
   })
 
-  T.test('marque invisible : contour pointillé léger sur la table, rien à l’export (#407)', async () => {
+  T.test('marque invisible : traits en pointillé léger sur la table, rien à l’export (#407, #409)', async () => {
     const { BorderEditor } = await T.imp('BorderEditor')
     const { Stage } = await T.imp('Exporter')
     const mot = await T.mark({type: 'mot', content: 'Invisible', top: 1700, left: 300})
     try {
-      T.eq(getComputedStyle(mot.obj).outlineStyle, 'none', 'visible : pas de contour')
+      T.eq(getComputedStyle(mot.obj).borderLeftStyle, 'solid', 'visible : trait continu')
       BorderEditor.open([mot])
       const row = [...document.querySelectorAll('#border_editor .rows > div.row')].find(r => r.querySelector('label').textContent == 'Traits')
       const sel = row.querySelector('select') ; sel.value = 'transparent' ; sel.dispatchEvent(new Event('change'))
       document.querySelector('#border_editor .btn-default').click()
       const cs = getComputedStyle(mot.obj)
-      T.eq([cs.outlineStyle, cs.outlineWidth], ['dotted', '1px'], 'contour pointillé')
-      T.ok(/rgba\(0, 0, 0, 0\.3\)/.test(cs.outlineColor), `très léger (${cs.outlineColor})`)
+      T.eq(cs.borderLeftStyle, 'dotted', 'traits en pointillé')
+      T.eq(cs.borderLeftColor, 'rgba(0, 0, 0, 0.45)', 'léger, mais visible')
+      T.eq(cs.outlineStyle, 'none', 'aucun contour en plus')
       const st = new Stage() ; await st.build()
       const clone = st.content.querySelector(`#${mot.obj.id}`)
-      T.no(clone.classList.contains('invisible-line'), 'export : pas de contour')
+      T.no(clone.classList.contains('invisible-line'), 'export : classe retirée')
+      T.eq(getComputedStyle(clone).borderLeftColor, 'rgba(0, 0, 0, 0)', 'export : traits invisibles')
       st.remove()
       // Trait remis : plus de contour
       BorderEditor.open([mot])
       const row2 = [...document.querySelectorAll('#border_editor .rows > div.row')].find(r => r.querySelector('label').textContent == 'Traits')
       const s2 = row2.querySelector('select') ; s2.value = 'solid' ; s2.dispatchEvent(new Event('change'))
       document.querySelector('#border_editor .btn-default').click()
-      T.eq(getComputedStyle(mot.obj).outlineStyle, 'none', 'trait remis : pas de contour')
+      T.eq(getComputedStyle(mot.obj).borderLeftStyle, 'solid', 'trait remis : continu')
     } finally { AObjet.remove(mot) }
   })
 

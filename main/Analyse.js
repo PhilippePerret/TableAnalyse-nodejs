@@ -209,7 +209,24 @@ export class Analyse {
       , systems_in_folder:  this.systemsInFolder
       , analyse_tags:       this.tags
       , path:               this.path
+      , detected_measures:  this.detectedMeasures
     }
+  }
+
+  /**
+   * Barres de mesure relevées par la découpe (systems/mesures.importe.yaml),
+   * pour lire la mesure d'une marque sans numéros de mesure (#409) :
+   * {<image>: [{number, x}]}, x en proportion de la largeur de l'image
+   */
+  get detectedMeasures(){
+    const f = this.measuresPath.replace(/\.yaml$/, '.importe.yaml')
+    if ( !fs.existsSync(f) ) return {}
+    const res = {}
+    ;(loadYAML(f, []) || []).forEach(e => {
+      if ( !e || !e.image || !(e.width > 0) || !Array.isArray(e.measures) ) return
+      res[e.image] = e.measures.map(m => ({number: Number(m.number), x: Number(m.x) / e.width})).filter(m => !isNaN(m.number) && !isNaN(m.x))
+    })
+    return res
   }
 
   /**

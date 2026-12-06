@@ -309,9 +309,21 @@ export class Forme {
    */
   static measureNumberAt(sys, x){
     const mesures = this.measureMarksOf(sys)
-    if ( !mesures.length ) return null
+    if ( !mesures.length ) return this.detectedMeasureAt(sys, x)
     const i = Math.max(0, mesures.findLastIndex(m => this.measureRect(m).left <= x))
     return Number(String(mesures[i].content).trim())
+  }
+
+  /**
+   * Système sans numéros de mesure : barres relevées par la découpe
+   * (#409), la première avant la première barre. null sans données.
+   */
+  static detected = {}
+  static detectedMeasureAt(sys, x){
+    const list = sys && sys.obj && this.detected[sys.image_name]
+    if ( !list || !list.length ) return null
+    const r = sys.obj.getBoundingClientRect()
+    return list[Math.max(0, list.findLastIndex(m => r.left + m.x * r.width <= x))].number
   }
 
   /**
@@ -324,7 +336,9 @@ export class Forme {
     if ( !sys ) return null
     const r = (DGet('span.borne', mark.obj) || mark.obj).getBoundingClientRect()
     const isEnd = mark.isForme && TYPES_FORME[mark.subtype].startOf
-    return this.measureNumberAt(sys, isEnd ? r.right - 2 : r.left + 2)
+    // (marge : marque posée sur la barre de mesure, p.e. un cercle, #409)
+    const d = Math.min(10, r.width / 2)
+    return this.measureNumberAt(sys, isEnd ? r.right - d : r.left + d)
   }
 
   // Dernier numéro de mesure de la pièce

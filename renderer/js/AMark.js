@@ -33,6 +33,11 @@ import { Variables } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
 import { emit } from './events.js'
 
+// Trait transparent (#402) : invisible à l'export, pointillé léger sur
+// la table (variables posées par la classe .invisible-line, #407, #409)
+const INVISIBLE_LINE  = 'var(--invisible-line, solid)'
+const INVISIBLE_COLOR = 'var(--invisible-color, transparent)'
+
 
 /**
  * Déplacement avec Maj : la position +ui.position+ ne garde que le
@@ -1530,9 +1535,10 @@ applyBorder(){
   const width = target && null != st.width ? Number(st.width) : null
   // (trait transparent : invisible, sa place gardée, #402)
   const transparent = target && st.line == 'transparent'
-  const line = target && (transparent ? 'solid' : st.line)
+  // (sur la table : pointillé léger, cf. .invisible-line, #407, #409)
+  const line = target && (transparent ? INVISIBLE_LINE : st.line)
   // (couleur des traits, #366 : modulée par l'intensité, cf. colorAt)
-  const color = transparent ? 'transparent' : target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
+  const color = transparent ? INVISIBLE_COLOR : target && (st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity) : (null != st.intensity && `hsl(0 0% ${100 - Number(st.intensity)}%)`))
   const hasW = null != width
   this.obj.classList.toggle('cb-obj', !!(hasW || line || color) && target == 'obj')
   this.obj.classList.toggle('cb-content', !!(hasW || line || color) && target == 'content')
@@ -1596,7 +1602,7 @@ sideRefWithoutSides(cs){
   const width = null != st.width ? Number(st.width) : ((this.borderPrefKey && Number(pref(this.borderPrefKey))) || 1)
   const color = st.color ? AMark.colorAt(st.color, null != st.intensity ? st.intensity : this.borderPrefIntensity)
     : (null != st.intensity ? `hsl(0 0% ${100 - Number(st.intensity)}%)` : cs.getPropertyValue('color'))
-  return st.line == 'transparent' ? {width: px(width), style: 'solid', color: 'transparent'} : {width: px(width), style: st.line || 'solid', color}
+  return st.line == 'transparent' ? {width: px(width), style: INVISIBLE_LINE, color: INVISIBLE_COLOR} : {width: px(width), style: st.line || 'solid', color}
 }
 // Côtés tracés {top, right, bottom, left} (réglage, aperçu compris)
 get sides(){

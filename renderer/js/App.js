@@ -50,6 +50,8 @@ class AppClass {
   onload_analyse(data){
     if (data) {
       var analyse = new Analyse(data)
+      // Barres de mesure de la découpe (mesure des marques sans numéros, #409)
+      Forme.detected = data.detected_measures || {}
       // Analyse suivie (partage) : lecture seule
       data.partage && Partage.enterSpectator(data.partage)
       Preferences.setValuesSaved(data.preferences)
