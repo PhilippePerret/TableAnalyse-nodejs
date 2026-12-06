@@ -37,6 +37,13 @@ const LINES_KEYS = [
   , ['emprunt', 'border_emprunt'], ['cadence', 'border_cadence'], ['note', 'border_note']
   , ['form', 'border_form'], ['measure', 'border_measure']
 ]
+// Classes d'une marque de chaque type de trait (et bord sur son contenu)
+// : intensité des traits sans réglage (cf. naturalIntensity, #410)
+const NATURAL_PROBES = {
+    circle: ['cir'], box: ['bbx box'], cellule: ['bbx cel'], text: ['bbx bxt']
+  , motif: ['mot'], segment: ['seg h-up'], emprunt: ['emp'], cadence: ['cad']
+  , note: ['not', true], form: ['bbx prt', true], measure: ['txt mes on-line', true]
+}
 // Tailles (tableau de la section « Taille des marques », #281) : [nom,
 // préférence]
 const MARKS_KEYS = [
@@ -615,6 +622,46 @@ buildLinesRows(o){
     const row = DCreate('DIV', {class: 'div-data type-valeur pref-row own-lock', inner: [DCreate('LABEL', {for: `pref-${key}`, text: t(`ui.prefs_lines.kinds.${name}`)}), field, this.buildLock([key, ikey])]})
     o.appendChild(row)
   })
+}
+
+// Ouverture : intensités des traits non réglées affichées (#410)
+onOpen(){
+  this.showNaturalIntensities()
+}
+/**
+ * Intensités des traits non réglées (préférence vide) : champ et curseur
+ * à l'intensité des traits affichés, sans rien enregistrer (#410)
+ */
+showNaturalIntensities(){
+  if ( !this.obj ) return
+  LINES_KEYS.forEach(([name, key]) => {
+    const ikey = BORDER_INTENSITY[key], v = Preferences.get(ikey)
+    if ( '' !== v && null != v ) return
+    const field = this.obj.querySelector(`#pref-${ikey}`)
+    const n = field && this.naturalIntensity(name)
+    if ( !field || '' === n ) return
+    field.value = String(n)
+    const slider = field.closest('.pref-named-field')?.querySelector('input[type="range"]')
+    slider && (slider.value = String(n))
+  })
+}
+/**
+ * Intensité (0 à 100) des traits d'un type de marque +name+ (cf.
+ * LINES_KEYS) sans réglage : celle de sa feuille de styles, lue sur un
+ * élément témoin de la table (classes d'une vraie marque), ou '' si elle
+ * n'est pas lisible
+ */
+naturalIntensity(name){
+  const [cls, inner] = NATURAL_PROBES[name] || []
+  if ( !cls || !UI.TableAnalyse ) return ''
+  const o = DCreate('DIV', {class: `amark aobj ${cls}`, style: 'position:absolute;left:-10000px;top:0;visibility:hidden;'})
+  const target = inner ? o.appendChild(DCreate('SPAN', {class: 'content', text: 'x'})) : o
+  UI.TableAnalyse.appendChild(o)
+  const cs = getComputedStyle(target)
+  const side = ['top', 'right', 'bottom', 'left'].find(d => parseFloat(cs.getPropertyValue(`border-${d}-width`)) > 0)
+  const rgb = side && cs.getPropertyValue(`border-${side}-color`).match(/[\d.]+/g)
+  o.remove()
+  return rgb ? Math.round(100 * (1 - (Number(rgb[0]) + Number(rgb[1]) + Number(rgb[2])) / 3 / 255)) : ''
 }
 
 buildPref(o, dp){

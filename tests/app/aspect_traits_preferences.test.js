@@ -52,3 +52,26 @@ T.test('« Définir comme préférence » : même type, valeurs propres gardées
     ;[cad, suit, propre, cir].forEach(m => AObjet.remove(m))
   }
 })
+
+T.test('Préférences > Traits : intensité non réglée = celle des traits affichés (pas un champ vide)', async () => {
+  const { PreferencesPanel } = await T.imp('PreferencesPanel')
+  const kinds = {circle: {type: 'cir'}, cadence: {type: 'cad', content: 'I'}, motif: {type: 'mot', content: 'M'}, form: {type: 'bbx', subtype: 'prt', content: 'P'}}
+  const expected = {}
+  for ( const [k, d] of Object.entries(kinds) ) {
+    const m = await T.mark(Object.assign({top: 600, left: 400}, d))
+    AObjet.deselectAll()
+    expected[k] = m.border.intensity
+    AObjet.remove(m)
+  }
+  T.ok(expected.cadence > 50, `cadence : traits visibles (${expected.cadence})`)
+  PreferencesPanel.toggle()
+  try {
+    await T.until(() => document.querySelector('#pref-intensity_cadence'), 'panneau')
+    for ( const k of Object.keys(kinds) ) {
+      T.eq(Preferences.get(`intensity_${k}`), '', `${k} : préférence non réglée`)
+      const f = document.querySelector(`#pref-intensity_${k}`)
+      T.eq(Number(f.value), expected[k], `${k} : champ = intensité affichée`)
+      T.eq(Number(f.closest('.pref-named-field').querySelector('input[type="range"]').value), expected[k], `${k} : curseur`)
+    }
+  } finally { PreferencesPanel.panneau.isOpened && PreferencesPanel.toggle() }
+})
