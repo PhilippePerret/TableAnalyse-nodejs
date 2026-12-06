@@ -109,3 +109,14 @@ T.test('curseur seulement pour les grandes plages ; petites plages : « < [valeu
   T.ok(large.slider, 'largeur des systèmes : curseur')
   T.eq(SLIDER_MIN_STEPS, 50, 'seuil : 50 pas')
 })
+
+T.test('section « Traits » : épaisseur et intensité sur une ligne, noms au-dessus, un cadenas (#403)', async () => {
+  const rows = [...panel().querySelectorAll('div.pref-row')].filter(r => r.querySelector('#pref-border_circle'))
+  T.eq(rows.length, 1, 'une ligne pour le cercle')
+  const row = rows[0]
+  T.ok(row.querySelector(`#pref-${'border_circle'}`) && row.querySelector('[id^="pref-intensity_"]'), 'épaisseur et intensité sur la ligne')
+  T.eq([...row.querySelectorAll('span.pref-name')].map(n => n.textContent), ['épaisseur', 'intensité'], 'noms au-dessus des champs')
+  const name = row.querySelector('span.pref-name').getBoundingClientRect(), field = row.querySelector('#pref-border_circle').getBoundingClientRect()
+  T.ok(name.bottom <= field.top + 1, 'nom au-dessus du champ')
+  T.eq(row.querySelectorAll('label.pref-lock').length, 1, 'un seul cadenas')
+})

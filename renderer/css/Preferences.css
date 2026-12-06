@@ -103,3 +103,9 @@ section#preferences-panel span.lt-name:not(:first-child) { margin-left: 8px; }
 section#preferences-panel select#pref-long_text_font { width: 13em; }
 section#preferences-panel span.multi-field + span.pref-unit { align-self: flex-end; line-height: 30px; }
 section#preferences-panel span.multi-field input.range-value { width: 2.8em !important; }
+/* Traits (#403) : épaisseur et intensité sur une ligne, nom au-dessus de
+   chaque champ (charte : petit, gris) */
+section#preferences-panel span.pref-named { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+section#preferences-panel span.pref-named + span.pref-named { margin-left: 18px; }
+section#preferences-panel span.pref-name { color: #777; font-size: 12px; line-height: 1.1; }
+section#preferences-panel span.pref-named-field { display: inline-flex; align-items: center; gap: 10px; }

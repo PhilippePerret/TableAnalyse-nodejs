@@ -27,7 +27,7 @@ import { Aspect } from './Aspect.js'
 import { Reglette } from './Reglette.js'
 import { holdRepeat, SLIDER_MIN_STEPS, MultiField } from './RangeField.js'
 import { Fonts } from './Fonts.js'
-import { alignPicto } from './pictos.js'
+import { alignPicto, LINE_TYPES } from './pictos.js'
 
 // Groupes du panneau (titres : ui.prefs_groups.<id>)
 // Traits (tableau de la section « Traits ») : [nom, préférence d'épaisseur]
@@ -378,7 +378,8 @@ build(){
 
   // Cadenas « analyse » de chaque réglage de l'application (#346),
   // troisième colonne
-  o.querySelectorAll('div.type-valeur:not(.lt-row)').forEach(row => {
+  // (lignes à cadenas propre : textes longs, traits)
+  o.querySelectorAll('div.type-valeur:not(.own-lock)').forEach(row => {
     const field = row.querySelector('[id^="pref-"]')
     const key = field && field.id.replace(/^pref-/, '')
     row.appendChild(key && Preferences.hasLockUI(key) ? this.buildLock(key) : DCreate('SPAN', {class: 'pref-lock-none'}))
@@ -536,7 +537,7 @@ buildLongTextRows(o){
     }
     return DCreate('SPAN', {class: 'range-stepper', inner: [btn('<', -1), field, btn('>', +1)]})
   }
-  const row = (label, keys, items) => DCreate('DIV', {class: 'div-data type-valeur lt-row', inner: [
+  const row = (label, keys, items) => DCreate('DIV', {class: 'div-data type-valeur lt-row own-lock', inner: [
       DCreate('LABEL', {text: label}), DCreate('SPAN', {class: 'pref-field', inner: items})
     , this.buildLock(keys.map(k => `long_text_${k}`))
   ]})
@@ -569,7 +570,7 @@ buildLongTextRows(o){
   const padding = new MultiField({names: ['top', 'right', 'bottom', 'left'].map(k => t(`ui.panels.border.side_${k}`)), values: pads, min: 0, max: 300, onInput: vs => set('padding', vs.every(v => v == vs[0]) ? vs[0] : vs.join(' '))})
   padding.obj.id = 'pref-long_text_padding'
   // Traits : type, épaisseur (0 : sans)
-  const line = DCreate('SELECT', {id: 'pref-long_text_line', inner: ['solid', 'dashed'].map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
+  const line = DCreate('SELECT', {id: 'pref-long_text_line', inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
   line.value = P('line')
   listen(line, 'change', () => set('line', line.value))
   // Couleur
@@ -609,12 +610,19 @@ buildLayoutRows(o){
   })
 }
 
-// Traits (section « Traits ») : épaisseur puis intensité, une ligne chacune
+// Traits (section « Traits », #403) : épaisseur et intensité sur une
+// même ligne, nom de chacune au-dessus de son champ (charte), un seul
+// cadenas pour les deux
 buildLinesRows(o){
   const S = k => t(`ui.prefs_rows.${k}`)
   LINES_KEYS.forEach(([name, key]) => {
-    this.subRow(o, key, t(`ui.prefs_lines.kinds.${name}`), S('thickness'))
-    this.subRow(o, BORDER_INTENSITY[key], '', S('intensity'))
+    const ikey = BORDER_INTENSITY[key]
+    const w = this.buildInputText(PreferencesAppData[key])
+    const i = this.buildInputText(PreferencesAppData[ikey])
+    const col = (div, label) => DCreate('SPAN', {class: 'pref-named', inner: [DCreate('SPAN', {class: 'pref-name', text: label}), DCreate('SPAN', {class: 'pref-named-field', inner: [...div.querySelector('span.pref-field').childNodes]})]})
+    const field = DCreate('SPAN', {class: 'pref-field', inner: [col(w, S('thickness')), col(i, S('intensity'))]})
+    const row = DCreate('DIV', {class: 'div-data type-valeur pref-row own-lock', inner: [DCreate('LABEL', {for: `pref-${key}`, text: t(`ui.prefs_lines.kinds.${name}`)}), field, this.buildLock([key, ikey])]})
+    o.appendChild(row)
   })
 }
 
@@ -938,7 +946,8 @@ export function longTextCss(){
     , `orphans:${Number(P('orphans'))}`
     , `color:#${String(P('color')).replace(/^#/, '')}`
     , ...(cols > 1 ? ['display:block', `column-count:${cols}`, `column-gap:${Number(P('gutter'))}px`] : [])
-    , ...(border > 0 ? [`border:${border}px ${P('line')} currentColor`] : [])
+    // (trait transparent : invisible, sa place gardée, #402)
+    , ...(border > 0 ? [P('line') == 'transparent' ? `border:${border}px solid transparent` : `border:${border}px ${P('line')} currentColor`] : [])
   ]
   return [
       `${S} {${rules.join(';')}}`

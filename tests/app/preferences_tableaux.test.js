@@ -12,15 +12,14 @@ const NAMES = ['Cercle', 'Cadre simple', 'Cellule musicale', 'Cadre texte', 'Cad
 const open = async () => { PreferencesPanel.toggle() ; await T.wait(150) }
 const labOf = id => panel().querySelector(`label[for="${id}"]`)
 
-T.test('section « Traits » : épaisseur puis intensité, une ligne chacune, noms exacts', async () => {
+T.test('section « Traits » : une ligne par trait, épaisseur et intensité nommées au-dessus (#403), noms exacts', async () => {
   KEYS.forEach((key, i) => {
     const l1 = labOf(`pref-${key}`)
-    T.ok(l1, `ligne épaisseur ${NAMES[i]}`)
-    T.eq([l1.querySelector('span.main').textContent, l1.querySelector('span.sub').textContent], [NAMES[i], 'épaisseur'], `libellé ${NAMES[i]}`)
-    const next = l1.closest('.div-data').nextElementSibling
-    const l2 = next && next.querySelector('label')
-    T.ok(l2 && /^pref-intensity_/.test(l2.getAttribute('for')), `ligne intensité ${NAMES[i]}`)
-    T.eq([l2.querySelector('span.main'), l2.querySelector('span.sub').textContent], [null, 'intensité'], `sous-libellé intensité ${NAMES[i]}`)
+    T.ok(l1, `ligne ${NAMES[i]}`)
+    T.eq(l1.textContent, NAMES[i], `libellé ${NAMES[i]}`)
+    const row = l1.closest('.div-data')
+    T.ok(row.querySelector('[id^="pref-intensity_"]'), `intensité sur la ligne ${NAMES[i]}`)
+    T.eq([...row.querySelectorAll('span.pref-name')].map(n => n.textContent), ['épaisseur', 'intensité'], `noms ${NAMES[i]}`)
   })
 })
 

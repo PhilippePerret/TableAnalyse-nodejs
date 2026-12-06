@@ -70,6 +70,7 @@
 - **NUMÉROS D'ISSUE ET LETTRES A/B/C NE DISENT RIEN À PHIL** (furieux 2026-12-06) : dans toute page de variantes et tout message, décrire en clair ce que règle l'issue et ce que montre chaque variante (libellé descriptif).
 - **PAGE DE CHOIX : SEULEMENT CE QUI DEMANDE UNE RÉPONSE** (Phil furieux 2026-12-06) : jamais les points déjà décidés, faits ou « rien à choisir ». Tout ce qui n'est pas critiqué dans sa réponse = validé.
 - **CHAQUE VARIANTE PORTE SON NUMÉRO EN GROS AU-DESSUS DE SON IMAGE** (Phil furieux 2026-12-06) : une image par variante, numéro visible (« 3.1 », « 3.2 »), jamais « à gauche / à droite ».
+- **MAQUETTES : PANNEAU À SA TAILLE RÉELLE** (Phil, 2026-12-06) : ne jamais agrandir ni redimensionner un panneau pour la capture (p.e. préférences étirées) ; montrer le panneau tel qu'il s'affiche (défiler si besoin).
 - **CHARTE DES PANNEAUX** : `.claude/charte_panneaux.md` (Phil, 2026-12-06), obligatoire pour tout panneau, nouveau ou existant. Maquettes : TOUJOURS montées dans l'app (vrais composants, capture SA_SMOKE_SHOT), jamais imitées en HTML.
 - **Issue qui touche l'interface : page de variantes AVANT TOUT CODE, en premier** (Phil furieux 2026-12-05, #385). Traiter d'abord ces propositions, puis le reste.
 - Question de Phil = répondre à CETTE question seule (Phil furieux 2026-12-05 : question sur les thèmes A/B/C → Claude a ajouté le contenu du menu « Options » et proposé de le supprimer). Une incise (« il ne faudrait pas qu'il existe ») n'est PAS une demande.
