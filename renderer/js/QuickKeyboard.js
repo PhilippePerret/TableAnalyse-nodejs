@@ -72,10 +72,17 @@ export const QuickKeyboard = {
   },
 
   // Données d'une marque gardées par une touche : toutes, sauf son
-  // identité et sa place
+  // identité, sa place et son trait de prolongation (#414)
   dataFromMark(mark){
     const data = structuredClone(mark.data)
     ;['id', 'top', 'left', 'groups', 'start', 'locked'].forEach(k => delete data[k])
+    return this.withoutProlong(data)
+  },
+  // Sans trait de prolongation ni la largeur qui le fait (#414) ; une
+  // pédale, toujours prolongée, reprend sa longueur par défaut
+  withoutProlong(data){
+    if ( data.prolong || ['acc', 'har'].includes(data.type) ) delete data.width
+    data.type == 'ped' || delete data.prolong
     return data
   },
 
@@ -191,7 +198,8 @@ export const QuickKeyboard = {
     const data = this.dataOf(letter)
     const key = this.keyEls && this.keyEls[letter]
     if ( !data ) { key && key.classList.add('miss') ; return null }
-    const params = structuredClone(data)
+    // (touches affectées avant #414 : trait retiré aussi)
+    const params = this.withoutProlong(structuredClone(data))
     const dt = AMARQUES_TYPES[params.type] || {}
     Object.assign(params, {top: e.pageY - 40 + (dt.ajustY || 0), left: e.pageX - 40 + (dt.ajustX || 0)})
     params.type == 'frm' && (params.clickX = e.pageX)

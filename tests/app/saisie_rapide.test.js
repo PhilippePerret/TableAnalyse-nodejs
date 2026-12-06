@@ -184,3 +184,30 @@ T.test('clavier déplacé : sa hauteur reste la même (#265)', async () => {
     T.ok(kb().getBoundingClientRect().bottom < window.innerHeight - 100, 'plus collé au bas de la fenêtre')
   } finally { setMode('normal') }
 })
+
+T.test('marque prolongée affectée à une touche : posée sans son trait de prolongation (#414)', async () => {
+  setMode('quick')
+  const acc = await T.mark({type: 'acc', content: 'C', top: 600, left: 300})
+  try {
+    acc.prolong = true ; acc.data.width = 400 ; acc.rebuild()
+    T.ok(acc.hasProlongLine, 'accord prolongé sur la table')
+    T.ok(QuickKeyboard.dropMark(acc, ...Object.values(center(keyEl('w')))), 'affecté à la touche')
+    T.no('prolong' in QuickKeyboard.dataOf('w'), 'touche : sans trait')
+    T.no('width' in QuickKeyboard.dataOf('w'), 'touche : sans largeur')
+    // (touche affectée avant la correction : trait retiré à la pose)
+    QuickKeyboard.assign('e', {type: 'har', content: 'I', prolong: true, width: 500})
+    const found = newIds()
+    for ( const l of ['w', 'e'] ) { kev('keydown', l) ; click(700, 500 + (l == 'e' ? 80 : 0)) ; kev('keyup', l) }
+    const made = found()
+    T.eq(made.length, 2, 'deux marques posées')
+    made.forEach(m => {
+      T.no(m.prolong, `${m.type} : sans prolongation`)
+      T.no(m.hasProlongLine, `${m.type} : sans trait`)
+      T.no(m.data.width, `${m.type} : sans largeur`)
+    })
+    made.forEach(m => AObjet.remove(m))
+  } finally {
+    AObjet.remove(acc) ; QuickKeyboard.clear('w') ; QuickKeyboard.clear('e')
+    HeldLetter.reset() ; setMode('normal')
+  }
+})
