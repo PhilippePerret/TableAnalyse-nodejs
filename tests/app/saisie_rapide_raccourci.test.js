@@ -1,4 +1,4 @@
-// Saisie rapide : ⌘ + Ctrl + Maj + k l'active ET la désactive ; activée,
+// Saisie rapide : ⌘ + Maj + k (#415 ; avec Ctrl aussi, #379) l'active ET la désactive ; activée,
 // le clavier s'affiche au milieu de la fenêtre (#379)
 const { QuickKeyboard } = await T.imp('QuickKeyboard')
 const { InputMenu } = await T.imp('MenuAMark')
@@ -11,9 +11,9 @@ const press = () => { kev('keydown', MODS) ; kev('keyup', MODS) }
 const quickOption = () => Array.from(InputMenu.menu.options).find(o => o.value == 'quick')
 
 T.test('accélérateur affiché dans le menu « Marques › Saisie › Rapide »', async () => {
-  T.eq(quickOption().dataset.accelerator, 'Cmd+Ctrl+Shift+K', 'data-accelerator')
+  T.eq(quickOption().dataset.accelerator, 'Cmd+Shift+K', 'data-accelerator')
   const path = [t('ui.menu.mark'), t('ui.menu.input'), quickOption().textContent.trim()]
-  await T.until(async () => (await T.invoke('test:appMenu', {path})).accelerator == 'Cmd+Ctrl+Shift+K', 'menu natif')
+  await T.until(async () => (await T.invoke('test:appMenu', {path})).accelerator == 'Cmd+Shift+K', 'menu natif')
 })
 
 T.test('le raccourci active puis désactive la saisie rapide', async () => {
@@ -27,9 +27,9 @@ T.test('le raccourci active puis désactive la saisie rapide', async () => {
     T.eq(QuickKeyboard.mode, 'normal', 'désactivée')
     T.eq(quickOption().dataset.checked, 'false', 'menu « Rapide » décoché')
     T.ok(kb().hidden, 'clavier masqué')
-    // Sans Ctrl : rien
-    kev('keydown', {metaKey: true, shiftKey: true}) ; kev('keyup', {metaKey: true, shiftKey: true})
-    T.eq(QuickKeyboard.mode, 'normal', '⌘ + Maj + k : rien')
+    // Sans Maj : rien
+    kev('keydown', {metaKey: true, key: 'k'}) ; kev('keyup', {metaKey: true, key: 'k'})
+    T.eq(QuickKeyboard.mode, 'normal', '⌘ + k : rien')
   } finally { InputMenu.onActivate(null, 'normal') }
 })
 
@@ -47,5 +47,17 @@ T.test('activée : clavier au milieu de la fenêtre, même déplacé avant', asy
     InputMenu.onActivate(null, 'quick')
     const r2 = kb().getBoundingClientRect()
     T.ok(Math.abs(r2.left + r2.width / 2 - window.innerWidth / 2) <= 1, 'par le menu : centré aussi')
+  } finally { InputMenu.onActivate(null, 'normal') }
+})
+
+T.test('vraies touches : ⌘ + Maj + k et ⌘ + Ctrl + Maj + k (#415)', async () => {
+  InputMenu.onActivate(null, 'normal')
+  try {
+    await T.invoke('test:realKey', {key: 'K', modifiers: ['meta', 'shift']})
+    await T.until(() => QuickKeyboard.mode == 'quick', '⌘ + Maj + k : activée')
+    await T.invoke('test:realKey', {key: 'K', modifiers: ['meta', 'shift']})
+    await T.until(() => QuickKeyboard.mode == 'normal', '⌘ + Maj + k : désactivée')
+    await T.invoke('test:realKey', {key: 'K', modifiers: ['meta', 'control', 'shift']})
+    await T.until(() => QuickKeyboard.mode == 'quick', '⌘ + Ctrl + Maj + k : activée')
   } finally { InputMenu.onActivate(null, 'normal') }
 })

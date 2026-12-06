@@ -166,7 +166,7 @@ export function onKeyDownUniversel(e){
     return onRelease(e, () => Analyse.current && Split.toggle())
   }
 
-  // Saisie rapide activée/désactivée : ⌘ + Ctrl + Maj + k (#379)
+  // Saisie rapide activée/désactivée : ⌘ + Maj + k (#379, #415)
   if ( isQuickInputShortcut(e) ) {
     return onRelease(e, () => InputMenu.toggleQuick())
   }
