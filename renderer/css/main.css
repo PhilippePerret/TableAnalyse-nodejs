@@ -243,8 +243,10 @@ div#panneau_partition_rapide div.qs-code-head {
 }
 div#panneau_partition_rapide span.qs-label { display: inline-flex; align-items: center; white-space: nowrap; }
 div#panneau_partition_rapide select#assistant_muscode { width: auto; min-width: 0; margin-top: 0; }
-/* Lien vers le manuel (cf. SuperBoard) */
-div#panneau_partition_rapide button.aide {
+/* Lien vers le manuel (cf. SuperBoard) : picto d'aide de tous les
+   panneaux (charte) */
+.panneau-ui button.aide,
+body[class] .panneau-ui button.aide {
   all: unset;
   font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.8em;
@@ -259,7 +261,7 @@ div#panneau_partition_rapide button.aide {
   color: white;
   opacity: 0.6;
 }
-div#panneau_partition_rapide button.aide:hover { opacity: 1; }
+.panneau-ui button.aide:hover { opacity: 1; }
 /* Code Mus : taille des textes des panneaux, et non celle des petits
    champs (14px, cf. themes.css) */
 div#panneau_partition_rapide textarea#music_score_code {
@@ -868,3 +870,5 @@ div#variables_panel span.vars-del:hover { color: #cc4870; }
 div#variables_panel div.vars-add-row { line-height: 0; }
 /* « + » collé à la ligne du bas de la table, coins carrés (charte) */
 body[class] div#variables_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
+div#text_styles_panel div.text-styles-intro { margin-top: 20px; font-size: 15px; }
+div#text_styles_panel div.text-styles-intro + textarea.text-styles-code { margin-top: 8px; }

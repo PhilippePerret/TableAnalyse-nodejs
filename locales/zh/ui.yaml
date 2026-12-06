@@ -998,6 +998,8 @@ prefs_long_text:
 
 # Styles des textes longs (#397)
 text_styles:
+  intro:            "文本中使用的选择器的 CSS 代码。"
+  help:             "帮助"
   menu:             "文本样式…"
   title:            "文本样式"
   button:           "样式…"

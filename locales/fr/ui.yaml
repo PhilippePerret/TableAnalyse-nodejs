@@ -1000,6 +1000,8 @@ prefs_long_text:
 
 # Styles des textes longs (#397)
 text_styles:
+  intro:            "Code CSS des sélecteurs à utiliser dans le texte."
+  help:             "Aide"
   menu:             "Styles des textes…"
   title:            "Styles des textes"
   button:           "Styles…"

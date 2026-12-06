@@ -57,7 +57,11 @@ export const TextStyles = {
     const btnOk     = DCreate('BUTTON', {class: 'btn-default', text: t('ui.buttons.ok')})
     listen(btnCancel, 'click', () => this.close())
     listen(btnOk, 'click', async () => { await this.save(area.value) ; this.close(true) })
-    const panel = DCreate('DIV', {id: 'text_styles_panel', inner: [DCreate('DIV', {class: 'body', inner: [area]}), DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})]})
+    // Explication et picto d'aide (manuel, ancre « long-texts-css », #404)
+    const help = DCreate('BUTTON', {class: 'aide', text: '?', title: t('ui.text_styles.help')})
+    listen(help, 'click', (e) => { e.stopPropagation() ; invoke('app:openManual', {anchor: 'long-texts-css'}).catch(err => console.error(err)) })
+    const intro = DCreate('DIV', {class: 'text-styles-intro', inner: [DCreate('SPAN', {text: t('ui.text_styles.intro')}), help]})
+    const panel = DCreate('DIV', {id: 'text_styles_panel', inner: [DCreate('DIV', {class: 'body', inner: [intro, area]}), DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})]})
     document.body.appendChild(panel)
     this.panel = panel
     addPanelHead(panel, {title: t('ui.text_styles.title'), onClose: () => this.close(), messages: true})

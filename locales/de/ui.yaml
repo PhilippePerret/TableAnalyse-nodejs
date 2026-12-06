@@ -999,6 +999,8 @@ prefs_long_text:
 
 # Styles des textes longs (#397)
 text_styles:
+  intro:            "CSS-Code der im Text zu verwendenden Selektoren."
+  help:             "Hilfe"
   menu:             "Textstile…"
   title:            "Textstile"
   button:           "Stile…"
