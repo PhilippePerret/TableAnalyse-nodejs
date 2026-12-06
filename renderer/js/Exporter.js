@@ -588,6 +588,7 @@ export class Stage {
     // (repères de l'écran : jamais à l'export, p.e. colonnes des textes
     // longs, #393)
     this.content.querySelectorAll('.col-guides').forEach(e => e.remove())
+    this.content.querySelectorAll('.invisible-line').forEach(e => e.classList.remove('invisible-line', 'invisible-line-content'))
     this.content.querySelectorAll(EXCLUDED).forEach(e => e.remove())
     this.content.querySelectorAll(UI_CLASSES.map(c => '.' + c).join(',')).forEach(e => e.classList.remove(...UI_CLASSES))
     this.holder.appendChild(this.content)

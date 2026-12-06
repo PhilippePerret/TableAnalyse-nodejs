@@ -1017,3 +1017,9 @@ div.amark.txt span.content.inline-edit {
 div.amark.txt.long div.col-guides { position: absolute; box-sizing: border-box; border: 1px dotted rgba(0,0,0,.3); pointer-events: none; }
 div.amark.txt.long div.col-guides span.col-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dotted rgba(0,0,0,.3); }
 @media print { div.col-guides { display: none !important; } }
+
+/* Marque invisible (trait transparent) : contour pointillé très léger,
+   sur la table seulement (#407) */
+div.amark.invisible-line:not(.invisible-line-content) { outline: 1px dotted rgba(0,0,0,.3); outline-offset: 0; }
+div.amark.invisible-line-content span.content { outline: 1px dotted rgba(0,0,0,.3); }
+@media print { div.amark.invisible-line, div.amark.invisible-line-content span.content { outline: none !important; } }

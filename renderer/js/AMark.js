@@ -945,6 +945,8 @@ observe(){
         this.initData = Object.assign({}, my.data)
         // La copie (Alt) n'entre pas dans le groupe de l'original
         delete this.initData.groups
+        // (copie : jamais la variable de l'original, #406)
+        delete this.initData.variable
         // Copie (Alt) d'une marque de la sélection (#277) ou d'un groupe
         // (#269) : toute la sélection, ou tout le groupe, est copiée ;
         // aperçu des autres marques pendant le déplacement
@@ -1005,6 +1007,7 @@ observe(){
           const copies = this.groupMembers.map(ao => {
             const data = JSON.parse(JSON.stringify(ao.data))
             delete data.id
+            delete data.variable
             delete data.grp
             data.groups && (data.groups = data.groups.map(g => newGroups[g] || (newGroups[g] = Groups.newId(Object.values(newGroups)))))
             Object.assign(data, {left: ao.left + dx, top: ao.top + dy})
@@ -1534,6 +1537,10 @@ applyBorder(){
   this.obj.classList.toggle('cb-obj', !!(hasW || line || color) && target == 'obj')
   this.obj.classList.toggle('cb-content', !!(hasW || line || color) && target == 'content')
   this.obj.classList.toggle('cbw', hasW)
+  // Marque invisible (trait transparent) : contour pointillé très léger,
+  // sur la table seulement (#407)
+  this.obj.classList.toggle('invisible-line', !!transparent)
+  this.obj.classList.toggle('invisible-line-content', !!transparent && target == 'content')
   this.obj.classList.toggle('cbl', !!line)
   this.obj.classList.toggle('cbc', !!color)
   hasW ? this.obj.style.setProperty('--cb-width', px(width)) : this.obj.style.removeProperty('--cb-width')

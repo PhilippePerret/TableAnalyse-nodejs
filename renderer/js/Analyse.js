@@ -726,6 +726,7 @@ static async exportCurrentToHtml(){
     */
     content.querySelectorAll('.ui-resizable-handle').forEach(h => h.remove())
     content.querySelectorAll('.col-guides').forEach(h => h.remove())
+    content.querySelectorAll('.invisible-line').forEach(e => e.classList.remove('invisible-line', 'invisible-line-content'))
     // Aucune marque d'interface à l'export (sélection, verrouillage)
     content.querySelectorAll('.selected, .locked, .chord-overlap').forEach(e => e.classList.remove('selected', 'locked', 'chord-overlap'))
     /*
