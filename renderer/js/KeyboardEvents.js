@@ -168,7 +168,8 @@ export function onKeyDownUniversel(e){
 
   // Saisie rapide activée/désactivée : ⌘ + Maj + k (#379, #415)
   if ( isQuickInputShortcut(e) ) {
-    return onRelease(e, () => InputMenu.toggleQuick())
+    // (affiché sans attendre le relâchement de ⌘ et Maj, #417)
+    return onRelease(e, () => InputMenu.toggleQuick(), {maxWait: 200})
   }
 
   if ( cmdKey(e) ) {

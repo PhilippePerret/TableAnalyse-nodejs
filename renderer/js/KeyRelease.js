@@ -24,7 +24,7 @@ let lastRelease = null // {event, clean}
 
 const codeOf = e => e.code || (typeof e.key == 'string' ? e.key.toLowerCase() : '')
 
-export function onRelease(e, action){
+export function onRelease(e, action, {maxWait} = {}){
   e.preventDefault()
   e.stopPropagation()
   if ( !pending ) {
@@ -33,6 +33,14 @@ export function onRelease(e, action){
         e.metaKey && 'Meta', e.ctrlKey && 'Control', e.shiftKey && 'Shift', e.altKey && 'Alt'
       ].filter(Boolean) : []
     pending = {code: codeOf(e), mods, action}
+    // +maxWait+ (ms) : action jouée au plus tard après ce délai, touches
+    // encore tenues (macOS n'envoie pas le relâchement d'une lettre tenue
+    // avec ⌘ : ⌘ et Maj gardés, rien ne se passait, #417) ; un clic
+    // avant l'annule toujours
+    if ( maxWait > 0 ) {
+      const p = pending
+      setTimeout(() => { if ( pending === p ) { pending = null ; p.action() } }, maxWait)
+    }
   }
   return false
 }

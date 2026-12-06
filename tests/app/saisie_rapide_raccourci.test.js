@@ -61,3 +61,26 @@ T.test('vraies touches : ⌘ + Maj + k et ⌘ + Ctrl + Maj + k (#415)', async ()
     await T.until(() => QuickKeyboard.mode == 'quick', '⌘ + Ctrl + Maj + k : activée')
   } finally { InputMenu.onActivate(null, 'normal') }
 })
+
+T.test('⌘ + Maj tenus après k : clavier affiché sans attendre leur relâchement (#417)', async () => {
+  const { hasPendingShortcut } = await T.imp('KeyRelease')
+  InputMenu.onActivate(null, 'normal')
+  try {
+    const t0 = performance.now()
+    kev('keydown', {metaKey: true, shiftKey: true})
+    T.eq(QuickKeyboard.mode, 'normal', 'pas à l’appui')
+    await T.until(() => QuickKeyboard.mode == 'quick', 'activée, touches encore tenues')
+    T.ok(performance.now() - t0 < 600, `vite (${Math.round(performance.now() - t0)} ms)`)
+    T.ok(kb() && !kb().hidden, 'clavier affiché')
+    // relâchement ensuite : rien de plus
+    kev('keyup', {key: 'Meta', code: 'MetaLeft', metaKey: false, shiftKey: true})
+    T.eq(QuickKeyboard.mode, 'quick', 'relâchement : toujours activée')
+    T.no(hasPendingShortcut(), 'plus rien en attente')
+    // clic avant le délai : annulé
+    InputMenu.onActivate(null, 'normal')
+    kev('keydown', {metaKey: true, shiftKey: true})
+    T.mouse(document.body, 'mousedown', {clientX: 700, clientY: 500})
+    await T.wait(400)
+    T.eq(QuickKeyboard.mode, 'normal', 'clic pendant l’appui : annulé')
+  } finally { InputMenu.onActivate(null, 'normal') }
+})
