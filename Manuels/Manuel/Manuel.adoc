@@ -4,7 +4,17 @@
 ////
 TODO
 
+DOCUMENTER : Poursuivre le détail du panneau Aspect pour un texte long
 DOCUMENTER : La nouvelle CB "Réduire les blancs" du panneau export.
+
+TUTORIEL : Utilisation des VARIABLES
+  + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.
+  * utilisation des variables
+    - comment on les définit
+    - l'intérêt quand le nom d'un motif devra bouger
+    - l'intérêt quand le nom du motif est compliqué
+    - liste de toutes les marques dont on peut définir la valeur en variable
+  * Nettoyage des systèmes
 
 TUTORIEL : toutes les façons de CRÉER UNE MARQUE
   * les SEPTS méthodes détaillées
@@ -30,14 +40,8 @@ TUTORIEL : toutes les façons de CRÉER UNE MARQUE
     - division de fenêtre
 
 TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
-
-TUTORIEL : 
-  * utilisation des variables
-    - comment on les définit
-    - l'intérêt quand le nom d'un motif devra bouger
-    - l'intérêt quand le nom du motif est compliqué
-    - liste de toutes les marques dont on peut définir la valeur en variable
-  * Nettoyage des systèmes
+  * réaliser un quiz
+  * commenter une partition d'élève
   
 TUTORIEL : Définition de la forme
   * Mise des marques de forme

@@ -1,87 +1,33 @@
 [[tags-text]]
 ==== Textes ====
 
-Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut être de la taille (taille de police) que l'on veut et être court ou long. Un long discours d'analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l'analyse.
+Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut être de la taille que l'on veut et être court comme long. Un long discours d'analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l'analyse.
 
-===== Placement d'un texte =====
+****
+* <<tags-texte-add>>
+* <<tags-texte-types>>
+* <<tags-texte-long>>
+* <<tags-texte-mef>>
+****
 
-Pour placer un texte :
+[[tags-texte-add]]
+===== Ajout d'un texte =====
 
-Il existe trois méthode pour placer <<techniques-pose-marques, plus ou moins rapidement une marque. Pour les textes, ce sera : 
+Pour ajouter un texte dans l'analyse, que ce soit un court sur ou dans la partition ou un long qui décrit ou commente l'analyse de façon générale, vous pouvez utiliser une <<tags-pose, méthode classique de pose de marque>>.
 
-|====
-| Méthode rapide | Méthode accélérée | Méthode lente
-
-| 
-| __(Le menu « Marques > Bloquer le type à… > Texte » doit être activé)__
-|
-
-| Pressez la touche « t » et cliquez à l'endroit où le texte doit être placé.
-| Cliquez à l'endroit voulu.
-| Cliquez à l'endroit voulu.
-
-|
-| 
-| Tapez « t »
-
-| Choissiez le type de texte 
-| Choissiez le type de texte 
-| Choissiez le type de texte 
-
-| Tapez le texte et cliquez « OK ».
-| Tapez le texte et cliquez « OK ».
-| Tapez le texte et cliquez « OK ».
-
-|====
 
 [[tags-texte-types]]
 ===== Les types de texte =====
 
-__(il est fort que depuis l'établissement de ce manuel, les types de texte aient changé. Mais vous pourrez très vite les comprendre en comprenant ceux présentés ici.)__
+Il existe fondamentalement deux types de texte, le court et <<long-texts, le long texte>>, même s'ils peuvent s'intervertir et se recouper en bien des pointss.
 
+[[tags-texte-long]]
+===== Les textes longs =====
 
-===== Mises en forme =====
+Les textes longs nécessitent une description particulière qui est faite dans le chapitre <<long-texts>>.
 
-====== Titres ======
+[[tags-texte-mef]]
+===== Mise en forme des textes =====
 
-Utiliser des signes '= titre =' pour définir les titres. Les titres peuvent aller jusqu'à 3 niveaux, suivant le nombre de signe '= '.
+Ce sujet est traité dans la section <<long-texts-mef>>
 
-Il est impératif de **fermer la marque de titre. '= titre' sera considéré comme le texte « titre » précédé du signe égal. Seul '= titre =' sera considéré comme un titre.
-
-NOTE: La taille de ces titres se règle dans les préférences, comme tous les autres aspects.
-
-====== Italiques et gras ======
-
-Pour mettre en italiques une portion de texte, entourez-le de deux traits plats. `__en italiques__` deviendra __en italiques__.
-
-Pour mettre en gras une portion de texte, entourez-le de deux astérisques. `**en gras**` deviendra **en gras**.
-
-====== Exposant ======
-
-Vous marquez les exposants en les entourant de `^`. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d'écrire le code `1\^er^`, qui produira `1^er^`.
-
-===== Utilisation des variables =====
-
-|====
-2+| **Variables générales**
-| `{title}`
-| Inscription du titre de la pièce dans le texte. Voir les <<analyse-infos, informations générales de l'analyse>>.
-
-| `{composer}` 
-| Inscription du compositeur dans le texte.
-
-| `{analysis-title}`
-| Pour écrire le titre de l'analyse dans le texte.
-
-| `{analyst}`
-| Pour écrire le nom de l'analyste dans le texte.
-
-2+| **Variables personnalisées**
-2+| Les variables personnalisées sont définies par exemple pour les motifs, dans le champ `variable`. Intéressant sur dans deux utilisations : 
-
-* lorsque le nom du motif est long
-* lorsque le nom du motif risque de changer et que vous ne voulez pas avoir à le modifier partout où il a été utilisé.
-
-|====
-
-Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l'on veut.

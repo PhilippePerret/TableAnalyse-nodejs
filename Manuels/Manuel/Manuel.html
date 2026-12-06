@@ -483,6 +483,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#tags-aspect">Aspect des marques</a></li>
 <li><a href="#tags-link">Trait de liaison entre deux marques</a></li>
 <li><a href="#tags-overlap">Chevauchement des marques</a></li>
+<li><a href="#tags-variable">Variable représentant des marques</a></li>
 <li><a href="#tags-coordonates">Coordonnées des marques</a></li>
 </ul>
 </li>
@@ -491,6 +492,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#chord-writing">Écriture valide des accords</a></li>
 <li><a href="#chords-input">Entrée des accords</a></li>
 <li><a href="#chords-output">Affichage des accords</a></li>
+</ul>
+</li>
+<li><a href="#long-texts">Les Textes longs</a>
+<ul class="sectlevel2">
+<li><a href="#long-texts-aspect">Aspect du texte</a></li>
+<li><a href="#long-texts-prefs">Préférences des textes longs</a></li>
+<li><a href="#long-texts-mef">Mises en forme</a></li>
+<li><a href="#long-texts-variables">Utilisation des variables</a></li>
 </ul>
 </li>
 <li><a href="#form">Forme de la pièce</a></li>
@@ -1760,6 +1769,9 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </li>
 <li>
 <p><a href="#tags-overlap">Chevauchement des marques</a></p>
+</li>
+<li>
+<p><a href="#tags-variable">Variable représentant des marques</a></p>
 </li>
 <li>
 <p><a href="#tags-coordonates">Coordonnées des marques</a></p>
@@ -3406,142 +3418,50 @@ Les segments verticaux ne se ferment pas.
 <div class="sect3">
 <h4 id="tags-text">Textes</h4>
 <div class="paragraph">
-<p>Pour insérer un texte quelconque dans l&#8217;analyse de la partition. Ce texte peut être de la taille (taille de police) que l&#8217;on veut et être court ou long. Un long discours d&#8217;analyse peut être rédigé, qui sera <a href="#analyse-export">exporté</a> en même temps que l&#8217;analyse.</p>
+<p>Pour insérer un texte quelconque dans l&#8217;analyse de la partition. Ce texte peut être de la taille que l&#8217;on veut et être court comme long. Un long discours d&#8217;analyse peut être rédigé, qui sera <a href="#analyse-export">exporté</a> en même temps que l&#8217;analyse.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#tags-texte-add">Ajout d&#8217;un texte</a></p>
+</li>
+<li>
+<p><a href="#tags-texte-types">Les types de texte</a></p>
+</li>
+<li>
+<p><a href="#tags-texte-long">Les textes longs</a></p>
+</li>
+<li>
+<p><a href="#tags-texte-mef">Mise en forme des textes</a></p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 <div class="sect4">
-<h5 id="_placement_dun_texte">Placement d&#8217;un texte</h5>
+<h5 id="tags-texte-add">Ajout d&#8217;un texte</h5>
 <div class="paragraph">
-<p>Pour placer un texte :</p>
+<p>Pour ajouter un texte dans l&#8217;analyse, que ce soit un court sur ou dans la partition ou un long qui décrit ou commente l&#8217;analyse de façon générale, vous pouvez utiliser une <a href="#tags-pose">méthode classique de pose de marque</a>.</p>
 </div>
-<div class="paragraph">
-<p>Il existe trois méthode pour placer &lt;&lt;techniques-pose-marques, plus ou moins rapidement une marque. Pour les textes, ce sera :</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Méthode rapide</th>
-<th class="tableblock halign-left valign-top">Méthode accélérée</th>
-<th class="tableblock halign-left valign-top">Méthode lente</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>(Le menu « Marques &gt; Bloquer le type à… &gt; Texte » doit être activé)</em></p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pressez la touche « t » et cliquez à l&#8217;endroit où le texte doit être placé.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cliquez à l&#8217;endroit voulu.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cliquez à l&#8217;endroit voulu.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tapez « t »</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Choissiez le type de texte</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Choissiez le type de texte</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Choissiez le type de texte</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tapez le texte et cliquez « OK ».</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tapez le texte et cliquez « OK ».</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tapez le texte et cliquez « OK ».</p></td>
-</tr>
-</tbody>
-</table>
 </div>
 <div class="sect4">
 <h5 id="tags-texte-types">Les types de texte</h5>
 <div class="paragraph">
-<p><em>(il est fort que depuis l&#8217;établissement de ce manuel, les types de texte aient changé. Mais vous pourrez très vite les comprendre en comprenant ceux présentés ici.)</em></p>
+<p>Il existe fondamentalement deux types de texte, le court et <a href="#long-texts">le long texte</a>, même s&#8217;ils peuvent s&#8217;intervertir et se recouper en bien des pointss.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_mises_en_forme">Mises en forme</h5>
-<div class="sect5">
-<h6 id="_titres">Titres</h6>
+<h5 id="tags-texte-long">Les textes longs</h5>
 <div class="paragraph">
-<p>Utiliser des signes '= titre =' pour définir les titres. Les titres peuvent aller jusqu&#8217;à 3 niveaux, suivant le nombre de signe '= '.</p>
-</div>
-<div class="paragraph">
-<p>Il est impératif de **fermer la marque de titre. '= titre' sera considéré comme le texte « titre » précédé du signe égal. Seul '= titre =' sera considéré comme un titre.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-La taille de ces titres se règle dans les préférences, comme tous les autres aspects.
-</td>
-</tr>
-</table>
-</div>
-</div>
-<div class="sect5">
-<h6 id="_italiques_et_gras">Italiques et gras</h6>
-<div class="paragraph">
-<p>Pour mettre en italiques une portion de texte, entourez-le de deux traits plats. <code><em>en italiques</em></code> deviendra <em>en italiques</em>.</p>
-</div>
-<div class="paragraph">
-<p>Pour mettre en gras une portion de texte, entourez-le de deux astérisques. <code><strong>en gras</strong></code> deviendra <strong>en gras</strong>.</p>
-</div>
-</div>
-<div class="sect5">
-<h6 id="_exposant">Exposant</h6>
-<div class="paragraph">
-<p>Vous marquez les exposants en les entourant de <code>^</code>. Par exemple, pour écrire « 1er » avec le « er » en exposant, il vous suffit d&#8217;écrire le code <code>1^er^</code>, qui produira <code>1<sup>er</sup></code>.</p>
-</div>
+<p>Les textes longs nécessitent une description particulière qui est faite dans le chapitre <a href="#long-texts">Les Textes longs</a>.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_utilisation_des_variables">Utilisation des variables</h5>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 50%;">
-<col style="width: 50%;">
-</colgroup>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Variables générales</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{title}</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Inscription du titre de la pièce dans le texte. Voir les <a href="#analyse-infos">informations générales de l&#8217;analyse</a>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{composer}</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Inscription du compositeur dans le texte.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{analysis-title}</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour écrire le titre de l&#8217;analyse dans le texte.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{analyst}</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour écrire le nom de l&#8217;analyste dans le texte.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Variables personnalisées</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Les variables personnalisées sont définies par exemple pour les motifs, dans le champ <code>variable</code>. Intéressant sur dans deux utilisations :</p>
-<p class="tableblock">* lorsque le nom du motif est long
-* lorsque le nom du motif risque de changer et que vous ne voulez pas avoir à le modifier partout où il a été utilisé.</p></td>
-</tr>
-</tbody>
-</table>
+<h5 id="tags-texte-mef">Mise en forme des textes</h5>
 <div class="paragraph">
-<p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
+<p>Ce sujet est traité dans la section <a href="#long-texts-mef">Mises en forme</a></p>
 </div>
 </div>
 </div>
@@ -3817,6 +3737,18 @@ Vous pouvez supprimer de la liste un item en cliquant sur la croix.</p></td>
 </table>
 </div>
 <div class="sect2">
+<h3 id="tags-variable">Variable représentant des marques</h3>
+<div class="paragraph">
+<p>Pour chaque marque, on peut définir une variable qui permettra d&#8217;y faire référence plus tard et obtenir des informations de cette marque, par exemple sa ou ses mesures, sa longueur, etc.</p>
+</div>
+<div class="sect3">
+<h4 id="tags-multi-variable">Variable à plusieurs marques</h4>
+<div class="paragraph">
+<p>Certaines variables peuvent être utilisées avec profit pour plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L&#8217;analyse pourra les entourer d&#8217;un <a href="#tags-circle">cercle</a> ou les mettre dans un <a href="#tags-cadre">cadre</a> et donner à ce cercle ou ce cadre la valeur de variable <code>sensible</code>. Il lui suffira ensuite d&#8217;écrire dans le texte quelque chose comme : « On trouve aux mesures {sensible-mesures} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »</p>
+</div>
+</div>
+</div>
+<div class="sect2">
 <h3 id="tags-coordonates">Coordonnées des marques</h3>
 <div class="paragraph">
 <p>Pour le moment, cette fonctionnalité ne sert à rien (c&#8217;est un reste de la version « dynosaure » de l&#8217;application), mais si ça vous chante, vous pouvez activer le menu « Options &gt; Afficher les coordonnées » et voir les coordonnées précises de chaque marque en bas à gauche de la fenêtre.</p>
@@ -3930,6 +3862,292 @@ L&#8217;écriture en <strong>notation américaine</strong> (3<sup>e</sup> valeur
 <h3 id="chords-output">Affichage des accords</h3>
 <div class="paragraph">
 <p>L&#8217;affiche des accords en note batave (A, B, C…) ou en note italienne (Do, Ré, Mi…) est déterminé par le réglage dans les préférences (section « Notation des acccords »).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="long-texts">Les Textes longs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Les textes longs, qui permettent de commenter en profondeur une analyse, méritent une attention toute <em>particulière</em> puisqu&#8217;un soin <em>particulier</em> a été mis à les rendre parfaitement bien.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#long-texts-aspect">Aspect du texte</a></p>
+</li>
+<li>
+<p><a href="#long-texts-prefs">Préférences des textes longs</a></p>
+</li>
+<li>
+<p><a href="#long-texts-mef">Mises en forme</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="long-texts-aspect">Aspect du texte</h3>
+<div class="paragraph">
+<p>Comme pour les autres marques, on peut régler de nombreux aspects du texte par le menu « Aspect… » (dans le menu « Marques » ou le menu contextuel du texte) à savoir :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/_boite.png" alt="Panneau « texte long »"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/police.png" alt="police"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir la police de caractère à utiliser pour l&#8217;ensemble du texte. Elle pourra être redéfinie pontuellement grâce aux styles « en ligne ».</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/police-taille.png" alt="police taille"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir la taille de la police à utiliser. Attention, elle doit être choisie « visuellement » par rapport à la partition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/alignement.png" alt="alignement"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir l&#8217;alignement global du texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/pleine-largeur.png" alt="pleine largeur"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir que le texte doit occuper toute la largeur de la page.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="long-texts-prefs">Préférences des textes longs</h3>
+<div class="paragraph">
+<p>Toutes les valeurs définissables dans le <a href="#long-texts-aspect">panneau de l&#8217;aspect</a> peuvent presque toutes posséder des valeurs par défaut, qu&#8217;on peut fixer dans le panneau des <a href="#prefs">préférences</a>, dans la section « <a href="#prefs-long-texts">Textes longs</a> ».</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="long-texts-mef">Mises en forme</h3>
+<div class="paragraph">
+<p>Pour être mis en forme, les textes utilisent la puissante syntaxe asciidoc étendue aux sélecteurs CSS.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>= Niveau 1 =</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Titre de niveau 1 (contrairement à du pur asciidoc, le <strong>signe de fin est obligatoire</strong>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>== Niveau 2 ==</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Titre de niveau 2 (idem : signes de fin obligatoires).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>======= Niveau 6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut aller jusqu&#8217;au titre de niveau 6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code><strong>*gras</strong>*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte en gras (évitez toutefois le gras si vous devez imprimer un document sérieux).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code><em>_italiques_</em></code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte en italiques.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code><mark>#surligné</mark>#</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte surligné.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>^exposant^</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte en exposant, comme dans 1<sup>er</sup> ou 1<sup>re</sup> et XII<sup>e</sup> siècle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\{.parag} Texte.</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour mettre tout le paragraphe au style défini par <code>.parag</code>. Voir la partie <a href="#long-texts-css">styles CSS</a> comment les définir.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\{.char}#texte#</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour appliquer le style CSS défini par <code>.char</code> au texte compris entre les deux croisillons.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="long-texts-variables">Utilisation des variables</h3>
+<div class="paragraph">
+<p>La rédaction et la tenue à jour des textes peuvent être grandement facilités par l&#8217;utilisation des <em>variables</em> (générales ou personnalisées). Vous pouvez même voir des <a href="#long-texts-variables-usages">usages originaux</a> de ces variables.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>VARIABLES GÉNÉRALES</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{title}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inscription du titre de la pièce dans le texte. Voir les <a href="#analyse-infos">informations générales de l&#8217;analyse</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{composer}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inscription du compositeur dans le texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{analysis-title}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour écrire le titre de l&#8217;analyse dans le texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{analyst}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour écrire le nom de l&#8217;analyste dans le texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>VARIABLES PRÉDÉFINIES</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Les variables prédéfinies permettant d&#8217;obtenir principalement des informations sur les mesures (mesures des parties, mesure(s) d&#8217;un motif, etc.). Pour pouvoir les utiliser, il faut définir le champ <code>variable</code> des <a href="#tags-variable">marques <em>varialisables</em></a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-length</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Longueur en nombre de mesures de la portion, du motif, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-count</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le nombre d&#8217;itérations pour les <a href="#tags-multi-variable">variable multi-marque</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-start</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mesure de départ de la portion, du motif, etc. (note : sans unité, seulement le numéro).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-end</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mesure de fin de la portion, du motif, etc. (note : sans unité, seulement le numéro).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-mesures</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intervale de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <a href="#tags-multi-variable">variable multi-marque</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-measures</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem (version anglaise).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>VARIABLES PERSONNALISÉES</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Les variables personnalisées sont définies explicitement dans le panneau « Analyse &gt; Variables… » ou « Outils &gt; Variables… » et marque leur valeur dans un texte quand elles sont entourées de crochets.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
+</div>
+<div class="sect3">
+<h4 id="long-texts-variables-usages">Usages originaux des variables =====</h4>
+<div class="paragraph">
+<p>Trouvez ci-dessous des usages des variables très pratiques pour l&#8217;analyse ou les commentaires sur une partition (quand on est prof d&#8217;instrument par exemple, ou pour un quiz).</p>
+</div>
+<div class="sect4">
+<h5 id="_relèves_invisibles">Relèves invisibles</h5>
+<div class="paragraph">
+<p>Imaginons que nous voulions, dans un texte de l&#8217;analyse, mentionner les endroits où une sensible de tonalité mineure est utilisée, dans pourtant que cette sensible soit mise en exergue dans la partition — par exemple pour un jeu qui consisterait à entourer ces sensibles. Voilà la démarche :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>mettez une marque de type « Cercle » autour de chaque sensible,</p>
+</li>
+<li>
+<p>réglez le bord de ce cercle à « transparent »,</p>
+</li>
+<li>
+<p>donnez à TOUTES ces marques le nom de variable « sensible ».</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Il vous suffit ensuite de mettre un texte contenant par exemple :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Il existe {sensible-count} sensibles de tonalités mineures dans cet extrait, aux mesures {sensible-mesures}. Entourez-les.</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="long-texts-css">Styles CSS</h4>
+<div class="paragraph">
+<p>Les styles de texte (styles de paragraphe et styles de caractères) sont définis si vous :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez « Marques &gt; Styles des textes… ».</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Dans les textes, vous utilisez <code>{&lt;selecteur&gt;} Le texte.</code> pour mettre le paragraphe dans le style défini par <code>&lt;selecteur&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Par exemple :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>{.centre}Ceci est un texte centré.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Et dans le panneau des styles :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>.centre {
+  display: block;
+  text-align: center;
+}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>De la même manière pour des styles de caractères :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Ceci est un texte {.orange}#en orange#.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Avec :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>.orange {
+  color: orange;
+}</pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Notez les croisillons <code>#</code> qui entourent le texte à styliser.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Vous trouverez facilement sur le web des informations sur le code CSS et vous pourrez même demander à un IA de vous écrire le code en lui expliquant la mise en forme que vous recherhez.</p>
+</div>
 </div>
 </div>
 </div>
@@ -5471,6 +5689,52 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Espace après</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Espace blanc laissé au-dessous du titre, mais seulement à l&#8217;export en PDF ou SVG, pas sur la table d&#8217;analyse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-long-texts"></a><strong>Textes longs</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences concernant les textes longs (certaines concernant aussi les textes de tout type)</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Police</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choix de la police et de la taille par défaut.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Interlignage</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taille de l&#8217;interligne.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Alignement</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement par défaut du texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Identation première ligne</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indentation de la première ligne d&#8217;un paragraphe.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Césures</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case pour que les césures de texte soient traitées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Marges</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marges, mais seulement à l&#8217;intérieur du bloc de texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Colonnes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Réglez ce paramètre si le texte doit toujours être présenté dans des colonnes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Veuves et orphelines</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Traitement des lignes isolées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Traits</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aspect du traits entourant le texte, s&#8217;il en possède un.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Couleur</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur du texte.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Traits</strong></p></td>
@@ -9756,7 +10020,7 @@ Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-05 17:54:21 +0100
+Last updated 2026-12-06 10:26:38 +0100
 </div>
 </div>
 </body>

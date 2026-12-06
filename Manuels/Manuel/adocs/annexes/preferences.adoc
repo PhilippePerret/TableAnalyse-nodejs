@@ -158,6 +158,20 @@ Dans les préférences de l'application (`Cmd + ,` — ou `Ctrl` sous Windows), 
 | Espace après
 | Espace blanc laissé au-dessous du titre, mais seulement à l'export en PDF ou SVG, pas sur la table d'analyse.
 
+2+| [[prefs-long-texts]]**Textes longs**
+2+| __Préférences concernant les textes longs (certaines concernant aussi les textes de tout type)__
+
+| __Police__ | Choix de la police et de la taille par défaut.
+| __Interlignage__ | Taille de l'interligne.
+| __Alignement__    | Alignement par défaut du texte.
+| __Identation première ligne__ | Indentation de la première ligne d'un paragraphe.
+| __Césures__   | Cochez cette case pour que les césures de texte soient traitées.
+| __Marges__    | Marges, mais seulement à l'intérieur du bloc de texte.
+| __Colonnes__  | Réglez ce paramètre si le texte doit toujours être présenté dans des colonnes.
+| __Veuves et orphelines__ | Traitement des lignes isolées.
+| __Traits__ | Aspect du traits entourant le texte, s'il en possède un.
+| __Couleur__ | Couleur du texte.
+
 2+| **Traits**
 2+| __Préférences concernant tous les traits utilisables pour l'analyse, cadre et autres cercles.__
 

@@ -4,6 +4,8 @@ include::marques.adoc[]
 
 include::accords.adoc[]
 
+include::textes-longs.adoc[]
+
 include::forme.adoc[]
 
 include::partage.adoc[]

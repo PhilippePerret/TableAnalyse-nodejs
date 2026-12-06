@@ -22,6 +22,7 @@ Voir <<tags-types, tous les types de marques>>.
 * <<tags-aspect, Aspect des marques (bords, tailles…)>>
 * <<tags-link, Lier deux marques>>
 * <<tags-overlap, Chevauchement des marques>>
+* <<tags-variable>>
 * <<tags-coordonates>>
 ****
 
@@ -706,6 +707,17 @@ Parfois, lorsque l'on passe de notation batave (A, B, C…) en notation italienn
 | Pour trouver le chevauchement, cliquez sur le voyant puis choisissez la ligne voulue. Vous rejoindrez aussitôt la mesure en question et pourrez corriger ce chevauchement. +
 Vous pouvez supprimer de la liste un item en cliquant sur la croix.
 |====
+
+[[tags-variable]]
+=== Variable représentant des marques ===
+
+Pour chaque marque, on peut définir une variable qui permettra d'y faire référence plus tard et obtenir des informations de cette marque, par exemple sa ou ses mesures, sa longueur, etc.
+
+[[tags-multi-variable]]
+==== Variable à plusieurs marques ====
+
+Certaines variables peuvent être utilisées avec profit pour plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L'analyse pourra les entourer d'un <<tags-circle, cercle>> ou les mettre dans un <<tags-cadre, cadre>> et donner à ce cercle ou ce cadre la valeur de variable `sensible`. Il lui suffira ensuite d'écrire dans le texte quelque chose comme : « On trouve aux mesures {sensible-mesures} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »
+
 
 [[tags-coordonates]]
 === Coordonnées des marques ===
