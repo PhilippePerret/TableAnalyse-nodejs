@@ -31,7 +31,7 @@ const INFOS_VARIABLES = {
 // « multi-marques »)
 const hasVariable = ao => ao.isMark && !!ao.data.variable
 // Suffixes des variables de mesure (#401) : {<variable>-start}…
-const MEASURE_SUFFIX = /^(.+)-(start|end|mesures|measures|length)$/
+const MEASURE_SUFFIX = /^(.+)-(start|end|mesures|measures|length|count)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
 
@@ -46,10 +46,14 @@ export class Variables {
   static watchChanges(){
     if ( this._watching ) return
     this._watching = true
-    on('analyse:modified', () => {
+    const later = () => {
       clearTimeout(this._refreshTimer)
       this._refreshTimer = setTimeout(() => this.refresh(), 300)
-    })
+    }
+    on('analyse:modified', later)
+    // (ouverture : mesures lisibles seulement une fois les systèmes et
+    // leurs numéros placés, #405)
+    on('systems:loaded', () => this.refresh())
   }
 
   static async loadCustom(){
@@ -94,7 +98,8 @@ export class Variables {
 
   /**
    * Valeur d'une variable de mesure (#401) : {<v>-start}, {<v>-end},
-   * {<v>-mesures} (ou -measures), {<v>-length}.
+   * {<v>-mesures} (ou -measures), {<v>-length}, {<v>-count} (nombre de
+   * marques de la variable, #405).
    * - Une marque de forme (portion) : première et dernière mesures de la
    *   portion, « mes. 12-30 », nombre de mesures.
    * - Une autre marque : sa mesure.
@@ -108,6 +113,7 @@ export class Variables {
     const [, base, kind] = m
     const marks = this.marksOf(base)
     if ( !marks.length ) return undefined
+    if ( kind == 'count' ) return String(marks.length)
     const abbr = t('ui.variables.measures_abbr')
     if ( marks.length == 1 ) {
       const mark = marks[0]
