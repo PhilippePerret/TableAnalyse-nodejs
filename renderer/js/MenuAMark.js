@@ -195,6 +195,8 @@ export class InputMenu extends MenusTool {
     // Saisie rapide activée/désactivée : ⌘ + Maj + k (#379, #415)
     const quick = Array.from(this.menu.options).find(o => o.value == 'quick')
     quick && (quick.dataset.accelerator = QUICK_INPUT_ACCELERATOR)
+    // Croix du clavier : saisie normale (#416)
+    QuickKeyboard.onClose = () => this.onActivate(null, 'normal')
     this.check(QuickKeyboard.mode)
   }
 

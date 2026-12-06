@@ -211,3 +211,40 @@ T.test('marque prolongée affectée à une touche : posée sans son trait de pro
     HeldLetter.reset() ; setMode('normal')
   }
 })
+
+T.test('croix du clavier : saisie rapide annulée (saisie normale, menu décoché) (#416)', async () => {
+  setMode('quick')
+  try {
+    const x = kb().querySelector('span.qk-close')
+    T.ok(x, 'croix présente')
+    const rk = kb().getBoundingClientRect(), rx = x.getBoundingClientRect()
+    T.ok(rx.right <= rk.right - 10 && rx.top >= rk.top + 5, 'en haut à droite, en retrait')
+    T.ok(rx.top + rx.height <= keyEl(QuickKeyboard.letters[4]).getBoundingClientRect().top, 'au-dessus des touches')
+    const found = newIds()
+    await T.invoke('test:realClick', {x: Math.round(rx.left + rx.width / 2), y: Math.round(rx.top + rx.height / 2)})
+    await T.until(() => QuickKeyboard.mode == 'normal', 'saisie normale')
+    T.ok(kb().hidden, 'clavier masqué')
+    T.eq(Array.from(InputMenu.menu.options).find(o => o.value == 'quick').dataset.checked, 'false', 'menu « Rapide » décoché')
+    T.eq(found().length, 0, 'aucune marque créée')
+  } finally { setMode('normal') }
+})
+
+T.test('touche : nom lisible (texte en clair si la marque réduite serait illisible) (#418)', async () => {
+  setMode('quick')
+  try {
+    QuickKeyboard.assign('w', {type: 'txt', subtype: 'size1', content: 'Exposition du premier thème'})
+    QuickKeyboard.assign('x', {type: 'mot', content: 'Motif principal'})
+    QuickKeyboard.assign('c', {type: 'acc', content: 'C'})
+    for ( const l of ['w', 'x'] ) {
+      const txt = keyEl(l).querySelector('.qk-text')
+      T.ok(txt, `${l} : texte en clair`)
+      T.ok(parseFloat(getComputedStyle(txt).fontSize) >= 12, `${l} : taille lisible (${getComputedStyle(txt).fontSize})`)
+      T.no(keyEl(l).querySelector('.qk-sign'), `${l} : pas de marque minuscule`)
+      const rt = txt.getBoundingClientRect(), rk = keyEl(l).getBoundingClientRect()
+      T.ok(rt.left >= rk.left && rt.right <= rk.right && rt.bottom <= rk.bottom, `${l} : dans la touche`)
+    }
+    T.includes(keyEl('w').querySelector('.qk-text').textContent, 'Exposition', 'texte de la marque')
+    const sign = keyEl('c').querySelector('.qk-sign')
+    T.ok(sign, 'petite marque (accord) : son aspect')
+  } finally { ['w', 'x', 'c'].forEach(l => QuickKeyboard.clear(l)) ; setMode('normal') }
+})

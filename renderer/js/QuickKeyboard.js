@@ -10,6 +10,9 @@ import { HeldLetter } from './HeldLetter.js'
 
 const MODE_KEY = 'input_mode'
 const POS_KEY  = 'quick_keyboard_pos'
+// Réduction en deçà de laquelle le texte d'une marque n'est plus lisible
+// sur sa touche (#418)
+const MIN_READABLE_SCALE = 0.5
 
 /**
  * QuickKeyboard — saisie rapide (#260, cf. .claude/saisie_rapide_260.md)
@@ -105,6 +108,10 @@ export const QuickKeyboard = {
       return
     }
     const o = DCreate('DIV', {id: 'quick_keyboard'})
+    // Croix : fermer le clavier = saisie normale (#416, cf. onClose)
+    const close = DCreate('SPAN', {class: 'qk-close', text: '×', title: t('ui.buttons.close')})
+    listen(close, 'click', (e) => { e.stopPropagation() ; this.onClose ? this.onClose() : (this.mode = 'normal') })
+    o.appendChild(close)
     this.keyEls = {}
     this.rows.forEach((row, i) => {
       const r = DCreate('DIV', {class: `qk-row r${i + 1}`})
@@ -143,11 +150,21 @@ export const QuickKeyboard = {
     key.appendChild(box)
     const sign = this.buildSign(data)
     sign && box.appendChild(sign)
-    // Réduite (et tronquée) pour tenir dans la touche
+    // Réduite pour tenir dans la touche ; trop réduite pour être lue :
+    // son texte, en clair, à taille lisible (#418)
     if ( sign ) {
       const w = sign.offsetWidth, h = sign.offsetHeight
-      const k = Math.max(0.2, Math.min(1, (box.clientWidth - 2) / (w || 1), (box.clientHeight - 2) / (h || 1)))
-      sign.style.transform = `scale(${k})`
+      const k = Math.min(1, (box.clientWidth - 2) / (w || 1), (box.clientHeight - 2) / (h || 1))
+      const text = String(data.content || '').replace(/__RET__/g, ' ').trim()
+      if ( k < MIN_READABLE_SCALE && text ) {
+        sign.remove()
+        // (langue : coupure des mots par syllabes)
+        const span = DCreate('SPAN', {class: 'qk-text', text})
+        span.lang = document.documentElement.lang || navigator.language || 'fr'
+        box.appendChild(span)
+      } else {
+        sign.style.transform = `scale(${Math.max(0.2, k)})`
+      }
     }
   },
 
@@ -183,6 +200,10 @@ export const QuickKeyboard = {
       held === letter || key.classList.remove('miss')
     })
   },
+
+  // Croix du clavier : saisie normale (donné par InputMenu, qui coche
+  // son menu : pas d'import croisé)
+  onClose: null,
 
   /* --- Saisie --- */
 
