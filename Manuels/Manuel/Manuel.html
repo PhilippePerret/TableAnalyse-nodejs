@@ -1187,7 +1187,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="12"><p class="tableblock"><span class="image"><img src="images/exportation/panneau-exportation.png" alt="Panneau d&#8217;exportation de l&#8217;analyse" width="600"></span></p></td>
+<td class="tableblock halign-left valign-top" rowspan="5"><p class="tableblock"><span class="image"><img src="images/exportation/panneau-exportation.png" alt="Panneau d&#8217;exportation de l&#8217;analyse" width="600"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Format</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Format du fichier final, entre PDF et SVG pour le moment</p></td>
 </tr>
@@ -1209,31 +1209,31 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mesures exportées</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Unité utilisée</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Unité pour la définition de la taille qui suit.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Unité pour la définition de la taille qui suit.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Format du papier</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-explicatif. Pour une taille personnalisée, c&#8217;est l&#8217;unité ci-dessus qui sera utilisée.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Auto-explicatif. Pour une taille personnalisée, c&#8217;est l&#8217;unité ci-dessus qui sera utilisée.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Orientation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marge</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c&#8217;est marge haute et basse, puis marge droite et gauche (<code>haute/basse droite/gauche</code>, séparateur = espace, rien d&#8217;autre), si QUATRE valeurs, c&#8217;est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d&#8217;une montre (<code>haute gauche basse droite</code>), toujours dans l&#8217;unité choisie plus haut.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c&#8217;est marge haute et basse, puis marge droite et gauche (<code>haute/basse droite/gauche</code>, séparateur = espace, rien d&#8217;autre), si QUATRE valeurs, c&#8217;est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d&#8217;une montre (<code>haute gauche basse droite</code>), toujours dans l&#8217;unité choisie plus haut.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Espace blanc maximal</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">En exportant l&#8217;analyse, l&#8217;application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <a href="#delete-white-spaces">Suppression des blancs</a>.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">En exportant l&#8217;analyse, l&#8217;application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <a href="#delete-white-spaces">Suppression des blancs</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mémorisation des réglages</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On peut consigner ces réglages pour qu&#8217;ils soient affichés par défaut chaque fois qu&#8217;on doit exporter.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut consigner ces réglages pour qu&#8217;ils soient affichés par défaut chaque fois qu&#8217;on doit exporter.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3915,8 +3915,45 @@ L&#8217;écriture en <strong>notation américaine</strong> (3<sup>e</sup> valeur
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir l&#8217;alignement global du texte.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/marges-1.png" alt="marges 1"></span><br>
+<span class="image"><img src="images/panneaux/texte/marges-2.png" alt="marges 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les marges, ici, ne concerne pas la page, mais la distance entre le bord et le texte. Particulièrement utile si l&#8217;on ajoute un cadre autour du texte (cf. ci-dessous).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/pleine-largeur.png" alt="pleine largeur"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir que le texte doit occuper toute la largeur de la page.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Pour définir que le texte doit occuper toute la largeur de la page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/colonnes-1.png" alt="colonnes 1"></span> <span class="image"><img src="images/panneaux/texte/colonnes-2.png" alt="colonnes 2"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Pour définir des colonnes pour les longs textes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/traits.png" alt="traits"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Pour définir Le trait qui peut entourer le texte, au niveau de son aspect (continue, pointillés ou transparent), de son épaisseur et en choisissant les traits à afficher.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/couleurs.png" alt="couleurs"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Couleur des textes et/ou traits.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/intensite.png" alt="intensite"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Réglage de l&#8217;intensité du texte (et ses bords), pour lui donner plus ou moins de présence.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/rotation.png" alt="rotation"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">S&#8217;il faut mettre le texte de travers (et pourquoi pas ?…).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/btn-styles.png" alt="btn styles"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Ouvre le panneau pour définir les <a href="#long-texts-css">styles CSS du texte</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/btn-valeurs-default.png" alt="btn valeurs default"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">En cliquant sur ce bouton, vous remettez dans tous les champs les valeurs par défaut. Cf. <a href="#prefs-long-texts">les préférences</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/texte/btn-define-as-prefs.png" alt="btn define as prefs"></span></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Définit les valeurs courantes comme les valeurs par défaut de l&#8217;application, donc les réglages qui seront appliqués par défaut aux longs textes.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4049,7 +4086,7 @@ L&#8217;écriture en <strong>notation américaine</strong> (3<sup>e</sup> valeur
 <p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
 </div>
 <div class="sect3">
-<h4 id="long-texts-variables-usages">Usages originaux des variables =====</h4>
+<h4 id="long-texts-variables-usages">Usages originaux des variables</h4>
 <div class="paragraph">
 <p>Trouvez ci-dessous des usages des variables très pratiques pour l&#8217;analyse ou les commentaires sur une partition (quand on est prof d&#8217;instrument par exemple, ou pour un quiz).</p>
 </div>

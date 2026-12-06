@@ -13,18 +13,32 @@ Pour procéder à l'export :
 |====
 | Panneau | Paramètre | Description
 
-.12+| image:images/exportation/panneau-exportation.png[Panneau d'exportation de l'analyse, width=600]
+.5+| image:images/exportation/panneau-exportation.png[Panneau d'exportation de l'analyse, width=600]
 | Format | Format du fichier final, entre PDF et SVG pour le moment
 | Type de document | Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.
 | [[analyse-theme]]Thème | Aspect général de l'analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.
 | Export en couleur | S'explique de soi-même. Les couleurs sont réglées dans les <<prefs, préférences>>.
 | Format de page    | On peut exporter en page unique (style PDF continu) ou avec un format défini (A4, A5, etc.)
-| Mesures exportées | On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.
-| Unité utilisée    | Unité pour la définition de la taille qui suit.
-| Format du papier  | Auto-explicatif. Pour une taille personnalisée, c'est l'unité ci-dessus qui sera utilisée.
-| Orientation       | En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)
-| Marge | Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c'est marge haute et basse, puis marge droite et gauche (`haute/basse droite/gauche`, séparateur = espace, rien d'autre), si QUATRE valeurs, c'est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d'une montre (`haute gauche basse droite`), toujours dans l'unité choisie plus haut.
-| Espace blanc maximal | En exportant l'analyse, l'application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <<delete-white-spaces, Suppression des blancs>>.
-| Mémorisation des réglages | On peut consigner ces réglages pour qu'ils soient affichés par défaut chaque fois qu'on doit exporter.
+
+| Mesures exportées 
+2+| On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.
+
+| Unité utilisée    
+2+| Unité pour la définition de la taille qui suit.
+
+| Format du papier
+2+| Auto-explicatif. Pour une taille personnalisée, c'est l'unité ci-dessus qui sera utilisée.
+
+| Orientation
+2+| En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)
+
+| Marge
+2+| Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c'est marge haute et basse, puis marge droite et gauche (`haute/basse droite/gauche`, séparateur = espace, rien d'autre), si QUATRE valeurs, c'est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d'une montre (`haute gauche basse droite`), toujours dans l'unité choisie plus haut.
+
+| Espace blanc maximal
+2+| En exportant l'analyse, l'application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <<delete-white-spaces, Suppression des blancs>>.
+
+| Mémorisation des réglages
+2+| On peut consigner ces réglages pour qu'ils soient affichés par défaut chaque fois qu'on doit exporter.
 
 |====

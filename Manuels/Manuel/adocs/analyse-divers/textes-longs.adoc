@@ -26,8 +26,36 @@ Comme pour les autres marques, on peut régler de nombreux aspects du texte par 
 | image:images/panneaux/texte/alignement.png[]
 | Pour définir l'alignement global du texte.
 
+| image:images/panneaux/texte/marges-1.png[] +
+image:images/panneaux/texte/marges-2.png[]
+| Les marges, ici, ne concerne pas la page, mais la distance entre le bord et le texte. Particulièrement utile si l'on ajoute un cadre autour du texte (cf. ci-dessous).
+
 | image:images/panneaux/texte/pleine-largeur.png[]
-| Pour définir que le texte doit occuper toute la largeur de la page.
+2+| Pour définir que le texte doit occuper toute la largeur de la page.
+
+| image:images/panneaux/texte/colonnes-1.png[] image:images/panneaux/texte/colonnes-2.png[]
+2+| Pour définir des colonnes pour les longs textes.
+
+| image:images/panneaux/texte/traits.png[]
+2+| Pour définir Le trait qui peut entourer le texte, au niveau de son aspect (continue, pointillés ou transparent), de son épaisseur et en choisissant les traits à afficher.
+
+| image:images/panneaux/texte/couleurs.png[]
+2+| Couleur des textes et/ou traits.
+
+| image:images/panneaux/texte/intensite.png[]
+2+| Réglage de l'intensité du texte (et ses bords), pour lui donner plus ou moins de présence.
+
+| image:images/panneaux/texte/rotation.png[]
+2+| S'il faut mettre le texte de travers (et pourquoi pas ?…).
+
+| image:images/panneaux/texte/btn-styles.png[]
+2+| Ouvre le panneau pour définir les <<long-texts-css, styles CSS du texte>>.
+
+| image:images/panneaux/texte/btn-valeurs-default.png[]
+2+| En cliquant sur ce bouton, vous remettez dans tous les champs les valeurs par défaut. Cf. <<prefs-long-texts, les préférences>>.
+
+| image:images/panneaux/texte/btn-define-as-prefs.png[]
+2+| Définit les valeurs courantes comme les valeurs par défaut de l'application, donc les réglages qui seront appliqués par défaut aux longs textes.
 
 |====
 
@@ -90,7 +118,7 @@ La rédaction et la tenue à jour des textes peuvent être grandement facilités
 Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l'on veut.
 
 [[long-texts-variables-usages]]
-==== Usages originaux des variables =====
+==== Usages originaux des variables ====
 
 Trouvez ci-dessous des usages des variables très pratiques pour l'analyse ou les commentaires sur une partition (quand on est prof d'instrument par exemple, ou pour un quiz).
 
