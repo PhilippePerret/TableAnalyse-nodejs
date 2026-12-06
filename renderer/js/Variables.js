@@ -23,9 +23,29 @@ const INFOS_VARIABLES = {
   , 'analyst':        'analyst'
 }
 
+// Types de marque qui peuvent définir une variable (nom de la marque) :
+// motif, forme (#400)
+export const VARIABLE_TYPES = ['mot', 'frm']
+
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
 
 export class Variables {
+
+  // Variables personnalisées de l'analyse (#399) : [{name, value}]
+  // (fichier variables.yaml, panneau « Variables », cf. VariablesPanel)
+  static custom = []
+
+  static async loadCustom(){
+    try { this.custom = await invoke('analyse:getVariables') || [] } catch(err) { console.error(err) ; this.custom = [] }
+    this.refresh()
+    return this.custom
+  }
+  static async saveCustom(list){
+    this.custom = list.map(({name, value}) => ({name, value: String(value ?? '')}))
+    await invoke('analyse:saveVariables', {variables: this.custom})
+    this.refresh()
+  }
+  static customOf(name){ return this.custom.find(v => v.name == name) }
 
   /**
    * @return le nom de variable +name+ nettoyé (accolades et espaces
@@ -43,7 +63,7 @@ export class Variables {
 
   // @return le motif qui définit la variable +name+ (autre que +except+)
   static motifOf(name, except){
-    return AObjet.selectFirst(ao => ao.type == 'mot' && ao.data.variable == name && ao !== except)
+    return AObjet.selectFirst(ao => VARIABLE_TYPES.includes(ao.type) && ao.data.variable == name && ao !== except)
   }
 
   // @return la valeur de la variable +name+, ou undefined (inconnue)
@@ -52,6 +72,8 @@ export class Variables {
       const infos = (Current.analyse && Current.analyse.infos) || {}
       return infos[INFOS_VARIABLES[name]] || ''
     }
+    const own = this.customOf(name)
+    if ( own ) return String(own.value ?? '')
     const motif = this.motifOf(name)
     return motif ? String(motif.content || '') : undefined
   }
@@ -84,8 +106,8 @@ export class Variables {
    */
   static get names(){
     const motifs = new Set()
-    AObjet.each(ao => ao.type == 'mot' && ao.data.variable && motifs.add(ao.data.variable))
-    return {general: Object.keys(INFOS_VARIABLES), motifs: [...motifs].sort((a, b) => a.localeCompare(b))}
+    AObjet.each(ao => VARIABLE_TYPES.includes(ao.type) && ao.data.variable && motifs.add(ao.data.variable))
+    return {general: Object.keys(INFOS_VARIABLES), custom: this.custom.map(v => v.name).sort((a, b) => a.localeCompare(b)), motifs: [...motifs].sort((a, b) => a.localeCompare(b))}
   }
 
   // `{<name>}` copié dans le presse-papier (message temporaire)
