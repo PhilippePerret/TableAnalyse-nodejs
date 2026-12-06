@@ -849,3 +849,22 @@ div#export_panel label.page-kind { display: inline-flex; align-items: center; ga
 /* Styles des textes (#397) : feuille CSS de l'analyse */
 div#text_styles_panel { position: fixed; top: 100px; left: calc(50% - 320px); z-index: 4500; width: 640px; }
 div#text_styles_panel textarea.text-styles-code { box-sizing: border-box; width: 100%; height: 340px; margin-top: 20px; font-family: Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+/* Panneau « Variables » (#399) : table « Variable | Valeur » */
+div#variables_panel { position: fixed; top: 100px; left: calc(50% - 320px); z-index: 4500; width: 640px; }
+div#variables_panel table.vars-table { border-collapse: collapse; width: 100%; margin-top: 20px; font-size: 15px; border-bottom: 1px solid #c8c8c8; }
+div#variables_panel table.vars-table th { text-align: left; font-weight: 550; font-size: 13px; color: #555; padding: 6px 10px; border-bottom: 1px solid #ccc; }
+div#variables_panel table.vars-table td { padding: 6px 10px; border-bottom: 1px solid #e6e6e6; background: #fff; }
+div#variables_panel table.vars-table tbody tr:nth-child(even) td { background: #fbfbfb; }
+div#variables_panel table.vars-table td.name { width: 42%; }
+div#variables_panel span.vars-name { display: flex; align-items: center; gap: 8px; }
+div#variables_panel input.cell,
+body[class] div#variables_panel input.cell { border: none; background: transparent; padding: 0; width: 100%; font: inherit; box-shadow: none; outline: none; }
+body[class] div#variables_panel input.vname { font-family: Menlo, Consolas, monospace; font-size: 13px; }
+div#variables_panel span.vars-copy { color: #999; cursor: pointer; display: inline-flex; }
+div#variables_panel span.vars-copy:hover { color: #444; }
+div#variables_panel td.del { width: 20px; text-align: center; }
+div#variables_panel span.vars-del { color: #999; cursor: pointer; }
+div#variables_panel span.vars-del:hover { color: #cc4870; }
+div#variables_panel div.vars-add-row { line-height: 0; }
+/* « + » collé à la ligne du bas de la table, coins carrés (charte) */
+body[class] div#variables_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }

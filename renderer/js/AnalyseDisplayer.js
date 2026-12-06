@@ -61,6 +61,8 @@ static display(analyse){
   Fonts.loadAnalyseFonts()
   // Feuille de styles des textes longs (#397)
   TextStyles.load()
+  // Variables personnalisées (#399)
+  Variables.loadCustom()
   // Anciens groupes de marques (cf. Groups.js)
   Groups.migrate()
   Systeme.placeMeasureNumbers() // si les images sont déjà chargées

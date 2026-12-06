@@ -69,3 +69,5 @@ partage:
   requete: "Solicitud rechazada por el servidor de compartición."
   too_big: "El análisis es demasiado grande para compartirlo."
   busy: "Imposible durante otra sesión compartida: salga de ella primero."
+variable_bad_name: "Nombre de variable no válido: «%{name}» (letras, cifras, «_», «-»)."
+variable_duplicate: "La variable «%{name}» ya está en uso."

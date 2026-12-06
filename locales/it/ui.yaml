@@ -55,6 +55,7 @@ menu:
   fullscreen:       "Attiva modalità a tutto schermo"
   variable:         "Variabile"
   no_variable:      "Nessuna variabile"
+  variables:        "Variabili…"
   tools:            "Cassetta degli attrezzi…"
   quick_score:      "Partitura rapida…"
   animate:          "Avvia l'animazione"
@@ -757,7 +758,7 @@ marks:
     ped: {name: "Pedale",        message: "Grado del pedale"}
     cir: {name: "Cerchio"}
     ext: {name: "Estratto partitura", message: "Battuta/e da estrarre (es. 12, 12-13 o 1,3,5)"}
-    frm: {name: "Forma…", message: "Porzione della forma"}
+    frm: {name: "Forma…", message: "Porzione"}
     mot: {name: "Motivo", default: "Motivo", message: "Nome del motivo"}
     lay: {name: "Impaginazione", message: "Impaginazione"}
   frames:
@@ -1000,3 +1001,12 @@ text_styles:
   menu:             "Stili dei testi…"
   title:            "Stili dei testi"
   button:           "Stili…"
+
+# Variables personnalisées de l'analyse (#399)
+variables_panel:
+  title:            "Variabili"
+  name:             "Variabile"
+  value:            "Valore"
+  copy:             "Copia negli appunti"
+  add:              "Aggiungi una variabile"
+  remove:           "Elimina"

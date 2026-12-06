@@ -55,6 +55,7 @@ menu:
   fullscreen:       "进入全屏幕"
   variable:         "变量"
   no_variable:      "没有变量"
+  variables:        "变量…"
   tools:            "工具箱…"
   quick_score:      "快速乐谱…"
   animate:          "开始动画"
@@ -756,7 +757,7 @@ marks:
     ped: {name: "持续音",        message: "持续音的级数"}
     cir: {name: "圆圈"}
     ext: {name: "乐谱片段", message: "要提取的小节（例如 12、12-13 或 1,3,5）"}
-    frm: {name: "曲式…", message: "曲式部分"}
+    frm: {name: "曲式…", message: "部分"}
     mot: {name: "动机", default: "动机", message: "动机名称"}
     lay: {name: "版面", message: "版面"}
   frames:
@@ -999,3 +1000,12 @@ text_styles:
   menu:             "文本样式…"
   title:            "文本样式"
   button:           "样式…"
+
+# Variables personnalisées de l'analyse (#399)
+variables_panel:
+  title:            "变量"
+  name:             "变量"
+  value:            "值"
+  copy:             "复制到剪贴板"
+  add:              "添加变量"
+  remove:           "删除"

@@ -69,3 +69,5 @@ partage:
   requete: "共享服务器拒绝了请求。"
   too_big: "分析过大，无法共享。"
   busy: "另一个共享进行中时无法操作：请先退出。"
+variable_bad_name: "无效的变量名：“%{name}”（字母、数字、“_”、“-”）。"
+variable_duplicate: "变量“%{name}”已被使用。"

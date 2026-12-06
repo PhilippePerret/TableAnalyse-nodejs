@@ -21,7 +21,7 @@ import { findGhostscript, setGhostscriptMissingForTests } from './pdfReduce.js'
 import { buildQuickScore, previewQuickScore, setLilypondMissingForTests } from './quickScore.js'
 import { runCutter } from './cutter/runCutter.js'
 import { Partage } from './Partage.js'
-import { loadYAML } from './yaml.js'
+import { loadYAML, writeYAML } from './yaml.js'
 import { APP_FOLDER, ASSETS_FOLDER, RENDERER_FOLDER } from './paths.js'
 import { locale, t, LANGUAGES, currentLang } from './i18n.js'
 import { checkVersion, forceLatestVersion, DOWNLOAD_PAGE } from './versionCheck.js'
@@ -59,7 +59,7 @@ let closeTimer = null
 let justCut     = false   // la partition vient d'être découpée (message au rechargement)
 let formShown   = false   // menu « Forme > Voir la forme » coché
 let formEnabled = false   // menu « Voir la forme » accessible (bornes de forme, #373)
-let variableNames = {general: [], motifs: []} // menu « Outils > Variable »
+let variableNames = {general: [], custom: [], motifs: []} // menu « Outils > Variable »
 let dynamicMenus = []     // menus « Options », « Marque »… décrits par le renderer (MenusBar.js)
 let split       = null    // fenêtre scindée : {view, bar, ratio, dragging} (cf. openSplit)
 // Raccourci affiché de « Scinder la fenêtre » (« ⌘/ » sur tout clavier,
@@ -596,6 +596,8 @@ function buildMenu(){
           ]}
         , {type: 'separator'}
         , {label: t('ui.menu.prefs'),           accelerator: 'CmdOrCtrl+,', click: () => sendMenuCommand('prefs')}
+        // Variables personnalisées de l'analyse (#399)
+        , {label: t('ui.menu.variables'),       accelerator: 'CmdOrCtrl+Shift+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}
         , {label: t('ui.menu.language'),        submenu: Object.entries(LANGUAGES).map(([code, name]) => ({
               label: name, type: 'radio', checked: code == currentLang(), click: () => chooseLanguage(code)
           }))}
@@ -699,9 +701,11 @@ function buildMenu(){
  */
 function variablesSubmenu(){
   const item = name => ({label: name, click: () => mainWindow && mainWindow.webContents.send('menu:variable', name)})
-  const {general, motifs} = variableNames
-  if ( !general.length && !motifs.length ) return [{label: t('ui.menu.no_variable'), enabled: false}]
-  return [...general.map(item), ...(motifs.length ? [{type: 'separator'}, ...motifs.map(item)] : [])]
+  const {general, custom = [], motifs} = variableNames
+  // Panneau des variables personnalisées (#399)
+  const panel = [{label: t('ui.menu.variables'), accelerator: 'CmdOrCtrl+Shift+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}, {type: 'separator'}]
+  if ( !general.length && !custom.length && !motifs.length ) return [...panel, {label: t('ui.menu.no_variable'), enabled: false}]
+  return [...panel, ...general.map(item), ...[custom, motifs].filter(l => l.length).flatMap(l => [{type: 'separator'}, ...l.map(item)])]
 }
 
 /**
@@ -963,6 +967,21 @@ function registerIpc(){
     data.partage = Partage.readOnlyInfo
     written()
     return data
+  })
+
+  // Variables personnalisées de l'analyse (#399) : variables.yaml, liste
+  // de {name, value}
+  handle('analyse:getVariables', () => {
+    if ( !current ) return []
+    const f = path.join(current.path, 'variables.yaml')
+    return fs.existsSync(f) ? (loadYAML(f, []) || []) : []
+  })
+  handle('analyse:saveVariables', ({variables}) => {
+    const f = path.join(requireCurrent().path, 'variables.yaml')
+    const list = (variables || []).filter(v => v && v.name)
+    list.length ? writeYAML(f, list) : (fs.existsSync(f) && fs.rmSync(f))
+    written()
+    return true
   })
 
   // Feuille de styles des textes longs de l'analyse (#397) : styles.css
@@ -1394,8 +1413,8 @@ function registerIpc(){
   })
 
   // Variables des textes (cf. renderer Variables.updateMenus)
-  handle('menu:variables', ({general, motifs}) => {
-    variableNames = {general: general || [], motifs: motifs || []}
+  handle('menu:variables', ({general, custom, motifs}) => {
+    variableNames = {general: general || [], custom: custom || [], motifs: motifs || []}
     buildMenu()
   })
 

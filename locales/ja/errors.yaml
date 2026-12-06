@@ -69,3 +69,5 @@ partage:
   requete: "共有サーバーがリクエストを拒否しました。"
   too_big: "分析が大きすぎて共有できません。"
   busy: "別の共有中はできません。先に退出してください。"
+variable_bad_name: "無効な変数名：「%{name}」（文字、数字、「_」、「-」）。"
+variable_duplicate: "変数「%{name}」は既に使われています。"

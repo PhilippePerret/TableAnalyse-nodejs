@@ -2,6 +2,7 @@
 * Voir la classe UI qui définit ces raccourcis.
 */
 import { cmdKey, stopEvent } from './dom.js'
+import { VariablesPanel } from './VariablesPanel.js'
 import { Cancel } from './CancelManager.js'
 import { AObjet } from './AObjet.js'
 import { AMark } from './AMark.js'
@@ -195,6 +196,10 @@ export function onKeyDownUniversel(e){
         // Animation : ⌘/Ctrl + Maj + a (#357)
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Animation.start())
+      case 'v':
+        // Variables personnalisées : ⌘/Ctrl + Maj + v (#399)
+        if ( !e.shiftKey || e.altKey ) return null
+        return onRelease(e, () => Analyse.current && VariablesPanel.toggle())
       case 'h':
         // Historique de l'analyse : ⌘/Ctrl + Maj + h (#363)
         if ( !e.shiftKey || e.altKey ) return null

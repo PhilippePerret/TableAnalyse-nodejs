@@ -55,6 +55,7 @@ menu:
   fullscreen:       "Vollbildmodus aktivieren"
   variable:         "Variable"
   no_variable:      "Keine Variable"
+  variables:        "Variablen…"
   tools:            "Werkzeugkasten…"
   quick_score:      "Schnellpartitur…"
   animate:          "Animation starten"
@@ -757,7 +758,7 @@ marks:
     ped: {name: "Orgelpunkt",    message: "Stufe des Orgelpunkts"}
     cir: {name: "Kreis"}
     ext: {name: "Partiturausschnitt", message: "Zu extrahierende Takt(e) (z. B. 12, 12-13 oder 1,3,5)"}
-    frm: {name: "Form…", message: "Formteil"}
+    frm: {name: "Form…", message: "Teil"}
     mot: {name: "Motiv", default: "Motiv", message: "Name des Motivs"}
     lay: {name: "Seitenlayout", message: "Seitenlayout"}
   frames:
@@ -1000,3 +1001,12 @@ text_styles:
   menu:             "Textstile…"
   title:            "Textstile"
   button:           "Stile…"
+
+# Variables personnalisées de l'analyse (#399)
+variables_panel:
+  title:            "Variablen"
+  name:             "Variable"
+  value:            "Wert"
+  copy:             "In die Zwischenablage kopieren"
+  add:              "Variable hinzufügen"
+  remove:           "Löschen"

@@ -29,7 +29,7 @@ import { Liaison } from './Liaison.js'
 import { BorderEditor } from './BorderEditor.js'
 import { t } from './i18n.js'
 import { Aspect } from './Aspect.js'
-import { Variables } from './Variables.js'
+import { Variables, VARIABLE_TYPES } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
 import { emit } from './events.js'
 
@@ -432,7 +432,7 @@ setValue(newvalue){
 setVariable(v){
   v = Variables.clean(v)
   if ( v == (this.data.variable || '') ) return true
-  if ( v && (Variables.isReserved(v) || Variables.motifOf(v, this)) ) {
+  if ( v && (Variables.isReserved(v) || Variables.customOf(v) || Variables.motifOf(v, this)) ) {
     erreur(t('errors.marks.variable_used', {name: v}))
     return false
   }
@@ -2043,7 +2043,7 @@ changeType(type, subtype){
   // Extrait de partition : pas de changement de type (ses données ne
   // concernent que lui)
   if ( type != this.type && [type, this.type].includes('ext') ) return erreur(t('errors.marks.extract_type'))
-  const wasMotif = this.type == 'mot'
+  const wasMotif = VARIABLE_TYPES.includes(this.type)
   const typeIni = this.type
   this.type    = type
   this.subtype = subtype
@@ -2052,7 +2052,7 @@ changeType(type, subtype){
   if ( !this.obj ) return
   this.rebuild()
   // Motif à variable devenu autre chose (ou l'inverse) : textes actualisés
-  this.data.variable && wasMotif != (type == 'mot') && Variables.refresh()
+  this.data.variable && wasMotif != VARIABLE_TYPES.includes(type) && Variables.refresh()
   if ( this.isBorne ) {
     this.placeAtHeight()
     this.placeOnMeasure()

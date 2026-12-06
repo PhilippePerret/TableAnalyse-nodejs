@@ -24,3 +24,8 @@ Code : `renderer/css/themes.css`, section « CHARTE DES PANNEAUX ». Référence
 19. Plusieurs valeurs sur une ligne (marges) : UN « < » au début et UN « > » à la fin, qui agissent sur le champ qui a le focus ; nom de chaque valeur au-dessus de son champ.
 20. Pas de nom pour le premier champ quand le libellé de la ligne le dit déjà (« Colonnes [2] gouttière [20] px », pas « nombre »). Sinon, chaque champ d'une ligne porte son nom avant lui (« veuves [2] orphelines [2] »).
 21. Unité à 6 px de son champ.
+22. Suppression d'un élément d'une liste : « × » seul (aucun rond), gris, rouge au survol (cf. Partage, Vérifications).
+23. Ajout : bouton normal de l'application (thème), avec son texte ; jamais de bouton rond.
+24. Air au-dessus du pied de page : 40 px entre le dernier contenu (table, rangée…) et la bande des boutons du bas. Jamais rien de collé au pied.
+25. Bouton « + » d'une table : collé à la ligne du bas de la table (aucun espace), à gauche, coins carrés (aucun arrondi), sans bord haut (la ligne de la table en tient lieu).
+26. Colonnes d'une table : largeur à la mesure du contenu attendu (noms de variables : au moins 40 % de la table), jamais un champ trop court.

@@ -55,6 +55,7 @@ menu:
   fullscreen:       "Activer le mode plein écran"
   variable:         "Variable"
   no_variable:      "Aucune variable"
+  variables:        "Variables…"
   tools:            "Boite à outils…"
   quick_score:      "Partition rapide…"
   animate:          "Lancer l’animation"
@@ -757,7 +758,7 @@ marks:
     ped: {name: "Pédale",        message: "Degré de la pédale"}
     cir: {name: "Cercle"}
     ext: {name: "Extrait partition", message: "Mesure(s) à extraire (p.e. 12, 12-13 ou 1,3,5)"}
-    frm: {name: "Forme…", message: "Portion de la forme"}
+    frm: {name: "Forme…", message: "Portion"}
     mot: {name: "Motif", default: "Motif", message: "Nom du motif"}
     lay: {name: "Mise en page", message: "Mise en page"}
   frames:
@@ -1001,3 +1002,12 @@ text_styles:
   menu:             "Styles des textes…"
   title:            "Styles des textes"
   button:           "Styles…"
+
+# Variables personnalisées de l'analyse (#399)
+variables_panel:
+  title:            "Variables"
+  name:             "Variable"
+  value:            "Valeur"
+  copy:             "Copier dans le presse-papier"
+  add:              "Ajouter une variable"
+  remove:           "Supprimer"

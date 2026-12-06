@@ -376,3 +376,6 @@ body.theme-A .panneau-ui span.range-stepper input.range-value { width: 2.6em; ma
 /* Thème de l'analyse dans la bande supérieure, à droite (« Aspect », #387) */
 .panneau-ui div.panneau-head span.panneau-theme { position: absolute; right: 16px; color: #999; font-size: 13px; font-weight: normal; }
 .panneau-ui span.multi-field + span.unit { align-self: flex-end; line-height: 30px; }
+/* Air au-dessus du pied de page : jamais de contenu collé aux boutons du
+   bas (sauf zone des messages, qui a déjà son air) */
+body[class] .panneau-ui > :not(.panneau-msg) + div.panneau-foot { margin-top: 40px; }
