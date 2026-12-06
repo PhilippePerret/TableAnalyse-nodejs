@@ -107,6 +107,7 @@ options_menu:
   color:            "Farbversion"
   lock_systems:     "Systeme sperren"
   lock_measures:    "Taktnummern sperren"
+  hide_measures:    "Taktnummern ausblenden"
   coordinates:      "Koordinaten anzeigen"
   form_names:       "Namen der Formteile anzeigen"
   autosave:         "Automatisch speichern"

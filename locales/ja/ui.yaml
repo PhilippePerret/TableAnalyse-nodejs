@@ -107,6 +107,7 @@ options_menu:
   color:            "カラー版"
   lock_systems:     "段をロック"
   lock_measures:    "小節番号をロック"
+  hide_measures:    "小節番号を隠す"
   coordinates:      "座標を表示"
   form_names:       "部分の名前を表示"
   autosave:         "自動保存"

@@ -26,7 +26,26 @@ export class OptionsTool extends MenusTool {
     Cancel.zMenu = DGet('option[value="cancel"]', this.menu)
     Cancel.defineZMenu()
     on('systems:locked', ({locked}) => this.setLockSystemsMenu(locked))
-    on('systems:loaded', () => this.setLockMeasuresMenu(!!pref('lock_measures')))
+    on('systems:loaded', () => {
+      this.setLockMeasuresMenu(!!pref('lock_measures'))
+      this.hideMeasures(!!pref('hide_measures'))
+    })
+  }
+
+  /**
+   * « Masquer numéros de mesures » (#411) : numéros gardés (mesures des
+   * marques, variables), invisibles sur la table et à l'export ; propre
+   * à l'analyse
+   */
+  static hideMeasures(hidden){
+    document.body.classList.toggle('hide-measures', hidden)
+    DGet('option[value="toggleHideMeasures"]', this.menu).dataset.checked = hidden ? 'true' : 'false'
+  }
+  static onActivate_toggleHideMeasures(e, option){
+    const hidden = option.dataset.checked != 'true'
+    Preferences.set('hide_measures', hidden)
+    Preferences.saveData('hide_measures', hidden)
+    this.hideMeasures(hidden)
   }
 
   // Coche du menu « Verrouiller les systèmes »

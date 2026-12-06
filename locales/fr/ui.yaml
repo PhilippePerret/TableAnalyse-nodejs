@@ -107,6 +107,7 @@ options_menu:
   color:            "Version couleur"
   lock_systems:     "Verrouiller les systèmes"
   lock_measures:    "Verrouiller les numéros de mesure"
+  hide_measures:    "Masquer numéros de mesures"
   coordinates:      "Afficher les coordonnées"
   form_names:       "Afficher le nom des portions"
   autosave:         "Enregistrement automatique"

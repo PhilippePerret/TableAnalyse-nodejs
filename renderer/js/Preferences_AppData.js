@@ -12,6 +12,7 @@ export const PreferencesAppData = {
   // Numéros de mesure (et leur ligne) verrouillés : acte volontaire,
   // menu Options (#295)
   , lock_measures           :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , hide_measures           :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
   , grid_horizontal_space   :{type:'inputtext'    ,typeV:'number'   ,default:50 ,unite:'px' ,apply:true}
   , grid_vertical_space     :{type:'inputtext'    ,typeV:'number'   ,default:50 ,unite:'px' ,apply:true}
   , systeme_width           :{type:'inputtext'    ,typeV:'number'   ,default:1860, selector:'img.systeme', selector_value:"width:__VALUE__px;" ,unite:'px' ,apply:true}
@@ -224,7 +225,7 @@ Object.entries(BORDER_KINDS).forEach(([name, kind]) => {
 export const ANALYSE_ONLY_PREFS = [
     'window_width', 'window_height', 'zoom', 'last_scroll'
   , 'form_built', 'form_top', 'form_height', 'form_place'
-  , 'reglette_pins', 'quick_keys', 'checks_dismissed', 'lock_systems', 'lock_measures'
+  , 'reglette_pins', 'quick_keys', 'checks_dismissed', 'lock_systems', 'lock_measures', 'hide_measures'
 ]
 ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
 // Réglages de l'export verrouillés par la case « Mémoriser ces réglages

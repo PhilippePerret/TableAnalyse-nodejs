@@ -1018,3 +1018,7 @@ div.amark.txt.long div.col-guides span.col-line { position: absolute; top: 0; bo
    sur la table seulement (#407, #409 ; cf. AMark#applyBorder) */
 div.amark.invisible-line { --invisible-line: dotted; --invisible-color: rgba(0,0,0,.45); }
 @media print { div.amark.invisible-line { --invisible-line: solid; --invisible-color: transparent; } }
+
+/* Numéros de mesure masqués (Options, #411) : gardés (mesures des marques),
+   invisibles */
+body.hide-measures div.amark.mes { visibility: hidden !important; }

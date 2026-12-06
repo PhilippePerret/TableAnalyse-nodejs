@@ -107,6 +107,7 @@ options_menu:
   color:            "Versione a colori"
   lock_systems:     "Blocca i sistemi"
   lock_measures:    "Blocca i numeri di battuta"
+  hide_measures:    "Nascondi numeri di battuta"
   coordinates:      "Mostra le coordinate"
   form_names:       "Mostra il nome delle porzioni"
   autosave:         "Salvataggio automatico"
