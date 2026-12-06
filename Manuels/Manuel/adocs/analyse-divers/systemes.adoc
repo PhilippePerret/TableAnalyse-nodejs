@@ -60,6 +60,21 @@ On les déverrouille avec le même menu renommé :
 
 * « Options > Déverrouiller les numéros de mesure »
 
+[[mask-measure-numeros]]
+==== Masquage des numéros de mesure ====
+
+Pour masquer les numéros de mesure (les masquer et masquer aussi le trait de délimitation des systèmes) :
+
+* activez le menu « Options > Masquer les numéros de mesure ».
+
+Pour les remettre : 
+
+* activez le menu « Options > Afficher les numéros de mesure ».
+
+===== Importance du masquage des numéros =====
+
+Il est capital de comprendre que « ne pas numéroter les mesures » n'est pas identique à « masquer le numéro des mesures ».
+
 [[systems-preparation]]
 === Nettoyage des systèmes ===
 
