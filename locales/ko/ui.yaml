@@ -305,6 +305,7 @@ panels:
     proximity:        "간격"
     barres:           "마디선 보기"
     no_stem:          "기둥 숨기기"
+    line_break:       "줄 바꿈"
     build:            "만들기"
   prefs:
     title:            "환경설정"

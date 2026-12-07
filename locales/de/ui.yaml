@@ -305,6 +305,7 @@ panels:
     proximity:        "Nähe"
     barres:           "Taktstriche anzeigen"
     no_stem:          "Hälse nicht anzeigen"
+    line_break:       "Zeilenumbruch"
     build:            "Erzeugen"
   prefs:
     title:            "Einstellungen"

@@ -84,13 +84,28 @@ export class QuickScore {
   static onChooseAssistantCode(){
     try {
       const code = this.menuAssistantCode.value
-      this.musCodeField.value = code + "\n" + this.musCodeField.value
+      if ( code == '\\break' ) this.insertAtCursor(code)
+      else this.musCodeField.value = code + "\n" + this.musCodeField.value
       this.schedulePreview()
     } catch(err) {
       erreur(err.message)
     } finally {
       this.menuAssistantCode.selectedIndex = 0
     }
+  }
+
+  /**
+   * « Passage à la ligne » (#422) : « \break » au curseur du champ
+   * (espaces autour si besoin), curseur après
+   */
+  static insertAtCursor(code){
+    const f = this.musCodeField, v = f.value
+    const a = f.selectionStart ?? v.length, b = f.selectionEnd ?? a
+    const before = v.slice(0, a), after = v.slice(b)
+    const ins = (before && !/\s$/.test(before) ? ' ' : '') + code + (after && !/^\s/.test(after) ? ' ' : '')
+    f.value = before + ins + after
+    f.focus()
+    f.selectionStart = f.selectionEnd = before.length + ins.length
   }
 
   static get menuAssistantCode(){
@@ -175,8 +190,12 @@ export class QuickScore {
     images.forEach((name, i) => {
       const existing = AObjet.items.filter(m => m.type == 'img' && m.content == name && m.obj)
       if ( existing.length ) {
+        // (taille de la nouvelle image, jamais celle de l'ancienne, #422)
+        const size = sizes[i] || {}
         existing.forEach(m => {
           m.data.mus = code
+          if ( size.width ) { m.data.width = Math.round(size.width * k) ; m._right = undefined ; m.setWidth(m.data.width) }
+          if ( size.height && m.data.height ) { m.data.height = m._height = Math.round(size.height * k) ; m.setHeight(m.data.height) }
           m.img && (m.img.src = `${m.srcPath}?v=${Date.now()}`)
           AObjet.addToSelection(m)
         })

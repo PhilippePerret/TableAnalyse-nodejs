@@ -109,7 +109,10 @@ export function musToLilypond(expression, {folder, affixe} = {}){
     // Anacrouse marquée par la première barre (Table d'analyse seulement)
     const system = systemOf(block)
     codes = addAnacrouse(codes, {time: lily.opt('time'), solo: system === 'solo' || system === 1})
-    const ly = lily.compose(codes, options)
+    let ly = lily.compose(codes, options)
+    // Passage à la ligne forcé (\break) : lignes à leur largeur
+    // naturelle, jamais étirées sur la largeur de la page (#422)
+    ;/\\break\b/.test(codes.join(' ')) && (ly = ly.replace(/\\paper\s*\{/, m => `${m}\n  ragged-right = ##t`))
     const image = block.imageName || (affixe ? `${affixe}-score-${String(++index).padStart(3, '0')}` : `score-${stamp}`)
     return {image, ly, keep: rt(block.options.str('keep')), onlyNew: rt(block.options.str('only_new'))}
   })

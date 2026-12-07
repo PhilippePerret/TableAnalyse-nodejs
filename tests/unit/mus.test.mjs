@@ -33,7 +33,9 @@ for ( const [rel, ref] of Object.entries(REF) ) {
     }
     const res = run(rel)
     assert.deepEqual(res.map(r => r.image), ref.images.map(r => r.image), 'noms des images')
-    res.forEach((r, i) => assert.equal(r.ly, ref.images[i].ly, `image ${r.image}`))
+    // (ajout propre à Table d'analyse, #422 : lignes non étirées avec \break)
+    const tba = ly => ly.replace('\n  ragged-right = ##t', '')
+    res.forEach((r, i) => assert.equal(tba(r.ly), ref.images[i].ly, `image ${r.image}`))
   })
 }
 
@@ -67,6 +69,35 @@ test('LilyPond (si installé) accepte le code produit, rognage -dcrop', { skip: 
   } finally { fs.rmSync(tmp, {recursive: true, force: true}) }
 })
 
+
+// Plusieurs lignes sans nom d'image ni système à plusieurs portées :
+// une portée, passage à la ligne forcé (#425) ; lignes à leur largeur
+// naturelle (#422)
+test('plusieurs lignes, une portée : \\break à chaque retour à la ligne, rien de perdu (#425, #422)', () => {
+  const [r] = musToLilypond("r2 aes''4 aes | g( f ees des) | c2 r2\nf4 f ees( des c bes) | aes2 r2\nc''4 c | bes( aes g f) | c2")
+  assert.equal((r.ly.match(/\\new Staff/g) || []).length, 1, 'une seule portée')
+  assert.ok(r.ly.includes('c2 r2 \\break f4 f ees( des c bes) | aes2 r2 \\break c\'\'4 c'), 'les trois lignes, \\break entre elles')
+  assert.match(r.ly, /\\paper\{\n  ragged-right = ##t/, 'lignes non étirées')
+  // Sans retour à la ligne : rien d'ajouté
+  assert.doesNotMatch(musToLilypond('c d e f')[0].ly, /ragged-right/, 'une ligne : pas de ragged-right')
+  // \break écrit : lignes non étirées
+  assert.match(musToLilypond('c d e f \\break g a b c')[0].ly, /ragged-right = ##t/, '\\break écrit')
+  // Nom d'image (une portée par ligne) et piano : inchangés
+  assert.equal((musToLilypond('-> trio\nc d\ne f')[0].ly.match(/\\new Staff/g) || []).length, 2, 'nom d’image : une portée par ligne')
+  assert.doesNotMatch(musToLilypond('--piano\nc d\ne f')[0].ly, /\\break/, 'piano : pas de \\break')
+})
+
+test('\\break : image à sa largeur naturelle (LilyPond, #422)', { skip: spawnSync('lilypond', ['--version']).status !== 0 }, () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-break-'))
+  try {
+    const [r] = musToLilypond('c4 d e f | g1 \\break c4 d e f | g1')
+    fs.writeFileSync(path.join(tmp, 'b.ly'), r.ly)
+    const res = spawnSync('lilypond', ['--loglevel=ERROR', '-dbackend=svg', '-dno-point-and-click', '-dcrop', '-o', 'b', 'b.ly'], {cwd: tmp, encoding: 'utf8'})
+    assert.equal(res.status, 0, res.stderr)
+    const w = parseFloat(fs.readFileSync(path.join(tmp, 'b.cropped.svg'), 'utf8').match(/width="([0-9.]+)mm"/)[1])
+    assert.ok(w < 80, `largeur naturelle (${w} mm)`)
+  } finally { fs.rmSync(tmp, {recursive: true, force: true}) }
+})
 
 // Anacrouse marquée par la première barre (Table d'analyse seulement)
 test('anacrouse : notes avant le premier « | » plus courtes qu’une mesure → \\partial', () => {

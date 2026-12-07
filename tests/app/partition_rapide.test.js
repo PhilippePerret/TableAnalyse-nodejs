@@ -291,6 +291,60 @@ T.test('code Mus gardé par l’image ; « Éditer code Mus » ; reconstruite so
   ;[m, autre].forEach(x => AObjet.remove(x))
 })
 
+T.test('menu « Ajouter » : séparateur puis « Passage à la ligne », « \\break » au curseur (#422)', async () => {
+  await open()
+  try {
+    const sel = document.querySelector('select#assistant_muscode')
+    const last = sel.options[sel.options.length - 1]
+    T.eq(last.textContent, 'Passage à la ligne', 'dernier élément')
+    T.eq(last.previousElementSibling && last.previousElementSibling.tagName, 'HR', 'après un séparateur')
+    field().value = 'c d e f g a b c'
+    field().selectionStart = field().selectionEnd = 7
+    sel.value = last.value ; sel.dispatchEvent(new Event('change'))
+    T.eq(field().value, 'c d e f \\break g a b c', '« \\break » au curseur')
+    T.eq(field().selectionStart, 'c d e f \\break'.length, 'curseur après')
+    T.eq(sel.selectedIndex, 0, 'menu remis à « Ajouter… »')
+  } finally { field().value = '' ; close() }
+})
+
+T.test('image reconstruite sans \\break : à sa nouvelle taille, pas à celle de l’ancienne (#422)', async () => {
+  const { mmPerTablePx } = await T.imp('Exporter')
+  await open()
+  await build('-> pr-break\nc4 d e f | g1 \\break c4 d e f | g1 \\break c4 d e f | g1')
+  const m = imgMark('pr-break.svg')
+  try {
+    T.ok(m, 'image posée')
+    const svgMm = async a => parseFloat((await T.readFile('images/pr-break.svg')).slice(0, 600).match(new RegExp(`${a}="([0-9.]+)mm"`))[1])
+    const w1 = m.data.width, h1 = await svgMm('height')
+    // (image agrandie à la main : hauteur réglée aussi)
+    m.data.height = Math.round(h1 / mmPerTablePx()) * 2 ; m.setHeight(m.data.height)
+    T.ok(w1 * mmPerTablePx() < 100, `\\break : largeur naturelle (${Math.round(w1 * mmPerTablePx())} mm)`)
+    QuickScore.editMus(m)
+    await build('-> pr-break\nc4 d e f | g1')
+    const svg = await T.readFile('images/pr-break.svg')
+    const mm = a => parseFloat(svg.slice(0, 600).match(new RegExp(`${a}="([0-9.]+)mm"`))[1])
+    T.eq(m.data.width, Math.round(mm('width') / mmPerTablePx()), 'largeur de la nouvelle image')
+    T.eq(m.data.height, Math.round(mm('height') / mmPerTablePx()), 'hauteur de la nouvelle image')
+    T.eq(m.obj.style.width, `${m.data.width}px`, 'appliquée sur la table')
+    T.ok(mm('height') < h1, 'une ligne : moins haute')
+  } finally { m && AObjet.remove(m) ; close() }
+})
+
+T.test('plusieurs lignes sans nom ni système : une image, toutes les lignes (#425)', async () => {
+  await open()
+  const before = new Set(AObjet.items.filter(x => x.type == 'img').map(x => x.id))
+  await build("r2 aes''4 aes | g(  f ees des) | c2 r2\nf4 f ees( des c bes) | aes2 r2\nc''4 c | bes( aes g f) | c2")
+  const made = AObjet.items.filter(x => x.type == 'img' && !before.has(x.id))
+  try {
+    T.eq(made.length, 1, 'une image')
+    const head = (await T.readFile(`images/${made[0].content}`)).slice(0, 600)
+    const [w, h] = ['width', 'height'].map(a => parseFloat(head.match(new RegExp(`${a}="([0-9.]+)mm"`))[1]))
+    // (trois lignes de musique, non étirées)
+    T.ok(h > 35, `trois lignes (${w} × ${h} mm)`)
+    T.ok(w < 100, `lignes non étirées (${w} mm)`)
+  } finally { made.forEach(x => AObjet.remove(x)) ; close() }
+})
+
 T.test('champ du code Mus : taille des textes des panneaux', async () => {
   T.eq(getComputedStyle(field()).fontSize, '22px', 'police (#338)')
 })

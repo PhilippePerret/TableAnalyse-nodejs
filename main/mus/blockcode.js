@@ -72,6 +72,16 @@ export class BlockCode {
       }
     }
     const o = this.options
+    // Table d'analyse (#425) : sans nom d'image ni système à plusieurs
+    // portées déclaré (--piano, --quatuor, --staves, --staves_names,
+    // --staves_keys), plusieurs lignes = une seule portée, passage à la
+    // ligne forcé (\break) à chaque retour à la ligne. (ScoreImage :
+    // lignes suivantes ignorées ; avec un nom d'image, une portée par
+    // ligne, gardé)
+    const multiStaves = rt(this.imageName) || ['piano', 'quatuor', 'staves', 'staves_names', 'staves_keys'].some(k => rt(o.str(k)) || rt(o.sym(k)))
+    if ( !this.isDefinition && !multiStaves && this.linesCode.length > 1 ) {
+      this.linesCode = [this.linesCode.join(' \\break ')]
+    }
     if ( this.linesCode.length == 1 ) {
       if ( rt(o.str('piano')) ) {
         this.linesCode.push(this.linesCode[0])

@@ -305,6 +305,7 @@ panels:
     proximity:        "Proximidad"
     barres:           "Mostrar las barras de compás"
     no_stem:          "No mostrar las plicas"
+    line_break:       "Salto de línea"
     build:            "Construir"
   prefs:
     title:            "Preferencias"
