@@ -1040,5 +1040,6 @@ div.amark.invisible-line { --invisible-line: dotted; --invisible-color: rgba(0,0
 @media print { div.amark.invisible-line { --invisible-line: solid; --invisible-color: transparent; } }
 
 /* Numéros de mesure masqués (Options, #411) : gardés (mesures des marques),
-   invisibles */
-body.hide-measures div.amark.mes { visibility: hidden !important; }
+   invisibles, ainsi que leur ligne (#420) */
+body.hide-measures div.amark.mes,
+body.hide-measures div.measure-line { visibility: hidden !important; }
