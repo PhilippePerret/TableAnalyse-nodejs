@@ -330,10 +330,11 @@ T.test('image reconstruite sans \\break : à sa nouvelle taille, pas à celle de
   } finally { m && AObjet.remove(m) ; close() }
 })
 
-T.test('plusieurs lignes sans nom ni système : une image, toutes les lignes (#425)', async () => {
+for ( const [sep, how] of [['\n', 'retour à la ligne'], ['\n\n', 'ligne vide']] )
+T.test(`plusieurs lignes sans nom (${how}) : une image, toutes les lignes (#425)`, async () => {
   await open()
   const before = new Set(AObjet.items.filter(x => x.type == 'img').map(x => x.id))
-  await build("r2 aes''4 aes | g(  f ees des) | c2 r2\nf4 f ees( des c bes) | aes2 r2\nc''4 c | bes( aes g f) | c2")
+  await build(["r2 aes''4 aes | g(  f ees des) | c2 r2", "f4 f ees( des c bes) | aes2 r2", "c''4 c | bes( aes g f) | c2"].join(sep))
   const made = AObjet.items.filter(x => x.type == 'img' && !before.has(x.id))
   try {
     T.eq(made.length, 1, 'une image')

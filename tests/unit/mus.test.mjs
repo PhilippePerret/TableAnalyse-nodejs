@@ -14,6 +14,9 @@ const DIR = path.join(import.meta.dirname, '..', 'fixtures', 'mus')
 const REF = JSON.parse(fs.readFileSync(path.join(DIR, '_references_ly.json'), 'utf8'))
 // Non repris : fonctions « fn_… » (modules Ruby écrits par l'utilisateur)
 const NOT_PORTED = ['fonctions/simple_avec_arguments/main.mus']
+// Différences voulues avec ScoreImage (testées plus bas) : lignes vides
+// sans nouveau nom d'image = même image (#425)
+const TBA_DIFFERENT = ['nom_image/sans/main.mus']
 const run = rel => {
   const p = path.join(DIR, rel)
   return musToLilypond(fs.readFileSync(p, 'utf8'), {folder: path.dirname(p), affixe: 'main'})
@@ -25,7 +28,7 @@ test('les 192 fichiers de test de ScoreImage sont présents', () => {
 })
 
 for ( const [rel, ref] of Object.entries(REF) ) {
-  if ( NOT_PORTED.includes(rel) ) continue
+  if ( NOT_PORTED.includes(rel) || TBA_DIFFERENT.includes(rel) ) continue
   test(`${rel} : même code LilyPond que ScoreImage`, () => {
     if ( !ref.ok ) {
       assert.throws(() => run(rel), err => err.message.split('\n')[0] == ref.error.split('\n')[0])
@@ -97,6 +100,25 @@ test('\\break : image à sa largeur naturelle (LilyPond, #422)', { skip: spawnSy
     const w = parseFloat(fs.readFileSync(path.join(tmp, 'b.cropped.svg'), 'utf8').match(/width="([0-9.]+)mm"/)[1])
     assert.ok(w < 80, `largeur naturelle (${w} mm)`)
   } finally { fs.rmSync(tmp, {recursive: true, force: true}) }
+})
+
+// Plusieurs images seulement avec plusieurs noms d'image (#425)
+test('ligne vide sans nouveau nom d’image : même image, passage à la ligne (#425)', () => {
+  const r1 = musToLilypond("r2 aes''4 aes | c2 r2\n\nf4 f ees des | aes2 r2\n\nc''4 c | c2")
+  assert.equal(r1.length, 1, 'sans nom : une image')
+  assert.ok(r1[0].ly.includes("c2 r2 \\break f4 f ees des | aes2 r2 \\break c''4 c | c2"), 'morceaux joints par \\break')
+  assert.match(r1[0].ly, /ragged-right = ##t/, 'lignes non étirées')
+  const r2 = musToLilypond('-> un\nc d e f\n\ng a b c')
+  assert.deepEqual(r2.map(r => r.image), ['un'], 'un nom : une image')
+  assert.ok(r2[0].ly.includes('c d e f \\break g a b c'), 'même image')
+  const r3 = musToLilypond('-> un\nc d e f\n\n-> deux\ng a b c')
+  assert.deepEqual(r3.map(r => r.image), ['un', 'deux'], 'deux noms : deux images')
+  const r4 = musToLilypond('--piano\nc d e f\nc,1\n\ng a b c\ng,1')
+  assert.equal(r4.length, 1, 'piano : une image')
+  assert.equal((r4[0].ly.match(/\\break/g) || []).length, 2, 'piano : \\break dans chaque portée')
+  // Fichier de test de ScoreImage « nom_image/sans » (trois images là-bas)
+  const p = path.join(DIR, 'nom_image/sans/main.mus')
+  assert.equal(musToLilypond(fs.readFileSync(p, 'utf8'), {affixe: 'main'}).length, 1, 'nom_image/sans : une image')
 })
 
 // Anacrouse marquée par la première barre (Table d'analyse seulement)

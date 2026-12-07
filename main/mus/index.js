@@ -76,11 +76,28 @@ export function parse(expression, {folder} = {}){
       options.sym(block.isGlobal ? 'definitions_globales' : 'definitions_locales').set(block.definitionName, block)
     } else if ( block.onlyOptions ) {
       // (options déjà enregistrées)
+    } else if ( isContinuation(block, allBlocks[allBlocks.length - 1]) ) {
+      // Bloc de notes seules après un bloc sans nom (ligne vide entre
+      // les deux) : même image, passage à la ligne forcé (#425)
+      const prev = allBlocks[allBlocks.length - 1]
+      prev.linesCode = prev.linesCode.map((l, i) => `${l} \\break ${block.linesCode[i]}`)
     } else {
       allBlocks.push(block)
     }
   }
   return allBlocks
+}
+
+/**
+ * Table d'analyse (#425, décision de Phil) : plusieurs images seulement
+ * avec plusieurs noms d'image (->). +block+ (notes seules : ni nom
+ * d'image, ni option, ni commande) après le bloc d'image +prev+, au même
+ * nombre de portées → il le continue (même image, passage à la ligne)
+ */
+function isContinuation(block, prev){
+  if ( !prev || rt(block.imageName) ) return false
+  if ( block.linesCode.length != prev.linesCode.length ) return false
+  return splitStr(block.rawCode, '\n').every(l => { l = strip(l) ; return l && !l.startsWith('--') && !l.startsWith('->') && !/^[A-Z]{3,}\b/.test(l) })
 }
 
 // Système de portées d'un bloc (cf. Output#systeme)
@@ -113,7 +130,8 @@ export function musToLilypond(expression, {folder, affixe} = {}){
     // Passage à la ligne forcé (\break) : lignes à leur largeur
     // naturelle, jamais étirées sur la largeur de la page (#422)
     ;/\\break\b/.test(codes.join(' ')) && (ly = ly.replace(/\\paper\s*\{/, m => `${m}\n  ragged-right = ##t`))
-    const image = block.imageName || (affixe ? `${affixe}-score-${String(++index).padStart(3, '0')}` : `score-${stamp}`)
+    // (sans nom : jamais deux images du même nom)
+    const image = block.imageName || (affixe ? `${affixe}-score-${String(++index).padStart(3, '0')}` : (blocks.length > 1 ? `score-${stamp}-${++index}` : `score-${stamp}`))
     return {image, ly, keep: rt(block.options.str('keep')), onlyNew: rt(block.options.str('only_new'))}
   })
 }

@@ -11,6 +11,7 @@ Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » (
 - **Anacrouse par la première barre** (`anacrouse.js`) : notes placées avant le premier `|` qui couvrent moins d'une mesure (métrique `--time a/b`, 4/4 sans métrique) → `\partial <durée couverte>` au début du code de chaque portée. Rien d'ajouté si `\partial` est déjà présent, si le début contient un élément dont la durée n'est pas lue avec certitude (n-olet, appoggiature, voix, texte, commande inconnue), ou si les portées ne donnent pas la même durée.
 
 - **Plusieurs lignes, une portée** (`blockcode.js`, #425) : sans nom d'image (`->`) ni système à plusieurs portées déclaré (`--piano`, `--quatuor`, `--staves`, `--staves_names`, `--staves_keys`), chaque retour à la ligne devient un passage à la ligne forcé (`\break`). ScoreImage ignorait les lignes suivantes. Avec un nom d'image : une portée par ligne, comme dans ScoreImage.
+- **Plusieurs images seulement avec plusieurs noms d'image** (`index.js`, #425, décision de Phil) : un bloc de notes seules (ni `->`, ni option, ni commande) après une ligne vide continue l'image précédente, avec un passage à la ligne forcé (`\break`). ScoreImage en faisait une image de plus (test `nom_image/sans`, écarté de la comparaison).
 - **Lignes non étirées** (`index.js`, #422) : code contenant `\break` → `ragged-right = ##t` dans `\paper` (sinon chaque ligne est étirée sur la largeur de la page A0).
 
 ## Fichiers
