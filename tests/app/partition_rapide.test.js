@@ -45,6 +45,22 @@ T.test('menu « Outils > Partition rapide… » (⌘/Ctrl + Maj + p) ; « Demand
   close()
 })
 
+T.test('⌘ + Maj tenus après p : panneau ouvert sans attendre leur relâchement (#421)', async () => {
+  const { hasPendingShortcut } = await T.imp('KeyRelease')
+  const kev = (type, opts) => document.body.dispatchEvent(new KeyboardEvent(type, Object.assign({bubbles: true, cancelable: true, key: 'p', code: 'KeyP'}, opts)))
+  close()
+  try {
+    const t0 = performance.now()
+    kev('keydown', {metaKey: true, shiftKey: true})
+    T.no(isOpen(), 'pas à l’appui')
+    await T.until(() => isOpen(), 'ouvert, touches encore tenues')
+    T.ok(performance.now() - t0 < 600, `vite (${Math.round(performance.now() - t0)} ms)`)
+    kev('keyup', {key: 'Meta', code: 'MetaLeft', metaKey: false, shiftKey: true})
+    T.ok(isOpen(), 'relâchement : toujours ouvert')
+    T.no(hasPendingShortcut(), 'plus rien en attente')
+  } finally { close() }
+})
+
 T.test('panneau : titre, libellé, « ? », menu « Ajouter… », boutons du bas (#333)', async () => {
   await open()
   try {

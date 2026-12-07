@@ -190,9 +190,10 @@ export function onKeyDownUniversel(e){
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => invoke('app:openManualPref').catch(err => console.error(err)))
       case 'p':
-        // Partition rapide : ⌘/Ctrl + Maj + p (#333)
+        // Partition rapide : ⌘/Ctrl + Maj + p (#333) ; ⌘ et Maj encore
+        // tenus : panneau ouvert sans attendre leur relâchement (#421)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => QuickScore.toggle())
+        return onRelease(e, () => QuickScore.toggle(), {maxWait: 200})
       case 'a':
         // Animation : ⌘/Ctrl + Maj + a (#357)
         if ( !e.shiftKey || e.altKey ) return null
