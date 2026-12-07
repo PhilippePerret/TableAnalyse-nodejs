@@ -28,3 +28,11 @@ _Tutoriel/
 
 # Analyse non suivie
 analyses/
+
+# Images de travail de Claude (variantes, captures)
+.claude/**/*.png
+.claude/**/*.jpg
+.claude/**/*.jpeg
+.claude/**/*.gif
+.claude/**/*.svg
+.claude/**/*.webp
