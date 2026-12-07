@@ -13,6 +13,7 @@ Traduction du langage **Mus** en code LilyPond, pour la « Partition rapide » (
 
 - **Plusieurs lignes, une portée** (`blockcode.js`, #425) : sans nom d'image (`->`) ni système à plusieurs portées déclaré (`--piano`, `--quatuor`, `--staves`, `--staves_names`, `--staves_keys`), chaque retour à la ligne devient un passage à la ligne forcé (`\break`). ScoreImage ignorait les lignes suivantes. Avec un nom d'image : une portée par ligne, comme dans ScoreImage.
 - **Plusieurs images seulement avec plusieurs noms d'image** (`index.js`, #425, décision de Phil) : un bloc de notes seules (ni `->`, ni option, ni commande) après une ligne vide continue l'image précédente, avec un passage à la ligne forcé (`\break`). ScoreImage en faisait une image de plus (test `nom_image/sans`, écarté de la comparaison).
+- **Numéros de mesure seulement sur demande** (`index.js`, #426) : sans `--mesures`, `--mesure N`, `--first_measure`, `--number_per…` ni `--measure_number_under_staff`, `\omit BarNumber`. Barres : affichées par défaut (`--barres OFF` pour les masquer), comme dans ScoreImage. Tests de référence : `musToLilypond(…, {scoreImage: true})`.
 - **Lignes non étirées** (`index.js`, #422) : code contenant `\break` → `ragged-right = ##t` dans `\paper` (sinon chaque ligne est étirée sur la largeur de la page A0).
 
 ## Fichiers

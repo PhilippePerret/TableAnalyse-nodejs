@@ -384,6 +384,20 @@ T.test('sous le champ, à gauche : « Aperçu » puis « Reset » ; « Reset » 
   } finally { close() }
 })
 
+T.test('image produite sans numéros de mesure par défaut, avec « --mesures » (#426)', async () => {
+  await open()
+  const made = []
+  try {
+    await build('--keep\n-> pr-mes\nc4 d e f | g1 \\break c4 d e f | g1')
+    T.includes(await T.readFile('images/pr-mes.ly'), '\\omit BarNumber', 'par défaut : sans numéros')
+    made.push(imgMark('pr-mes.svg'))
+    await open()
+    await build('--keep\n--mesures\n-> pr-mes2\nc4 d e f | g1 \\break c4 d e f | g1')
+    T.no((await T.readFile('images/pr-mes2.ly')).includes('\\omit BarNumber'), '« --mesures » : numéros')
+    made.push(imgMark('pr-mes2.svg'))
+  } finally { made.forEach(m => m && AObjet.remove(m)) ; close() }
+})
+
 T.test('champ du code Mus : taille des textes des panneaux', async () => {
   T.eq(getComputedStyle(field()).fontSize, '22px', 'police (#338)')
 })

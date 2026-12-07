@@ -103,6 +103,9 @@ function isContinuation(block, prev){
   return splitStr(block.rawCode, '\n').every(l => { l = strip(l) ; return l && !l.startsWith('--') && !l.startsWith('->') && !/^[A-Z]{3,}\b/.test(l) })
 }
 
+// Options de numérotation des mesures (#426)
+const MEASURE_OPTIONS = ['mesures', 'mesure', 'first_measure', 'number_per', 'number_per_5', 'measure_number_under_staff']
+
 // Système de portées d'un bloc (cf. Output#systeme)
 function systemOf(block){
   const o = block.options
@@ -117,13 +120,20 @@ function systemOf(block){
 /**
  * Code Mus → code LilyPond de chaque image : [{image, ly, options}]
  */
-export function musToLilypond(expression, {folder, affixe} = {}){
+// +scoreImage+ : sans les valeurs par défaut propres à Table d'analyse
+// (tests de référence)
+export function musToLilypond(expression, {folder, affixe, scoreImage = false} = {}){
   const blocks = parse(expression, {folder})
   const lily = new Lilypond({chiffragePath: CHIFFRAGE_PATH})
   let index = 0
   const stamp = Math.round(Date.now() / 1000)
   return blocks.map(block => {
     lily.reset()
+    // Table d'analyse (#426) : numéros de mesure seulement sur demande
+    // (--mesures, --mesure N, --first_measure, --number_per…)
+    if ( !scoreImage && !MEASURE_OPTIONS.some(k => [block.options.sym(k), block.options.str(k)].some(v => v !== undefined && v !== null)) ) {
+      block.options.setStr('mesures', false).setSym('mesures', false)
+    }
     let codes = block.linesCode.map(line => lily.translate(line, block.options))
     const options = block.options.dup().setSym('system', systemOf(block))
     // Anacrouse marquée par la première barre (Table d'analyse seulement)

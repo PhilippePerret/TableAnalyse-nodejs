@@ -34,7 +34,7 @@ const NOT_PORTED = ['fonctions/simple_avec_arguments/main.mus']
 const TBA_DIFFERENT = ['nom_image/sans/main.mus', 'doigt/doigte_simple/main.mus', 'doigt/no_fingers/main.mus', 'doigt/substitution_doigt/main.mus', 'staff/taille/big/main.mus', 'staff/taille/normal/main.mus', 'staff/taille/small/main.mus']
 const run = rel => {
   const p = path.join(TBA_DIR, rel)
-  return musToLilypond(fs.readFileSync(p, 'utf8'), {folder: path.dirname(p), affixe: 'main'})
+  return musToLilypond(fs.readFileSync(p, 'utf8'), {folder: path.dirname(p), affixe: 'main', scoreImage: true})
 }
 
 test('les 192 fichiers de test de ScoreImage sont présents', () => {
@@ -166,6 +166,20 @@ test('anciennes notations : erreur qui dit quoi écrire (#423)', () => {
   assert.equal(err('\\clef bass c d'), null, '« bass »')
   const def = 'bes=\nc d\n\nbes e'
   assert.equal(err(def), null, 'variable nommée « bes »')
+})
+
+// Numéros de mesure seulement sur demande, barres par défaut (#426)
+test('numéros de mesure : seulement sur demande ; barres affichées par défaut (#426)', () => {
+  const ly = code => musToLilypond(code)[0].ly
+  assert.match(ly('c d e f | g1'), /\\omit BarNumber/, 'par défaut : sans numéros')
+  assert.doesNotMatch(ly('--mesures\nc d e f | g1'), /\\omit BarNumber/, '--mesures : numéros')
+  assert.match(ly('--mesure 12\nc d e f | g1'), /currentBarNumber = #12/, '--mesure 12')
+  assert.doesNotMatch(ly('--mesure 12\nc d e f | g1'), /\\omit BarNumber/, '--mesure 12 : numéros')
+  assert.match(ly('--number_per 5\nc d e f | g1'), /every-nth-bar-number-visible 5/, '--number_per')
+  assert.match(ly('--mesures OFF\nc d'), /\\omit BarNumber/, '--mesures OFF')
+  assert.match(ly('--mesures\n\n-> a\nc d e f'), /^(?![\s\S]*\\omit BarNumber)/, 'option d’un bloc précédent')
+  assert.doesNotMatch(ly('c d e f | g1'), /BarLine\.break-visibility/, 'barres par défaut')
+  assert.match(ly('--barres OFF\nc d e f | g1'), /BarLine\.break-visibility = #all-invisible/, '--barres OFF')
 })
 
 // Anacrouse marquée par la première barre (Table d'analyse seulement)
