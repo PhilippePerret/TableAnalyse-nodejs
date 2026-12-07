@@ -5880,8 +5880,147 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 </div>
 <div class="sect2">
 <h3 id="code-mus">Code MUS</h3>
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#code-mus-language">Le langage MUS</a></p>
+</li>
+<li>
+<p><a href="#code-mus-options">Options principales dans le code</a></p>
+</li>
+<li>
+<p><a href="#code-mus-paragraph">Code par paragraphe</a></p>
+</li>
+<li>
+<p><a href="#code-mus-break">Retour forcé à la ligne</a></p>
+</li>
+<li>
+<p><a href="#code-mus-rognage-image">Rognage automatique de l’image</a></p>
+</li>
+<li>
+<p><a href="#code-mus-multi-images">Production de plusieurs imagess</a></p>
+</li>
+<li>
+<p><a href="#code-mus-options"><strong>toutes les options</strong></a></p>
+</li>
+<li>
+<p><a href="#code-mus-detail-options">Détail des options</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#code-mus-tune">Tonalité de la pièce</a></p>
+</li>
+<li>
+<p><a href="#code-mus-options_portees">Portées multiples</a></p>
+</li>
+<li>
+<p><a href="#code-mus-systems-vspace">Espacement entre les systèmes</a></p>
+</li>
+<li>
+<p><a href="#code-mus-staves-vspace">Espacement entre les portées</a></p>
+</li>
+<li>
+<p><a href="#code-mus-staves-height">Taille des portées</a></p>
+</li>
+<li>
+<p><a href="#code-mus-measure-number">Numérotation des mesures</a></p>
+</li>
+<li>
+<p><a href="#code-mus-nommage-staff">Nommage des portées</a></p>
+</li>
+<li>
+<p><a href="#code-mus-staves-group">Groupement des portées</a></p>
+</li>
+<li>
+<p><a href="#code-mus-option-piano">Cas spécial du PIANO</a></p>
+</li>
+<li>
+<p><a href="#code-mus-merge-rests">Fusion (merge) des silences</a></p>
+</li>
+<li>
+<p><a href="#code-mus-proximity">Espacement entre les notes (<code>proximity</code>)</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="#code-mus-lilypond-simple">Notation LilyPond simplifiée</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#code-mus-repetitions">Répétitions</a></p>
+</li>
+<li>
+<p><a href="#code-mus-barres-mesures">Les Barres</a></p>
+</li>
+<li>
+<p><a href="#code-mus-keys">Clé de l’expression</a></p>
+</li>
+<li>
+<p><a href="#code-mus-transposition">Transposition</a></p>
+</li>
+<li>
+<p><a href="#code-mus-xtolet">Triolet, quintolet et septolet</a></p>
+</li>
+<li>
+<p><a href="#code-mus-ornements">Ornements et signes d’interprétation</a></p>
+</li>
+<li>
+<p><a href="#code-mus-interpretation">Signes d’interprétation</a></p>
+</li>
+<li>
+<p><a href="#code-mus-trilles">Trilles</a></p>
+</li>
+<li>
+<p><a href="#code-mus-grace-notes">Petites notes (grace notes)</a></p>
+</li>
+<li>
+<p><a href="#code-mus-group-hampes">Regroupement des hampes</a></p>
+</li>
+<li>
+<p><a href="#code-mus-merge-notes">Notes « mergées »</a></p>
+</li>
+<li>
+<p><a href="#code-mus-merge-notes">Notes « mergées »</a></p>
+</li>
+<li>
+<p><a href="#mus-code-change-staff">Changement de portée</a></p>
+</li>
+<li>
+<p><a href="#code-mus-other-hand">Note jouée par autre main (piano)</a></p>
+</li>
+<li>
+<p><a href="#code-mus-octave-marks">Marques d’octave</a></p>
+</li>
+<li>
+<p><a href="#code-mus-arpege-par-arp">Arpèges</a></p>
+</li>
+<li>
+<p><a href="#code-mus-fingering">Doigtés</a></p>
+</li>
+<li>
+<p><a href="#code-mus-parenthesis">Parenthèses</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="#code-mus-lilypond-syntax">Langage LilyPond (aide mémoire)</a></p>
+</li>
+<li>
+<p><a href="#code-mus-variables-definitions">Variable (aka « Definitions » )</a></p>
+</li>
+<li>
+<p><a href="#code-mus-annexe-arpege-to-chord">Étapes pour « arpège vers accord tenu »</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="sect3">
-<h4 id="_le_langage_mus">Le langage MUS</h4>
+<h4 id="code-mus-language">Le langage MUS</h4>
 <div class="paragraph">
 <p>Le langage <code>mus</code> (prononcez « Mousse ») est un langage permettant de produire très facilement et très rapidement des images de partitions simples (simple portée ou portée piano) en utilisant dans son moteur le langage <a href="http://www.lilypond.org">LilyPond</a>. C&#8217;est donc une espèce de langage de haut niveau entourant Lilypond.</p>
 </div>
@@ -5896,20 +6035,20 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 --piano
 
 mes12==
-a'8 b cis d cis4 cis
-&lt;a, cis e&gt;1
+a'8 b c+ d c+4 c+
+&lt;a, c+ e&gt;1
 
 mes13==
-b'8 cis d cis b4 a
-&lt;b, d fis&gt;1
+b'8 c+ d c+ b4 a
+&lt;b, d f+&gt;1
 
 mes14==
-cis8 d cis b a4 g
-&lt;cis, e gis&gt;1
+c+8 d c+ b a4 g
+&lt;c+, e g+&gt;1
 
 mes15==
-d8 e fis g fis4 fis
-&lt;d, fis a&gt;1
+d8 e f+ g f+4 f+
+&lt;d, f+ a&gt;1
 
 -&gt; partition-12a15
 --mesure 12
@@ -5948,8 +6087,8 @@ mes12&lt;-&gt;15</code></pre>
 # La première ligne contient la main droite
 # La seconde ligne définit la main gauche
 mes12=
-a'8 b cis d cis4 cis
-&lt;a, cis e&gt;1
+a'8 b c+ d c+4 c+
+&lt;a, c+ e&gt;1
 
 mes13=
 etc.
@@ -5981,7 +6120,7 @@ Bien souvent, on n&#8217;a pas besoin d&#8217;un code aussi élaboré et précis
 </div>
 </div>
 <div class="sect3">
-<h4 id="_code_par_paragraphe">Code par paragraphe</h4>
+<h4 id="code-mus-paragraph">Code par paragraphe</h4>
 <div class="paragraph">
 <p>Il est important de comprendre que ce code fonctionne <strong>par paragraphe</strong>, ce qui signifie que les éléments sont considérés comme « entier » lorsqu’ils ne sont séparés par aucune ligne vierge.</p>
 </div>
@@ -6048,16 +6187,55 @@ mesure1</pre>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_rognage_automatique_de_limage">Rognage automatique de l’image</h4>
+<h4 id="code-mus-break">Retour forcé à la ligne</h4>
 <div class="paragraph">
-<p>Après la production du code, l’image est automatiquement rognée par <strong>Inskape</strong> pour ne laisser aucun air autour.</p>
+<p>Un retour forcé à la ligne (i.e. à une nouvelle portée), dans le code MUS, peut être obtenu par l&#8217;adjonction du signe <code>\break</code>.</p>
 </div>
-<hr>
+<div class="paragraph">
+<p>Mais en temps normal, c&#8217;est-à-dire pour une portée unique, sans système à plusieurs portées, le double retour à la ligne produira un <em>break</em> et donc une portée supplémentaire. Ainsi le code :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>c4 d e f g1
+
+g4 f e d c1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>… produira-t-il le même résultat que le code :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>c4 d e f g1 \break g4 f e d c1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>… c&#8217;est-à-dire l&#8217;image :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 100%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image 1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image 2</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="sect3">
-<h4 id="_images_produites">Images produites</h4>
+<h4 id="code-mus-rognage-image">Rognage automatique de l’image</h4>
 <div class="paragraph">
-<p>Un unique fichier <code>.mus</code> peut définir une ou plusieurs images. Par exemple, un fichier contenant le code suivant :</p>
+<p>L&#8217;image est automatiquement rognée LilyPond elle-même sans passer par un logiciel tiers comme Inskape.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="code-mus-multi-images">Production de plusieurs imagess</h4>
+<div class="paragraph">
+<p>Un unique code MUS peut définir une ou plusieurs images. Par exemple, un code contenant :</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -6074,17 +6252,16 @@ c1 d e f</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>… produira 3 images contenant leur code respectif, <code>durees/image1.svg</code>, <code>durees/image2.svg</code> et <code>durees/image3.svg</code>.</p>
+<p>… produira 3 images contenant leurs notes respectives, images posées sur la table d&#8217;analyse.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="mus-options">Options principales</h4>
+<h4 id="code-mus-options">Options principales dans le code</h4>
 <div class="paragraph">
-<p>Toutes les options dont nous allons parler peuvent être utilisées au début du code ou à n’importe quel endroit du fichier pour être modifiées à la volée. Par exemple, si on veut que les premières images soient produites sans barres de mesures, on ajoutera en haut du fichier l’option <strong><code>--barres OFF</code></strong> et si à partir d’une image on en veut, on pourra poser <code>--barres</code> et remettre plus loin <code>--barres OFF</code> pour spécifier qu’il faut à nouveau ne plus utiliser les barres de mesure.</p>
+<p>Toutes les options dont nous allons parler sont utilisées en début de code ou à n’importe quel endroit pour modifier à la volée les définitions. Par exemple, si on produit plusieurs images en un seul code et que l&#8217;on veut que les premières soient produites sans barres de mesures, on ajoutera en haut du fichier l’option <strong><code>--barres OFF</code></strong> et on posera <code>--barres OFF</code> seul sur une ligne à partir du moment où les images ne doivent plus avoir de barres.</p>
 </div>
-</div>
-<div class="sect3">
-<h4 id="_résumé_des_options">Résumé des options</h4>
+<div class="sect4">
+<h5 id="_résumé_des_options">Résumé des options</h5>
 <div class="quoteblock">
 <blockquote>
 <div class="paragraph">
@@ -6118,7 +6295,7 @@ c1 d e f</pre>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tonalité de la pièce</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--key &lt;tune&gt;</code></strong>*<code>--tune &lt;tune&gt;</code>*</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Se définit par le nom de la note (a-z) en majuscule ou minuscule, l’altération et le mode. Cf. <a href="#mus-tune">Tonalité de la pièce</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Se définit par le nom de la note (a-z) en majuscule ou minuscule, l’altération et le mode. Cf. <a href="#code-mus-tune">Tonalité de la pièce</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suppression de la gravure des barres</p></td>
@@ -6136,11 +6313,6 @@ c1 d e f</pre>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ne traiter que les images inexistantes</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--only_new</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dans le cas contraire, toutes les images seront toujours traitées, qu’elles existent ou non, ce qui peut être très consommateur en énergie.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ne pas afficher les hampes des notes</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--no_stem</code></strong></p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6148,7 +6320,7 @@ c1 d e f</pre>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Transposition du fragment</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--transpose &lt;from&gt; &lt;to&gt;</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple, <code>--transpose bes c'</code> va transposer le fragment, qui est en SI bémol, en Do, en prenant les notes les plus proches. Cf. <a href="#mus-transposition">Transposition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple, <code>--transpose bes c'</code> va transposer le fragment, qui est en SI bémol, en Do, en prenant les notes les plus proches. Cf. <a href="#code-mus-transposition">Transposition</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Taille de la page</p></td>
@@ -6164,16 +6336,6 @@ c1 d e f</pre>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Espace vertical entre les systèmes</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--systems_vspace</code></strong></p></td>
 <td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Produire le fichier MIDI</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--midi</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Régler la valeur de tempo ci-dessous pour avoir le tempo.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ouvrir le fichier image après production</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--open</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre tout de suite le fichier dans Affinity Designer, ce qui permet de l’améliorer si nécessaire.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Conserver le fichier LilyPond (<code>.ly</code>)</p></td>
@@ -6211,14 +6373,9 @@ c1 d e f</pre>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Produit toujours les statistiques en même temps que la partition, dans un dossier <code>stats</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tempo pour les statistisques et le fichier MIDI</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--tempo &lt;valeur&gt;</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ne sert que pour les statistiques et le fichier MIDI. Si on doit ajouter l’indication « noire = valeur » au-dessus de la première portée, il ne faut pas le faire avec <em>ScoreImage</em>.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Arrêt de la fusion des silences</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--merge_rests OFF</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cf. <a href="#mus-merge-rests">Fusion des silences</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cf. <a href="#code-mus-merge-rests">Fusion des silences</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suppression des doigtés</p></td>
@@ -6233,12 +6390,11 @@ c1 d e f</pre>
 </tbody>
 </table>
 </div>
-<div class="sect3">
-<h4 id="_détail_des_options">Détail des options</h4>
-
 </div>
 <div class="sect3">
-<h4 id="mus-tune">Tonalité de la pièce</h4>
+<h4 id="code-mus-detail-options">Détail des options</h4>
+<div class="sect4">
+<h5 id="code-mus-tune">Tonalité de la pièce</h5>
 <div class="paragraph">
 <p>L’option <strong><code>--tune</code></strong> ou <strong><code>--key</code></strong> permet de définir l’armure ou la tonalité de la pièce.</p>
 </div>
@@ -6252,8 +6408,8 @@ c1 d e f</pre>
 où :
 
     &lt;note&gt;  est une lettre de a à g (ou A à G)
-    &lt;altération&gt; est 'es' ou 'b' pour bémol, 'is' ou '#' ou 'd' pour dièse
-    &lt;mode&gt; est 'm' ou '-' pour le mineur (rien pour le majeur</pre>
+    &lt;altération&gt; est '+' (dièse) ou '-' pour bémol (comme dans l'application)
+    &lt;mode&gt; est 'm' pour le mineur (rien pour le majeur)</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -6268,18 +6424,21 @@ où :
 <p><code>--key Gm</code> = tonalité de Sol mineur</p>
 </li>
 <li>
-<p><code>--tune bes-</code> = tonalité de Si bémol mineur</p>
+<p><code>--tune b-m</code> = tonalité de Si bémol mineur</p>
 </li>
 <li>
-<p><code>--tune c-</code> = tonalité de Do mineur</p>
+<p><code>--tune G-</code> = tonalité de Sol bémol</p>
+</li>
+<li>
+<p><code>--tune cm</code> = tonalité de Do mineur</p>
 </li>
 </ul>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-options_portees">Portées multiples</h4>
+<div class="sect4">
+<h5 id="code-mus-options_portees">Portées multiples</h5>
 <div class="paragraph">
-<p>On définit les portées multiples à l’aide de <strong><code>--staves_keys</code></strong> (pour les clés) et <strong><code>--staves_names</code></strong> (pour les noms — voir aussi <a href="#mus-nommage-staff">Nommage des portées</a>).</p>
+<p>On définit les portées multiples à l’aide de <strong><code>--staves_keys</code></strong> (pour les clés) et <strong><code>--staves_names</code></strong> (pour les noms — voir aussi <a href="#code-mus-nommage-staff">Nommage des portées</a>).</p>
 </div>
 <div class="paragraph">
 <p>On doit les définir <strong>de bas en haut</strong>. C’est-à-dire que si on veut un violon au-dessus d’un piano, on doit définir :</p>
@@ -6293,19 +6452,24 @@ où :
 <div class="paragraph">
 <p>Le simple fait qu’on trouve deux fois de suite le mot « piano » indique à ScoreImage de relier les deux portées.</p>
 </div>
-<div class="quoteblock">
-<blockquote>
-<div class="paragraph">
-<p>Les noms des instruments doivent être mis en capitales si on veut qu’ils soient en capitales sur la partition.</p>
-</div>
-</blockquote>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Les noms des instruments doivent être mis en capitales si on veut qu’ils soient en capitales sur la partition.
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p>En fait, ci-dessus, la marque « Piano,Piano » (qui pourrait être aussi « PIANO,PIANO » indique à ImageScore qu’on a une portée de piano. Il produit alors deux portées reliées dans un système propre au piano, avec une accolade, et une portée de violon. On l’appelle une « sonate avec piano » (sonate with piano).</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-systems-vspace">Espacement entre les systèmes =====</h4>
+<div class="sect4">
+<h5 id="code-mus-systems-vspace">Espacement entre les systèmes</h5>
 <div class="paragraph">
 <p>L’espace vertical entre les systèmes se définit à l’aide de l’option <strong><code>systems_vspace</code></strong>.</p>
 </div>
@@ -6321,8 +6485,8 @@ où :
 <p>Pour l’espacement vertical entre les portées d’un système, cf. ci-dessous.</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-staves-vspace">Espacement entre les portées</h4>
+<div class="sect4">
+<h5 id="code-mus-staves-vspace">Espacement entre les portées</h5>
 <div class="paragraph">
 <p>L’espace vertical entre les portées se définit à l’aide de l’option <strong><code>staves_vspace</code></strong>. Par exemple :</p>
 </div>
@@ -6332,11 +6496,11 @@ où :
 </div>
 </div>
 <div class="paragraph">
-<p>Pour l’espacement vertical entre les systèmes, cf. <a href="#mus-systems-vspace">Espacement entre les systèmes</a>.</p>
+<p>Pour l’espacement vertical entre les systèmes, cf. <a href="#code-mus-systems-vspace">Espacement entre les systèmes</a>.</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_taille_des_portées">Taille des portées</h4>
+<div class="sect4">
+<h5 id="code-mus-staves-height">Taille des portées</h5>
 <div class="paragraph">
 <p>La taille des portées se règle à l’aide de l’option <strong><code>--staff_size</code></strong> suivie de la valeur à lui donner. La valeur par défaut est 20.</p>
 </div>
@@ -6346,10 +6510,10 @@ où :
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-measure-number">Numérotation des mesures</h4>
+<div class="sect4">
+<h5 id="code-mus-measure-number">Numérotation des mesures</h5>
 <div class="paragraph">
-<p>Par défaut, LilyPond et donc <em>ScoreImage</em> numérote les mesures, au début de chaque système. Pour supprimer toute numération, utiliser l’option :</p>
+<p>Par défaut, LilyPond numérote les mesures au début de chaque système. Pour supprimer toute numération, utiliser l’option :</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -6412,17 +6576,17 @@ c d e f</pre>
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-nommage-staff">Nommage des portées</h4>
+<div class="sect4">
+<h5 id="code-mus-nommage-staff">Nommage des portées</h5>
 <div class="paragraph">
-<p>On peut nommer les portées à l’aide de l’option <strong><code>--staves_names</code></strong> (cf. <a href="#mus-options_portees">Portées multiples</a>).</p>
+<p>On peut nommer les portées à l’aide de l’option <strong><code>--staves_names</code></strong> (cf. <a href="#code-mus-options_portees">Portées multiples</a>).</p>
 </div>
 <div class="paragraph">
 <p>On peut ajouter un vrai dièse ou un vrai bémol dans le nom en utilisant <strong><code><em>b</em></code></strong> pour le bémol et <strong><code><em>d</em></code></strong> ou <strong><code><em>#</em></code></strong> pour le dièse. Ils seront remplacés par de vrais signes bémols et dièse, pour un affichage parfait.</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_groupement_des_portées">Groupement des portées</h4>
+<div class="sect4">
+<h5 id="code-mus-staves-group">Groupement des portées</h5>
 <div class="paragraph">
 <p>Il existe plusieurs façons de relier les portées et les barres de mesure. On trouve les valeurs suivantes :</p>
 </div>
@@ -6580,8 +6744,8 @@ c d e f</pre>
 <p>… produira :</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_cas_spécial_du_piano">Cas spécial du PIANO</h4>
+<div class="sect4">
+<h5 id="code-mus-option-piano">Cas spécial du PIANO</h5>
 <div class="paragraph">
 <p>Le cas du piano est spécial car il possède sa propre option :</p>
 </div>
@@ -6688,8 +6852,8 @@ Notez ci-dessus que c’est seulement la main gauche de la mesure 3 qui a été 
 </table>
 </div>
 </div>
-<div class="sect3">
-<h4 id="mus-merge-rests">Fusion (merge) des silences</h4>
+<div class="sect4">
+<h5 id="code-mus-merge-rests">Fusion (merge) des silences</h5>
 <div class="paragraph">
 <p>Par défaut, <em>ScoreImage</em> fusionne les silences (ce que ne fait pas LilyPond). Cela signifie qu’au lieu de graver :</p>
 </div>
@@ -6721,11 +6885,10 @@ Notez ci-dessus que c’est seulement la main gauche de la mesure 3 qui a été 
 # =&gt; Les silences seront conservés comme ci-dessus</pre>
 </div>
 </div>
-</div>
-<div class="sect3">
-<h4 id="_arrêt_ponctuel_de_la_fusion_des_silences">Arrêt ponctuel de la fusion des silences</h4>
+<div class="sect5">
+<h6 id="_arrêt_ponctuel_de_la_fusion_des_silences">Arrêt ponctuel de la fusion des silences</h6>
 <div class="paragraph">
-<p><strong>Pour le moment, ça ne fonctionne pas dans toutes les situation. Si c’est le cas, utiliser le <a href="#mus-positionnement-silences">positionnement précis du silence</a> p.e. <code>a'8\rest</code></strong>.</p>
+<p><strong>Pour le moment, ça ne fonctionne pas dans toutes les situation. Si c’est le cas, utiliser le <a href="#code-mus-lily-positionnement-silences">positionnement précis du silence</a> p.e. <code>a'8\rest</code></strong>.</p>
 </div>
 <div class="paragraph">
 <p>Si l’on conserve le comportement par défaut, on peut néanmoins désactiver localement la fusion des silences grâce à la marque <strong><code>\not_merge_rests</code></strong> (et la faire reprendre à l’aide de <strong><code>\merge_rests</code></strong>) :</p>
@@ -6789,8 +6952,9 @@ b1 \not_merge_rests b2 \merge_rests b2</pre>
 </div>
 <hr>
 </div>
-<div class="sect3">
-<h4 id="mus-proximity">Espacement entre les notes (<code>proximity</code>)</h4>
+</div>
+<div class="sect4">
+<h5 id="code-mus-proximity">Espacement entre les notes (<code>proximity</code>)</h5>
 <div class="paragraph">
 <p>On peut jouer sur la proximité entre les notes à l’aide de l’option <strong><code>--proximity</code></strong> suivie de la valeur d’éloignement (ou de rapprochement, c’est selon).</p>
 </div>
@@ -6874,159 +7038,18 @@ notes</pre>
 </tr>
 </tbody>
 </table>
-<hr>
-</div>
-<div class="sect3">
-<h4 id="_commandes">Commandes</h4>
-<div class="paragraph">
-<p>Le code <code>MUS</code> répond à quelques commandes permettant de jouer sur la compilation. Ces commandes sont reconnaissables au fait qu’elles sont toujours en capitales.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_commande_de_déclenchement_de_la_compilation_startstop">Commande de déclenchement de la compilation (START/STOP)</h4>
+<h4 id="code-mus-lilypond-simple">Notation LilyPond simplifiée</h4>
 <div class="paragraph">
-<p>Lorsqu’un fichier est volumineux et contient de nombreuses images, on peut vouloir se concentrer parfois seulement sur quelques unes d’entre elles, sans avoir à les produire toutes à chaque fois, ou sans avoir à détruire celles qu’on veut revenir quand on utilise l’<a href="#mus-options">option <code>only_new</code></a>.</p>
-</div>
-<div class="paragraph">
-<p>On utilise alors la commande <strong><code>START</code></strong> pour indiquer le début du travail et la commande <strong><code>STOP</code></strong> pour indiquer où le fichier.</p>
-</div>
-<div class="paragraph">
-<p>Par exemple, le fichier :</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre># in durees.mus
-
--&gt; image1
-c8 d e f
-
-START
-
-var=
-c4 d e f
-
--&gt; image2
-var
-
-STOP
-
--&gt; image3
-c2 d e f</pre>
-</div>
-</div>
-<div class="paragraph">
-<p>… ne produira que l’image « <code>durees/image2.svg</code> » .</p>
-</div>
-<div class="quoteblock">
-<blockquote>
-<div class="paragraph">
-<p>Noter que la commande se trouve sur une lignes « isolée », conformément au principe des paragraphes.</p>
-</div>
-<div class="paragraph">
-<p>Noter qu’il faut inclure la définition des variables dans le bloc « START … STOP ». Dans le cas contraire, une erreur de variable inconnue sera produite.</p>
-</div>
-</blockquote>
-</div>
-<div class="sect4">
-<h5 id="_nom_du_fichier_de_limage_définition_explicite">Nom du fichier de l’image (définition explicite)</h5>
-<div class="paragraph">
-<p>Si une ligne commençant par <strong><code>&#8594;</code></strong> est placée avant l’expression musicale, elle contiendra le nom du fichier de sortie.</p>
-</div>
-<div class="paragraph">
-<p>Par exemple :</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>-&gt; monfichier
-c d e f</pre>
-</div>
-</div>
-<div class="paragraph">
-<p>… placera dans le fichier //monfichier.svg la partition résultant de l’expression <code>c d e f</code>.</p>
-</div>
-<hr>
+<p>Cette section présente les notations de l’expression pseudo-lilypond qui diffèrent du langage original (toujours pour simplifier).​</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_notation_lilypond_simplifiée">Notation LilyPond simplifiée</h4>
-<div class="paragraph">
-<p>Cette section présente les notations de l’expression pseudo-lilypond qui diffèrent du langage original (toujours pour simplifier).</p>
-</div>
+<h4 id="code-mus-repetitions">Répétitions</h4>
 <div class="sect4">
-<h5 id="_chiffrageharmonisationanalyse_mélodique">Chiffrage/harmonisation/Analyse mélodique</h5>
-<div class="paragraph">
-<p>Depuis la version de septembre 2025, on peut utiliser la librairie <code>chiffrage.ly</code> qui offre des fonctions pour marquer les accords et les notes.</p>
-</div>
-<div class="paragraph">
-<p>Pour l’utiliser, ajouter l’option <code>--chiffrage</code>.</p>
-</div>
-<div class="paragraph">
-<p>Puis utiliser les fonctions :</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 20%;">
-<col style="width: 40%;">
-<col style="width: 40%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Fonction</th>
-<th class="tableblock halign-left valign-top">Description</th>
-<th class="tableblock halign-left valign-top">Aperçu</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\chifName "&lt;&#8230;&#8203;&gt;"</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour le nom de l’accord au-dessus de la portée. <code>c\chifName "Cm"</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/accord-sur-portee.png" alt="accord-sur-portee"></span></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\chifDeg "&lt;&#8230;&#8203;&gt;"</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour indiquer le degré ou la fonction de l’accord sous la portée. Par exemple <code>c\chifDeg "T"</code> va produire :</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/degre-sous-portee.png" alt="degre-sous-portee"></span></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\chifNote &lt;type&gt; &lt;pos&gt;</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour indiquer une note particulière, de passage, broderie, double broderie, etc. Voir les exemples ci-dessous.</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>c d\chifNote "np" #up</code></strong> ou <strong><code>c d\chifNP</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/note-de-passage-up.png" alt="note-de-passage-up"></span></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>c d\chifNote "br" #up e\chifNote "npc" #down</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/notes-quelconques.png" alt="notes-quelconques"></span></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On peut utiliser de la même manière toute les marques de la police PhilNote (version 6 à l’heure où nous écrivons ces lignes).</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">TODO Faire toutes les fonctions raccourcis <strong><code>\chifBR</code></strong> (pour « broderie ») etc.</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-</tbody>
-</table>
-<div class="paragraph">
-<p>​</p>
-</div>
-</div>
-<div class="sect4">
-<h5 id="_répétitions">Répétitions</h5>
-<div class="sect5">
-<h6 id="_marque_de_répétition_avec_le_signe_pourcentage">Marque de répétition avec le signe pourcentage</h6>
+<h5 id="_marque_de_répétition_avec_le_signe_pourcentage">Marque de répétition avec le signe pourcentage</h5>
 <div class="paragraph">
 <p>Forme canonique : <strong><code>{ &lt;contenu&gt; }x&lt;nombre de fois&gt;</code></strong></p>
 </div>
@@ -7065,14 +7088,14 @@ c d e f</pre>
 <div class="title">Figure 14. repeat_with_mark_pourcent_4x</div>
 </div>
 </div>
-<div class="sect5">
-<h6 id="_répétition_dune_note_avec_noten">Répétition d’une note avec <code>&lt;note&gt;*N</code></h6>
+<div class="sect4">
+<h5 id="_répétition_dune_note_avec_noten">Répétition d’une note avec <code>&lt;note&gt;*N</code></h5>
 <div class="paragraph">
 <p>De la même manière qu’on peut faire <code>r8*4</code> en pur Lilypond, on peut répéter n’importe quelle note avec durée à l’aide de l’astérisque. Par exemple :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>cis16.*3</pre>
+<pre>c+16.*3</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -7080,15 +7103,20 @@ c d e f</pre>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>cis16. cis16. cis16.</pre>
+<pre>c+16. c+16. c+16.</pre>
 </div>
 </div>
-<div class="quoteblock">
-<blockquote>
-<div class="paragraph">
-<p>Noter que pour éviter toute confusion, cette possibilité se limite strictement à des notes avec ou sans altérations et pouvant définir leur durée. Tout autre groupe — par exemple présentant le doigté ou l’articulation — sera ignoré. Il faut alors utiliser d’autres moyens de répétitions (cf. ci-dessous).</p>
-</div>
-</blockquote>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Notez que pour éviter toute confusion, cette possibilité se limite strictement à des notes avec ou sans altérations et pouvant définir leur durée. Tout autre groupe — par exemple présentant le doigté ou l’articulation — sera ignoré. Il faut alors utiliser d’autres moyens de répétitions (cf. ci-dessous).
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p>Si une octave est appliquée à la note répétée, elle ne sera appliquée qu’au premier item.</p>
@@ -7098,7 +7126,7 @@ c d e f</pre>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>cis'16*4</pre>
+<pre>c+'16*4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -7106,8 +7134,7 @@ c d e f</pre>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>cis'16. cis16. cis16. cis16.</pre>
-</div>
+<pre>c+'16. c+16. c+16. c+16.</pre>
 </div>
 </div>
 </div>
@@ -7229,7 +7256,7 @@ c d e f</pre>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_les_barres">Les Barres</h5>
+<h5 id="code-mus-barres-mesures">Les Barres</h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 48%;">
@@ -7315,7 +7342,7 @@ c d e f</pre>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_clé_de_lexpression">Clé de l’expression</h5>
+<h5 id="code-mus-keys">Clé de l’expression</h5>
 <div class="paragraph">
 <p>On peut utiliser les marques normale de LilyPond mais il peut être plus pratique d’utiliser :</p>
 </div>
@@ -7384,7 +7411,7 @@ c d e f</pre>
 <div class="sect4">
 <h5 id="_tonalité_de_lexpression_armure_et_changement">Tonalité de l’expression (armure et changement)</h5>
 <div class="paragraph">
-<p>Pour la définition de l’armure, voir <a href="#mus-tune">Tonalité de la pièce</a>.</p>
+<p>Pour la définition de l’armure, voir <a href="#code-mus-tune">Tonalité de la pièce</a>.</p>
 </div>
 <div class="paragraph">
 <p>On marque un changement de tonalité au cours de la pièce simplement avec la marque <code>\tune</code> ou <code>\key</code>.</p>
@@ -7397,7 +7424,7 @@ c d e f</pre>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>c d e f \tune Ebm ges f ees d ees2</pre>
+<pre>c d e f \tune Ebm g- f e- d e-2</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -7414,11 +7441,11 @@ c d e f</pre>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>c d e f \key ees\minor ges f ees d ees2
+<pre>c d e f \key e-\minor g- f e- d e-2
 
 # ou
 
-c d e f \key ges ges f ees d ees2</pre>
+c d e f \key g- g- f e- d e-2</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -7445,7 +7472,7 @@ Notez que le <code>\minor</code> est « collé » à la note.
 <hr>
 </div>
 <div class="sect4">
-<h5 id="mus-transposition">Transposition</h5>
+<h5 id="code-mus-transposition">Transposition</h5>
 <div class="paragraph">
 <p>On peut transposer tout un fragment à l’aide de l’option <strong><code>--transpose</code></strong> en indiquant la note/tonalité de référence (aka la note de départ) puis la note/tonalité d’arrivée. Par exemple :</p>
 </div>
@@ -7474,7 +7501,7 @@ c d e f g a b c</pre>
 <pre>--transpose d c
 
 -&gt; score
-d e fis g a b cis d</pre>
+d e f+ g a b c+ d</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -7539,8 +7566,9 @@ Si la tonalité de départ est auteur de Do majeur, elle sera indiquée donc ell
 </tr>
 </table>
 </div>
-<div class="sect5">
-<h6 id="_instruments_transpositeurs">Instruments transpositeurs</h6>
+</div>
+<div class="sect4">
+<h5 id="_instruments_transpositeurs">Instruments transpositeurs</h5>
 <div class="paragraph">
 <p>Le traitement des instruments transpositeurs est extrêmement simple avec <em>mus</em> : il suffit d’indiquer <strong><code>\trans</code></strong> suivi de la note de transposition (telle quelle) pour produire les bonnes notes avec la bonne armure. Par exemple, pour une clarinette en La (A), il suffit d’indiquer <strong><code>\trans a</code></strong> :</p>
 </div>
@@ -7573,9 +7601,9 @@ g’4 f e d
 
 -&gt; score
 fl
-\trans bes { cl }
+\trans b- { cl }
 \trans f { cor_anglais }
-\trans ees { sax }</pre>
+\trans e- { sa++ }</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -7585,9 +7613,8 @@ fl
 <p><span class="image"><img src="images/mus/instruments-transpositeurs.svg" alt="images/mus/instruments-transpositeurs"></span>   qui sonnera   <span class="image"><img src="images/mus/no-transposition.svg" alt="images/mus/no-transposition"></span></p>
 </div>
 </div>
-</div>
 <div class="sect4">
-<h5 id="_triolet_quintolet_et_septolet">Triolet, quintolet et septolet</h5>
+<h5 id="code-mus-xtolet">Triolet, quintolet et septolet</h5>
 <div class="paragraph">
 <p>On les notes <code>3{note&lt;duree&gt; note note}</code></p>
 </div>
@@ -7623,7 +7650,7 @@ fl
 </div>
 </div>
 <div class="sect4">
-<h5 id="_ornements_et_signes_dinterprétation">Ornements et signes d’interprétation</h5>
+<h5 id="code-mus-ornements">Ornements et signes d’interprétation</h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 43%;">
@@ -7836,7 +7863,7 @@ fl
 </div>
 </div>
 <div class="sect4">
-<h5 id="_signes_dinterprétation">Signes d’interprétation</h5>
+<h5 id="code-mus-interpretation">Signes d’interprétation</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -7870,7 +7897,7 @@ fl
 </table>
 </div>
 <div class="sect4">
-<h5 id="_trilles">Trilles</h5>
+<h5 id="code-mus-trilles">Trilles</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -7902,12 +7929,12 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/trille-lied.svg" alt="images/mus/trille-lied" width="140"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(aes8.) ( g32 aes)</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(a-8.) ( g32 a-)</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Noter la parenthèse qui commence la liaison sur la note triée qui est ``détachée'' de la trille. Sinon la trille serait mal interprétée</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/trille_note_precise.svg" alt="images/mus/exemples/trille_note_precise" width="120"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(cis'1 dis)</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(c+'1 d+)</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour triller avec une autre note que la note naturelle.</p></td>
 </tr>
 <tr>
@@ -7932,22 +7959,22 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/trille_notes_fins.svg" alt="images/mus/exemples/trille_notes_fins" width="240"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(cis'1)- (b16 cis)\-tr d1</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(c+'1)- (b16 c+)\-tr d1</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Noter ici la tournure différente à la fin, avec les deux grâce-note entre parenthèses. Noter quand même la logique générale.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/trille_longue_avec_term.svg" alt="trille_longue_avec_term" width="240"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(a'1)-( (gis16 a)\-tr bes1)</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(a'1)-( (g+16 a)\-tr b-1)</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Même chose avec une liaison.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/trille_avec_term_et_slur_courte.svg" alt="trille_avec_term_et_slur_courte" width="240"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(a'1)- (gis16( a))\-tr bes1</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(a'1)- (g+16( a))\-tr bes1</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Même chose avec une liaison courte sur les deux petites notes</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/trille_non_naturelle_et_notes_fins.svg" alt="images/mus/exemples/trille_non_naturelle_et_notes_fins" width="240"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(cis'1 dis)- (b16 cis)\-tr d1</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\tr(c+'1 d+)- (b16 c+)\-tr d1</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On ajoute une note trillée avec une note étrangère</p></td>
 </tr>
 <tr>
@@ -7957,8 +7984,9 @@ fl
 </tr>
 </tbody>
 </table>
-<div class="sect5">
-<h6 id="_petites_notes_grace_notes">Petites notes (grace notes)</h6>
+</div>
+<div class="sect4">
+<h5 id="code-mus-grace-notes">Petites notes (grace notes)</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -7980,12 +8008,12 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple simple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16) a8 gis16 fais</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16) a8 g+16 fais</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/grace_simple.svg" alt="images/mus/exemples/grace_simple" width="170"></span></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple multiple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16 gis) a4</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16 g+) a4</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/grace_multiple.svg" alt="images/mus/exemples/grace_multiple" width="110"></span></p></td>
 </tr>
 <tr>
@@ -8000,7 +8028,7 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple multiple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16 gis/) a4</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'16 g+/) a4</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/grace_slashed_multiple.svg" alt="images/mus/exemples/grace_slashed_multiple" width="100"></span>(noter : non barré)</p></td>
 </tr>
 <tr>
@@ -8010,12 +8038,12 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'8-) a gis16 fis e4</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'8-) a g+16 f+ e4</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/grace_appoggiature.svg" alt="images/mus/exemples/grace_appoggiature" width="170"></span></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple multiple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'8 gis-) a4</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(b'8 g+-) a4</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/grace_appoggiature_multiple.svg" alt="images/mus/exemples/grace_appoggiature_multiple" width="100"></span></p></td>
 </tr>
 <tr>
@@ -8025,7 +8053,7 @@ fl
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exemple</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(ais'16/-) b4</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>\gr(a+'16/-) b4</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/mus/exemples/acciaccatura.svg" alt="images/mus/exemples/acciaccatura" width="90"></span></p></td>
 </tr>
 <tr>
@@ -8040,7 +8068,7 @@ fl
 </tr>
 </tbody>
 </table>
-<div id="mus-suppression-petites-notes" class="paragraph">
+<div id="code-mus-suppression-petites-notes" class="paragraph">
 <p><strong>Problèmes des petites notes dans les fichiers MIDI</strong></p>
 </div>
 <div class="paragraph">
@@ -8110,22 +8138,10 @@ Dès à présent, précisons que ces options peuvent changer les octaves des not
 </tr>
 </tbody>
 </table>
-<div class="paragraph">
-<p>En ligne de commande, avec <code>--no_graces</code>, les lettres doivent être mises bout à bout. Par exemple :</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>score-image --midi --no_graces=agp score.mus
-# Supprime les  a: appoggiatures
-#                           g: grace notes
-#                           p: entre parenthèses</pre>
-</div>
-</div>
-</div>
 <div class="sect5">
 <h6 id="mus-set-octave-after-grace-note">Indication de l’octave exacte après une petite note</h6>
 <div class="paragraph">
-<p>Lorsque les <em>petites notes</em> sont supprimées (cf. <a href="#mus-suppression-petites-notes">ci-dessus</a>) un problème d’octave peut se poser. Par exemple, le code :</p>
+<p>Lorsque les <em>petites notes</em> sont supprimées (cf. <a href="#code-mus-suppression-petites-notes">ci-dessus</a>) un problème d’octave peut se poser. Par exemple, le code :</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -8204,7 +8220,7 @@ b'' \gr(a8) b=4</pre>
 </div>
 </div>
 <div class="sect4">
-<h5 id="mus-group-hampes">Regroupement des hampes</h5>
+<h5 id="code-mus-group-hampes">Regroupement des hampes</h5>
 <div class="paragraph">
 <p>On peut forcer le regroupement des hampes dans certains cas grâce à la marque simplifiée <strong><code>\subdiv</code></strong> qu’on interrompt à l’aide de <strong><code>\subdivOFF</code></strong>. Par exemple, le code :</p>
 </div>
@@ -8229,11 +8245,11 @@ b'' \gr(a8) b=4</pre>
 <p>Notez le deuxième groupement de triples croches qui est affecté par la subdivision tandis que les autres ne le sont pas.</p>
 </div>
 <div class="paragraph">
-<p>Voir aussi <a href="#mus-attache-hampe">Attache des hampes</a>.</p>
+<p>Voir aussi <a href="#code-mus-lily-attache-hampe">Attache des hampes</a>.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_notes_mergées">Notes « mergées »</h5>
+<h5 id="code-mus-merge-notes">Notes « mergées »</h5>
 <div class="paragraph">
 <p>« Merger » des notes signifie utiliser une seule tête pour deux notes. Ce merge permet de transformer :</p>
 </div>
@@ -8269,8 +8285,8 @@ Ce <strong><code>\mergeNotes</code></strong> provoque dans le moteur l’écritu
 </div>
 </div>
 <div class="sect4">
-<h5 id="_arpège_vers_accord_tenu">Arpège vers accord tenu</h5>
-<div id="mus-arpege-to-chord" class="paragraph">
+<h5 id="code-mus-arpege-to-chord">Arpège vers accord tenu</h5>
+<div class="paragraph">
 <p><strong>VERSION SIMPLIFIÉE</strong></p>
 </div>
 <div class="paragraph">
@@ -8287,7 +8303,7 @@ Ce <strong><code>\mergeNotes</code></strong> provoque dans le moteur l’écritu
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\tieWait \stemUp aes’8~ \tieDown c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\tieWait \stemUp a-’8~ \tieDown c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8298,7 +8314,7 @@ Ce <strong><code>\mergeNotes</code></strong> provoque dans le moteur l’écritu
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\tieWaitD aes’8~ c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\tieWaitD a-’8~ c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -8427,7 +8443,7 @@ Notez ci-dessous la note Fa qui possède sa hampe doublée.
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\mergeNotes &lt;&lt; { \stemUp aes’8 c f } \\ { \set tieWaitForNote = ##t &lt;&lt; { \stemDown aes,4.~ } { s8 \tieDown \stemDown c4~ } { s4 \tieDown \stemDown f8~ } { s4. \stemUp &lt;aes, c f aes&gt;4 } &gt;&gt; } &gt;&gt;</pre>
+<pre>\mergeNotes &lt;&lt; { \stemUp a-’8 c f } \\ { \set tieWaitForNote = ##t &lt;&lt; { \stemDown a-,4.~ } { s8 \tieDown \stemDown c4~ } { s4 \tieDown \stemDown f8~ } { s4. \stemUp &lt;a-, c f a-&gt;4 } &gt;&gt; } &gt;&gt;</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8435,11 +8451,11 @@ Notez ci-dessous la note Fa qui possède sa hampe doublée.
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\set tieWaitForNote = ##t \stemUp aes’8~ \tieDown c~ f~ &lt;aes, c f aes&gt;4
+<pre>\set tieWaitForNote = ##t \stemUp a-’8~ \tieDown c~ f~ &lt;a-, c f a-&gt;4
 
 # Et donc la version réduite :
 
-\tieWaitD aes’8~ c~ f~ &lt;aes, c f aes&gt;4</pre>
+\tieWaitD a-’8~ c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8458,14 +8474,14 @@ Notez ci-dessous la note Fa qui possède sa hampe doublée.
 <div class="title">Note</div>
 </td>
 <td class="content">
-Voir en annexe les <a href="#mus-annexe-arpege-to-chord">étapes pour obtenir ce code</a> pour bien le comprendre.
+Voir en annexe les <a href="#code-mus-annexe-arpege-to-chord">étapes pour obtenir ce code</a> pour bien le comprendre.
 </td>
 </tr>
 </table>
 </div>
 </div>
 <div class="sect4">
-<h5 id="mus-change-staff">Changement de portée</h5>
+<h5 id="mus-code-change-staff">Changement de portée</h5>
 <div class="paragraph">
 <p>Pour inscrire provisoirement les notes sur la portée au-dessus ou en dessous dans le mode « piano », utiliser <code>\up</code> et <code>\down</code>. Par exemple :</p>
 </div>
@@ -8525,7 +8541,7 @@ c8 e g \showStaffSwitch \up c e c \hideStaffSwitch \down g e c4 r r2</pre>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_note_jouée_par_autre_main_piano">Note jouée par autre main (piano)</h5>
+<h5 id="code-mus-other-hand">Note jouée par autre main (piano)</h5>
 <div class="paragraph">
 <p>Pour indiquer, par exemple dans une partition pour piano, qu’une note de la portée supérieure est jouée par la main gauche ou qu’une note de la portée inférieure est jouée par la main droite, on utilise les marques simplifiées <strong><code>\md</code></strong> (pour « Main Droite » — ou <strong><code>rh</code></strong> si la langue n’est pas française) ou <strong><code>\mg</code></strong> (pour « Main Gauche » — ou <strong><code>\lh</code></strong> en anglais). Ou leur équivalent avec le texte en ajoutant « t » à la fin de la marque.</p>
 </div>
@@ -8581,7 +8597,7 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 </table>
 </div>
 <div class="sect4">
-<h5 id="_marques_doctave">Marques d’octave</h5>
+<h5 id="code-mus-octave-marks">Marques d’octave</h5>
 <div class="paragraph">
 <p>Pour inscrire la marque d’octave, on peut utiliser <code>\8ve</code> (descendra les notes d’une octave et ajoutera la marque), <code>\15ve</code> (descendra les notes de deux octaves et ajoutera la double marque).</p>
 </div>
@@ -8627,7 +8643,7 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 </table>
 </div>
 <div class="sect4">
-<h5 id="mus-arpege-par-arp">Arpèges</h5>
+<h5 id="code-mus-arpege-par-arp">Arpèges</h5>
 <div class="paragraph">
 <p>On peut simplifier la marque <code>\arpeggio</code> par la marque <strong><code>\arp</code></strong>.</p>
 </div>
@@ -8655,10 +8671,10 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 <pre>--tune Cm
 \connectArp
 &lt;&lt;
-    c'2\arp d ees\arp d
+    c'2\arp d e-\arp d
 //
-    &lt;c, ees g&gt;2\arp &lt;c ees g&gt;\arp &lt;c ees g&gt;\arp
-    &lt;c ees g&gt;\arp
+    &lt;c, e- g&gt;2\arp &lt;c e- g&gt;\arp &lt;c e- g&gt;\arp
+    &lt;c e- g&gt;\arp
 &gt;&gt;</pre>
 </div>
 </div>
@@ -8674,13 +8690,13 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 </div>
 </div>
 <div class="sect4">
-<h5 id="_doigtés">Doigtés</h5>
+<h5 id="code-mus-fingering">Doigtés</h5>
 <div class="paragraph">
-<p>Dans l’usage courant, les doigts en <em>mus</em> se marquent comment en lilypond, à l’aide de <strong>-</strong>. Par exemple, pour un cinquième doigt sur un Do :</p>
+<p>Les doigts dans le code MUS des partitions rapident ne se marquent pas comme en lilypond puisque le signe <code>-</code> est exclusivement réservé à la marque du bémol. Il faut explicitement signifier la position du doigté par <code>_</code> si le doigté doit être sous la partition et <code>^</code> s&#8217;il doit être au-dessus. Par exemple, pour un cinquième doigt sur un Do :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>c-5</pre>
+<pre>c^5</pre>
 </div>
 </div>
 <div class="imageblock">
@@ -8690,11 +8706,11 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 <div class="title">Figure 43. doigte_normal</div>
 </div>
 <div class="paragraph">
-<p>On peut indiquer plusieurs doigtés en multipliant les « <code>-X</code> ». On peut par exemple écrire un accord :</p>
+<p>On peut indiquer plusieurs doigtés en multipliant les « <code>_X</code> ». On peut par exemple écrire un accord :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>&lt;c e g&gt;-1-3-5</pre>
+<pre>&lt;c e g&gt;_1_3_5</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8705,23 +8721,6 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 <img src="images/mus/plusieurs_doigtes.svg" alt="plusieurs_doigtes">
 </div>
 <div class="title">Figure 44. plusieurs_doigtes</div>
-</div>
-<div class="paragraph">
-<p>Si on doit forcer le doigté à se placer en dessous, on utilise :</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>c_5</pre>
-</div>
-</div>
-<div class="paragraph">
-<p>… qui produira :</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="images/mus/doigte_dessous.svg" alt="doigte_dessous">
-</div>
-<div class="title">Figure 45. doigte_dessous</div>
 </div>
 <div class="paragraph">
 <p>Si on doit forcer le doigté au-dessus, on utilise le <strong><code>^</code></strong> traditionnel. Cela se produit par exemple avec l’écriture à plusieurs voix :</p>
@@ -8768,14 +8767,14 @@ On ne peut pas utiliser cette marque avec les accords pour le moment.
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>c-1~5 c_2~4</pre>
+<pre>c^1~5 c_2~4</pre>
 </div>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="images/mus/doigte_substitutions.svg" alt="doigte_substitutions">
 </div>
-<div class="title">Figure 46. doigte_substitutions</div>
+<div class="title">Figure 45. doigte_substitutions</div>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -8800,7 +8799,7 @@ On part du principe que le doigté est forcément un nombre de 1 à 5. Si pour u
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>c-1~5 c_2~4</pre>
+<pre>c^1~5 c_2~4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8810,7 +8809,7 @@ On part du principe que le doigté est forcément un nombre de 1 à 5. Si pour u
 <div class="content">
 <img src="images/mus/doigte_substitutions.svg" alt="doigte_substitutions">
 </div>
-<div class="title">Figure 47. doigte_substitutions</div>
+<div class="title">Figure 46. doigte_substitutions</div>
 </div>
 <div class="paragraph">
 <p>Mais :</p>
@@ -8819,7 +8818,7 @@ On part du principe que le doigté est forcément un nombre de 1 à 5. Si pour u
 <div class="content">
 <pre>--no_fingers
 
-c-1~5 c_2~4</pre>
+c^1~5 c_2~4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -8829,10 +8828,11 @@ c-1~5 c_2~4</pre>
 <div class="content">
 <img src="images/mus/no_fingers.svg" alt="no_fingers">
 </div>
-<div class="title">Figure 48. no_fingers</div>
+<div class="title">Figure 47. no_fingers</div>
 </div>
-<div class="sect5">
-<h6 id="_parenthèses">Parenthèses</h6>
+</div>
+<div class="sect4">
+<h5 id="code-mus-parenthesis">Parenthèses</h5>
 <div class="paragraph">
 <p>On peut ajouter des parenthèses autour d’un élément quelconque à l’aide du code générique :</p>
 </div>
@@ -8872,7 +8872,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/parent_autour_note.svg" alt="parent_autour_note">
 </div>
-<div class="title">Figure 49. parent_autour_note</div>
+<div class="title">Figure 48. parent_autour_note</div>
 </div>
 <div class="paragraph">
 <p><strong>PLUSIEURS NOTES</strong></p>
@@ -8947,14 +8947,45 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </div>
 </div>
 </div>
-</div>
 <div class="sect3">
-<h4 id="mus-syntaxe_lilypond">Langage LilyPond (aide mémoire) =====</h4>
+<h4 id="code-mus-lilypond-syntax">Langage LilyPond (aide mémoire)</h4>
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#code-mus-lily-alter">Altérations</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-chords">Accords</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-liaisons">Liaisons</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-attache-hampe">Attache des hampes des notes</a></p>
+</li>
+<li>
+<p><a href="#code-muse-lily-anacrouse">Anacrouse</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-multi-voices">Voix simultanées</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-tacet">Silence sur mesure entière</a></p>
+</li>
+<li>
+<p><a href="#code-mus-lily-positionnement-silences">Placement des silences</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="paragraph">
 <p>Ci-dessous la syntaxe propre à Lilypond, pour mémoire.</p>
 </div>
 <div class="sect4">
-<h5 id="_altérations">Altérations</h5>
+<h5 id="code-mus-lily-alter">Altérations</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -8970,40 +9001,40 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>#</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>is</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>fis</code> pour fa dièse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dièse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>+</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>f+</code> pour fa dièse</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>es</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>ees</code> pour mi bémol</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bémol</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>-</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>e-</code> pour mi bémol</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>isis</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>gisis</code> pour sol double-dièses</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">double-dièse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>++</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>g++</code> pour sol double-dièses</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bb</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>eses</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>aeses</code> pour la double bémols</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">double-bémol</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>--</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>a--</code> pour la double bémols</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Altération de prudence</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>!</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Altération de prudence. Par exemple <code>a!</code> pour forcer la marque du bécarre lorsque le La a été diésé dans la mesure précédente.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <code>a!</code> pour forcer la marque du bécarre lorsque le La a été diésé dans la mesure précédente.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Altération entre parenthèses</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>?</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Altération entre parenthèse. Par exemple <strong><code>a?</code></strong> pour mettre un bécarre avant le La entre parenthèses pour bien indiquer qu’il est bécarre.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple <strong><code>a?</code></strong> pour mettre un bécarre avant le La entre parenthèses pour bien indiquer qu’il est bécarre.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect4">
-<h5 id="_accords">Accords</h5>
+<h5 id="code-mus-lily-chords">Accords</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -9042,7 +9073,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </table>
 </div>
 <div class="sect4">
-<h5 id="_liaisons">Liaisons</h5>
+<h5 id="code-mus-lily-liaisons">Liaisons</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -9131,7 +9162,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </table>
 </div>
 <div class="sect4">
-<h5 id="mus-attache-hampe">Attache des hampes des notes</h5>
+<h5 id="code-mus-lily-attache-hampe">Attache des hampes des notes</h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 34%;">
@@ -9214,7 +9245,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forcer le regroupement des notes</p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">cf. <a href="#mus-group-hampes">Regroupement des hampes</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cf. <a href="#code-mus-group-hampes">Regroupement des hampes</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -9226,7 +9257,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </div>
 </div>
 <div class="sect4">
-<h5 id="_anacrouse">Anacrouse</h5>
+<h5 id="code-muse-lily-anacrouse">Anacrouse</h5>
 <div class="paragraph">
 <p>L’anacrouse peut se marquer simplement en ajoutant un trait de mesure pour indiquer le début du morceau. Par exemple :</p>
 </div>
@@ -9256,11 +9287,11 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/partial.svg" alt="partial">
 </div>
-<div class="title">Figure 50. partial</div>
+<div class="title">Figure 49. partial</div>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_voix_simultanées">Voix simultanées</h5>
+<h5 id="code-mus-lily-multi-voices">Voix simultanées</h5>
 <table class="tableblock frame-all grid-all" style="width: 99%;">
 <colgroup>
 <col style="width: 35%;">
@@ -9302,7 +9333,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </div>
 </div>
 <div class="sect4">
-<h5 id="_silence_sur_mesure_entière">Silence sur mesure entière</h5>
+<h5 id="code-mus-lily-tacet">Silence sur mesure entière</h5>
 <div class="paragraph">
 <p>Avec LilyPond, on met un silence sur une mesure entière avec un « R » (« r majuscule »).</p>
 </div>
@@ -9330,7 +9361,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 </table>
 </div>
 <div class="sect4">
-<h5 id="mus-positionnement-silences">Placement des silences</h5>
+<h5 id="code-mus-lily-positionnement-silences">Placement des silences</h5>
 <div class="paragraph">
 <p>Avec LilyPond, on peut placer les silences de façon très précise avec la formule :</p>
 </div>
@@ -9382,7 +9413,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/rest_herite_duree.svg" alt="rest_herite_duree">
 </div>
-<div class="title">Figure 51. rest_herite_duree</div>
+<div class="title">Figure 50. rest_herite_duree</div>
 </div>
 <div class="paragraph">
 <p>De la même manière, l’octave courante influe sur la hauteur du silence :</p>
@@ -9399,7 +9430,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/rest_influenced_by_octave.svg" alt="rest_influenced_by_octave">
 </div>
-<div class="title">Figure 52. rest_influenced_by_octave</div>
+<div class="title">Figure 51. rest_influenced_by_octave</div>
 </div>
 <div class="paragraph">
 <p>Il faut noter un point important : en matière d’octave, la note du silence est influencée par l’octave précédente et influe sur l’octave (les notes ou les silences) suivants. Ainsi, le code :</p>
@@ -9416,7 +9447,7 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/rest_herite_octave.svg" alt="rest_herite_octave">
 </div>
-<div class="title">Figure 53. rest_herite_octave</div>
+<div class="title">Figure 52. rest_herite_octave</div>
 </div>
 <div class="paragraph">
 <p>… qui montre l’influence de l’octave et de la durée précédente sur le silence, tandis que le code :</p>
@@ -9433,16 +9464,15 @@ Ne oublier les balances « <code>\</code>» avant les parenthèses.
 <div class="content">
 <img src="images/mus/rest_influe_octave_duree.svg" alt="rest_influe_octave_duree">
 </div>
-<div class="title">Figure 54. rest_influe_octave_duree</div>
+<div class="title">Figure 53. rest_influe_octave_duree</div>
 </div>
 <div class="paragraph">
 <p>… qui montre l’influence de la durée et de la hauteur sur les notes suivants le silence.</p>
 </div>
-<hr>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_variable_aka_definitions">Variable (aka « Definitions » )</h4>
+<h4 id="code-mus-variables-definitions">Variable (aka « Definitions » )</h4>
 <div class="paragraph">
 <p>On peut créer des « définitions » qui pourront être ensuite utilisées dans l’expression LilyPond fournie. Ceci permet d’écrire de façon plus modulaire et de pouvoir composer des segments différents très facilement.</p>
 </div>
@@ -9765,7 +9795,7 @@ tout &lt;====== NE FONCTIONNE PAS (PAS DE DÉFINITION DU NOMBRE DE VOIX)</code><
 </div>
 </div>
 <div class="paragraph">
-<p>Le code ci-dessus fonctionnera si on définit à l’aide de <a href="#mus-options_portees">l’option <code>staves_keys</code></a> le nombre de voix :</p>
+<p>Le code ci-dessus fonctionnera si on définit à l’aide de <a href="#code-mus-options_portees">l’option <code>staves_keys</code></a> le nombre de voix :</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -9794,10 +9824,9 @@ tout &lt;====== FONCTIONNE !!!</pre>
 </div>
 </div>
 </div>
-<div class="sect4">
-<h5 id="_annexe">Annexe</h5>
-<div class="sect5">
-<h6 id="mus-annexe-arpege-to-chord">Étapes pour « arpège vers accord tenu »</h6>
+</div>
+<div class="sect3">
+<h4 id="code-mus-annexe-arpege-to-chord">Étapes pour « arpège vers accord tenu »</h4>
 <div class="paragraph">
 <p>L’image suivante :</p>
 </div>
@@ -9805,14 +9834,14 @@ tout &lt;====== FONCTIONNE !!!</pre>
 <div class="content">
 <img src="images/mus/arpege-to-chord-simple-step_3.svg" alt="arpege-to-chord-simple-step_2" width="250">
 </div>
-<div class="title">Figure 55. arpege-to-chord-simple-step_2</div>
+<div class="title">Figure 54. arpege-to-chord-simple-step_2</div>
 </div>
 <div class="paragraph">
 <p>… est obtenue à partir du code :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\set tieWaitForNote = ##t \stemUp aes’8~ \tieDown c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\set tieWaitForNote = ##t \stemUp a-’8~ \tieDown c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -9822,7 +9851,7 @@ tout &lt;====== FONCTIONNE !!!</pre>
 <div class="title">Note</div>
 </td>
 <td class="content">
-Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
+Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </td>
 </tr>
 </table>
@@ -9832,7 +9861,7 @@ Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\set tieWaitForNote = ##t aes’8~ c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\set tieWaitForNote = ##t a-’8~ c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -9842,14 +9871,14 @@ Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
 <div class="content">
 <img src="images/mus/arpege-to-chord-simple-step_1.svg" alt="arpege-to-chord-simple-step_1" width="250">
 </div>
-<div class="title">Figure 56. arpege-to-chord-simple-step_1</div>
+<div class="title">Figure 55. arpege-to-chord-simple-step_1</div>
 </div>
 <div class="paragraph">
 <p>Pour avoir les liaisons dans le bon sens avec <code>\tieDown</code>, nous avons fait :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\set tieWaitForNote = ##t aes’8~ \tieDown c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\set tieWaitForNote = ##t a-’8~ \tieDown c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -9859,14 +9888,14 @@ Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
 <div class="content">
 <img src="images/mus/arpege-to-chord-simple-step_2.svg" alt="arpege-to-chord-simple-step_2" width="250">
 </div>
-<div class="title">Figure 57. arpege-to-chord-simple-step_2</div>
+<div class="title">Figure 56. arpege-to-chord-simple-step_2</div>
 </div>
 <div class="paragraph">
 <p>Et enfin nous avons mis les hampes dans le bon sens avec <code>\stemUp</code> :</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>\set tieWaitForNote = ##t \stemUp aes’8~ \tieDown c~ f~ &lt;aes, c f aes&gt;4</pre>
+<pre>\set tieWaitForNote = ##t \stemUp a-’8~ \tieDown c~ f~ &lt;a-, c f a-&gt;4</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -9876,18 +9905,7 @@ Voyez la <a href="#mus-arpege-to-chord">version simplifiée</a>.
 <div class="content">
 <img src="images/mus/arpege-to-chord-simple-step_3.svg" alt="arpege-to-chord-simple-step_2" width="250">
 </div>
-<div class="title">Figure 58. arpege-to-chord-simple-step_2</div>
-</div>
-</div>
-</div>
-<div class="sect4">
-<h5 id="_score_builder">Score Builder</h5>
-<div class="paragraph">
-<p>L’application <strong><em>Score-Builder</em></strong> permet de produire très facilement du code Mus, en voyant le résultat immédiatement. En plus, elle permet aussi d’avoir une partition de référence contenant la partition à produire.</p>
-</div>
-<div class="paragraph">
-<p>Pour utiliser <em>ScoreBuilder</em>, si l’application est installée, il suffit d’ouvrir un Terminal à un dossier (contenant par exemple la partition originale) et de jouer <code>score-builder</code> (ou plus simplement <code>score-b</code> suivi de la touche tabulation). L’assistant prendra les choses en main pour vous faire commencer.</p>
-</div>
+<div class="title">Figure 57. arpege-to-chord-simple-step_2</div>
 </div>
 </div>
 </div>

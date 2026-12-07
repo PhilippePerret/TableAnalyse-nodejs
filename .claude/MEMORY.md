@@ -17,6 +17,8 @@
 
 ## Notes de session
 
+- **MUS : ALTÉRATIONS « - »/« + »** (décisions de Phil 2026-12-07, #423) : `-` `--` `+` `++` collés à la note ; `--tune B-`, mineur `m` ; anciennes notations = erreur explicative ; articulations/doigtés par `^`/`_` seulement. Ligne vide sans nouveau `->` = même image + `\break` (#425) : plusieurs images SEULEMENT avec plusieurs noms. Cf. `main/mus/README.md`.
+
 - **ÉCRITURE MUS INTOUCHABLE** (Phil furieux 2026-11-30, #334) : respecter EXACTEMENT la syntaxe Mus de ScoreImage (bémol des notes = « aes », pas « ab »). JAMAIS changer la syntaxe sans demander. Bug Mus signalé : d'abord vérifier si le code de Phil respecte la syntaxe et le LUI DIRE avant de corriger.
 
 - **RACCOURCIS : LETTRE EN MINUSCULE** quand Maj est indiquée (Phil furieux 2026-11-30) : « ⌘ + Maj + s », JAMAIS « ⌘ + Maj + S » (la majuscule rendrait « Maj » inutile). Respecter la casse donnée par Phil.
@@ -81,6 +83,7 @@
 - Retouche visuelle (couleur, forme…) ET TOUT NOUVEL ÉLÉMENT D'INTERFACE (rangée, champ, case… : Phil furieux 2026-12-04, #366 codée sans proposition) : proposer des variantes dans un fichier HTML AVANT de coder.
 - « Traite les (nouvelles) issues » = TOUTES les issues ouvertes non traitées, pas seulement celles du jour (Phil furieux 2026-11-17).
 - Issues d'étiquette « todo » : notes personnelles de Phil, NE PAS en tenir compte (ni traiter, ni mentionner) (2026-11-17).
+- **FICHIERS D'EXEMPLE (pages de variantes, maquettes, captures) : dans le scratchpad, JAMAIS dans `.claude`** (Phil, 2026-12-07 : « ne fait que polluer »).
 - Fichier de variantes HTML : l'ouvrir soi-même dans le navigateur (`open -a Safari <fichier>`), jamais un simple lien (s'ouvre dans VS Code) (2026-11-17).
 - Issues : relever CHAQUE point de l'issue (liste), les traiter tous et les vérifier un à un avant le commit. Phil reproche des points oubliés (2026-11-14).
 - Tout panneau : fabricant commun (`addPanelHead`, Panneau.js) — taille du contenu, boutons dans le pied de page. Ne JAMAIS réinventer (2026-11-14). Vérifier le rendu par capture : `SA_SMOKE_SHOT=<png>` (cf. Manuel_dev).
@@ -104,4 +107,4 @@
 - Issue #220 (partage à distance) : spécification validée dans `.claude/partage_220.md` (2026-11-23). La lire avant d'y travailler.
 - Tests d'interaction : utiliser de VRAIS événements (`test:realClick`, `test:realDrag` : sendInputEvent) ET une page DÉFILÉE. Les événements synthétiques (dispatchEvent, .click()) ont masqué #275 (Phil lassé, 2026-11-27).
 - Contrôles ponctuels (SA_SMOKE, scripts jetables) ≠ tests : ne JAMAIS les appeler « tests » ni « validations » (Phil furieux 2026-11-24, croyait à une suite de tests).
-- **#344/#346 PRÉFÉRENCES (décision de Phil, 2026-11-30)** : propres à l'analyse SEULEMENT largeur et hauteur de fenêtre, zoom, scroll. TOUT LE RESTE = valeurs de l'application, verrouillables pour une analyse (case cadenas « analyse » tout à droite, alignée, picto dans le style des autres ; survol : « En cochant cette case, le réglage courant, s’il diffère de la valeur par défaut, ne sera appliqué qu’à l’analyse courante. »). Page des choix : `.claude/preferences_346.html`.
+- **#344/#346 PRÉFÉRENCES (décision de Phil, 2026-11-30)** : propres à l'analyse SEULEMENT largeur et hauteur de fenêtre, zoom, scroll. TOUT LE RESTE = valeurs de l'application, verrouillables pour une analyse (case cadenas « analyse » tout à droite, alignée, picto dans le style des autres ; survol : « En cochant cette case, le réglage courant, s’il diffère de la valeur par défaut, ne sera appliqué qu’à l’analyse courante. »).
