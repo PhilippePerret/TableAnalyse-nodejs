@@ -36,3 +36,7 @@ analyses/
 .claude/**/*.gif
 .claude/**/*.svg
 .claude/**/*.webp
+# Fichiers d’exemple de Claude (variantes, maquettes) : dossier temporaire, jamais ici
+.claude/*.html
+.claude/variantes*/
+.claude/v[0-9]*/
