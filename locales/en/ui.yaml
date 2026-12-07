@@ -306,6 +306,7 @@ panels:
     barres:           "Show bar lines"
     no_stem:          "Hide stems"
     line_break:       "Line break"
+    reset:            "Reset"
     build:            "Build"
   prefs:
     title:            "Preferences"

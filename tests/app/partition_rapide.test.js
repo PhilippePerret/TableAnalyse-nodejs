@@ -106,7 +106,11 @@ T.test('aperçu : case « Aperçu », barre latérale à gauche, toute la hauteu
   const cb = document.querySelector('#cb_quick_score_preview')
   try {
     T.ok(cb && cb.closest('label').textContent.includes('Aperçu'), 'case « Aperçu »')
-    T.ok(box.offsetParent === null, 'case non cochée : aperçu fermé')
+    // Par défaut : case cochée, aperçu affiché (#424)
+    T.ok(cb.checked, 'case cochée par défaut')
+    T.ok(box.offsetParent !== null, 'aperçu affiché par défaut')
+    cb.click()
+    T.ok(box.offsetParent === null, 'case décochée : aperçu fermé')
     const before = await T.listFiles('images')
     field().value = '-> pr-apercu\nc4 d e f g a b c'
     const p = panel()
@@ -142,7 +146,7 @@ T.test('aperçu : case « Aperçu », barre latérale à gauche, toute la hauteu
     cb.click()
     T.ok(box.offsetParent === null, 'case décochée : aperçu fermé')
   } finally {
-    cb.checked && cb.click()
+    cb.checked || cb.click()
     close()
   }
 })
@@ -154,8 +158,8 @@ T.test('aperçu : erreur affichée à la place de l’image (#350)', async () =>
   const setCode = code => { field().value = code ; field().dispatchEvent(new Event('input', {bubbles: true})) }
   const err = () => box.querySelector('pre.qs-error')
   try {
-    field().value = '-> pr-apercu\nc4 d e f'
-    cb.click()
+    setCode('-> pr-apercu\nc4 d e f')
+    cb.checked || cb.click()
     await T.until(() => box.querySelector('img') && box.querySelector('img').naturalWidth > 0, 'aperçu affiché', 30000)
     // Erreur de LilyPond
     setCode('-> pr-apercu\nc f xy c')
@@ -177,7 +181,7 @@ T.test('aperçu : erreur affichée à la place de l’image (#350)', async () =>
     await T.until(() => err() && err().textContent.includes('LilyPond est introuvable'), 'LilyPond introuvable affiché', 30000)
   } finally {
     await T.invoke('test:noLilypond', {on: false})
-    cb.checked && cb.click()
+    cb.checked || cb.click()
     close()
   }
 })
@@ -355,6 +359,29 @@ T.test('ancienne notation (« aes ») : message qui dit quoi écrire, aucune ima
     T.ok(isOpen(), 'panneau ouvert')
     T.eq(AObjet.items.length, before, 'aucune image')
   } finally { Message.hideMessage() ; close() }
+})
+
+T.test('sous le champ, à gauche : « Aperçu » puis « Reset » ; « Reset » vide le champ et oublie l’image éditée (#424)', async () => {
+  await open()
+  try {
+    const p = panel(), ta = field().getBoundingClientRect()
+    const cb = p.querySelector('label.qs-preview-cb').getBoundingClientRect()
+    const reset = p.querySelector('#btn_quick_score_reset')
+    T.eq(reset && reset.textContent, 'Reset', 'bouton « Reset »')
+    const rr = reset.getBoundingClientRect()
+    T.ok(cb.top >= ta.bottom && rr.top >= ta.bottom, 'sous le champ')
+    T.ok(Math.abs(cb.left - ta.left) <= 2, 'case « Aperçu » au bord gauche du champ')
+    T.ok(cb.right < rr.left, '« Reset » à droite de « Aperçu »')
+    const foot = p.querySelector(':scope > div.panneau-foot').getBoundingClientRect()
+    T.ok(foot.top - Math.max(cb.bottom, rr.bottom) >= 40, 'air au-dessus du pied (charte)')
+    field().value = 'c d e f'
+    QuickScore.editingMark = {fake: true}
+    reset.click()
+    T.eq(field().value, '', 'champ vidé')
+    T.no(QuickScore.editingMark, 'image éditée oubliée')
+    T.eq(document.querySelector('#quick_score_preview').children.length, 0, 'aperçu vidé')
+    T.eq(document.activeElement, field(), 'curseur dans le champ')
+  } finally { close() }
 })
 
 T.test('champ du code Mus : taille des textes des panneaux', async () => {

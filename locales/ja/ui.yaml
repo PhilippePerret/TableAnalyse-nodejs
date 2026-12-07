@@ -306,6 +306,7 @@ panels:
     barres:           "小節線を表示"
     no_stem:          "符幹を表示しない"
     line_break:       "改行"
+    reset:            "Reset"
     build:            "作成"
   prefs:
     title:            "環境設定"

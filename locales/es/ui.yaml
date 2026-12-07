@@ -306,6 +306,7 @@ panels:
     barres:           "Mostrar las barras de compás"
     no_stem:          "No mostrar las plicas"
     line_break:       "Salto de línea"
+    reset:            "Reset"
     build:            "Construir"
   prefs:
     title:            "Preferencias"

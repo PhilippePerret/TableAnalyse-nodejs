@@ -306,6 +306,7 @@ panels:
     barres:           "Afficher les barres"
     no_stem:          "Ne pas afficher les hampes"
     line_break:       "Passage à la ligne"
+    reset:            "Reset"
     build:            "Construire"
   prefs:
     title:            "Préférences"

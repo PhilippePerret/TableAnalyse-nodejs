@@ -41,7 +41,22 @@ export class QuickScore {
     requestAnimationFrame(() => {
       const o = this.panneau.obj, r = o.getBoundingClientRect(), M = 8
       moveBox(o, (window.innerWidth - r.width) / 2 - r.left, window.innerHeight - M - r.height - r.top)
+      // Aperçu affiché par défaut (#424)
+      this.onTogglePreview()
     })
+  }
+
+  /**
+   * « Reset » (#424) : champ vidé, image en cours d'édition oubliée,
+   * aperçu vidé
+   */
+  static reset(){
+    this.musCodeField.value = ''
+    this.editingMark = null
+    clearTimeout(this.previewTimer)
+    this.previewNum = (this.previewNum || 0) + 1
+    this.previewBox.replaceChildren()
+    this.musCodeField.focus()
   }
 
   static init(){
@@ -50,6 +65,7 @@ export class QuickScore {
     listen(DGet('#btn_build_score', o),         'click',  this.buildScoreFromCode.bind(this))
     listen(DGet('#btn_quick_score_close', o),   'click',  () => this.panneau.hide())
     listen(DGet('#btn_quick_score_help', o),    'click',  this.openManual.bind(this))
+    listen(DGet('#btn_quick_score_reset', o),   'click',  this.reset.bind(this))
     listen(this.previewCheckbox,                'change', this.onTogglePreview.bind(this))
     listen(this.musCodeField,                   'input',  this.schedulePreview.bind(this))
     // ⌘/Ctrl + Entrée : « Construire » (au relâchement). Hors du champ,

@@ -306,6 +306,7 @@ panels:
     barres:           "显示小节线"
     no_stem:          "不显示符干"
     line_break:       "换行"
+    reset:            "Reset"
     build:            "生成"
   prefs:
     title:            "偏好设置"

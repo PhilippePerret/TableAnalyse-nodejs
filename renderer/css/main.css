@@ -297,6 +297,8 @@ div#panneau_partition_rapide div#quick_score_preview pre.qs-error { margin: 0; w
 div#panneau_partition_rapide div.panneau-foot { display: flex; align-items: center; gap: 24px; }
 div#panneau_partition_rapide div.panneau-foot::after { content: none; }
 div#panneau_partition_rapide div.panneau-foot button#btn_quick_score_close { margin-right: auto; }
+/* Sous le champ, à gauche : « Aperçu », « Reset » (#424) */
+div#panneau_partition_rapide div.qs-code-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
 div#panneau_partition_rapide label.qs-preview-cb { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
 /* Masquées par défaut (menus « Options » et « Marque ») */

@@ -306,6 +306,7 @@ panels:
     barres:           "Taktstriche anzeigen"
     no_stem:          "Hälse nicht anzeigen"
     line_break:       "Zeilenumbruch"
+    reset:            "Reset"
     build:            "Erzeugen"
   prefs:
     title:            "Einstellungen"

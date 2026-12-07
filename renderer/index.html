@@ -100,7 +100,7 @@
     -->
   <div id="panneau_partition_rapide" class="panneau hidden">
 
-    <div id="quick_score_preview" class="hidden"></div>
+    <div id="quick_score_preview"></div>
 
     <div class="qs-body">
       <div class="qs-code">
@@ -119,12 +119,16 @@
           </select>
         </div>
         <textarea id="music_score_code"></textarea>
+        <!-- Sous le champ, à gauche : « Aperçu » (coché par défaut), « Reset » (#424) -->
+        <div class="qs-code-foot">
+          <label class="qs-preview-cb"><input type="checkbox" id="cb_quick_score_preview" checked><span data-i18n="ui.panels.quick_score.preview"></span></label>
+          <button id="btn_quick_score_reset" data-i18n="ui.panels.quick_score.reset"></button>
+        </div>
       </div>
     </div>
 
     <div class="buttons">
       <button id="btn_quick_score_close" data-i18n="ui.buttons.close"></button>
-      <label class="qs-preview-cb"><input type="checkbox" id="cb_quick_score_preview"><span data-i18n="ui.panels.quick_score.preview"></span></label>
       <button id="btn_build_score" class="btn-default" data-i18n="ui.panels.quick_score.build"></button>
     </div>
 
