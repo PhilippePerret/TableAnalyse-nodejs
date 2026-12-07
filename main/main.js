@@ -1637,7 +1637,11 @@ async function askCountFirstMeasure(){
 /* --- Démarrage --- */
 
 app.whenReady().then(() => {
-  if ( app.dock ) app.dock.setIcon(path.join(ASSETS_FOLDER, 'icons', 'icon.png'))
+  // Lancement de contrôle (tests) sans fenêtre : jamais au premier plan,
+  // ni dans le Dock (focus des autres applications, p.e. Paste.app)
+  const background = SMOKE && !process.env.SA_SMOKE_SHOW && process.platform == 'darwin'
+  if ( background ) app.setActivationPolicy('accessory')
+  else if ( app.dock ) app.dock.setIcon(path.join(ASSETS_FOLDER, 'icons', 'icon.png'))
   // macOS : lettre tenue (saisie accélérée, saisie rapide) sans le menu
   // des variantes de la lettre (accents…) du système (#267)
   process.platform == 'darwin' && systemPreferences.setUserDefault('ApplePressAndHoldEnabled', 'boolean', false)
