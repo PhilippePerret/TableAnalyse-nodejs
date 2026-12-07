@@ -334,7 +334,7 @@ for ( const [sep, how] of [['\n', 'retour à la ligne'], ['\n\n', 'ligne vide']]
 T.test(`plusieurs lignes sans nom (${how}) : une image, toutes les lignes (#425)`, async () => {
   await open()
   const before = new Set(AObjet.items.filter(x => x.type == 'img').map(x => x.id))
-  await build(["r2 aes''4 aes | g(  f ees des) | c2 r2", "f4 f ees( des c bes) | aes2 r2", "c''4 c | bes( aes g f) | c2"].join(sep))
+  await build(["r2 a-''4 a- | g(  f e- d-) | c2 r2", "f4 f e-( d- c b-) | a-2 r2", "c''4 c | b-( a- g f) | c2"].join(sep))
   const made = AObjet.items.filter(x => x.type == 'img' && !before.has(x.id))
   try {
     T.eq(made.length, 1, 'une image')
@@ -344,6 +344,17 @@ T.test(`plusieurs lignes sans nom (${how}) : une image, toutes les lignes (#425)
     T.ok(h > 35, `trois lignes (${w} × ${h} mm)`)
     T.ok(w < 100, `lignes non étirées (${w} mm)`)
   } finally { made.forEach(x => AObjet.remove(x)) ; close() }
+})
+
+T.test('ancienne notation (« aes ») : message qui dit quoi écrire, aucune image (#423)', async () => {
+  await open()
+  try {
+    const before = AObjet.items.length
+    await build("c4 aes''4 d")
+    T.includes(msgText(), 'écrire « a- »', 'message')
+    T.ok(isOpen(), 'panneau ouvert')
+    T.eq(AObjet.items.length, before, 'aucune image')
+  } finally { Message.hideMessage() ; close() }
 })
 
 T.test('champ du code Mus : taille des textes des panneaux', async () => {

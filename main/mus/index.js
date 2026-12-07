@@ -16,6 +16,7 @@ import { BlockCode } from './blockcode.js'
 import { Lilypond } from './lilypond.js'
 import { MusError } from './errors.js'
 import { addAnacrouse } from './anacrouse.js'
+import { musAlterations } from './alterations.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const LIBMUS_FOLDER = path.join(HERE, 'libmus')
@@ -55,6 +56,8 @@ function iniCode(expression, folder){
 export function parse(expression, {folder} = {}){
   let code = iniCode(expression, folder)
   code = code.replace(/^#(.*)$/gm, '')
+  // Altérations « - » et « + » (Table d'analyse, #423)
+  code = musAlterations(code)
   if ( code.includes('fn_') && /fn_[a-zA-Z0-9_]+\(/.test(code) ) {
     throw new MusError('Les fonctions « fn_… » (modules Ruby de ScoreImage) ne sont pas prises en charge.')
   }

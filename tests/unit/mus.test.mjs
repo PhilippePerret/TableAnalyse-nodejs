@@ -12,13 +12,28 @@ import { musToLilypond } from '../../main/mus/index.js'
 
 const DIR = path.join(import.meta.dirname, '..', 'fixtures', 'mus')
 const REF = JSON.parse(fs.readFileSync(path.join(DIR, '_references_ly.json'), 'utf8'))
+// Fichiers de ScoreImage récrits avec les altérations de Table d'analyse
+// (« - », « + », #423), dans une copie
+import { fromOldAlterations } from '../../main/mus/alterations.js'
+const TBA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-tba-'))
+fs.cpSync(DIR, TBA_DIR, {recursive: true})
+;(function convert(d){
+  for ( const n of fs.readdirSync(d) ) {
+    const p = path.join(d, n)
+    if ( fs.statSync(p).isDirectory() ) convert(p)
+    else if ( n.endsWith('.mus') ) fs.writeFileSync(p, fromOldAlterations(fs.readFileSync(p, 'utf8')))
+  }
+})(TBA_DIR)
+process.on('exit', () => fs.rmSync(TBA_DIR, {recursive: true, force: true}))
 // Non repris : fonctions « fn_… » (modules Ruby écrits par l'utilisateur)
 const NOT_PORTED = ['fonctions/simple_avec_arguments/main.mus']
 // Différences voulues avec ScoreImage (testées plus bas) : lignes vides
 // sans nouveau nom d'image = même image (#425)
-const TBA_DIFFERENT = ['nom_image/sans/main.mus']
+// ; articulations et doigtés par « ^ » et « _ » seulement, « - » collé
+// à la note = bémol (#423)
+const TBA_DIFFERENT = ['nom_image/sans/main.mus', 'doigt/doigte_simple/main.mus', 'doigt/no_fingers/main.mus', 'doigt/substitution_doigt/main.mus', 'staff/taille/big/main.mus', 'staff/taille/normal/main.mus', 'staff/taille/small/main.mus']
 const run = rel => {
-  const p = path.join(DIR, rel)
+  const p = path.join(TBA_DIR, rel)
   return musToLilypond(fs.readFileSync(p, 'utf8'), {folder: path.dirname(p), affixe: 'main'})
 }
 
@@ -77,7 +92,7 @@ test('LilyPond (si installé) accepte le code produit, rognage -dcrop', { skip: 
 // une portée, passage à la ligne forcé (#425) ; lignes à leur largeur
 // naturelle (#422)
 test('plusieurs lignes, une portée : \\break à chaque retour à la ligne, rien de perdu (#425, #422)', () => {
-  const [r] = musToLilypond("r2 aes''4 aes | g( f ees des) | c2 r2\nf4 f ees( des c bes) | aes2 r2\nc''4 c | bes( aes g f) | c2")
+  const [r] = musToLilypond("r2 a-''4 a- | g( f e- d-) | c2 r2\nf4 f e-( d- c b-) | a-2 r2\nc''4 c | b-( a- g f) | c2")
   assert.equal((r.ly.match(/\\new Staff/g) || []).length, 1, 'une seule portée')
   assert.ok(r.ly.includes('c2 r2 \\break f4 f ees( des c bes) | aes2 r2 \\break c\'\'4 c'), 'les trois lignes, \\break entre elles')
   assert.match(r.ly, /\\paper\{\n  ragged-right = ##t/, 'lignes non étirées')
@@ -104,7 +119,7 @@ test('\\break : image à sa largeur naturelle (LilyPond, #422)', { skip: spawnSy
 
 // Plusieurs images seulement avec plusieurs noms d'image (#425)
 test('ligne vide sans nouveau nom d’image : même image, passage à la ligne (#425)', () => {
-  const r1 = musToLilypond("r2 aes''4 aes | c2 r2\n\nf4 f ees des | aes2 r2\n\nc''4 c | c2")
+  const r1 = musToLilypond("r2 a-''4 a- | c2 r2\n\nf4 f e- d- | a-2 r2\n\nc''4 c | c2")
   assert.equal(r1.length, 1, 'sans nom : une image')
   assert.ok(r1[0].ly.includes("c2 r2 \\break f4 f ees des | aes2 r2 \\break c''4 c | c2"), 'morceaux joints par \\break')
   assert.match(r1[0].ly, /ragged-right = ##t/, 'lignes non étirées')
@@ -117,14 +132,46 @@ test('ligne vide sans nouveau nom d’image : même image, passage à la ligne (
   assert.equal(r4.length, 1, 'piano : une image')
   assert.equal((r4[0].ly.match(/\\break/g) || []).length, 2, 'piano : \\break dans chaque portée')
   // Fichier de test de ScoreImage « nom_image/sans » (trois images là-bas)
-  const p = path.join(DIR, 'nom_image/sans/main.mus')
+  const p = path.join(TBA_DIR, 'nom_image/sans/main.mus')
   assert.equal(musToLilypond(fs.readFileSync(p, 'utf8'), {affixe: 'main'}).length, 1, 'nom_image/sans : une image')
+})
+
+// Altérations « - » et « + » (#423, décisions de Phil)
+test('altérations : « - », « -- », « + », « ++ » collés à la note ; tonalités « B- », « F+m »', () => {
+  const ly = code => musToLilypond(code)[0].ly
+  const notes = code => ly(code).match(/\\clef "treble"\n\s*(.*)\n/)[1].trim()
+  assert.equal(notes("c- d-- e+ f++ g-'4 a-,8. b+16"), "ces deses eis fisis ges'4 aes,8. bis16")
+  assert.equal(notes('<c e- g->4 c-( d-) c-~ c-'), '<c ees ges>4 ces( des) ces~ ces')
+  assert.equal(notes('c-. d4-1'), 'ces. d4-1', '« - » collé à la note : bémol (articulations par ^ et _)')
+  assert.equal(notes('c^. d4^1 e_1 f4->'), 'c^. d4^1 e_1 f4->', 'articulations et doigtés par ^ et _ ; après la durée, intacts')
+  assert.equal(notes('c4^"e- b+" d'), 'c4^"e- b+" d', 'textes intacts')
+  assert.match(ly('--tune B-\nc d'), /\\key bes \\major/)
+  assert.match(ly('--tune F+m\nc d'), /\\key fis \\minor/)
+  assert.match(ly('--tune Am\nc d'), /\\key a \\minor/)
+  assert.match(ly('--tune E-\nc d'), /\\key ees \\major/)
+  // Bibliothèque (INCLUDE) récrite
+  assert.match(musToLilypond('INCLUDE piano/Alberti\n\n--piano\n-> essai\nc e g\nalb_Cm')[0].ly, /ees/)
+})
+
+test('anciennes notations : erreur qui dit quoi écrire (#423)', () => {
+  const err = code => { try { musToLilypond(code) } catch(e) { return e.message } return null }
+  assert.match(err("r2 aes''4"), /« aes ».*écrire « a- »/)
+  assert.match(err('c fis'), /écrire « f\+ »/)
+  assert.match(err('c ceses'), /écrire « c-- »/)
+  assert.match(err('--tune Bb\nc'), /Tonalité « Bb » : écrire « B- »/)
+  assert.match(err('--tune F#\nc'), /écrire « F\+ »/)
+  assert.match(err('--tune Fd\nc'), /écrire « F\+ »/)
+  assert.match(err('--tune bb-\nc'), /écrire « B-m »/)
+  // Mots qui ne sont pas des notes
+  assert.equal(err('\\clef bass c d'), null, '« bass »')
+  const def = 'bes=\nc d\n\nbes e'
+  assert.equal(err(def), null, 'variable nommée « bes »')
 })
 
 // Anacrouse marquée par la première barre (Table d'analyse seulement)
 test('anacrouse : notes avant le premier « | » plus courtes qu’une mesure → \\partial', () => {
   const partials = code => musToLilypond(code, {folder: DIR})[0].ly.match(/\\partial \S+/g) || []
-  assert.deepEqual(partials('--tune Ab\nc4 | f aes c f | aes4.( g16 f e4 f)'), ['\\partial 4'])
+  assert.deepEqual(partials('--tune A-\nc4 | f a- c f | a-4.( g16 f e4 f)'), ['\\partial 4'])
   assert.deepEqual(partials('--time 3/4\ng8 a | b4 c d | e2.'), ['\\partial 4'])
   assert.deepEqual(partials('c4. d8 | e1'), ['\\partial 2'])
   assert.deepEqual(partials('c2 r4 | d1'), ['\\partial 2.'])
@@ -145,7 +192,7 @@ test('anacrouse : LilyPond place la première barre après l’anacrouse, sans a
   if ( spawnSync('lilypond', ['--version']).error ) return t.skip('LilyPond absent')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-anacrouse-'))
   try {
-    for ( const code of ['--tune Ab\nc4 | f aes c f | aes4.( g16 f e4 f)', '--mesure 1\n--time 3/4\ng8 a | b4 c d | e2.', '--piano\nc8 d | e1\nc,4 | c1'] ) {
+    for ( const code of ['--tune A-\nc4 | f a- c f | a-4.( g16 f e4 f)', '--mesure 1\n--time 3/4\ng8 a | b4 c d | e2.', '--piano\nc8 d | e1\nc,4 | c1'] ) {
       fs.writeFileSync(path.join(dir, 's.ly'), musToLilypond(code, {folder: DIR})[0].ly)
       const out = spawnSync('lilypond', ['-dbackend=svg', '--loglevel=WARN', '-o', 's', 's.ly'], {cwd: dir, encoding: 'utf8'})
       assert.ok(!/barcheck|warning|error/i.test(out.stderr.replace(/warning: ignoring unsupported formats.*\n?/g, '')), `${code} : ${out.stderr}`)

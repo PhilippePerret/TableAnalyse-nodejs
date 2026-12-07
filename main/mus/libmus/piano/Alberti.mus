@@ -30,37 +30,37 @@ g16 e' c e
 # --- Accord Cm ---
 
 alb_Cm=
-c,16 g' ees g
+c,16 g' e- g
 
 alb_Cm/3=
-ees,16 c’ g c’
+e-,16 c’ g c’
 
 alb_Cm/5=
-g,16 ees’ c ees
+g,16 e-’ c e-
 
 
 
 # --- Accord C# 7dim ---
 
 alb_Cd7dim-3=
-cis16, bes’ g bes
+c+16, b-’ g b-
 
 alb_Cd7dim-5=
-cis16, bes’ e, bes’
+c+16, b-’ e, b-’
 
 
 # --- Accord D ---
 
 alb_D=
-d,16 a’ fis a
+d,16 a’ f+ a
 
 # sur basse F#
 alb_D/3=
-fis, d’ a d
+f+, d’ a d
 
 # Sur basse A
 alb_D/5=
-a,16 fis’ d fis
+a,16 f+’ d f+
 
 # --- Accord D7 ---
 
@@ -78,23 +78,23 @@ a,16 d c d
 # --- Accord D# 5dim ---
 
 alb_Dd5dim=
-dis,16 a’ fis a
+d+,16 a’ f+ a
 
 # sur 3ce
 alb_Dd5dim/3=
-fis16 dis’ a dis
+f+16 d+’ a d+
 
 # sur 5te
 alb_Dd5dim/5=
-a,16 fis’ dis fis
+a,16 f+’ d+ f+
 
 # --- Accord Eb ---
 
 alb_Eb=
-ees,16 bes’ g bes
+e-,16 b-’ g b-
 
 alb_Eb/3=
-g,16 ees’ bes ees
+g,16 e-’ b- e-
 
 
 
@@ -129,24 +129,24 @@ c,16 a’ f a
 # --- Accord F7 ---
 
 alb_F7-3=
-f,16 ees’ c ees
+f,16 e-’ c e-
 
 alb_F7-5=
-f,16 ees’ a, ees’
+f,16 e-’ a, e-’
 
 
 # --- Accord Fm ---
 
 alb_Fm=
-f,16 c’ aes c
+f,16 c’ a- c
 
 alb_Fm/3=
-aes,16 f’ c f
+a-,16 f’ c f
 
 # --- Accord F# 5dim ---
 
 alb_Fd5dim/5=
-c,16 a’ fis a
+c,16 a’ f+ a
 
 # --- Accord G ---
 
@@ -183,13 +183,13 @@ f,16 d’ g, d’
 # --- Accord Gm ---
 
 alb_Gm=
-g,16 d’ bes d
+g,16 d’ b- d
 
 alb_Gm/3=
-bes,16 g’ d g
+b-,16 g’ d g
 
 alb_Gm/5=
-d,16 bes g bes
+d,16 b- g b-
 
 # --- Accord A ---
 
@@ -201,14 +201,14 @@ a,16 g’ e g
 
 # sur 3ce
 alb_A7/3=
-cis,16 a’ g a
+c+,16 a’ g a
 
 # sur 5te
 alb_A7/5=
 e,16 a g a
 
 alb_A7/7-1=
-g,16 e’ cis e
+g,16 e’ c+ e
 
 # --- Accord Am ---
 
@@ -222,19 +222,19 @@ c,16 a’ e a
 # --- Accord A 5dim ---
 
 alb_A5dim=
-a,16 ees’ c ees
+a,16 e-’ c e-
 
 alb_A5dim/3=
-c,16 a’ ees a
+c,16 a’ e- a
 
 
 # --- Accord Bb ---
 
 alb_Bb=
-bes,16 f’ d f’
+b-,16 f’ d f’
 
 alb_Bb/3=
-d,16 bes’ f bes
+d,16 b-’ f b-
 
 alb_Bb/5=
 f,16 d’ f d
