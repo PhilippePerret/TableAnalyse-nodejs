@@ -28,6 +28,7 @@ import { Reglette } from './Reglette.js'
 import { holdRepeat, SLIDER_MIN_STEPS, MultiField } from './RangeField.js'
 import { Fonts } from './Fonts.js'
 import { alignPicto, LINE_TYPES } from './pictos.js'
+import { toExportPt, fromExportPt, fontSizeUnitOf } from './ExportSize.js'
 
 // Groupes du panneau (titres : ui.prefs_groups.<id>)
 // Traits (tableau de la section « Traits ») : [nom, préférence d'épaisseur]
@@ -521,15 +522,18 @@ buildLongTextRows(o){
   const unit = u => DCreate('SPAN', {class: 'pref-unit', text: u})
   const name = n => DCreate('SPAN', {class: 'lt-name', text: n})
   // « < [valeur] > » sans curseur
-  const stepper = (k, {min = 0, max = 500, step = 1, width = '2.6em'} = {}) => {
-    const field = DCreate('INPUT', {type: 'text', id: `pref-long_text_${k}`, class: 'range-value', value: decimal(P(k)), style: `width:${width}`})
+  // (+conv+ : valeur affichée ≠ valeur enregistrée, p.e. taille en pt
+  // d'export, #413)
+  const stepper = (k, {min = 0, max = 500, step = 1, width = '2.6em', conv} = {}) => {
+    const view = v => conv ? conv.view(v) : v, store = v => conv ? conv.store(v) : v
+    const field = DCreate('INPUT', {type: 'text', id: `pref-long_text_${k}`, class: 'range-value', value: decimal(view(P(k))), style: `width:${width}`})
     const val = () => Number(String(field.value).replace(',', '.'))
-    listen(field, 'input', () => { const v = val() ; '' !== field.value && !isNaN(v) && set(k, v) })
+    listen(field, 'input', () => { const v = val() ; '' !== field.value && !isNaN(v) && set(k, store(v)) })
     const btn = (text, d) => {
       const b = DCreate('BUTTON', {class: 'pref-step range-step', text})
       holdRepeat(b, () => {
         const v = Math.max(min, Math.min(max, Math.round(((val() || 0) + d * step) * 1000) / 1000))
-        field.value = decimal(v) ; set(k, v)
+        field.value = decimal(v) ; set(k, store(v))
       })
       return b
     }
@@ -578,7 +582,7 @@ buildLongTextRows(o){
   listen(picker, 'input', () => { colorField.value = picker.value.slice(1).toUpperCase() ; set('color', colorField.value) })
   listen(colorField, 'input', () => { /^#?[0-9a-f]{6}$/i.test(colorField.value) && (picker.value = hex(colorField.value), set('color', colorField.value.replace(/^#/, ''))) })
   ;[
-      row(L('font'), ['font', 'size'], [font, stepper('size', {min: 4, max: 200}), unit('pt')])
+      row(L('font'), ['font', 'size'], [font, stepper('size', {min: 1, max: 200, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
     , row(L('leading'), ['leading'], [stepper('leading', {min: 0.5, max: 5, step: 0.1, width: '2.8em'})])
     , row(L('align'), ['align'], aligns)
     , row(L('indent'), ['indent'], [stepper('indent', {max: 300}), unit('px')])
@@ -627,6 +631,22 @@ buildLinesRows(o){
 // Ouverture : intensités des traits non réglées affichées (#410)
 onOpen(){
   this.showNaturalIntensities()
+  this.refreshFontSizes()
+}
+/**
+ * Tailles de police affichées en pt d'export (#413) : recalculées
+ * (format de page, marges, largeur des systèmes changés ailleurs)
+ */
+refreshFontSizes(){
+  if ( !this.obj ) return
+  this.obj.querySelectorAll('input[data-font-size]').forEach(field => {
+    const v = toExportPt(Preferences.get(field.dataset.key), field.dataset.fontSize)
+    field.value = String(v)
+    const slider = field.closest('.pref-slider')?.querySelector('input[type="range"]')
+    slider && (slider.value = String(v))
+  })
+  const lt = this.obj.querySelector('#pref-long_text_size')
+  lt && (lt.value = decimal(toExportPt(Preferences.get('long_text_size'), 'pt')))
 }
 /**
  * Intensités des traits non réglées (préférence vide) : champ et curseur
@@ -692,6 +712,7 @@ resetToDefaults(){
   Current.analyse && Current.analyse.updateModeColor()
   this.onChange_adjust_same_mark()
   Reglette.update()
+  this.refreshFontSizes()
 }
 
 // Enregistrement des préférences de l'analyse, puis fermeture
@@ -832,7 +853,11 @@ buildChoixPressoirs(params){
  * fin du réglage seulement (question, cf. applyBorder)
  */
 buildNumberControl(params, field){
-  const [min, max] = rangeOf(params)
+  // Taille de police : affichée et saisie en pt d'export, enregistrée
+  // dans son unité de la table (#413)
+  const fsUnit = fontSizeUnitOf(params)
+  const store = v => fsUnit ? fromExportPt(v, fsUnit) : v
+  const [min, max] = fsUnit ? rangeOf(params).map(v => toExportPt(v, fsUnit)) : rangeOf(params)
   // Pas (1 par défaut ; p.e. 0,5 pour le taux de la réglette, #319)
   const stepSize = Number(params.step) || 1
   const slider = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(stepSize)})
@@ -848,7 +873,7 @@ buildNumberControl(params, field){
     if ( params.border && null === borderOld ) borderOld = old
     field.value = String(value)
     syncSlider()
-    Preferences.saveData(params.id, field.value)
+    Preferences.saveData(params.id, fsUnit ? store(n) : field.value)
     if ( params.border ) {
       this.updateStylesInHead()
       if ( commit ) { const o = borderOld ; borderOld = null ; this.applyBorder(params.id, o) }
@@ -888,7 +913,10 @@ buildInputText(params){
   div.appendChild(lab)
   // 0 est une valeur (seules les valeurs absentes prennent le défaut)
   const value = (undefined === params.value || null === params.value || '' === params.value) ? params.default : params.value
-  const field = DCreate('INPUT', {type:'text', id:domId, value: value})
+  // (taille de police : en pt d'export, #413)
+  const fsUnit = params.typeV == 'number' && fontSizeUnitOf(params)
+  const field = DCreate('INPUT', {type:'text', id:domId, value: fsUnit ? toExportPt(value, fsUnit) : value})
+  fsUnit && Object.assign(field.dataset, {fontSize: fsUnit, key: params.id})
   // Sans valeur affichée (p.e. taux de la réglette, #319) : curseur seul
   params.noValue && (field.style.display = 'none')
   // Champ et bouton éventuel dans une même cellule (cf. Preferences.css)
@@ -905,7 +933,8 @@ buildInputText(params){
     cell.insertBefore(picker, field)
   }
   // Unité après le champ
-  params.unite && cell.appendChild(DCreate('SPAN', {class:'pref-unit', text: params.unite}))
+  const unite = fsUnit ? 'pt' : params.unite
+  unite && cell.appendChild(DCreate('SPAN', {class:'pref-unit', text: unite}))
   div.appendChild(cell)
   // Valeur numérique : curseur entre « < » et « > » (pas de 1), effet
   // immédiat sur l'analyse (#281)

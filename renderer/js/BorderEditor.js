@@ -13,6 +13,7 @@ import { alignPicto, LINE_TYPES } from './pictos.js'
 import { Fonts } from './Fonts.js'
 import { pref } from './Preferences.js'
 import { marginsOf } from './Exporter.js'
+import { toExportPt, fromExportPt } from './ExportSize.js'
 /**
  * BorderEditor
  * ------------
@@ -70,7 +71,8 @@ class BorderEditorClass {
     }
     // Textes (marques sans bord) : taille et intensité du texte (#360)
     const textOnly = !withBorder
-    const text = (withText || textOnly) && new RangeField({min: 6, max: 120, value: marks[0].textSize, onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(v))})
+    // (taille en pt d'export, enregistrée en px de la table, #413)
+    const text = (withText || textOnly) && new RangeField({min: 1, max: 40, value: toExportPt(marks[0].textSize), onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(fromExportPt(v)))})
     const textIntensity = textOnly && new RangeField({min: 0, max: 100, value: marks[0].textIntensity, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewTextIntensity(v))})
     this.withText = withText
     // Alignement du texte (#348) : motif (nom), segment horizontal,
@@ -184,7 +186,7 @@ class BorderEditorClass {
         width.value = cur.width
         intensity.value = cur.intensity
       }
-      if ( text ) { marks.forEach(m => m.previewTextSize(null)) ; text.value = marks[0].textSize }
+      if ( text ) { marks.forEach(m => m.previewTextSize(null)) ; text.value = toExportPt(marks[0].textSize) }
       if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
       if ( pos ) { pos.value = 'above' ; previewPos('above') }
@@ -224,7 +226,7 @@ class BorderEditorClass {
               , editorField(t('ui.panels.border.strokes'), [line, ...width.elements, sidesBox.obj])
               , ...curveRows
             ] : [])
-          , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])] : [])
+          , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {class: 'unit', text: 'pt'})])] : [])
           , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
           , ...(withBorder ? [] : curveRows)
           , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
@@ -268,9 +270,8 @@ class BorderEditorClass {
     fillFonts([])
     Fonts.systemFamilies().then(fams => this.marks === marks && fillFonts(fams))
     listen(font, 'change', () => each(m => m.previewTextLayout({font: font.value})))
-    // Taille en points (enregistrée en px)
-    const PT = 0.75
-    const size = new RangeField({min: 4, max: 300, value: Math.round(m0.textSize * PT), slider: false, onInput: v => v > 0 && each(m => m.previewTextSize(Math.round(v / PT * 100) / 100))})
+    // Taille en points d'export (enregistrée en px de la table, #413)
+    const size = new RangeField({min: 1, max: 300, value: toExportPt(m0.textSize), slider: false, onInput: v => v > 0 && each(m => m.previewTextSize(fromExportPt(v)))})
     // Alignement
     const ALIGNS = ['left', 'center', 'right', 'justify']
     let alignValue = m0.textAlign, alignTouched = false
@@ -333,7 +334,7 @@ class BorderEditorClass {
         m.previewNaturalSides()
       })
       fillFonts(this._families || [])
-      size.value = Math.round(m0.textSize * PT)
+      size.value = toExportPt(m0.textSize)
       alignValue = m0.defaultTextAlign ; alignTouched = true ; previewAlign(null)
       radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == alignValue })
       { const c = getComputedStyle(m0.contentSpan) ; padding.values = ['Top', 'Right', 'Bottom', 'Left'].map(k => Math.round(parseFloat(c[`padding${k}`]) || 0)) }
@@ -347,7 +348,7 @@ class BorderEditorClass {
       intensity.value = m0.textIntensity ; rotation.value = 0
     })
     Fonts.systemFamilies().then(fams => this._families = fams)
-    const btnPrefs = toPrefsButton(() => this.textToPrefs(size.value / PT, {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value}))
+    const btnPrefs = toPrefsButton(() => this.textToPrefs(fromExportPt(size.value), {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value}))
     // Texte long : feuille de styles de l'analyse (#397)
     const btnStyles = marks.every(m => m.isLongText) && DCreate('BUTTON', {class: 'btn-styles', text: t('ui.text_styles.button')})
     btnStyles && listen(btnStyles, 'click', () => TextStyles.open())

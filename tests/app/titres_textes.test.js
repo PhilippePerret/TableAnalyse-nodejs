@@ -15,9 +15,12 @@ T.test('préférences des titres : lignes police, taille, espace avant, espace a
   T.no(document.querySelector('#preferences-panel').textContent.includes('Police des titres de niveau'), 'plus de libellés répétés')
   // Réglage toujours effectif (taille appliquée à chaque frappe, enregistrée)
   const size = document.querySelector('#pref-layout_title_2_size')
-  size.value = '50' ; size.dispatchEvent(new Event('input'))
-  T.eq(String(Preferences.get('layout_title_2_size')), '50', 'taille enregistrée')
-  T.includes(PreferencesPanel.buildSelectorsInHead(), 'span.txt-title.t2 {font-size:50px;}', 'style appliqué')
+  // (taille en pt d'export, enregistrée en px de la table, #413)
+  const { fromExportPt } = await T.imp('ExportSize')
+  const px = fromExportPt(14)
+  size.value = '14' ; size.dispatchEvent(new Event('input'))
+  T.eq(Number(Preferences.get('layout_title_2_size')), px, 'taille enregistrée')
+  T.includes(PreferencesPanel.buildSelectorsInHead(), `span.txt-title.t2 {font-size:${px}px;}`, 'style appliqué')
 })
 
 T.test('titres dans un texte : « = … = », « == … == », « === … === »', async () => {

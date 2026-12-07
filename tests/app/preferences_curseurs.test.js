@@ -38,36 +38,61 @@ T.test('valeurs par défaut : partie 24 pt, section 18 pt, segment 13 pt', async
   } finally { [prt, sec, seg].forEach(m => AObjet.remove(m)) }
 })
 
-T.test('curseur, flèches, champ : effet immédiat, et dans l’export', async () => {
+T.test('flèches, champ : effet immédiat, et dans l’export ; taille en pt d’export (#413)', async () => {
+  const { toExportPt, fromExportPt } = await T.imp('ExportSize')
   const prt = await T.mark({type: 'frm', subtype: 'prt', content: 'EXPOCUR', top: 400, left: 300})
   const c = ctrl('marque_partie_size')
+  const v0 = Preferences.get('marque_partie_size')
+  // (valeur enregistrée en pt CSS de la table, affichée en pt d'export)
+  const px = pt => ptToPx(fromExportPt(pt, 'pt'))
   try {
-    c.slider.value = '40' ; c.slider.dispatchEvent(new Event('input'))
-    T.eq(c.field.value, '40', 'curseur → champ')
-    T.eq(sizeOf(prt), ptToPx(40), 'curseur : tout de suite')
+    T.eq(Number(c.field.value), toExportPt(v0, 'pt'), 'champ : taille d’export')
+    T.eq(c.field.closest('.div-data').querySelector('span.pref-unit').textContent, 'pt', 'unité : pt')
+    c.field.value = '10' ; c.field.dispatchEvent(new Event('input'))
+    T.eq(sizeOf(prt), px(10), 'champ : tout de suite')
     c.plus.click()
-    T.eq([c.field.value, c.slider.value], ['41', '41'], '> : + 1')
-    T.eq(sizeOf(prt), ptToPx(41), '> : tout de suite')
+    T.eq(c.field.value, '11', '> : + 1')
+    T.eq(sizeOf(prt), px(11), '> : tout de suite')
     c.minus.click() ; c.minus.click()
-    T.eq(c.field.value, '39', '< : − 1')
-    T.eq(sizeOf(prt), ptToPx(39), '< : tout de suite')
-    c.field.value = '30' ; c.field.dispatchEvent(new Event('input'))
-    T.eq(c.slider.value, '30', 'champ → curseur')
-    T.eq(sizeOf(prt), ptToPx(30), 'champ : tout de suite')
-    T.eq(String(Preferences.get('marque_partie_size')), '30', 'enregistrée')
-    // Export SVG
+    T.eq(c.field.value, '9', '< : − 1')
+    T.eq(sizeOf(prt), px(9), '< : tout de suite')
+    T.eq(Number(Preferences.get('marque_partie_size')), fromExportPt(9, 'pt'), 'enregistrée (pt de la table)')
+    // Export SVG (A4, marges 10 mm : taille d'export de la page, en pt)
     const opts = {mode: 'book', width: 210, height: 297, margin: 10, gap: 20}
     const stage = new Stage()
     await stage.build() ; stage.respace(opts)
-    const svg = (await stage.svgPages(stage.layout(opts))).join('')
+    const svgs = await stage.svgPages(stage.layout(opts))
     stage.remove()
+    const svg = svgs.join('')
     const m = svg.match(/<text[^>]*font-size="([\d.]+)"[^>]*>(?:<[^>]+>)*EXPOCUR/)
     T.ok(m, 'partie dans l’export SVG')
-    T.ok(m && Math.abs(Number(m[1]) - ptToPx(30)) < 0.5, `taille dans l’export (${m && m[1]})`)
+    T.ok(m && Math.abs(Number(m[1]) - px(9)) < 0.5, `taille dans l’export (${m && m[1]})`)
   } finally {
-    c.field.value = '24' ; c.field.dispatchEvent(new Event('change'))
+    Preferences.set('marque_partie_size', v0) ; Preferences.saveData('marque_partie_size', v0)
+    PreferencesPanel.updateStylesInHead() ; PreferencesPanel.refreshFontSizes()
     AObjet.remove(prt)
   }
+})
+
+T.test('tailles de police : pt d’export, recalculées si la page change (#413)', async () => {
+  const { toExportPt, exportPtPerPx } = await T.imp('ExportSize')
+  const { mmPerTablePx } = await T.imp('Exporter')
+  const keys = ['marque_texte_size_1', 'marque_accords_size', 'layout_title_1_size', 'marque_measure']
+  // A4 portrait, marges 10 mm, systèmes de 1860 px : 60 px → 17,4 pt
+  T.eq(Math.round(mmPerTablePx() * 1e6) / 1e6, Math.round(190 / Number(Preferences.get('systeme_width')) * 1e6) / 1e6, 'mm par px (A4, marges 10 mm)')
+  T.eq(toExportPt(60), Math.round(60 * 190 / Number(Preferences.get('systeme_width')) * 72 / 25.4 * 10) / 10, '60 px de la table → pt d’export')
+  for ( const k of keys ) {
+    const dp = PreferencesAppData[k]
+    T.eq(Number(ctrl(k).field.value), toExportPt(Preferences.get(k), dp.unite), `${k} : pt d’export`)
+  }
+  const m0 = Preferences.get('export_page_margin')
+  try {
+    Preferences.set('export_page_margin', 40)
+    PreferencesPanel.refreshFontSizes()
+    T.eq(Number(ctrl('marque_texte_size_1').field.value), toExportPt(Preferences.get('marque_texte_size_1')), 'marges plus grandes : taille recalculée')
+    T.ok(Number(ctrl('marque_texte_size_1').field.value) < 17, 'plus petite')
+  } finally { Preferences.set('export_page_margin', m0) ; PreferencesPanel.refreshFontSizes() }
+  T.ok(exportPtPerPx() > 0, 'rapport positif')
 })
 
 T.test('toutes les valeurs numériques : curseur, aucun bouton « Appliquer »', async () => {

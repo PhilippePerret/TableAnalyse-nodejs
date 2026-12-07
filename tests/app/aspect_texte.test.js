@@ -5,6 +5,7 @@ const { BorderEditor } = await T.imp('BorderEditor')
 const { AnalyseSaver } = await T.imp('AnalyseSaver')
 const { Stage } = await T.imp('Exporter')
 const { t } = await T.imp('i18n')
+const { toExportPt, fromExportPt } = await T.imp('ExportSize')
 
 const labels = m => m.contextMenuItems.map(i => i.label).filter(Boolean)
 const fontPx = m => Math.round(parseFloat(getComputedStyle(m.contentSpan).fontSize))
@@ -21,7 +22,7 @@ T.test('menu : « Aspect » pour trait + texte, « Bord/trait… » sinon (#287)
   } finally { [mot, seg, acc].forEach(m => AObjet.remove(m)) }
 })
 
-T.test('Aspect : curseur « Texte », taille réglée, gardée par OK, enregistrée, exportée (#287)', async () => {
+T.test('Aspect : « Texte », taille réglée, gardée par OK, enregistrée, exportée (#287)', async () => {
   const mot = await T.mark({type: 'mot', content: 'ThèmeAspect', top: 400, left: 300})
   try {
     AObjet.deselectAll()
@@ -31,28 +32,30 @@ T.test('Aspect : curseur « Texte », taille réglée, gardée par OK, enregistr
     T.ok(panel, 'panneau ouvert')
     const row = textRow()
     T.ok(row, 'réglage « Texte »')
-    const range = row.querySelector('input[type="range"]'), field = row.querySelector('input.range-value')
-    T.eq(Number(field.value), before, 'valeur de départ : taille actuelle')
-    range.value = String(before + 20) ; range.dispatchEvent(new Event('input'))
-    T.eq(fontPx(mot), before + 20, 'aperçu immédiat')
+    const field = row.querySelector('input.range-value')
+    // (taille en pt d'export, #413)
+    T.eq(Number(field.value), toExportPt(before), 'valeur de départ : taille actuelle (pt d’export)')
+    field.value = '12' ; field.dispatchEvent(new Event('input'))
+    T.eq(fontPx(mot), Math.round(fromExportPt(12)), 'aperçu immédiat')
     // Renoncer : taille reprise
     BorderEditor.close()
     T.eq(fontPx(mot), before, 'Renoncer : taille reprise')
     BorderEditor.open([mot])
     const f2 = textRow().querySelector('input.range-value')
-    f2.value = '40' ; f2.dispatchEvent(new Event('input'))
+    f2.value = '10' ; f2.dispatchEvent(new Event('input'))
     document.querySelector('#border_editor .btn-default').click()
-    T.eq(fontPx(mot), 40, 'OK : taille gardée')
-    T.eq(mot.data.text_size, 40, 'dans les données')
+    const px40 = fromExportPt(10)
+    T.eq(fontPx(mot), Math.round(px40), 'OK : taille gardée')
+    T.eq(mot.data.text_size, px40, 'dans les données (px de la table)')
     await AnalyseSaver.save()
-    T.includes(await T.readFile('analyse_tags.yaml'), 'text_size: 40', 'enregistrée')
+    T.includes(await T.readFile('analyse_tags.yaml'), `text_size: ${px40}`, 'enregistrée')
     const opts = {mode: 'book', width: 210, height: 297, margin: 10, gap: 20}
     const stage = new Stage()
     await stage.build() ; stage.respace(opts)
     const svg = (await stage.svgPages(stage.layout(opts))).join('')
     stage.remove()
     const m = svg.match(/<text[^>]*font-size="([\d.]+)"[^>]*>(?:<[^>]+>)*ThèmeAspect/)
-    T.ok(m && Math.abs(Number(m[1]) - 40) < 0.5, `taille dans l’export SVG (${m && m[1]})`)
+    T.ok(m && Math.abs(Number(m[1]) - px40) < 0.5, `taille dans l’export SVG (${m && m[1]})`)
   } finally { BorderEditor.close() ; AObjet.remove(mot) }
 })
 
