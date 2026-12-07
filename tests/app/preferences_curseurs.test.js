@@ -93,6 +93,12 @@ T.test('tailles de police : pt d’export, recalculées si la page change (#413)
     T.ok(Number(ctrl('marque_texte_size_1').field.value) < 17, 'plus petite')
   } finally { Preferences.set('export_page_margin', m0) ; PreferencesPanel.refreshFontSizes() }
   T.ok(exportPtPerPx() > 0, 'rapport positif')
+  // Curseur de 7 à 100 pt d'export
+  for ( const k of keys ) {
+    const sl = ctrl(k).slider
+    T.ok(sl, `${k} : curseur`)
+    sl && T.eq([sl.min, sl.max], ['7', '100'], `${k} : 7 à 100 pt`)
+  }
 })
 
 T.test('toutes les valeurs numériques : curseur, aucun bouton « Appliquer »', async () => {

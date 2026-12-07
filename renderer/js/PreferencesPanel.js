@@ -28,7 +28,7 @@ import { Reglette } from './Reglette.js'
 import { holdRepeat, SLIDER_MIN_STEPS, MultiField } from './RangeField.js'
 import { Fonts } from './Fonts.js'
 import { alignPicto, LINE_TYPES } from './pictos.js'
-import { toExportPt, fromExportPt, fontSizeUnitOf } from './ExportSize.js'
+import { toExportPt, fromExportPt, fontSizeUnitOf, FONT_PT_MIN, FONT_PT_MAX } from './ExportSize.js'
 
 // Groupes du panneau (titres : ui.prefs_groups.<id>)
 // Traits (tableau de la section « Traits ») : [nom, préférence d'épaisseur]
@@ -582,7 +582,7 @@ buildLongTextRows(o){
   listen(picker, 'input', () => { colorField.value = picker.value.slice(1).toUpperCase() ; set('color', colorField.value) })
   listen(colorField, 'input', () => { /^#?[0-9a-f]{6}$/i.test(colorField.value) && (picker.value = hex(colorField.value), set('color', colorField.value.replace(/^#/, ''))) })
   ;[
-      row(L('font'), ['font', 'size'], [font, stepper('size', {min: 1, max: 200, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
+      row(L('font'), ['font', 'size'], [font, stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
     , row(L('leading'), ['leading'], [stepper('leading', {min: 0.5, max: 5, step: 0.1, width: '2.8em'})])
     , row(L('align'), ['align'], aligns)
     , row(L('indent'), ['indent'], [stepper('indent', {max: 300}), unit('px')])
@@ -857,7 +857,7 @@ buildNumberControl(params, field){
   // dans son unité de la table (#413)
   const fsUnit = fontSizeUnitOf(params)
   const store = v => fsUnit ? fromExportPt(v, fsUnit) : v
-  const [min, max] = fsUnit ? rangeOf(params).map(v => toExportPt(v, fsUnit)) : rangeOf(params)
+  const [min, max] = fsUnit ? [FONT_PT_MIN, FONT_PT_MAX] : rangeOf(params)
   // Pas (1 par défaut ; p.e. 0,5 pour le taux de la réglette, #319)
   const stepSize = Number(params.step) || 1
   const slider = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(stepSize)})

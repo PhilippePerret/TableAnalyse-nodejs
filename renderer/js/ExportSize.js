@@ -9,6 +9,11 @@ import { mmPerTablePx } from './Exporter.js'
  *    pt d'export = px de la table × mm par px de la table × 72 ÷ 25,4
  */
 
+// Bornes des tailles de police (pt d'export) : 7 pt, minimum de
+// l'imprimerie professionnelle ; 100 pt (#413)
+export const FONT_PT_MIN = 7
+export const FONT_PT_MAX = 100
+
 // pt d'export par px de la table
 export const exportPtPerPx = () => mmPerTablePx() * 72 / 25.4
 
