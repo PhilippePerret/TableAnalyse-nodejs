@@ -57,13 +57,20 @@ T.test('raccourcis dans un champ de saisie : le texte', async () => {
   const input = document.createElement('input')
   input.style.cssText = 'position:fixed;top:200px;left:200px;z-index:99999'
   document.body.appendChild(input)
+  // (presse-papier réel jamais touché par les tests : Paste.app…)
+  const real = await T.invoke('test:realClipboard')
   try {
     input.value = 'abcdef' ; input.focus() ; input.setSelectionRange(1, 3)
     await T.invoke('test:editMenuClick', {path: [t('ui.menu.cut'), (await markItem('cut')).label], accel: true})
     await T.until(() => input.value == 'adef', '⌘X : texte coupé')
+    T.eq(await T.invoke('test:clipboard'), 'bc', 'texte dans le presse-papier simulé')
     input.setSelectionRange(4, 4)
     await T.invoke('test:editMenuClick', {path: [t('ui.menu.paste'), (await markItem('paste')).label], accel: true})
     await T.until(() => input.value == 'adefbc', '⌘V : texte collé')
+    input.setSelectionRange(0, 2)
+    await T.invoke('test:editMenuClick', {path: [t('ui.menu.copy'), (await markItem('copy')).label], accel: true})
+    await T.until(async () => (await T.invoke('test:clipboard')) == 'ad', '⌘C : texte copié')
+    T.eq(await T.invoke('test:realClipboard'), real, 'presse-papier réel inchangé')
     input.blur()
     // Hors champ : raccourci du menu sans effet sur les marques (traitées
     // au relâchement)

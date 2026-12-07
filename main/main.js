@@ -400,10 +400,28 @@ let smokeClipboard = ''
 let realClipboardAtStart = null
 SMOKE && app.whenReady().then(async () => { realClipboardAtStart = await clipboard.readText() })
 async function exitSmoke(code = 0){
+  // (remis seulement s'il a changé : chaque écriture est vue par les
+  // gestionnaires de presse-papier, p.e. Paste.app)
   try {
-    await (realClipboardAtStart ? clipboard.writeText(realClipboardAtStart) : clipboard.clear())
+    if ( clipboard.readText() != (realClipboardAtStart || '') ) {
+      await (realClipboardAtStart ? clipboard.writeText(realClipboardAtStart) : clipboard.clear())
+    }
   } catch(err) { console.log('[smoke] ERREUR presse-papier', err.message) }
   app.exit(code)
+}
+/**
+ * Couper, copier, coller le texte d'un champ. Lancement de contrôle
+ * (tests) : presse-papier simulé (smokeClipboard), le vrai jamais touché
+ * (Paste.app et autres gestionnaires de presse-papier)
+ */
+async function nativeEdit(ope){
+  if ( !mainWindow || !['cut', 'copy', 'paste'].includes(ope) ) return
+  const wc = mainWindow.webContents
+  if ( !SMOKE ) return wc[ope]()
+  if ( ope == 'paste' ) return smokeClipboard && wc.insertText(smokeClipboard)
+  const sel = await wc.executeJavaScript(`(() => { const a = document.activeElement ; return a && 'selectionStart' in a && a.selectionStart != null ? a.value.slice(a.selectionStart, a.selectionEnd) : String(getSelection()) })()`)
+  if ( sel ) smokeClipboard = sel
+  ope == 'cut' && sel && wc.insertText('')
 }
 function writeClipboard(text){
   if ( SMOKE ) { smokeClipboard = String(text) ; return }
@@ -616,7 +634,7 @@ function buildMenu(){
           ...['cut', 'copy', 'paste'].map(ope => ({
               label: t(`ui.menu.${ope}`)
             , submenu: [
-                  {label: t('ui.menu.edit_text'), click: () => mainWindow && mainWindow.webContents[ope]()}
+                  {label: t('ui.menu.edit_text'), click: () => nativeEdit(ope)}
                   // Raccourci : marques gérées par le renderer, au
                   // relâchement ; sur macOS, le menu y répond quand même
                   // (texte des champs de saisie, cf. MarksClipboard)
@@ -1382,7 +1400,7 @@ function registerIpc(){
   // Couper, copier, coller le texte d'un champ de saisie (raccourcis du
   // menu Édition, cf. MarksClipboard)
   handle('edit:native', ({ope}) => {
-    ['cut', 'copy', 'paste'].includes(ope) && mainWindow && mainWindow.webContents[ope]()
+    return nativeEdit(ope)
   })
 
   handle('forme:getMarks', () => formMarks())
