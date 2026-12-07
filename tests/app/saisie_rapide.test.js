@@ -229,6 +229,19 @@ T.test('croix du clavier : saisie rapide annulée (saisie normale, menu décoch�
   } finally { setMode('normal') }
 })
 
+T.test('croix du clavier : aucun changement de couleur au survol (#419)', async () => {
+  setMode('quick')
+  try {
+    const x = kb().querySelector('span.qk-close')
+    const avant = getComputedStyle(x).color
+    const r = x.getBoundingClientRect()
+    await T.invoke('test:realMove', {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)})
+    await T.wait(100)
+    T.ok(x.matches(':hover'), 'croix survolée')
+    T.eq(getComputedStyle(x).color, avant, 'couleur inchangée')
+  } finally { setMode('normal') }
+})
+
 T.test('touche : nom lisible (texte en clair si la marque réduite serait illisible) (#418)', async () => {
   setMode('quick')
   try {

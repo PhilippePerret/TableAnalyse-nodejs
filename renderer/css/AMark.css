@@ -939,13 +939,12 @@ div#quick_keyboard {
   user-select: none;
 }
 div#quick_keyboard[hidden] { display: none; }
-/* Croix de fermeture (#416) : en haut à droite, grise, rouge au survol */
+/* Croix de fermeture (#416) : en haut à droite, grise, sans effet au survol (#419) */
 div#quick_keyboard { padding-top: 44px; }
 div#quick_keyboard span.qk-close {
   position: absolute; top: 9px; right: 18px;
   font: 32px/28px Arial, Helvetica, sans-serif; color: #888; cursor: pointer;
 }
-div#quick_keyboard span.qk-close:hover { color: #d03030; }
 div#quick_keyboard div.qk-row { display: flex; gap: var(--gap); margin-bottom: var(--gap); }
 div#quick_keyboard div.qk-row.r2 { margin-left: calc(var(--u) * 0.30); }
 div#quick_keyboard div.qk-row.r3 { margin-left: calc(var(--u) * 0.80); }
