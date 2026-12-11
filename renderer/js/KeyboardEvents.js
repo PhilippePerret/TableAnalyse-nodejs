@@ -195,7 +195,8 @@ export function onKeyDownUniversel(e){
       case 'm':
         // Liste des marques : ⌘/Ctrl + Maj + m (#428)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => Analyse.current && MarksListPanel.toggle())
+        // (⌘ et Maj encore tenus : sans attendre leur relâchement, #446)
+        return onRelease(e, () => Analyse.current && MarksListPanel.toggle(), {maxWait: 200})
       case 'p':
         // Partition rapide : ⌘/Ctrl + Maj + p (#333) ; ⌘ et Maj encore
         // tenus : panneau ouvert sans attendre leur relâchement (#421)

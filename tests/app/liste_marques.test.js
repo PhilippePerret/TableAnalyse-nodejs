@@ -27,6 +27,7 @@ T.test('menu « Liste des marques… », ordre du système (#428)', async () => 
   T.ok(document.querySelector('#amark_menu option[value="marksList"]'), 'menu')
   AmarkMenu.onActivate_marksList()
   T.ok(P(), 'panneau ouvert')
+  await MarksListPanel.built
   const marks = [...P().querySelectorAll('tr.ml-row')].map(r => r.mark)
   const iA = marks.indexOf(A), iB = marks.indexOf(B), iC = marks.indexOf(C), iD = marks.indexOf(D)
   T.ok(iC >= 0 && iC < iA && iA < iB && iB < iD, `ordre : gauche à droite, dessus puis dessous (${iC}, ${iA}, ${iB}, ${iD})`)
@@ -111,7 +112,7 @@ T.test('ouverture rapide : numéros de mesure relevés une fois par système (#4
   let n = 0
   Forme.measureMarksOfRaw = function(sys){ n++ ; return raw.call(this, sys) }
   try {
-    MarksListPanel.open()
+    MarksListPanel.open() ; await MarksListPanel.built
     const systems = new Set(MarksListPanel.marks.map(m => m.system)).size
     T.ok(n <= systems, `relevés : ${n} pour ${systems} systèmes`)
   } finally { Forme.measureMarksOfRaw = raw ; MarksListPanel.close() }
@@ -119,7 +120,7 @@ T.test('ouverture rapide : numéros de mesure relevés une fois par système (#4
 
 T.test('tiroir : menu des types dans la bande, ni titre, ni pied de page, table pleine largeur, entête fixe (#439)', async () => {
   const { topInset } = await T.imp('handies')
-  MarksListPanel.open()
+  MarksListPanel.open() ; await MarksListPanel.built
   try {
     const head = P().querySelector('div.panneau-head')
     T.eq(head.querySelector('label').textContent, 'Types de marques affichés', 'libellé du menu')
@@ -143,7 +144,7 @@ T.test('tiroir : menu des types dans la bande, ni titre, ni pied de page, table 
 })
 
 T.test('largeur fixe, même sans marque du type choisi (#438)', async () => {
-  MarksListPanel.open()
+  MarksListPanel.open() ; await MarksListPanel.built
   try {
     const w = P().getBoundingClientRect().width
     MarksListPanel.select.value = 'ped' ; MarksListPanel.select.dispatchEvent(new Event('change'))
@@ -162,7 +163,7 @@ T.test('extraits : « Mesure(s) … » ; notes : nom abrégé ; clic sur « Syst
   T.eq(labelOf({type: 'not', subtype: 'np', content: 'NP'}), 'note de passage', 'note de passage')
   const sys = Systeme.all[2]
   const m = await T.mark({type: 'acc', content: 'Zsys', top: sys.top - 40, left: 500})
-  MarksListPanel.open()
+  MarksListPanel.open() ; await MarksListPanel.built
   try {
     window.scrollTo({top: 0, behavior: 'instant'})
     const row = [...P().querySelectorAll('tr.ml-sys')].find(r => r.textContent == 'Système 3')
@@ -180,7 +181,7 @@ T.test('marque verrouillée : sélectionnée par la liste, déplaçable, puis de
   const m = await T.mark({type: 'mot', content: 'Verrou', top: sys.top + 20, left: 400})
   m.lock()
   AObjet.deselectAll()
-  MarksListPanel.open()
+  MarksListPanel.open() ; await MarksListPanel.built
   try {
     await click(rowOf(m).querySelector('td.ml-mark'))
     T.ok(m.isSelected, 'sélectionnée')
@@ -199,4 +200,22 @@ T.test('marque verrouillée : sélectionnée par la liste, déplaçable, puis de
     await T.wait(100)
     T.ok(Math.abs(m.obj.getBoundingClientRect().left - r2.left) < 2, 'désélectionnée : plus déplaçable')
   } finally { MarksListPanel.close() ; m.unlock() ; AObjet.remove(m) }
+})
+
+T.test('tiroir affiché d’abord, rempli ensuite ; ⌘ + Maj + m sans attendre le relâchement de ⌘ et Maj (#446)', async () => {
+  MarksListPanel.close()
+  MarksListPanel.open()
+  try {
+    T.ok(P() && P().getBoundingClientRect().width > 0, 'tiroir affiché')
+    T.eq(P().querySelectorAll('tr.ml-row').length, 0, 'pas encore rempli')
+    await MarksListPanel.built
+    T.ok(P().querySelectorAll('tr.ml-row').length > 0, 'rempli')
+  } finally { MarksListPanel.close() }
+  // ⌘ et Maj tenus, « m » relâché sans évènement (macOS) : ouvert quand même
+  const kev = (type, o) => document.body.dispatchEvent(new KeyboardEvent(type, Object.assign({bubbles: true, cancelable: true, key: 'm', code: 'KeyM', metaKey: true, shiftKey: true}, o)))
+  kev('keydown')
+  await T.until(() => P(), 'ouvert sans relâchement', 1000)
+  const { cancelPendingShortcut } = await T.imp('KeyRelease')
+  cancelPendingShortcut()
+  MarksListPanel.close()
 })

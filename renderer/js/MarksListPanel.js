@@ -42,6 +42,8 @@ const PICTOS = {
   , delete: `<path ${S} d="M2.5 4h11M6.2 4V2.6h3.6V4M4 4l.7 9.6h6.6L12 4M6.6 6.5v5M9.4 6.5v5"/>`
 }
 const EXTRACT_LENGTH = 22
+// Lignes construites d'un coup (cf. build, #446)
+const CHUNK = 60
 
 /**
  * Extrait d'un contenu : texte seul, sur une ligne, coupé à un mot
@@ -127,7 +129,8 @@ class MarksListPanelClass {
     // Tiroir : fixé au bord droit, sous la bande du titre
     draggable(this.panel, 'disable')
     this.setTop()
-    this.build()
+    // (tiroir affiché d'abord, rempli ensuite petit à petit, #446)
+    this.built = new Promise(ok => setTimeout(() => this.build().then(ok), 16))
     if ( !this.observed ) {
       this.observed = true
       on('selection:changed', () => this.panel && this.markSelection())
@@ -158,27 +161,38 @@ class MarksListPanelClass {
     return marks.sort((a, b) => idx(a) - idx(b) || a.left - b.left || a.top - b.top)
   }
 
-  build(){
+  /**
+   * Liste construite par paquets de lignes (affichées au fur et à mesure,
+   * #446) ; une nouvelle construction interrompt celle en cours
+   */
+  async build(){
+    const token = this.buildToken = {}
     const body = this.tbody.parentNode.parentNode
     const scroll = body.scrollTop
     // (mesures relevées avant toute construction, une fois par système :
     // sans relayout à chaque ligne, #437)
     const marks = this.marks
     const nums = Forme.withMeasureCache(() => marks.map(m => Forme.measureOf(m)))
-    const frag = document.createDocumentFragment()
+    this.tbody.innerHTML = ''
     this.rows = []
     let sys = null
-    marks.forEach((m, i) => {
-      if ( m.system !== sys ) {
-        sys = m.system
-        frag.appendChild(this.buildSysRow(sys))
-      }
-      const row = this.buildRow(m, nums[i])
-      this.rows.push(row)
-      frag.appendChild(row)
-    })
-    this.tbody.innerHTML = ''
-    this.tbody.appendChild(frag)
+    for ( let i = 0 ; i < marks.length ; i += CHUNK ) {
+      if ( i ) await new Promise(r => setTimeout(r, 0))
+      if ( token !== this.buildToken || !this.panel ) return
+      const frag = document.createDocumentFragment()
+      marks.slice(i, i + CHUNK).forEach((m, j) => {
+        if ( m.system !== sys ) {
+          sys = m.system
+          frag.appendChild(this.buildSysRow(sys))
+        }
+        const row = this.buildRow(m, nums[i + j])
+        this.rows.push(row)
+        frag.appendChild(row)
+      })
+      this.tbody.appendChild(frag)
+      i || (body.scrollTop = scroll)
+      this.markSelection()
+    }
     body.scrollTop = scroll
     this.markSelection()
   }
@@ -260,7 +274,7 @@ class MarksListPanelClass {
   }
 
   toggleLock(m){
-    m.isLocked ? m.unlock() : m.lock()
+    m.isLocked ? m.unlock({select: true}) : m.lock()
     setModified()
     this.build()
   }

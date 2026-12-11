@@ -463,10 +463,13 @@ lock(){
   draggable(this.obj, "disable")
   this.isSelected && AObjet.removeFromSelection(this)
 }
-unlock(){
+// +select+ : la marque déverrouillée est sélectionnée (déverrouillage
+// demandé par l'utilisateur, #450)
+unlock({select = false} = {}){
   delete this.data.locked
   this.obj.classList.remove('locked')
   draggable(this.obj, "enable")
+  select && !this.isSelected && AObjet.addToSelection(this)
 }
 get isLocked(){
   return this.data.locked == true
@@ -1162,7 +1165,7 @@ onContextChoice(choice){
   switch(choice){
     case 'lock':
       const lock = !this.isLocked
-      targets.forEach(m => lock ? m.lock() : m.unlock())
+      targets.forEach(m => lock ? m.lock() : m.unlock({select: true}))
       setModified()
       break
     // (texte long : édition sur la table, jamais l'éditeur)

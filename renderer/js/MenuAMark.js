@@ -125,7 +125,7 @@ export class AmarkMenu extends MenusTool {
   static onActivate_toogleLock(){
     /** Verrouiller ou déverrouiller les marques sélectionnées **/
     const ope = this.menuLock.dataset.ope
-    this.boucle(tag => { tag[ope].call(tag) })
+    this.boucle(tag => { ope == 'unlock' ? tag.unlock({select: true}) : tag.lock() })
     this.setAllMenus(this.selection.length > 0)
   }
 
