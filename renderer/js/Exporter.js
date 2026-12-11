@@ -372,13 +372,11 @@ class ExporterClass {
           , row(T('theme'), selTheme)
           , DCreate('DIV', {class: 'row export-color-row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [colorBox, DCreate('LABEL', {for: 'export_color', text: T('color')})]})]})
           , DCreate('DIV', {class: 'row pdf-only export-reduce-row disabled', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [reduceBox, DCreate('LABEL', {for: 'export_reduce', text: T('reduce')})]})]})
-          , DCreate('DIV', {class: 'row svg-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('svg_desc')})]})
           , DCreate('DIV', {class: 'row pdf-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
           , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
                 DCreate('DIV', {inner: measuresRadio('all', true)})
               , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
             ]})]})
-          , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields explication', text: T('measures_desc')})]})
           , row(T('unit'), selUnit)
           , row(T('size'), selFormat)
           , row(T('orientation'), selOrient, ...pageKinds)
@@ -386,7 +384,6 @@ class ExporterClass {
           , DCreate('DIV', {class: 'row export-blanks-row', inner: [DCreate('LABEL', {for: 'export_blanks', text: T('blanks')}), DCreate('DIV', {class: 'fields', inner: [blanksBox, blanksMax]})]})
           , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
-      , DCreate('DIV', {class: 'explication svg-only', text: T('fonts_notice')})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
     ]
     const panel = DCreate('DIV', {id: 'export_panel', inner})
@@ -736,9 +733,20 @@ export class Stage {
         else if ( gapPx !== null && opts.blanks !== false ) diff = Math.min(0, cursor + gapPx - b.top)
       }
       if ( diff ) b.items.forEach(i => { i.el.style.top = `${parseFloat(getComputedStyle(i.el).top) + diff}px` })
-      between.some(s => s.kind == 'pag') && this.breaks.push(cursor === null ? b.top + diff : (cursor + b.top + diff) / 2)
+      Object.assign(b, {diff, cursorBefore: cursor})
       cursor = b.bottom + diff
       prev = b
+    })
+    // Sauts de page : chacun à sa place (#448). Dans la hauteur d'un bloc
+    // (p.e. textes au-dessus d'un système) : à sa hauteur, déplacée avec
+    // le bloc ; entre deux blocs : au milieu du blanc
+    seps.filter(s => s.kind == 'pag').forEach(s => {
+      const y = s.item.top
+      const inside = list.find(b => y >= b.top && y <= b.bottom)
+      if ( inside ) return this.breaks.push(y + inside.diff)
+      const next = list.find(b => b.top > y)
+      if ( !next ) return
+      this.breaks.push(next.cursorBefore === null ? next.top + next.diff : (next.cursorBefore + next.top + next.diff) / 2)
     })
     seps.forEach(s => { s.item.el.style.display = 'none' })
     // Liaisons redessinées entre leurs marques déplacées
@@ -759,8 +767,11 @@ export class Stage {
    * sortie (cf. export_themes, #255), styles en ligne (tous les exports)
    */
   addLegend(themeId = pref('export_theme')){
+    // Marque « {nomenclature} » (casse indifférente) : place de la
+    // nomenclature, jamais exportée elle-même (#449)
+    const marker = [...this.content.querySelectorAll('div.amark.txt')].find(e => /\{nomenclature\}/i.test(e.textContent))
     const used = Object.keys(TYPES_NOTES).map(subtype => this.content.querySelector(`div.amark.not.${subtype}`)).filter(Boolean)
-    if ( !used.length ) return
+    if ( !used.length ) { marker && (marker.style.display = 'none', this.items = this.measureItems()) ; return }
     const items = this.items
     const theme = exportTheme(themeId)
     const S = theme.styles
@@ -802,15 +813,39 @@ export class Stage {
       legend.appendChild(box)
     }
     this.content.appendChild(legend)
+    this.legendEl = legend
+    if ( marker ) return this.placeLegendAt(marker)
     const minTop = Math.min(...items.map(i => i.top))
     legend.style.top = `${minTop - 400 - legend.getBoundingClientRect().height}px`
-    this.legendEl = legend
+    this.items = this.measureItems()
+  }
+
+  /**
+   * Nomenclature à la place de la marque +marker+ (« {nomenclature} »,
+   * #449) : ce qui suit est descendu d'autant (sauts de page compris)
+   */
+  placeLegendAt(marker){
+    const legend = this.legendEl
+    const mItem = this.items.find(i => i.el === marker)
+    const mTop = mItem.top, mH = mItem.bottom - mItem.top
+    legend.style.top = getComputedStyle(marker).top
+    marker.style.display = 'none'
+    const delta = legend.getBoundingClientRect().height - mH
+    if ( delta > 0 ) {
+      this.items.forEach(i => {
+        if ( i.el === marker || i.el === legend || i.top <= mTop ) return
+        i.el.style.top = `${parseFloat(getComputedStyle(i.el).top) + delta}px`
+      })
+      this.breaks = (this.breaks || []).map(b => b > mTop ? b + delta : b)
+    }
+    this.legendInline = true
     this.items = this.measureItems()
   }
 
   // Éléments de l'analyse (sans la nomenclature ni la forme)
+  // (nomenclature à la place de « {nomenclature} » : dans l'analyse, #449)
   get analyseItems(){
-    return this.items.filter(i => i.el !== this.legendEl && i.el.id != 'form-diagram')
+    return this.items.filter(i => (this.legendInline || i.el !== this.legendEl) && i.el.id != 'form-diagram')
   }
 
   /**
@@ -818,6 +853,7 @@ export class Stage {
    * (espace blanc vertical maximal, page unique, #343)
    */
   placeLegendAbove(gapPx){
+    if ( this.legendInline ) return
     const legend = this.items.find(i => i.el === this.legendEl)
     if ( !legend ) return
     const others = this.items.filter(i => i !== legend)
@@ -889,7 +925,7 @@ export class Stage {
       form.el.dataset.position == 'before' ? slices.unshift(...fslices) : slices.push(...fslices)
     }
     // Nomenclature : première page, à elle seule
-    const legend = this.items.find(i => i.el === this.legendEl)
+    const legend = !this.legendInline && this.items.find(i => i.el === this.legendEl)
     legend && slices.unshift([legend.top - PAD, legend.bottom + PAD])
     // Document pour imprimeur : page agrandie d'une bande où sont posées
     // les hirondelles (traits de coupe), cf. cropMarks
@@ -939,7 +975,8 @@ export class Stage {
     })
     const cuts = merged.slice(1).map((iv, i) => (merged[i][1] + iv[0]) / 2)
     // Sauts de page (marques de mise en page, cf. respace)
-    const breaks = (this.breaks || []).filter(b => b > top && b < bottom).sort((a, b) => a - b)
+    // (saut de page sans rien au-dessus : ignoré, #448)
+    const breaks = (this.breaks || []).filter(b => b > top + PAD + 1 && b < bottom).sort((a, b) => a - b)
     const slices = []
     let y = top
     while ( bottom - y > 0.5 ) {
