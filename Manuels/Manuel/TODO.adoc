@@ -1,10 +1,16 @@
 ////
 TODO
 DOCUMENTER : 
+  * Les marques "Note de texte" 
+    - "l" pour lettre dans cercle, "n" pour numéro
+    - le numéro est mis entre crochets
+    - les valeurs se mettent automatiquement en fonction du dernier utilisé
+    - dans les textes, on peut utiliser `{mesure(a|1)}` pour être remplacé par « mes. 12 » ou « mesure 12 » en fonction des préférences.
   * Liste des marques (Cmd+Maj+m)
     - l'utiliser par exemple quand on n'arrive pas à sélectionner une marque sous d'autres marques
   * Poursuivre le détail du panneau Aspect pour un texte long
   * La nouvelle CB "Réduire les blancs" du panneau export.
+  * La nouvelle CB "Réduire fichier" du panneau export (produit un pdf moins lourd)
 
 TUTORIEL : Utilisation des VARIABLES
   + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.

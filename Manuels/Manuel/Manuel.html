@@ -4376,7 +4376,19 @@ Notez qu&#8217;une fois que la forme a été placée, elle gardera toujours la m
 <h2 id="commande-vocale">Commande vocale</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Depuis la version 1.7, l&#8217;application <strong><em>Table d’Analayse</em></strong> supporte la commanda vocale.</p>
+<p>Depuis la version 1.7, l&#8217;application <strong><em>Table d’Analayse</em></strong> supporte la commanda vocale <strong>en version expérimentale</strong>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Cette fonctionnalité étant en <em>version expérimentale</em>, de nombreux bugs (non destructifs) peuvent survenir. Ne pas hésiter à recharger l&#8217;application en cas de problème ou de blocage (<code>Cmd + r</code> — <code>Ctrl</code> sous Windows).
+</td>
+</tr>
+</table>
 </div>
 <div class="sect2">
 <h3 id="_activerdésactiver_la_commande_vocale">Activer/Désactiver la commande vocale</h3>
@@ -4404,7 +4416,7 @@ Notez qu&#8217;une fois que la forme a été placée, elle gardera toujours la m
 <div class="title">Note</div>
 </td>
 <td class="content">
-La première fois, l&#8217;application devra charger (rapidement) le moteur de commande vocale. Ensuite, l&#8217;activation sera instantannée.
+<strong>La première fois</strong>, l&#8217;application devra charger (rapidement) le moteur de commande vocale. Ensuite, l&#8217;activation sera instantannée. Si vous êtes sur MacOS, vous devrez également autoriser le micro pour l&#8217;application.
 </td>
 </tr>
 </table>
@@ -4449,14 +4461,47 @@ La première fois, l&#8217;application devra charger (rapidement) le moteur de c
 <div class="sect2">
 <h3 id="commande-vocale-mute">Mutation du son</h3>
 <div class="paragraph">
-<p>Par défaut, lorsque l&#8217;on active la commande vocale, elle est mutée, c&#8217;est-à-dire que l&#8217;application n&#8217;écoute pas.</p>
+<p>Par défaut, lorsque l&#8217;on active la commande vocale, le micro est muté, c&#8217;est-à-dire que l&#8217;application écoute. Vous pouvez modifier ce réglage dans les <a href="#prefs-comvoc">préférences</a>.</p>
 </div>
 <div class="paragraph">
-<p>Pour démuter ou muter l&#8217;application, tapez deux fois de suite sur la touche <code>m</code> (comme « mute »). Donc deux fois pour démuter la commande et deux fois pour la muter.</p>
+<p>Pour démuter ou muter l&#8217;application :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>tapez deux fois de suite sur la touche <code>m</code> (comme « mute »). Donc deux fois pour démuter la commande et deux fois pour la muter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ou :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>jouez le menu « Options &gt; Commande vocale &gt; Ouvrir le micro m m » ou « Fermer le micro m m ».</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
 <p>Cela modifie le picto de commande vocale de la bande de titre, indiquant si l&#8217;application écoute ou n&#8217;écoute pas.</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L&#8217;application écoute</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L&#8217;application n&#8217;écoute pas</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image:images/comvoc/micro-on.png</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image:images/comvoc/micro-off.png</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="sect2">
 <h3 id="commande-vocale-commande">Liste des commandes</h3>
@@ -4515,17 +4560,22 @@ Les commandes non reconnues ne produisent aucun effet. Cela signifie qu&#8217;on
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-types-infos"><code>&lt;type de marque&gt;</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-types-infos"><code>&lt;type de marque&gt; [valeur]</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Place une marque du type voulu.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;sous-type de marque&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#comvoc-sous-types-directs"><code>&lt;sous-type de marque&gt;</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Place directement une marque du sous-type voulu.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Autres commandes</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Mesure &lt;numéro&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début d&#8217;empreinte pour la <a href="#commande-vocale-at-mesure">pose d&#8217;un type de marque à la mesure spécifiée</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Diviser la fenêtre</code></p></td>
@@ -4538,9 +4588,19 @@ Les commandes non reconnues ne produisent aucun effet. Cela signifie qu&#8217;on
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Mesure &lt;numéro&gt;</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Début d&#8217;empreinte pour la <a href="#commande-vocale-at-mesure">pose d&#8217;un type de marque à la mesure spécifiée</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Supprimer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supprimer la ou les marques sélectionnées</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sans validation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Annuler la commande</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Annule toute la commande en cours ou la commande passée</p></td>
 <td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Annuler</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Annule seulement la dernière opération (si la dernière opération est une commande finie, c&#8217;est la commande qu&#8217;on annule)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple le sous-type</p></td>
 </tr>
 </tbody>
 </table>
@@ -4699,7 +4759,7 @@ Si un silence trop long (&gt; 3 s) est placé entre les informations, l&#8217;ac
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>demi diminué</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>75-</code> ou <code>o/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>m75-</code> ou <code>o/</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>quinte diminuée</code></p></td>
@@ -4754,28 +4814,32 @@ Si un silence trop long (&gt; 3 s) est placé entre les informations, l&#8217;ac
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>I46</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup> renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>I*</code>, <code>I**</code>, etc.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sustonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sustonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>II</code>, <code>II*</code>, <code>II<strong></code>, <code>II</strong>*</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Médiante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Médiante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup> renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>III</code>, <code>III*</code>, etc.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sous-dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sous-dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup> renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>IV</code>, <code>IV*</code>, etc.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup> renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>V</code>, <code>V*</code>, etc.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SusDominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SusDominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup> renversement]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>VI</code>, <code>VI*</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sub Tonique [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VII</code> et autres</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les Dominantes de dominante</strong></p></td>
@@ -4839,6 +4903,34 @@ Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les 
 </div>
 </div>
 <div class="sect3">
+<h4 id="comvoc-types-sans-valeur">Liste des types sans valeur</h4>
+<div class="paragraph">
+<p>Ces types peuvent être posés sous la souris (ou à l&#8217;endroit spécifié) simplement en les nommant.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="comvoc-types-with-valeur">Liste des types avec valeur</h4>
+<div class="paragraph">
+<p>Ces types peuvent être posés sous la souris (ou à l&#8217;endroit spécifié) en les nommant puis en donnant la valeur de leur contenu.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pédale [&lt;degré&gt;]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une pédale, avec un degré qui peut aller de 1 à 7. Sans valeur, c&#8217;est la valeur par défaut qui est utilisée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cadence [&lt;type cadence&gt;]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une cadence, où la valeur peut être <code>parfaite</code>, <code>imparfaite</code>, <code>italienne</code>, <code>rompue</code>, <code>fauréenne</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
 <h4 id="comvoc-sous-types-directs">Liste des <em>sous-types direct</em></h4>
 <div class="paragraph">
 <p>Les « sous-types directs » sont des marques dont le sous-type suffit à définir la nature, sans passer par le type. Par exemple, au lieu de dire <code>note</code> puis <code>appogiature</code>, on peut dire directement <code>appogiature</code>. Cela concerne, en fait, tous les sous-types qui ne peuvent entrer en collision avec d&#8217;autres commandes.</p>
@@ -4854,26 +4946,37 @@ Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Partie</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Partie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Partie (cadre)</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin [de] partie</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de partie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de partie (cadre)</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Section</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Section</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Section (cadre)</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin [de] section</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de section</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de section (cadre)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les cadences</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>demi cadence</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place un signe de demi-cadence sous la souris ou à l&#8217;endroit spécifié.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les notes</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note de passage [chromatique]</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note &gt; Passage [chromatique]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>note [de] passage [chromatique]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place une note de passage, chromatique ou non.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;autres types de note&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place une <code>broderie</code>, une <code>double-broderie</code>, une <code>échappé</code>, un <code>retard</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Appogiature [chromatique]</code></p></td>
@@ -4885,6 +4988,17 @@ Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">etc. voir les <a href="#tags-note">sous-types de notes</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les textes</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>petit|grand texte</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un texte de taille petit ou grand</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>texte mini|moyen</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un texte de taille moyenne ou mini</p></td>
 </tr>
 </tbody>
 </table>
@@ -6315,6 +6429,10 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-analyse-theme"></a><em>Aspect de l&#8217;analyse</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit comment l&#8217;analyse doit s&#8217;afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que <em>clair de gris</em> mais plus clair que <em>commun</em>). En mode « Gris » ou « Clair de gris », on peut <em>sortir</em> la marque de ce mode grâce à l&#8217;item « Sortir du mode gris » de son <a href="#tags-contextual">menu contextuel</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-comvoc"></a><em>Micro de commande vocale</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit si le micro est ouvert lorsque l&#8217;on active la commande vocale. Cocher la case « ouvert à l&#8217;activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Notation des accords</strong></p></td>

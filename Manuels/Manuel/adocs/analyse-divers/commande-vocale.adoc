@@ -207,7 +207,6 @@ Ces types peuvent être posés sous la souris (ou à l'endroit spécifié) en le
 |===
 | `pédale [<degré>]` | Une pédale, avec un degré qui peut aller de 1 à 7. Sans valeur, c'est la valeur par défaut qui est utilisée.
 | `cadence [<type cadence>]` | Une cadence, où la valeur peut être `parfaite`, `imparfaite`, `italienne`, `rompue`, `fauréenne`.
-| 
 |===
 
 [[comvoc-sous-types-directs]]
