@@ -555,7 +555,8 @@ static suggestionData(type, mode, values){
  */
 get paramsGetterOfType(){
   return {
-      values:         Object.values(AMARQUES_TYPES)
+      // (« Cadre » en dernier, #462)
+      values:         Object.values(AMARQUES_TYPES).sort((a, b) => (a.value == 'bbx') - (b.value == 'bbx'))
     , message:        t('ui.marks.getter.type')
     , onChooseMethod: this.onChooseType.bind(this)
   }
