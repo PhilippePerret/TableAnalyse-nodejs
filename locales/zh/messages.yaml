@@ -44,3 +44,8 @@ liaison_type_saved: "连线类型“%{name}”已保存。"
 border_to_prefs: "粗细和强度已设为偏好设置。"
 variable_copied_short: "%{text} 已复制到剪贴板。"
 variables_saved: "变量已保存。"
+
+# Commande vocale
+voice:
+  loading: "正在加载语音命令…请稍候。"
+  download: "正在下载语音命令模型：%{pc} %"

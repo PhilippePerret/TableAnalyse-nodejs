@@ -109,3 +109,5 @@ section#preferences-panel span.pref-named { display: inline-flex; flex-direction
 section#preferences-panel span.pref-named + span.pref-named { margin-left: 18px; }
 section#preferences-panel span.pref-name { color: #777; font-size: 12px; line-height: 1.1; }
 section#preferences-panel span.pref-named-field { display: inline-flex; align-items: center; gap: 10px; }
+/* Libellé propre d'une case (p.e. « ouvert à l’activation ») */
+#preferences-panel label.cb-label { margin-left: 6px; }

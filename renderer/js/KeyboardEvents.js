@@ -3,6 +3,7 @@
 */
 import { cmdKey, stopEvent } from './dom.js'
 import { VariablesPanel } from './VariablesPanel.js'
+import { Voice } from './Voice.js'
 import { Cancel } from './CancelManager.js'
 import { AObjet } from './AObjet.js'
 import { AMark } from './AMark.js'
@@ -172,6 +173,12 @@ export function onKeyDownUniversel(e){
     return onRelease(e, () => InputMenu.toggleQuick(), {maxWait: 200})
   }
 
+  // Variables personnalisées : ⌘/Ctrl + Alt + v (#399, #429) ; touche
+  // lue par son code (avec Alt, macOS donne un autre caractère)
+  if ( cmdKey(e) && e.altKey && !e.shiftKey && (e.code == 'KeyV' || String(e.key).toLowerCase() == 'v') ) {
+    return onRelease(e, () => Analyse.current && VariablesPanel.toggle())
+  }
+
   if ( cmdKey(e) ) {
     switch(e.key.toLowerCase()) {
       case 's':
@@ -199,9 +206,9 @@ export function onKeyDownUniversel(e){
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Animation.start())
       case 'v':
-        // Variables personnalisées : ⌘/Ctrl + Maj + v (#399)
+        // Commande vocale activée/désactivée : ⌘/Ctrl + Maj + v (#429)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => Analyse.current && VariablesPanel.toggle())
+        return onRelease(e, () => Voice.toggle())
       case 'h':
         // Historique de l'analyse : ⌘/Ctrl + Maj + h (#363)
         if ( !e.shiftKey || e.altKey ) return null

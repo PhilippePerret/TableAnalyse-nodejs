@@ -44,3 +44,8 @@ liaison_type_saved: "Tipo di collegamento « %{name} » salvato."
 border_to_prefs: "Spessore e intensità definiti come preferenze."
 variable_copied_short: "%{text} negli appunti."
 variables_saved: "Variabili salvate."
+
+# Commande vocale
+voice:
+  loading: "Caricamento del comando vocale… Attendere prego."
+  download: "Download del modello del comando vocale: %{pc} %"

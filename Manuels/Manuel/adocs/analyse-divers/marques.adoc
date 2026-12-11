@@ -65,26 +65,28 @@ NOTE: Le choix entre le clic et le double-clic se fait dans les <<prefs, préfé
 
 S'ouvre ensuite le panneau des types de marques qui permet de choisir la marque à créer sur la table d'analyse. Tous les types sont décrits <<tags-types, ci-dessous>>.
 
-===== Sept méthodes de pose (__+ aujourd'hui ?…__) =====
+===== Huit méthodes de pose (__+ aujourd'hui ?…__) =====
 
-Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq méthodes qui permettent d'accélérer considérable l'analyse d'une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.
+Il existe en tout, aujourd'hui, HUIT méthodes de pose des marques, dont six méthodes qui permettent d'accélérer considérable l'analyse d'une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.
 
 |====
-| Méthode normale | Par __réglette__ | Par __copie__ | Par __touche-clic__ | Par __blocage de type__ | Par __copié-collé__ | Par __touches préparées__
+| Méthode normale | Par __commande vocale__ | Par __réglette__ | Par __copie__ | Par __touche-clic__ | Par __blocage de type__ | Par __copié-collé__ | Par __touches préparées__
 
-7+^| **Préparation**
+8+^| **Préparation**
 
 ^| ---
 | Une marque identique doit exister.
+^| ---
 | Une marque identique doit exister.
 ^| ---
 | On doit bloquer le type voulu (« Marques > Bloquer le type à… > ... »).
 | Une marque identique doit exister, on la copie (Cmd/Ctrl + c).
 | On doit glisser les marques sur les touches voulues et activer le menu « Marques > Saisie > Rapide ».
 
-7+^| **Utilisation**
+8+^| **Utilisation**
 
 | On clique ou double-click (suivant <<prefs, préférences>>) sur la table à l'endroit voulu.
+| On dit la marque à poser en disant où ou en plaçant la souris.
 ^| ---
 ^| ---
 | On clique en tenant la touche du type de marque voulu (« a » pour accord, « h » pour harmonie, etc.).
@@ -99,18 +101,21 @@ Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq mé
 ^| ---
 ^| ---
 ^| ---
+^| ---
 
 | Définir le sous-type éventuel.
 ^| ---
 ^| ---
+^| ---
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 ^| ---
 | Suivant le type, on définit le sous-type avant de donner la valeur.
 
-7+^| **Définition de la valeur**
+8+^| **Définition de la valeur**
 
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
+| On dit la valeur à donner à la marque.
 | Glisser la marque de la réglette à la position sur la table
 | On Alt-click sur la marque voulue et on la déplace à l'endroit voulu.
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
@@ -119,6 +124,7 @@ Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq mé
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 
 | Cliquer sur le bouton « OK »
+^| ---
 ^| ---
 ^| ---
 |  Cliquer sur le bouton « OK »
@@ -130,6 +136,7 @@ Il existe en tout, aujourd'hui, SIX méthodes de pose des marques, donc cinq mé
 
 
 ****
+* <<commande-vocale, Méthode __par commande vocale__>>
 * <<reglette-method, Méthode __par réglette__>>,
 * <<duplique-method, Méthode __par duplication__>>,
 * <<touche-click-method, Méthode __par touche-clic__>>,
@@ -484,7 +491,7 @@ NOTE: Au début de l'utilisation de la table, on aura peut-être tendance à tro
 | Exemple
 | Raccourci
 
-| <<tags-chord, Accord>>
+| <<tags-accord, Accord>>
 | Nom et nature de l'accord, en général au-dessus du système.
 | Dm7 
 | `a`

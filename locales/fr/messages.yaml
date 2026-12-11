@@ -44,3 +44,8 @@ liaison_type_saved: "Type de liaison « %{name} » enregistré."
 border_to_prefs: "Épaisseur et intensité définies comme préférences."
 variable_copied_short: "%{text} dans le presse-papier."
 variables_saved: "Variables enregistrées."
+
+# Commande vocale
+voice:
+  loading: "Chargement de la commande vocale… Merci de patienter."
+  download: "Téléchargement du modèle de la commande vocale : %{pc} %"

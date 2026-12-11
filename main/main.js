@@ -10,8 +10,9 @@
  */
 import fs from 'node:fs'
 import os from 'node:os'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, protocol, screen, shell, systemPreferences, WebContentsView } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, protocol, screen, shell, systemPreferences, WebContentsView } from 'electron'
 import { Analyse, isSystemImage } from './Analyse.js'
 import { AppPrefs } from './AppPrefs.js'
 import { createAnalyse, createAnalyseHere, newAnalyseError } from './createAnalyse.js'
@@ -26,6 +27,7 @@ import { APP_FOLDER, ASSETS_FOLDER, RENDERER_FOLDER } from './paths.js'
 import { locale, t, LANGUAGES, currentLang } from './i18n.js'
 import { checkVersion, forceLatestVersion, DOWNLOAD_PAGE } from './versionCheck.js'
 import { COPYRIGHT } from './copyright.js'
+import { ensureModel, hasModel } from './voice.js'
 
 const SMOKE = !!process.env.SA_SMOKE // lancement de contrôle, sans fenêtre visible
 
@@ -181,6 +183,9 @@ function resolveRequestPath(url){
     root = current.path ; rel = pathname.substring('/analyse/'.length)
   } else if ( pathname.startsWith('/assets/') ) {
     root = ASSETS_FOLDER ; rel = pathname.substring('/assets/'.length)
+  } else if ( pathname.startsWith('/voice/') ) {
+    // Modèle de la commande vocale (données de l'application)
+    root = path.join(app.getPath('userData'), 'voice') ; rel = pathname.substring('/voice/'.length)
   } else {
     root = RENDERER_FOLDER ; rel = pathname.substring(1)
   }
@@ -234,7 +239,11 @@ function createWindow(){
     clearTimeout(closeTimer)
     closeTimer = setTimeout(() => { closeAllowed = true ; mainWindow && mainWindow.close() }, 5000)
   })
-  mainWindow.on('closed', () => { mainWindow = null ; split = null })
+  mainWindow.on('closed', () => {
+    mainWindow = null ; split = null
+    // (fenêtre cachée de la commande vocale : fermée avec l'application)
+    voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close()
+  })
   // Fenêtre scindée : vues replacées ; refermée au rechargement de la
   // page (autre analyse, rechargement…)
   mainWindow.on('resize', layoutSplit)
@@ -428,6 +437,11 @@ function writeClipboard(text){
   clipboard.writeText(String(text))
 }
 
+// Fenêtre cachée de la commande vocale (cf. voice:start), coche du menu
+let voiceWindow = null
+let voiceOn = false
+let voiceMic = false
+
 function sendMenuCommand(command){
   mainWindow && mainWindow.webContents.send('menu', command)
 }
@@ -504,7 +518,7 @@ function openManualAt(anchor){
 // Préférences de l'application réglées dans le panneau des préférences
 // Page de téléchargement de LilyPond (partition rapide, #328)
 const LILYPOND_DOWNLOAD = 'https://lilypond.org/download.html'
-const APP_PANEL_PREFS = ['auto_update', 'help_format']
+const APP_PANEL_PREFS = ['auto_update', 'help_format', 'voice_mic_open', 'voice_delay']
 
 // Manuel au format choisi dans les préférences (⌘/Ctrl + Maj + M, #258)
 function openManualPref(){
@@ -619,8 +633,8 @@ function buildMenu(){
           ]}
         , {type: 'separator'}
         , {label: t('ui.menu.prefs'),           accelerator: 'CmdOrCtrl+,', click: () => sendMenuCommand('prefs')}
-        // Variables personnalisées de l'analyse (#399)
-        , {label: t('ui.menu.variables'),       accelerator: 'CmdOrCtrl+Shift+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}
+        // Variables personnalisées de l'analyse (#399), ⌘ + Alt + v (#429)
+        , {label: t('ui.menu.variables'),       accelerator: 'CmdOrCtrl+Alt+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}
         , {label: t('ui.menu.language'),        submenu: Object.entries(LANGUAGES).map(([code, name]) => ({
               label: name, type: 'radio', checked: code == currentLang(), click: () => chooseLanguage(code)
           }))}
@@ -674,6 +688,13 @@ function buildMenu(){
           {label: t('ui.menu.tools'),           accelerator: 'CmdOrCtrl+Shift+O', registerAccelerator: false, click: byClick(() => sendMenuCommand('toolsPanel'))}
         , {label: t('ui.menu.quick_score'),     accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, click: byClick(() => sendMenuCommand('quickScore'))}
         , {label: t('ui.menu.animate'),         accelerator: 'CmdOrCtrl+Shift+A', registerAccelerator: false, click: byClick(() => sendMenuCommand('animate'))}
+          // (même sous-menu que « Options > Commande vocale »)
+        , {label: t('ui.menu.voice'),           submenu: [
+              // (⌘ + Maj + v, #429)
+              {label: t(voiceOn ? 'ui.voice_menu.deactivate' : 'ui.voice_menu.activate'), accelerator: 'CmdOrCtrl+Shift+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('voiceToggle'))}
+            , {label: t('ui.voice_menu.mic'), type: 'checkbox', checked: voiceMic, enabled: voiceOn, click: () => sendMenuCommand('voiceMic')}
+            , {label: t('ui.voice_menu.help'),  click: () => openManualAt('commande-vocale')}
+          ]}
         , {label: t('ui.menu.variable'),        submenu: variablesSubmenu()}
         , {label: t('ui.menu.partage'),         submenu: [
               {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!current && !Partage.spectator, click: () => sendMenuCommand('partageInvite')}
@@ -726,7 +747,7 @@ function variablesSubmenu(){
   const item = name => ({label: name, click: () => mainWindow && mainWindow.webContents.send('menu:variable', name)})
   const {general, custom = [], motifs} = variableNames
   // Panneau des variables personnalisées (#399)
-  const panel = [{label: t('ui.menu.variables'), accelerator: 'CmdOrCtrl+Shift+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}, {type: 'separator'}]
+  const panel = [{label: t('ui.menu.variables'), accelerator: 'CmdOrCtrl+Alt+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}, {type: 'separator'}]
   if ( !general.length && !custom.length && !motifs.length ) return [...panel, {label: t('ui.menu.no_variable'), enabled: false}]
   return [...panel, ...general.map(item), ...[custom, motifs].filter(l => l.length).flatMap(l => [{type: 'separator'}, ...l.map(item)])]
 }
@@ -825,6 +846,24 @@ function registerIpc(){
     handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
     // Partition rapide : LilyPond rendu introuvable (#328)
     handle('test:noLilypond', ({on}) => setLilypondMissingForTests(!!on))
+    // Commande vocale : modèle (téléchargé une fois par machine, dans un
+    // cache du dossier temporaire) copié dans les données de l'application,
+    // phrases dites par la voix de synthèse de macOS (fichiers son de
+    // contrôle). Ailleurs que sur macOS : {skip: true}
+    handle('test:voiceSetup', async ({phrases = []}) => {
+      if ( process.platform != 'darwin' ) return {skip: true}
+      const cache = path.join(os.tmpdir(), 'tba-voice-cache')
+      await ensureModel(cache, {fetchFn: url => net.fetch(url)})
+      const dir = path.join(app.getPath('userData'), 'voice')
+      fs.mkdirSync(dir, {recursive: true})
+      fs.copyFileSync(path.join(cache, 'voice', 'vosk-fr.tar.gz'), path.join(dir, 'vosk-fr.tar.gz'))
+      const files = phrases.map((ph, i) => {
+        const f = `phrase-${i}.wav`
+        execFileSync('say', ['-o', path.join(dir, f), '--data-format=LEI16@16000', ph])
+        return f
+      })
+      return {files}
+    })
     handle('test:noGhostscript', ({on}) => setGhostscriptMissingForTests(!!on))
     // Dossier de l'analyse courante renommé (#320), hors de l'application
     handle('test:renameAnalyseFolder', ({name}) => {
@@ -1286,6 +1325,64 @@ function registerIpc(){
 
   // Épaisseur de bord par défaut changée (cf. PreferencesPanel#applyBorder) :
   // l'appliquer aussi aux marques qui ont la leur ? « Non » par défaut
+  /* --- Commande vocale (cf. .claude/commande_vocale.md) --- */
+  // Modèle téléchargé à la première activation (progression :
+  // voice:progress), puis fenêtre cachée de reconnaissance (règles
+  // propres, cf. renderer/voice.html). +test+ : fichier son de contrôle
+  // (dossier voice des données) au lieu du micro.
+  handle('voice:hasModel', () => hasModel(app.getPath('userData')))
+  handle('voice:start', async ({words, test, log, muted} = {}) => {
+    if ( voiceWindow && !voiceWindow.isDestroyed() ) return true
+    await ensureModel(app.getPath('userData'), {
+        fetchFn: url => net.fetch(url)
+      , onProgress: p => mainWindow && mainWindow.webContents.send('voice:progress', p)
+    })
+    if ( !test && process.platform == 'darwin' && !(await systemPreferences.askForMediaAccess('microphone')) ) {
+      throw new Error(t('errors.voice.no_microphone'))
+    }
+    voiceWindow = new BrowserWindow({show: false, webPreferences: {
+        preload: path.join(APP_FOLDER, 'main', 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true
+      , backgroundThrottling: false
+        // (micro écouté sans clic dans cette fenêtre cachée)
+      , autoplayPolicy: 'no-user-gesture-required'
+    }})
+    // (sans +words+ : phrases des commandes, cf. lib/voiceCommands.js)
+    const q = new URLSearchParams({...(words ? {words: JSON.stringify(words)} : {}), ...(test ? {test} : {}), ...(log ? {log: String(log)} : {}), ...(muted ? {muted: '1'} : {})})
+    voiceWindow.loadURL(`sa://app/voice.html?${q}`)
+    voiceWindow.on('closed', () => voiceWindow = null)
+    // Journal de la fenêtre cachée (voice/voice.log des données), refait
+    // à chaque activation
+    const logFile = path.join(app.getPath('userData'), 'voice', 'voice.log')
+    fs.writeFileSync(logFile, `${new Date().toISOString()} voice:start\n`)
+    voiceWindow.webContents.on('console-message', (e) => {
+      const line = `[voice:${e.level}] ${String(e.message).slice(0, 500)}  (${e.sourceId}:${e.lineNumber})`
+      fs.appendFile(logFile, line + '\n', () => {})
+      SMOKE && console.log(line)
+    })
+    // Fenêtre de reconnaissance perdue (plantage, chargement raté) : signalé
+    const lost = (why) => {
+      fs.appendFile(logFile, `${new Date().toISOString()} ${why}\n`, () => {})
+      mainWindow && mainWindow.webContents.send('voice:status', {error: t('errors.voice.crashed')})
+    }
+    voiceWindow.webContents.on('render-process-gone', (e, d) => d.reason != 'clean-exit' && lost(`render-process-gone ${d.reason} ${d.exitCode}`))
+    voiceWindow.webContents.on('did-fail-load', (e, code, desc) => code != -3 && lost(`did-fail-load ${code} ${desc}`))
+    return true
+  })
+  // Écoute / muette (deux fois « m », cf. Voice.js)
+  handle('voice:mute', ({muted}) => { voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.webContents.send('voice:mute', {muted: !!muted}) ; return true })
+  // Libellé de « Outils > Commande vocale > Activer/Désactiver »
+  handle('menu:voice', ({on, mic}) => { voiceOn = !!on ; voiceMic = !!mic ; buildMenu() ; return true })
+  handle('voice:stop', () => { voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close() ; voiceWindow = null ; return true })
+  // (depuis la fenêtre cachée)
+  handle('voice:heard', ({text, id}) => { mainWindow && mainWindow.webContents.send('voice:heard', {text, id}) ; return true })
+  handle('voice:speech', ({id}) => { mainWindow && mainWindow.webContents.send('voice:speech', {id}) ; return true })
+  handle('voice:status', (data) => {
+    data && data.errorKey && (data = {error: t(`errors.voice.${data.errorKey}`)})
+    data && data.error && fs.appendFile(path.join(app.getPath('userData'), 'voice', 'voice.log'), `${new Date().toISOString()} ${data.error}\n`, () => {})
+    mainWindow && mainWindow.webContents.send('voice:status', data)
+    return true
+  })
+
   handle('app:themes', () => {
     const folder = path.join(ASSETS_FOLDER, 'themes')
     if ( !fs.existsSync(folder) ) return []

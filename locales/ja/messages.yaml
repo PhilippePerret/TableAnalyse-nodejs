@@ -44,3 +44,8 @@ liaison_type_saved: "連結線の種類「%{name}」を保存しました。"
 border_to_prefs: "太さと濃さを環境設定にしました。"
 variable_copied_short: "%{text} をクリップボードにコピーしました。"
 variables_saved: "変数を保存しました。"
+
+# Commande vocale
+voice:
+  loading: "音声コマンドを読み込み中…お待ちください。"
+  download: "音声コマンドのモデルをダウンロード中：%{pc} %"

@@ -71,3 +71,9 @@ partage:
   busy: "Während einer anderen Freigabe nicht möglich: verlassen Sie sie zuerst."
 variable_bad_name: "Ungültiger Variablenname: „%{name}“ (Buchstaben, Ziffern, „_“, „-“)."
 variable_duplicate: "Die Variable „%{name}“ wird bereits verwendet."
+
+# Commande vocale
+voice:
+  no_microphone: "Mikrofonzugriff verweigert: in den Systemeinstellungen erlauben (Datenschutz > Mikrofon)."
+  silent_microphone: "Das Mikrofon überträgt keinen Ton (stummgeschaltet, nicht angeschlossen oder vom System blockiert)."
+  crashed: "Die Spracherkennung wurde unerwartet beendet."

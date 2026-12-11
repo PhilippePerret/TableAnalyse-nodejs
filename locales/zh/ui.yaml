@@ -59,6 +59,7 @@ menu:
   tools:            "工具箱…"
   quick_score:      "快速乐谱…"
   animate:          "开始动画"
+  voice:            "语音命令"
   help:             "帮助"
   help_manual:      "手册"
   help_html:        "HTML"
@@ -622,6 +623,8 @@ prefs:
   autosave:               {label: "自动保存"}
   auto_update:            {label: "自动更新应用程序"}
   help_format:            {label: "快捷键 ⌘ + Shift + m 打开的帮助"}
+  voice_mic_open:         {label: "语音命令麦克风", cb_label: "启用时打开"}
+  voice_delay:            {label: "命令各部分之间的最大间隔"}
   mark_creation_click:    {label: "新建标记"}
   marks_suggestions:      {label: "建议"}
   animate:                {label: "打开时启动动画"}
@@ -712,6 +715,7 @@ reglette:
   pinned: "已固定"
 
 prefs_groups:
+  voice:                  "语音命令"
   long_texts:             "长文本"
   animation:              "动画"
   notation:               "和弦记法"
@@ -1019,3 +1023,13 @@ variables_panel:
 variables:
   measures_abbr:    "小节"
   and:              "和"
+
+# Commande vocale (cf. renderer/js/Voice.js)
+voice_menu:
+  activate:   "启用"
+  deactivate: "停用"
+  mic:        "麦克风已打开"
+  help:       "帮助"
+voice:
+  listening:  "正在聆听"
+  muted:      "已静音"

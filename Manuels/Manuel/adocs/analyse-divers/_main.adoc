@@ -8,4 +8,6 @@ include::textes-longs.adoc[]
 
 include::forme.adoc[]
 
+include::commande-vocale.adoc[]
+
 include::partage.adoc[]

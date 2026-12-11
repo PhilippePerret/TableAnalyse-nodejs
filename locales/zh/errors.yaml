@@ -71,3 +71,9 @@ partage:
   busy: "另一个共享进行中时无法操作：请先退出。"
 variable_bad_name: "无效的变量名：“%{name}”（字母、数字、“_”、“-”）。"
 variable_duplicate: "变量“%{name}”已被使用。"
+
+# Commande vocale
+voice:
+  no_microphone: "麦克风访问被拒绝：请在系统设置中允许（隐私 > 麦克风）。"
+  silent_microphone: "麦克风没有传输任何声音（已静音、未连接或被系统阻止）。"
+  crashed: "语音识别意外停止。"

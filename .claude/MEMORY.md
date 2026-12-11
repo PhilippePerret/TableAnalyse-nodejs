@@ -104,6 +104,12 @@
 - Raccourci « Scinder la fenêtre » = ⌘ + Maj + « : » (clavier français macOS), JAMAIS ⌘ + « : » ni ⌘ + Maj + « , » (Phil furieux 2026-11-18, raté deux fois). Géré dans `KeyboardEvents.js` (accélérateur natif `CmdOrCtrl+/` répond à ⌘ + « : » sur macOS AZERTY → `registerAccelerator: false`).
 - Issue #260 (saisie rapide, clavier) : décisions de Phil dans `.claude/saisie_rapide_260.md` (2026-11-27). La lire avant d'y travailler.
 - Issue #328 (partition rapide, langage Mus porté en JavaScript) : décisions dans `.claude/partition_rapide_328.md` (2026-11-29). La lire avant d'y travailler.
+- **NOUVELLE PRÉFÉRENCE : TESTER SON ENREGISTREMENT RÉEL** (Phil furieux 2026-12-08 : « variable inconnue : voice_delay », recompilation perdue). `app:true` → clé ajoutée à `APP_PANEL_PREFS` (main.js) ET `DEFAULT_PREFERENCES` (AppPrefs.js) ; test qui passe par l'IPC réel (app:setPref / app:getPrefs), pas seulement `Preferences.set`. Toute demande : TOUS ses points faits avant « Fait. » (position souris oubliée le même jour).
+- **CAUSE DÉJÀ ÉNONCÉE PAR PHIL DANS L'ISSUE = « Fait. » SEUL** (Phil furieux 2026-12-11, #433 : z-index qu'il avait lui-même soupçonné, ré-expliqué). Expliquer seulement une cause qu'il ignorait.
+- **UNE FONCTIONNALITÉ FONCTIONNE QUAND PHIL LE DIT** (Phil furieux 2026-12-07) : jamais « ça fonctionne » d'après mes tests ; dire « testé : … », c'est tout.
+- **JAMAIS LA SUITE COMPLÈTE DE TESTS TANT QUE DÉCISIONS/CODE RESTENT À FAIRE** (Phil furieux 2026-12-07) : seulement à la toute fin, tout décidé.
+- Commande vocale des marques : décisions dans `.claude/commande_vocale.md` (2026-12-07, corrections 2026-12-08). La lire avant d'y travailler.
+- **LISTE DE DÉCISIONS (absence de Phil) : SEULEMENT les vrais choix ouverts, le moins possible** (Phil furieux 2026-12-08 : 21 points dont des évidences et des choses déjà dans le manuel). Avant d'inventer une notation, la CHERCHER (manuel, code, fonte) : « sur pédale » = « /p ».
 - Issue #220 (partage à distance) : spécification validée dans `.claude/partage_220.md` (2026-11-23). La lire avant d'y travailler.
 - Tests d'interaction : utiliser de VRAIS événements (`test:realClick`, `test:realDrag` : sendInputEvent) ET une page DÉFILÉE. Les événements synthétiques (dispatchEvent, .click()) ont masqué #275 (Phil lassé, 2026-11-27).
 - Contrôles ponctuels (SA_SMOKE, scripts jetables) ≠ tests : ne JAMAIS les appeler « tests » ni « validations » (Phil furieux 2026-11-24, croyait à une suite de tests).

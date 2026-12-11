@@ -59,6 +59,7 @@ menu:
   tools:            "Caja de herramientas…"
   quick_score:      "Partitura rápida…"
   animate:          "Iniciar la animación"
+  voice:            "Control por voz"
   help:             "Ayuda"
   help_manual:      "Manual"
   help_html:        "HTML"
@@ -622,6 +623,8 @@ prefs:
   autosave:               {label: "Guardado automático"}
   auto_update:            {label: "Actualización automática de la aplicación"}
   help_format:            {label: "Ayuda abierta con el atajo ⌘ + Mayús + m"}
+  voice_mic_open:         {label: "Micrófono del control por voz", cb_label: "abierto al activar"}
+  voice_delay:            {label: "Pausa máx. entre partes del comando"}
   mark_creation_click:    {label: "Creación de una nueva marca"}
   marks_suggestions:      {label: "Sugerencias"}
   animate:                {label: "Iniciar la animación al abrir"}
@@ -712,6 +715,7 @@ reglette:
   pinned: "Fijada"
 
 prefs_groups:
+  voice:                  "Control por voz"
   long_texts:             "Textos largos"
   animation:              "Animación"
   notation:               "Notación de los acordes"
@@ -1020,3 +1024,13 @@ variables_panel:
 variables:
   measures_abbr:    "comp."
   and:              "y"
+
+# Commande vocale (cf. renderer/js/Voice.js)
+voice_menu:
+  activate:   "Activar"
+  deactivate: "Desactivar"
+  mic:        "Micrófono abierto"
+  help:       "Ayuda"
+voice:
+  listening:  "Escuchando"
+  muted:      "Silenciado"

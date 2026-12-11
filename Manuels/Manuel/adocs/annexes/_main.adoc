@@ -1,6 +1,8 @@
 [[annexes]]
 == Annexes ==
 
+include::types-marques.adoc[]
+
 include::shortcuts.adoc[]
 
 include::preferences.adoc[]

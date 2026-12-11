@@ -71,3 +71,9 @@ partage:
   busy: "Imposible durante otra sesión compartida: salga de ella primero."
 variable_bad_name: "Nombre de variable no válido: «%{name}» (letras, cifras, «_», «-»)."
 variable_duplicate: "La variable «%{name}» ya está en uso."
+
+# Commande vocale
+voice:
+  no_microphone: "Acceso al micrófono denegado: permitirlo en los ajustes del sistema (Privacidad > Micrófono)."
+  silent_microphone: "El micrófono no transmite ningún sonido (silenciado, desconectado o bloqueado por el sistema)."
+  crashed: "El reconocimiento de voz se detuvo inesperadamente."

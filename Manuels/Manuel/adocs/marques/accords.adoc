@@ -1,4 +1,4 @@
-[[tags-chord]]
+[[tags-accord]]
 ==== Marque de type Accord ====
 
 Une marque accord attend simplement la valeur de l'accord. Cette valeur doit respecter le <<chord-writing, format requis par l'application>>.

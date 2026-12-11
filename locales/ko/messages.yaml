@@ -44,3 +44,8 @@ liaison_type_saved: "연결선 종류 “%{name}”을(를) 저장했습니다."
 border_to_prefs: "두께와 강도를 환경설정으로 지정했습니다."
 variable_copied_short: "%{text} 클립보드에 복사됨."
 variables_saved: "변수를 저장했습니다."
+
+# Commande vocale
+voice:
+  loading: "음성 명령을 불러오는 중… 잠시 기다려 주세요."
+  download: "음성 명령 모델 다운로드 중: %{pc} %"

@@ -509,6 +509,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#form-building">Construction de la forme</a></li>
 </ul>
 </li>
+<li><a href="#commande-vocale">Commande vocale</a>
+<ul class="sectlevel2">
+<li><a href="#_activerdésactiver_la_commande_vocale">Activer/Désactiver la commande vocale</a></li>
+<li><a href="#commande-vocale-aide">Aide de la commande vocale</a></li>
+<li><a href="#commande-vocale-mute">Mutation du son</a></li>
+<li><a href="#commande-vocale-commande">Liste des commandes</a></li>
+<li><a href="#commande-vocale-at-mesure">Marque à la mesure spécifiée</a></li>
+</ul>
+</li>
 <li><a href="#partage">Partage</a>
 <ul class="sectlevel2">
 <li><a href="#_partager_une_analyse">Partager une analyse</a></li>
@@ -520,7 +529,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#partition-rapide">Partition rapide (Mus)</a></li>
 </ul>
 </li>
-<li><a href="#annexes">Annexes</a></li>
+<li><a href="#annexes">Annexes</a>
+<ul class="sectlevel2">
+<li><a href="#tags-types-infos">Informations sur les types de marques</a></li>
+</ul>
+</li>
 <li><a href="#shortcuts">Raccourcis-clavier</a></li>
 <li><a href="#prefs">Préférences</a>
 <ul class="sectlevel2">
@@ -716,7 +729,7 @@ Telle qu&#8217;elle est conçue, vous pouvez même vous en servir pour faire aut
 </table>
 </div>
 <div class="paragraph">
-<p>Une pratique assez commune implique le chiffrage de la partition (indication des <a href="#tags-chord">accords</a> et de <a href="#tags-chiffrage">leur fonction</a>) ainsi que l'<a href="#form">établissement de la forme</a>. La <em>Table d&#8217;analyse</em> permet de le faire avec une grande aisance, une grande rapidité et une tout aussi grande facilité.</p>
+<p>Une pratique assez commune implique le chiffrage de la partition (indication des <a href="#tags-accord">accords</a> et de <a href="#tags-chiffrage">leur fonction</a>) ainsi que l'<a href="#form">établissement de la forme</a>. La <em>Table d&#8217;analyse</em> permet de le faire avec une grande aisance, une grande rapidité et une tout aussi grande facilité.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1898,23 +1911,25 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <p>S&#8217;ouvre ensuite le panneau des types de marques qui permet de choisir la marque à créer sur la table d&#8217;analyse. Tous les types sont décrits <a href="#tags-types">ci-dessous</a>.</p>
 </div>
 <div class="sect4">
-<h5 id="_sept_méthodes_de_pose_aujourdhui">Sept méthodes de pose (<em>+ aujourd&#8217;hui ?…</em>)</h5>
+<h5 id="_huit_méthodes_de_pose_aujourdhui">Huit méthodes de pose (<em>+ aujourd&#8217;hui ?…</em>)</h5>
 <div class="paragraph">
-<p>Il existe en tout, aujourd&#8217;hui, SIX méthodes de pose des marques, donc cinq méthodes qui permettent d&#8217;accélérer considérable l&#8217;analyse d&#8217;une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.</p>
+<p>Il existe en tout, aujourd&#8217;hui, HUIT méthodes de pose des marques, dont six méthodes qui permettent d&#8217;accélérer considérable l&#8217;analyse d&#8217;une pièce. Les voici en comparaison rapide. Elles sont détaillées par la suite.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 14.2857%;">
-<col style="width: 14.2857%;">
-<col style="width: 14.2857%;">
-<col style="width: 14.2857%;">
-<col style="width: 14.2857%;">
-<col style="width: 14.2857%;">
-<col style="width: 14.2858%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Méthode normale</th>
+<th class="tableblock halign-left valign-top">Par <em>commande vocale</em></th>
 <th class="tableblock halign-left valign-top">Par <em>réglette</em></th>
 <th class="tableblock halign-left valign-top">Par <em>copie</em></th>
 <th class="tableblock halign-left valign-top">Par <em>touche-clic</em></th>
@@ -1925,11 +1940,12 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-center valign-top" colspan="7"><p class="tableblock"><strong>Préparation</strong></p></td>
+<td class="tableblock halign-center valign-top" colspan="8"><p class="tableblock"><strong>Préparation</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Une marque identique doit exister.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Une marque identique doit exister.</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On doit bloquer le type voulu (« Marques &gt; Bloquer le type à… &gt; &#8230;&#8203; »).</p></td>
@@ -1937,10 +1953,11 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <td class="tableblock halign-left valign-top"><p class="tableblock">On doit glisser les marques sur les touches voulues et activer le menu « Marques &gt; Saisie &gt; Rapide ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top" colspan="7"><p class="tableblock"><strong>Utilisation</strong></p></td>
+<td class="tableblock halign-center valign-top" colspan="8"><p class="tableblock"><strong>Utilisation</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On clique ou double-click (suivant <a href="#prefs">préférences</a>) sur la table à l&#8217;endroit voulu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On dit la marque à poser en disant où ou en plaçant la souris.</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On clique en tenant la touche du type de marque voulu (« a » pour accord, « h » pour harmonie, etc.).</p></td>
@@ -1956,21 +1973,24 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir le sous-type éventuel.</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suivant le type, on définit le sous-type avant de donner la valeur.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suivant le type, on définit le sous-type avant de donner la valeur.</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suivant le type, on définit le sous-type avant de donner la valeur.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top" colspan="7"><p class="tableblock"><strong>Définition de la valeur</strong></p></td>
+<td class="tableblock halign-center valign-top" colspan="8"><p class="tableblock"><strong>Définition de la valeur</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On dit la valeur à donner à la marque.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Glisser la marque de la réglette à la position sur la table</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On Alt-click sur la marque voulue et on la déplace à l&#8217;endroit voulu.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
@@ -1980,6 +2000,7 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cliquer sur le bouton « OK »</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cliquer sur le bouton « OK »</p></td>
@@ -1993,6 +2014,9 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <div class="content">
 <div class="ulist">
 <ul>
+<li>
+<p><a href="#commande-vocale">Méthode <em>par commande vocale</em></a></p>
+</li>
 <li>
 <p><a href="#reglette-method">Méthode <em>par réglette</em></a>,</p>
 </li>
@@ -2671,7 +2695,7 @@ Au début de l&#8217;utilisation de la table, on aura peut-être tendance à tro
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chord">Accord</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-accord">Accord</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nom et nature de l&#8217;accord, en général au-dessus du système.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dm7</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code></p></td>
@@ -2787,7 +2811,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 </table>
 </div>
 <div class="sect3">
-<h4 id="tags-chord">Marque de type Accord</h4>
+<h4 id="tags-accord">Marque de type Accord</h4>
 <div class="paragraph">
 <p>Une marque accord attend simplement la valeur de l&#8217;accord. Cette valeur doit respecter le <a href="#chord-writing">format requis par l&#8217;application</a>.</p>
 </div>
@@ -2832,7 +2856,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 </ul>
 </div>
 <div class="paragraph">
-<p>Comme pour l'<a href="#tags-chord">accord</a>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.</p>
+<p>Comme pour l'<a href="#tags-accord">accord</a>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -2910,7 +2934,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 <div class="sect4">
 <h5 id="harmonies-valeurs-defaut">Valeurs par défaut des harmonies</h5>
 <div class="paragraph">
-<p>Contrairement aux <a href="#tags-chord">accords</a> dont les valeurs s&#8217;actualisent en fonction des accords employés dans l&#8217;analyse, la listes harmonies est fixe et peut se redéfinir dans les <a href="#prefs">préférences</a>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d&#8217;une espace.</p>
+<p>Contrairement aux <a href="#tags-accord">accords</a> dont les valeurs s&#8217;actualisent en fonction des accords employés dans l&#8217;analyse, la listes harmonies est fixe et peut se redéfinir dans les <a href="#prefs">préférences</a>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d&#8217;une espace.</p>
 </div>
 </div>
 </div>
@@ -2989,7 +3013,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-cadence-faureenne.svg" alt="Marque de cadence fauréenne" width="216" height="50"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cadence fauréenne — qu&#8217;on devrait plutôt appeler « demi-cadence » puisqu&#8217;elle s&#8217;achève sur le V —, donc l&#8217;enchainement, en mineur, I, IV7<strong> et V. Exemple en Do mineur : Cm IV7</strong> V.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cadence fauréenne — qu&#8217;on devrait plutôt appeler « demi-cadence » puisqu&#8217;elle s&#8217;achève sur le V —, donc l&#8217;enchainement, en mineur, I, IV7<strong> et V. Exemple en Do mineur : I IV7</strong> V = Do mineur, Fa 7e de dominante sur Do, Sol majeur.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3794,7 +3818,7 @@ Vous pouvez supprimer de la liste un item en cliquant sur la croix.</p></td>
 <div class="sect2">
 <h3 id="chord-writing">Écriture valide des accords</h3>
 <div class="paragraph">
-<p>L&#8217;écriture des accords — et des notes en général — s&#8217;écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <a href="#tags-chord">accords</a>).</p>
+<p>L&#8217;écriture des accords — et des notes en général — s&#8217;écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <a href="#tags-accord">accords</a>).</p>
 </div>
 <div class="paragraph">
 <p>Dans les textes, il faut indiquer un accord explicitement, surtout s&#8217;il est en notation batave (A, B, C…), en le précédent du caractère défini dans les préférences (le trait plat par défaut). Ainsi, dans un texte, <code>Am</code> sera toujours interprété comme <code>Am</code> tandis que <code>!Am</code>, si les préférences définissent <code>!</code> comme le caractère précédent une note, sera considéré et affiché comme l&#8217;accord de La mineur. Si les <a href="#prefs">préférences</a> définissent que l&#8217;affichage des accords doit être en notation italienne (Do, Ré, Mi…) alors la marque <code>!Am</code> deviendra, dans le texte affiché et exporté : « La m » (mieux formaté pour faire un bel accord).</p>
@@ -4349,6 +4373,526 @@ Notez qu&#8217;une fois que la forme a été placée, elle gardera toujours la m
 </div>
 </div>
 <div class="sect1">
+<h2 id="commande-vocale">Commande vocale</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Depuis la version 1.7, l&#8217;application <strong><em>Table d’Analayse</em></strong> supporte la commanda vocale.</p>
+</div>
+<div class="sect2">
+<h3 id="_activerdésactiver_la_commande_vocale">Activer/Désactiver la commande vocale</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Jouez le menu « Options &gt; Commande vocale &gt; Activer »</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ou :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>jouez le menu « Outils &gt; Commande vocale &gt; Activer »</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+La première fois, l&#8217;application devra charger (rapidement) le moteur de commande vocale. Ensuite, l&#8217;activation sera instantannée.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Le menu se transforme alors en menu « Désactiver » qui vous permet de désactiver la commande vocale.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Jouez le menu « Options &gt; Commande vocale &gt; Désactiver »</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ou :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>jouez le menu « Outils &gt; Commande vocale &gt; Désactiver »</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Lorsque la commande vocale est activée, un petit picto d&#8217;oreille est affiché dans la bande de titre en haut à droite. Il est vert lorsque l&#8217;application écoute, il est grisé et barré lorsque l'<a href="#commande-vocale-mute">écoute est mutée</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="commande-vocale-aide">Aide de la commande vocale</h3>
+<div class="paragraph">
+<p>Vous pouvez afficher l&#8217;aide de la commande vocale (cette aide) :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>jouez le menu « Outils &gt; Commande vocale &gt; Aide » (ou dans le menu « Options &gt; Commande vocale »)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="commande-vocale-mute">Mutation du son</h3>
+<div class="paragraph">
+<p>Par défaut, lorsque l&#8217;on active la commande vocale, elle est mutée, c&#8217;est-à-dire que l&#8217;application n&#8217;écoute pas.</p>
+</div>
+<div class="paragraph">
+<p>Pour démuter ou muter l&#8217;application, tapez deux fois de suite sur la touche <code>m</code> (comme « mute »). Donc deux fois pour démuter la commande et deux fois pour la muter.</p>
+</div>
+<div class="paragraph">
+<p>Cela modifie le picto de commande vocale de la bande de titre, indiquant si l&#8217;application écoute ou n&#8217;écoute pas.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="commande-vocale-commande">Liste des commandes</h3>
+<div class="paragraph">
+<p>Cette section décrit la liste des commandes que l&#8217;application sait reconnaitre.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Les textes entre crochets sont optionnels. Les traits droits (<code>|</code>) séparent des valeurs alternatives.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Les commandes non reconnues ne produisent aucun effet. Cela signifie qu&#8217;on ne peut pas dicter du simple texte avec la commande vocale de l&#8217;application.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 40%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Commande</th>
+<th class="tableblock halign-left valign-top">Effet</th>
+<th class="tableblock halign-left valign-top">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Commandes de marques</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#comvoc-accord-strict"><code>&lt;accord&gt;</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place une marque de type <a href="#tags-accord">accord</a> sous la souris, alignée avec les autres marques <em>accord</em></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#comvoc-harmonie-stricte"><code>&lt;harmonie strict&gt;</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place une marque d&#8217;harmonie (chiffrage romain) sous la souris, alignée</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-types-infos"><code>&lt;type de marque&gt;</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place une marque du type voulu.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;sous-type de marque&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place directement une marque du sous-type voulu.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Autres commandes</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Diviser la fenêtre</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scinde la fenêtre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Va à la mesure actuellement affichée</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Aller [à la] mesure &lt;numéro&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scrolle jusqu&#8217;au numéro spécifié</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Mesure &lt;numéro&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début d&#8217;empreinte pour la <a href="#commande-vocale-at-mesure">pose d&#8217;un type de marque à la mesure spécifiée</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="commande-vocale-at-mesure">Marque à la mesure spécifiée</h3>
+<div class="paragraph">
+<p>On peut placer une marque à un endroit précis en commençant la commande par <code>Mesure &lt;numéro&gt;</code>. L&#8217;empreinte complète est :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Mesure &lt;numéro&gt; [&lt;emplacement&gt;] &lt;type de marque&gt; [&lt;sous-type] &lt;valeur&gt;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Exemples :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 100%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">« Mesure 23, Fin de Partie »</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">« Mesure 12, milieu, Note de passage chromatique »</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Par défaut, la marque est placée sous la souris. Mais si la commande commence par <code>Mesure &lt;numéro&gt;</code>, l&#8217;appli sait qu&#8217;elle doit mettre la marque dans la mesure spécifiée.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Si la mesure n&#8217;est pas dans la fenêtre, on scrolle directement à cette mesure.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Après cette commande, on peut optionnellement indiquer la position (l'<em>emplacement</em> dans l&#8217;empreinte) par :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>début</code> (par défaut)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le début de la mesure spécifiée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La fin de la mesure spécifiée (le bord droit de la marque est aligné avec le début du numéro suivant ou la fin du système).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>milieu</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le milieu de la mesure.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quart</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au premier quart de la mesure.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>trois-quart</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aux trois quarts de la mesure.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Le <strong>début</strong> de la mesure commence exactement au bord gauche de la marque de numéro de mesure et la <strong>fin</strong> correspond au bord gauche de la mesure suivante ou la fin du système.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>On indique ensuite le <strong>type de la marque</strong> (<code>accord</code>, <code>harmonie</code>, <code>note</code>, <code>motif</code>, etc.). La marque sera posée à la même hauteur que les autres marques de même type ou à une hauteur <em>naturelle</em> au-dessus ou en dessous de la portée (un accord sera posé au-dessus, une pédale en dessous, etc.) Voir les <a href="#tags-types-infos">informations sur chaque type</a> pour connaitre les types qui peuvent être énoncés.</p>
+</div>
+<div class="paragraph">
+<p>On indique ensuite le <a href="#tags-sous-types"><strong>sous-type de la marque</strong></a> s&#8217;il doit être précisé.</p>
+</div>
+<div class="paragraph">
+<p>Notez que certains sous-type se définissent sans passer par le type. Il suffit de dire leur nom pour que le type soit automatiquement déduit. Voir la <a href="#comvoc-sous-types-directs">liste de ces sous-types directs</a>.</p>
+</div>
+<div class="sect3">
+<h4 id="comvoc-accord-strict">Accords stricts</h4>
+<div class="paragraph">
+<p>Pour la commande vocale, comme pour les harmonies, les accords doivent être spécifiés de façon <em>stricte</em> pour être reconnus.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ils doivent être dit en notation italienne, c&#8217;est-à-dire Do, Ré, Mi, etc.,</p>
+</li>
+<li>
+<p>suit optionnellement l'<strong>altération</strong> : « bémol » ou « dièse »,</p>
+</li>
+<li>
+<p>suit optionnellement le <strong>genre</strong> : « mineur » (optionnellement, « majeur »),</p>
+</li>
+<li>
+<p>suit optionnellement la <strong>nature</strong> : « septième » (cf. <a href="#comvoc-accord-natures">ci-dessous</a>),</p>
+</li>
+<li>
+<p>suit optionnellement « sur pédale » pour indiquer que l&#8217;accord est joué sur une pédale,</p>
+</li>
+<li>
+<p>suit optionnellement « entre parenthèses » pour mettre l&#8217;accord entre des parenthèses.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Si un silence trop long (&gt; 3 s) est placé entre les informations, l&#8217;accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l&#8217;accord doivent être énoncées avec moins de 3 secondes entre chacune d&#8217;elle.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect4">
+<h5 id="comvoc-accord-natures">Natures des accords</h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>septième</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>septième majeure</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7M</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>septième diminuée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7-</code> ou <code>o</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>demi diminué</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>75-</code> ou <code>o/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quinte diminuée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sixte augmentée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6+</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sus quatre</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+4</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sus deux</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+2</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sus six</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`+6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="comvoc-harmonie-stricte">Harmonies strictes =====</h4>
+<div class="paragraph">
+<p>Pour la commande vocale, comme pour les accords, l&#8217;harmonie doit être spécifiée de façon <em>stricte</em>, c&#8217;est-à-dire :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 80%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top" colspan="2"><strong>Les septs degrés</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prononcer…</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Produira…</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tonique</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>I</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tonique quarte et sixte</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>I46</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>I*</code>, <code>I**</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sustonique [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>II</code>, <code>II*</code>, <code>II<strong></code>, <code>II</strong>*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Médiante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>III</code>, <code>III*</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sous-dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IV</code>, <code>IV*</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>V</code>, <code>V*</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SusDominante [1<sup>er</sup>|2<sup>e</sup>|second|3<sup>e</sup>] renversement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VI</code>, <code>VI*</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les Dominantes de dominante</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cinq de Cinq [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>V/V</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cinq de Deux [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>V/II</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cinq de Quatre [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>V/IV</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cinq de Six [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>V/VI</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sept de Cinq [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VII/V</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sept de Deux [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VII/II</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sept de Quatre [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VII/IV</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sept de Six [x<sup>e</sup> renversement]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VII/VI</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les harmonies particulières</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Napolitaine</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>N</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sixte augmentée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VI6+</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les informations, l&#8217;harmonie sera incomplète voire fausse. Ou, pour le dire autrement : les différentes caractéristiques de l&#8217;harmonie doivent être énoncées avec moins de 3 secondes entre chaque caractéristique.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="comvoc-sous-types-directs">Liste des <em>sous-types direct</em></h4>
+<div class="paragraph">
+<p>Les « sous-types directs » sont des marques dont le sous-type suffit à définir la nature, sans passer par le type. Par exemple, au lieu de dire <code>note</code> puis <code>appogiature</code>, on peut dire directement <code>appogiature</code>. Cela concerne, en fait, tous les sous-types qui ne peuvent entrer en collision avec d&#8217;autres commandes.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les marques de forme</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Partie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Partie</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin [de] partie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de partie</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Section</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Début de Section</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin [de] section</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forme &gt; Fin de section</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Les notes</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note de passage [chromatique]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note &gt; Passage [chromatique]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Appogiature [chromatique]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note &gt; Appogiature [chromatique]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Broderie [chromatique]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Note &gt; Broderie [chromatique]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">etc. voir les <a href="#tags-note">sous-types de notes</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="partage">Partage</h2>
 <div class="sectionbody">
 <div class="sect2">
@@ -4492,7 +5036,211 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <div class="sect1">
 <h2 id="annexes">Annexes</h2>
 <div class="sectionbody">
-
+<div class="sect2">
+<h3 id="tags-types-infos">Informations sur les types de marques</h3>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+La « position » indiquée ci-dessous correspond à une position <em>naturelle</em>, par exemple lorsque la <a href="#commande-vocale">commande vocale</a> est utilisée, mais toutes les marques peuvent être déplacées à l&#8217;endroit voulu.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 50%;">
+<col style="width: 20%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Valeur</th>
+<th class="tableblock halign-left valign-top">Position</th>
+<th class="tableblock halign-left valign-top">Raccourci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-accord">Accord</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Notation batave ou italienne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chiffrage">Harmonie </a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chiffre romain de la fonction</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En dessous de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>h</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-modulation">Modulation</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord simple</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Très au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>m</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-emprunt">Emprunt</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accord simple</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Très au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>e</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadence">Cadence</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque de cadence.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En dessous de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadre">Cadre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forme de cadre.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code> (bord)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note">Type de note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lettres dans marque ovale.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-form">Forme</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Délimiteur de partie</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Très très au-dessus de la portée.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Partie</code> (forme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de partie</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comme forme, le plus haut</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin de partie</code> (forme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de partie</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comme forme, le plus haut</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Section</code> (forme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de section</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comme forme, sous Partie</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fin de section</code> (forme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de section</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comme forme, sous Partie</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-motifs">Motif</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cadre nommé.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>m</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-degree">Degré de note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>d</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-segment">Segment</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Segment mis en exergue.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Suivant type, au-dessus, en dessous ou à l&#8217;intérieur.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-image">Image</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image quelconque.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sur la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>i</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-text">Texte</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte quelconque.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus de la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-pedal">Pédale</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Degré de la note pédale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sous la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-circle">Cercle</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simple cercle, relié ou non</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>r</code> (rotation)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marques de mise en page</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Suivant le type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>p</code> (page)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait partition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extrait de mesures</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>e</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="tags-sous-types">Sous-type par type de marque</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><a href="#tags-note">Note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Passage</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Passage chromatique</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature chromatique</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><a href="#tags-cadence">cadence</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">parfaite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enchainement V / I à l&#8217;état fondamental</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">imparfaite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V / I en renversement</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">italienne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">II (ou IV) / V / I</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">fauréenne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Im / IV746 / V</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -9958,7 +10706,7 @@ Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" rowspan="18"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chord">Accord</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-accord">Accord</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -10104,7 +10852,7 @@ Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-06 10:26:38 +0100
+Last updated 2026-12-08 05:13:38 +0100
 </div>
 </div>
 </body>

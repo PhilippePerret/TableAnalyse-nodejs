@@ -128,6 +128,18 @@ div#window-title {
   font-weight: 600;
   color: #444;
 }
+/* Commande vocale (cf. Voice.js) : oreille verte (écoute), grise et
+   barrée (muette) */
+div#voice-ear {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  color: #2ecc40;
+}
+div#voice-ear.hidden { display: none; }
+div#voice-ear svg { display: block; }
+div#voice-ear.muted { color: #9a9a9a; }
+div#voice-ear:not(.muted) line.slash { display: none; }
 div#red-light {
   width: 12px;
   height: 12px;

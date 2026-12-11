@@ -28,7 +28,7 @@
 
   <!-- Bande supérieure de la fenêtre (barre de titre), avec l'œuvre et
        l'analyse au centre et le voyant de modification tout à droite -->
-  <div id="titlebar"><div id="window-title"></div><div id="red-light"></div></div>
+  <div id="titlebar"><div id="window-title"></div><div id="voice-ear" class="hidden"></div><div id="red-light"></div></div>
 
   <!-- 
 
@@ -159,6 +159,16 @@
       <option value="toggleFormNames" data-checked="false" data-i18n="ui.options_menu.form_names"></option>
       <option></option>
       <option value="toggleAutosave" data-checked="true" data-i18n="ui.options_menu.autosave"></option>
+      <option></option>
+      <option data-submenu="voice_menu"></option>
+    </select>
+
+    <!-- Commande vocale (cf. Voice.js) -->
+    <select id="voice_menu">
+      <option value="" data-i18n="ui.menu.voice"></option>
+      <option value="toggle" data-accelerator="CmdOrCtrl+Shift+V" data-i18n="ui.voice_menu.activate"></option>
+      <option value="mic" data-checked="false" data-i18n="ui.voice_menu.mic"></option>
+      <option value="help" data-i18n="ui.voice_menu.help"></option>
     </select>
 
     <select id="amark_menu">

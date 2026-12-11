@@ -12,7 +12,7 @@ import { AObjet } from './AObjet.js'
  * devant chaque nom ({variable} dans le presse-papier, message dans le
  * panneau) ; « × » pour supprimer ; « + » collé sous la table pour en
  * ajouter. « Enregistrer » : contrôle des noms, fichier variables.yaml.
- * Ouvert par ⌘/Ctrl + Maj + v, « Analyse > Variables… », « Outils >
+ * Ouvert par ⌘/Ctrl + Alt + v (#429), « Analyse > Variables… », « Outils >
  * Variable > Variables… ».
  */
 const NS = 'http://www.w3.org/2000/svg'

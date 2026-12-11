@@ -14,7 +14,7 @@ __(ce qui est valide ici pour les __accords__ l'est aussi pour les notes simples
 [[chord-writing]]
 === Écriture valide des accords ===
 
-L'écriture des accords — et des notes en général — s'écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <<tags-chord, accords>>).
+L'écriture des accords — et des notes en général — s'écrit différemment dans les textes et dans les marques de nature à recevoir des accords (les <<tags-accord, accords>>).
 
 Dans les textes, il faut indiquer un accord explicitement, surtout s'il est en notation batave (A, B, C…), en le précédent du caractère défini dans les préférences (le trait plat par défaut). Ainsi, dans un texte, `Am` sera toujours interprété comme `Am` tandis que `!Am`, si les préférences définissent `!` comme le caractère précédent une note, sera considéré et affiché comme l'accord de La mineur. Si les <<prefs, préférences>> définissent que l'affichage des accords doit être en notation italienne (Do, Ré, Mi…) alors la marque `!Am` deviendra, dans le texte affiché et exporté : « La m » (mieux formaté pour faire un bel accord).
 

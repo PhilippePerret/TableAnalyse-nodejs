@@ -28,6 +28,6 @@ Voilà les types de cadence qu'on peut indiquer :
 | Cadence plagale, donc enchainement I, IV, I, le plus souvent sur une pédale de tonique.
 
 | image:images/marques/marque-cadence-faureenne.svg[Marque de cadence fauréenne, height=50]
-| Cadence fauréenne — qu'on devrait plutôt appeler « demi-cadence » puisqu'elle s'achève sur le V —, donc l'enchainement, en mineur, I, IV7** et V. Exemple en Do mineur : Cm IV7** V.
+| Cadence fauréenne — qu'on devrait plutôt appeler « demi-cadence » puisqu'elle s'achève sur le V —, donc l'enchainement, en mineur, I, IV7** et V. Exemple en Do mineur : I IV7** V = Do mineur, Fa 7e de dominante sur Do, Sol majeur.
 
 |====

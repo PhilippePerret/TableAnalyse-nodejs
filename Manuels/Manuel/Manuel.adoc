@@ -1,67 +1,6 @@
 = Manuel de Table d’analyse =
 :toc:
 
-////
-TODO
-
-DOCUMENTER : Poursuivre le détail du panneau Aspect pour un texte long
-DOCUMENTER : La nouvelle CB "Réduire les blancs" du panneau export.
-
-TUTORIEL : Utilisation des VARIABLES
-  + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.
-  * utilisation des variables
-    - comment on les définit
-    - l'intérêt quand le nom d'un motif devra bouger
-    - l'intérêt quand le nom du motif est compliqué
-    - liste de toutes les marques dont on peut définir la valeur en variable
-  * Nettoyage des systèmes
-
-TUTORIEL : toutes les façons de CRÉER UNE MARQUE
-  * les SEPTS méthodes détaillées
-  * utilisation de la réglette des marques d'accord et d'harmonie
-    - placement de la réglette en bas, et déplacée sur les systèmes
-    - glissement avec Alt/Option pour éditer tout de suite la valeur
-  * blocage d'un type en particulier
-  * production marque quelconque avec ALT/OPTION quand blocage
-  * lettre + clic : toujours click simple, même si double-click est défini dans préférence
-  * glisser une marque avec ALT/OPTION (attention : pas depuis la réglette)
-  * + tenue de la lettre Maj pour créer sur la même horizontale ou verticale
-  * copier-coller une marque ou un groupe de marques (Cmd+c)
-  * Déplacement de la marque : à la souris ou aux flèches
-  * ALIGNEMENT DES MARQUES : gros chapitre à faire (alignement naturel, utilisation de la grille, alignement accord/harmonie, etc.)
-  
-  TUTORIEL : Toutes les façons de se déplacer dans l'analyse
-    - Alt+g puis numéro mesure
-    - cmd/ctrl + ↑/↓ pour scroller
-    - + maj pour aller plus vite
-    - menu « Forme > Aller à la portion > ...
-    - clic sur forme dans la forme construite
-    - clic sur mesure dans forme construite
-    - division de fenêtre
-
-TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
-  * réaliser un quiz
-  * commenter une partition d'élève
-  
-TUTORIEL : Définition de la forme
-  * Mise des marques de forme
-  * Limiter les types affichés (choisissables) avec "Forme > Marques >"
-  * Affinements (textes, etc.)
-  * Choix d'un thème à l'export
-
-TUTORIEL : écriture des textes
-  * titres (entourés de leur signe, sinon ne fonctionne pas)
-  * Écriture avec formats (italiques, gras, soulignés)
-  * écriture des accords avec signe avant "_F" (ou "!F" si préférences)
-  * réglage ponctuel de la taille (p.e. motif), menu "Aspect…"
-  * autres mises en forme : liens vers autre partition, vers site, définition, etc.
-
-TUTORIEL : Faire des images de code
-  * par des extraits (type de marque)
-  * par du code MUS (montrer comment charger le mode d'emploi)
-
-////
-
 include::adocs/introduction/_main.adoc[]
 
 include::adocs/analyse/_main.adoc[]

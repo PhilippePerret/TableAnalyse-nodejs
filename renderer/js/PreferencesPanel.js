@@ -60,6 +60,7 @@ const RANGES = {
     systeme_width: [200, 4000], window_width: [400, 5000], window_height: [300, 3000]
   , last_scroll: [0, 50000], animation_tempo: [10, 240], top_first_system: [0, 2000]
   , measure_line_offset: [0, 2000], distance_systemes: [0, 1000], reglette_transparency: [0, 100], reglette_min_rate: [10, 60]
+  , voice_delay: [0, 5]
 }
 const rangeOf = dp => RANGES[dp.id] || (dp.id.startsWith('intensity_') ? [0, 100] : [0, Math.max(10, Math.ceil(Number(dp.default || 0) * 3))])
 // Valeurs courantes (boutons des préférences de la fenêtre, #248)
@@ -75,6 +76,7 @@ const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglet
 const LONG_TEXT_KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color'].map(k => `long_text_${k}`)
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
+  , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
   , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
   , {id: 'systems',  keys: ['lock_systems', 'systeme_width', 'top_first_system', 'distance_systemes', 'max_table_blank', 'export_systems_gap']}
   , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure']}
@@ -789,7 +791,9 @@ buildCheckBox(params){
   // Le label
   const lab = DCreate('LABEL', {for:domId, text: params.label})
   d.appendChild(lab)
-  d.appendChild(DCreate('SPAN', {class: 'pref-field', inner: [cb]}))
+  // (libellé propre de la case, p.e. « ouvert à l’activation »)
+  const cbLab = params.cb_label ? [DCreate('LABEL', {for: domId, class: 'cb-label', text: params.cb_label})] : []
+  d.appendChild(DCreate('SPAN', {class: 'pref-field', inner: [cb, ...cbLab]}))
 
   // listen(lab, 'click', e => {
   //   e.stopPropagation()

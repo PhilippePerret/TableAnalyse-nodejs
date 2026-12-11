@@ -71,3 +71,9 @@ partage:
   busy: "Not possible during another sharing session: leave it first."
 variable_bad_name: "Invalid variable name: “%{name}” (letters, digits, “_”, “-”)."
 variable_duplicate: "The variable “%{name}” is already used."
+
+# Commande vocale
+voice:
+  no_microphone: "Microphone access denied: allow it in the system settings (Privacy > Microphone)."
+  silent_microphone: "The microphone transmits no sound (muted, unplugged or blocked by the system)."
+  crashed: "Speech recognition stopped unexpectedly."

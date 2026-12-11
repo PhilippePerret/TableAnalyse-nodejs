@@ -44,3 +44,8 @@ liaison_type_saved: "Link type “%{name}” saved."
 border_to_prefs: "Width and intensity set as preferences."
 variable_copied_short: "%{text} copied to the clipboard."
 variables_saved: "Variables saved."
+
+# Commande vocale
+voice:
+  loading: "Loading the voice command… Please wait."
+  download: "Downloading the voice command model: %{pc} %"

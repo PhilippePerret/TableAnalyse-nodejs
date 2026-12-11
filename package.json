@@ -60,7 +60,8 @@
       "x64ArchFiles": "**/node_modules/@napi-rs/canvas-darwin-*/**",
       "extendInfo": {
         "CFBundleDisplayName": "Table d’analyse",
-        "LSHasLocalizedDisplayName": true
+        "LSHasLocalizedDisplayName": true,
+        "NSMicrophoneUsageDescription": "Commande vocale des marques"
       }
     },
     "win": {

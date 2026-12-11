@@ -40,6 +40,9 @@ Dans les préférences de l'application (`Cmd + ,` — ou `Ctrl` sous Windows), 
 | [[prefs-analyse-theme]]__Aspect de l'analyse__
 | Définit comment l'analyse doit s'afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que __clair de gris__ mais plus clair que __commun__). En mode « Gris » ou « Clair de gris », on peut __sortir__ la marque de ce mode grâce à l'item « Sortir du mode gris » de son <<tags-contextual, menu contextuel>>.
 
+| [[prefs-comvoc]]__Micro de commande vocale__
+| Définit si le micro est ouvert lorsque l'on active la commande vocale. Cocher la case « ouvert à l'activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le 
+
 2+| **Notation des accords**
 
 | __Entrée des notes des accords__

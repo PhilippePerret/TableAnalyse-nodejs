@@ -1,0 +1,140 @@
+[[tags-types-infos]]
+=== Informations sur les types de marques ===
+
+NOTE: La « position » indiquée ci-dessous correspond à une position __naturelle__, par exemple lorsque la <<commande-vocale, commande vocale>> est utilisée, mais toutes les marques peuvent être déplacées à l'endroit voulu.
+
+[cols="2,5,2,1", options="header"]
+|====
+| Type 
+| Valeur
+| Position
+| Raccourci
+
+| <<tags-accord, Accord>>
+| Notation batave ou italienne
+| Au-dessus de la portée
+| `a`
+
+| <<tags-chiffrage, Harmonie >>
+| Chiffre romain de la fonction
+| En dessous de la portée
+| `h`
+
+
+| <<tags-modulation, Modulation>>
+| Accord simple
+| Très au-dessus de la portée
+| Maj + `m`
+
+| <<tags-emprunt, Emprunt>>
+| Accord simple
+| Très au-dessus de la portée
+| `e`
+
+| <<tags-cadence, Cadence>>
+| Marque de cadence.
+| En dessous de la portée
+| `c`
+
+| <<tags-cadre, Cadre>>
+| Forme de cadre.
+| Au-dessus de la portée
+| `b` (bord)
+
+| <<tags-note, Type de note>>
+| Lettres dans marque ovale.
+| Dans la portée
+| `n`
+
+| <<tags-form, Forme>>
+| Délimiteur de partie
+| Très très au-dessus de la portée.
+| `f`
+
+| `Partie` (forme)
+| Début de partie
+| Comme forme, le plus haut
+^| ---
+
+| `Fin de partie` (forme)
+| Fin de partie
+| Comme forme, le plus haut
+^| ---
+
+| `Section` (forme)
+| Début de section
+| Comme forme, sous Partie
+^| ---
+
+| `Fin de section` (forme)
+| Fin de section
+| Comme forme, sous Partie
+^|---
+
+| <<tags-motifs, Motif>>
+| Cadre nommé.
+| Au-dessus de la portée
+| `m`
+
+| <<tags-note-degree, Degré de note>>
+| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
+| 2
+| `d`
+
+| <<tags-segment, Segment>>
+| Segment mis en exergue.
+| Suivant type, au-dessus, en dessous ou à l'intérieur.
+| `s`
+
+| <<tags-image, Image>>
+| Image quelconque.
+| Sur la portée
+| `i`
+
+| <<tags-text, Texte>>
+| Texte quelconque.
+| Au-dessus de la portée
+| `t`
+
+| <<tags-pedal, Pédale>>
+| Degré de la note pédale
+| Sous la portée
+| `p`
+
+| <<tags-circle, Cercle>>
+| Simple cercle, relié ou non
+| Dans la portée
+| `r` (rotation)
+
+| <<tags-mep, Mise en page>>
+| Marques de mise en page
+| Suivant le type
+| Maj + `p` (page)
+
+| <<tags-extrait, Extrait partition>>
+| Extrait de mesures
+| Au-dessus
+| Maj + `e`
+|====
+
+
+
+[[tags-sous-types]]
+==== Sous-type par type de marque ====
+
+// TODO: À compléter
+
+[cols="1,1,2"]
+|===
+.4+| <<tags-note, Note>>
+| Passage | 
+| Passage chromatique |
+| Appogiature |
+| Appogiature chromatique |
+
+.4+| <<tags-cadence, cadence>>
+| parfaite | Enchainement V / I à l'état fondamental
+| imparfaite  | V / I en renversement
+| italienne   | II (ou IV) / V / I
+| fauréenne   | Im / IV746 / V
+|===

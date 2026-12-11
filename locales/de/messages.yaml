@@ -44,3 +44,8 @@ liaison_type_saved: "Verbindungstyp „%{name}“ gespeichert."
 border_to_prefs: "Stärke und Intensität als Einstellungen festgelegt."
 variable_copied_short: "%{text} in der Zwischenablage."
 variables_saved: "Variablen gespeichert."
+
+# Commande vocale
+voice:
+  loading: "Sprachsteuerung wird geladen… Bitte warten."
+  download: "Sprachmodell wird heruntergeladen: %{pc} %"

@@ -496,7 +496,52 @@ export class Systeme extends AObjet {
       , measures_end: this.data.measures_end
       // Distance propre système ↔ ligne des numéros (#292)
       , measure_offset: this.data.measure_offset
+      // Signes le plus haut et le plus bas de l'image (proportions de sa
+      // hauteur, cf. computeInk)
+      , ink: this.data.ink
     }
+  }
+
+  /**
+   * Haut du signe le plus haut et bas du signe le plus bas de l'image du
+   * système (proportions de sa hauteur) : data.ink = [haut, bas].
+   * Calculé au premier chargement de l'image, et de nouveau quand elle
+   * est corrigée (recadrée, cf. reloadImage). Une ligne compte quand elle
+   * a au moins 2 pixels sombres (poussières ignorées).
+   */
+  computeInk(){
+    const img = this.obj
+    if ( !img || !img.complete || !img.naturalWidth ) return false
+    const w = img.naturalWidth, h = img.naturalHeight
+    const ctx = new OffscreenCanvas(w, h).getContext('2d', {willReadFrequently: true})
+    ctx.drawImage(img, 0, 0)
+    let data
+    try { data = ctx.getImageData(0, 0, w, h).data } catch(err) { console.error(err) ; return false }
+    const min = Math.max(2, Math.round(w * 0.002))
+    const inked = y => {
+      let n = 0
+      for ( let x = 0, p = y * w * 4 ; x < w ; ++x, p += 4 ) {
+        if ( data[p] + data[p + 1] + data[p + 2] < 300 && ++n >= min ) return true
+      }
+      return false
+    }
+    let top = 0, bottom = h - 1
+    while ( top < h && !inked(top) ) ++top
+    if ( top >= h ) return false
+    while ( bottom > top && !inked(bottom) ) --bottom
+    this.data.ink = [Number((top / h).toFixed(4)), Number(((bottom + 1) / h).toFixed(4))]
+    return true
+  }
+
+  /**
+   * Haut et bas (écran) des signes de l'image (cf. computeInk), sinon de
+   * l'image elle-même
+   */
+  get inkRect(){
+    const r = this.obj.getBoundingClientRect()
+    const ink = this.data.ink
+    if ( !Array.isArray(ink) ) return {top: r.top, bottom: r.bottom}
+    return {top: r.top + ink[0] * r.height, bottom: r.top + ink[1] * r.height}
   }
 
   /**
@@ -538,6 +583,12 @@ export class Systeme extends AObjet {
     img.src = analyseUrl(`systems/${this.image_name}`)
     img.onload = function(e) {
       Systeme.decrementeNombreImagesSystemes()
+      // Signes le plus haut et le plus bas (cf. computeInk) : au premier
+      // chargement, et après correction de l'image
+      if ( !my.data.ink || my._inkStale ) {
+        my._inkStale = false
+        my.computeInk()
+      }
     }
     img.draggable   = false // supprimer ghost-image quand on move
     img.className   = 'aobj systeme' // aobj = objet d'analyse
@@ -775,6 +826,7 @@ export class Systeme extends AObjet {
 
   // Image relue (après correction, #253)
   reloadImage(){
+    this._inkStale = true
     this.obj && (this.obj.src = analyseUrl(`systems/${this.image_name}`) + `?v=${Date.now()}`)
   }
 

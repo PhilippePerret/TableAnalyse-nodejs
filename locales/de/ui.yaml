@@ -59,6 +59,7 @@ menu:
   tools:            "Werkzeugkasten…"
   quick_score:      "Schnellpartitur…"
   animate:          "Animation starten"
+  voice:            "Sprachsteuerung"
   help:             "Hilfe"
   help_manual:      "Handbuch"
   help_html:        "HTML"
@@ -622,6 +623,8 @@ prefs:
   autosave:               {label: "Automatisch sichern"}
   auto_update:            {label: "Automatische Aktualisierung der Anwendung"}
   help_format:            {label: "Mit ⌘ + Umschalt + m geöffnete Hilfe"}
+  voice_mic_open:         {label: "Mikrofon der Sprachsteuerung", cb_label: "beim Aktivieren offen"}
+  voice_delay:            {label: "Max. Pause zwischen Befehlsteilen"}
   mark_creation_click:    {label: "Neue Markierung erstellen"}
   marks_suggestions:      {label: "Vorschläge"}
   animate:                {label: "Animation beim Öffnen starten"}
@@ -712,6 +715,7 @@ reglette:
   pinned: "Angeheftet"
 
 prefs_groups:
+  voice:                  "Sprachsteuerung"
   long_texts:             "Lange Texte"
   animation:              "Animation"
   notation:               "Akkordnotation"
@@ -1020,3 +1024,13 @@ variables_panel:
 variables:
   measures_abbr:    "T."
   and:              "und"
+
+# Commande vocale (cf. renderer/js/Voice.js)
+voice_menu:
+  activate:   "Aktivieren"
+  deactivate: "Deaktivieren"
+  mic:        "Mikrofon offen"
+  help:       "Hilfe"
+voice:
+  listening:  "Hört zu"
+  muted:      "Stumm"

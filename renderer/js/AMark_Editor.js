@@ -84,6 +84,9 @@ constructor(data){
   this.data   = data
   this.event  = data.event
   data.type && (this._amark_type = data.type)
+  // Sous-type et contenu déjà connus (commande vocale, cf. Voice.js)
+  data.subtype && (this._amark_subtype = data.subtype)
+  undefined !== data.content && (this._amark_content = data.content)
   // Création (pas un changement de type) : type bloqué, sauf Alt-clic
   // (ou Alt-double-clic) qui fait choisir le type (#233), et lettre
   // tenue sans type (cf. HeldLetter)
@@ -113,6 +116,9 @@ proceed(){
   if ( this.isRequiringSubType && !this.amark_subtype) return this.getAMarkSubType()
   if ( this.isFormEnd && !this._amark_start ) return this.getFormStart()
   if ( this.isLayoutTitle && !this._amark_level ) return this.getTitleLevel()
+  // (commande vocale : valeur par défaut, la marque s'ouvre ensuite en
+  // édition, cf. Voice.js)
+  if ( this.data.defaultContent && this.isRequiringContent && undefined == this.amark_content ) this._amark_content = this.defaultValue
   if ( not(this.data.onlyType) && this.isRequiringContent && undefined == this.amark_content) return this.getAMarkContent()
   this.hasAutoContent && this.setAutoContent()
   this.finishWith(this.amark_data)
@@ -307,6 +313,15 @@ onChooseTitleLevel(level){
   if ( !level ) return this.backToSubtype()
   this._amark_level = Number(level)
   this.proceed()
+}
+
+/**
+ * Création abandonnée sans rien créer (commande vocale suivante, cf.
+ * Voice.js) : listes et champ fermés
+ */
+abort(){
+  ;[this._gettertype, this._gettersubtype, this._getterlevel].forEach(g => g && g.obj && g.obj.isConnected && g.destroy())
+  this._editorcontent && this._editorcontent.obj && this._editorcontent.hide()
 }
 
 /**

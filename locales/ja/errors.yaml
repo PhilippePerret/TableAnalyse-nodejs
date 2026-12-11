@@ -71,3 +71,9 @@ partage:
   busy: "別の共有中はできません。先に退出してください。"
 variable_bad_name: "無効な変数名：「%{name}」（文字、数字、「_」、「-」）。"
 variable_duplicate: "変数「%{name}」は既に使われています。"
+
+# Commande vocale
+voice:
+  no_microphone: "マイクへのアクセスが拒否されました：システム設定で許可してください（プライバシー > マイク）。"
+  silent_microphone: "マイクから音声が届いていません（ミュート、未接続、またはシステムによるブロック）。"
+  crashed: "音声認識が予期せず停止しました。"

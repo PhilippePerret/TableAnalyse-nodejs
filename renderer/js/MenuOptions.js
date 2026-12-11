@@ -12,6 +12,7 @@ import { toggleCoordinates } from './handies.js'
 import { Forme } from './Forme.js'
 import { Split } from './Split.js'
 import { Preferences, pref } from './Preferences.js'
+import { Voice } from './Voice.js'
 /**
 
   Class OptionsTool
@@ -118,5 +119,19 @@ export class OptionsTool extends MenusTool {
   }
   static onActivate_cancelInList(e, option) {
     Cancel.zInList(e)
+  }
+}
+
+/**
+ * Sous-menu « Options > Commande vocale » : Activer/Désactiver, Micro
+ * ouvert (même chose que « Outils > Commande vocale »), Aide
+ */
+export class VoiceMenu extends MenusTool {
+  static onActivate(e, value){
+    switch(value){
+      case 'toggle': return Voice.toggle()
+      case 'mic':    return Voice.toggleMute()
+      case 'help':   return Voice.help()
+    }
   }
 }

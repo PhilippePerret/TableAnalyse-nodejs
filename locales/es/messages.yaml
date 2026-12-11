@@ -44,3 +44,8 @@ liaison_type_saved: "Tipo de unión « %{name} » guardado."
 border_to_prefs: "Grosor e intensidad definidos como preferencias."
 variable_copied_short: "%{text} en el portapapeles."
 variables_saved: "Variables guardadas."
+
+# Commande vocale
+voice:
+  loading: "Cargando el control por voz… Espere, por favor."
+  download: "Descargando el modelo del control por voz: %{pc} %"

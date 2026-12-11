@@ -16,6 +16,8 @@ const DEFAULT_PREFERENCES = {
   , link_types:         {}     // types de liaison {nom: style}
   , auto_update:        true   // vérification de la version au lancement (#249)
   , help_format:        'html' // manuel ouvert par ⌘/Ctrl + Maj + M (#258)
+  , voice_mic_open:     true   // micro ouvert à l'activation de la commande vocale
+  , voice_delay:        1      // délai max entre parties d'une commande vocale (s)
   , form_marks:         {bounds: true, frames: true} // sous-types de forme proposés (#280)
   , defaults:           {}     // réglages de l'application, pour toutes les analyses (#346) {clé: valeur}
 }

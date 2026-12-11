@@ -1,7 +1,7 @@
 [[tags-chiffrage]]
 ==== Marque d'Harmonie (chiffrage) ====
 
-Comme pour l'<<tags-chord, accord>>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.
+Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.
 
 [options="header"]
 |====
@@ -30,5 +30,5 @@ Les marques d'harmonie sont régis par les <<tags-align, règles d'alignement>> 
 [[harmonies-valeurs-defaut]]
 ===== Valeurs par défaut des harmonies =====
 
-Contrairement aux <<tags-chord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
+Contrairement aux <<tags-accord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
 

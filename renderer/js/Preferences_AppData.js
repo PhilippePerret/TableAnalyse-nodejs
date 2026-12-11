@@ -158,6 +158,10 @@ export const PreferencesAppData = {
   , auto_update             :{type:'checkbox'     ,typeV:'boolean'  ,default:true, app:true}
   // Format du manuel ouvert par ⌘/Ctrl + Maj + M (préférence de
   // l'application, #258)
+  // Commande vocale : micro ouvert dès l'activation (cf. Voice.js)
+  , voice_mic_open          :{type:'checkbox'     ,typeV:'boolean'  ,default:true, app:true}
+  // Commande vocale : délai entre les parties d'une commande (secondes)
+  , voice_delay             :{type:'inputtext'    ,typeV:'number'   ,default:1 ,unite:'s' ,step: 0.1, app:true}
   , help_format             :{type:'select'       ,typeV:'string'   ,default:'html', app:true, values: [
         {name: 'HTML', value: 'html'}, {name: 'PDF', value: 'pdf'}, {name: 'ePub', value: 'epub'}
     ]}

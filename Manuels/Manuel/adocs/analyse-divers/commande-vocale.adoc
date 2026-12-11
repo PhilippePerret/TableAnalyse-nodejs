@@ -1,0 +1,236 @@
+[[commande-vocale]]
+== Commande vocale ==
+
+Depuis la version 1.7, l'application **__Table d’Analayse__** supporte la commanda vocale **en version expérimentale**.
+
+NOTE: Cette fonctionnalité étant en __version expérimentale__, de nombreux bugs (non destructifs) peuvent survenir. Ne pas hésiter à recharger l'application en cas de problème ou de blocage (`Cmd + r` — `Ctrl` sous Windows).
+
+=== Activer/Désactiver la commande vocale ===
+
+* Jouez le menu « Options > Commande vocale > Activer »
+
+Ou :
+
+* jouez le menu « Outils > Commande vocale > Activer »
+
+NOTE: **La première fois**, l'application devra charger (rapidement) le moteur de commande vocale. Ensuite, l'activation sera instantannée. Si vous êtes sur MacOS, vous devrez également autoriser le micro pour l'application.
+
+Le menu se transforme alors en menu « Désactiver » qui vous permet de désactiver la commande vocale.
+
+* Jouez le menu « Options > Commande vocale > Désactiver »
+
+Ou :
+
+* jouez le menu « Outils > Commande vocale > Désactiver »
+
+Lorsque la commande vocale est activée, un petit picto d'oreille est affiché dans la bande de titre en haut à droite. Il est vert lorsque l'application écoute, il est grisé et barré lorsque l'<<commande-vocale-mute, écoute est mutée>>
+
+[[commande-vocale-aide]]
+=== Aide de la commande vocale ===
+
+Vous pouvez afficher l'aide de la commande vocale (cette aide) :
+
+* jouez le menu « Outils > Commande vocale > Aide » (ou dans le menu « Options > Commande vocale »)
+
+[[commande-vocale-mute]]
+=== Mutation du son ===
+
+Par défaut, lorsque l'on active la commande vocale, le micro est muté, c'est-à-dire que l'application écoute. Vous pouvez modifier ce réglage dans les <<prefs-comvoc, préférences>>.
+
+Pour démuter ou muter l'application :
+
+* tapez deux fois de suite sur la touche `m` (comme « mute »). Donc deux fois pour démuter la commande et deux fois pour la muter.
+
+Ou :
+
+* jouez le menu « Options > Commande vocale > Ouvrir le micro m m » ou « Fermer le micro m m ».
+
+Cela modifie le picto de commande vocale de la bande de titre, indiquant si l'application écoute ou n'écoute pas.
+
+|===
+| L'application écoute | L'application n'écoute pas
+| image:images/comvoc/micro-on.png | image:images/comvoc/micro-off.png
+|===
+
+[[commande-vocale-commande]]
+=== Liste des commandes ===
+
+Cette section décrit la liste des commandes que l'application sait reconnaitre.
+
+NOTE: Les textes entre crochets sont optionnels. Les traits droits (`|`) séparent des valeurs alternatives.
+
+NOTE: Les commandes non reconnues ne produisent aucun effet. Cela signifie qu'on ne peut pas dicter du simple texte avec la commande vocale de l'application.
+
+[cols="2,2,1", options="header"]
+|===
+| Commande              | Effet         | Note
+
+3+| **Commandes de marques**
+| <<comvoc-accord-strict, `<accord>`>>
+| Place une marque de type <<tags-accord, accord>> sous la souris, alignée avec les autres marques __accord__ 
+|
+
+| <<comvoc-harmonie-stricte, `<harmonie strict>`>>
+| Place une marque d'harmonie (chiffrage romain) sous la souris, alignée
+|
+
+| <<tags-types-infos, `<type de marque> [valeur]`>>
+| Place une marque du type voulu.
+|
+
+| <<comvoc-sous-types-directs, `<sous-type de marque>`>>
+| Place directement une marque du sous-type voulu.
+|
+
+3+| **Autres commandes**
+| `Mesure <numéro>`               | Début d'empreinte pour la <<commande-vocale-at-mesure, pose d'un type de marque à la mesure spécifiée>> |
+| `Diviser la fenêtre`            | Scinde la fenêtre | Va à la mesure actuellement affichée
+| `Aller [à la] mesure <numéro>`  | Scrolle jusqu'au numéro spécifié |
+| `Supprimer`                     | Supprimer la ou les marques sélectionnées | Sans validation
+| `Annuler la commande`           | Annule toute la commande en cours ou la commande passée |
+| `Annuler`                       | Annule seulement la dernière opération (si la dernière opération est une commande finie, c'est la commande qu'on annule) | Par exemple le sous-type
+|===
+
+[[commande-vocale-at-mesure]]
+=== Marque à la mesure spécifiée ===
+
+On peut placer une marque à un endroit précis en commençant la commande par `Mesure <numéro>`. L'empreinte complète est : 
+
+....
+Mesure <numéro> [<emplacement>] <type de marque> [<sous-type] <valeur>
+....
+
+Exemples : 
+
+|===
+| « Mesure 23, Fin de Partie »
+| « Mesure 12, milieu, Note de passage chromatique »
+|===
+
+Par défaut, la marque est placée sous la souris. Mais si la commande commence par `Mesure <numéro>`, l'appli sait qu'elle doit mettre la marque dans la mesure spécifiée.
+
+NOTE: Si la mesure n'est pas dans la fenêtre, on scrolle directement à cette mesure.
+
+Après cette commande, on peut optionnellement indiquer la position (l'__emplacement__ dans l'empreinte) par : 
+
+[cols="1,3"]
+|===
+| `début` (par défaut) | Le début de la mesure spécifiée.
+| `fin`         | La fin de la mesure spécifiée (le bord droit de la marque est aligné avec le début du numéro suivant ou la fin du système).
+| `milieu`      | Le milieu de la mesure.
+| `quart`       | Au premier quart de la mesure.
+| `trois-quart` | Aux trois quarts de la mesure.
+|===
+
+NOTE: Le **début** de la mesure commence exactement au bord gauche de la marque de numéro de mesure et la **fin** correspond au bord gauche de la mesure suivante ou la fin du système.
+
+On indique ensuite le **type de la marque** (`accord`, `harmonie`, `note`, `motif`, etc.). La marque sera posée à la même hauteur que les autres marques de même type ou à une hauteur __naturelle__ au-dessus ou en dessous de la portée (un accord sera posé au-dessus, une pédale en dessous, etc.) Voir les <<tags-types-infos, informations sur chaque type>> pour connaitre les types qui peuvent être énoncés.
+
+On indique ensuite le <<tags-sous-types, **sous-type de la marque**>> s'il doit être précisé.
+
+Notez que certains sous-type se définissent sans passer par le type. Il suffit de dire leur nom pour que le type soit automatiquement déduit. Voir la <<comvoc-sous-types-directs, liste de ces sous-types directs>>.
+
+[[comvoc-accord-strict]]
+==== Accords stricts ====
+
+Pour la commande vocale, comme pour les harmonies, les accords doivent être spécifiés de façon __stricte__ pour être reconnus.
+
+* Ils doivent être dit en notation italienne, c'est-à-dire Do, Ré, Mi, etc.,
+* suit optionnellement l'**altération** : « bémol » ou « dièse »,
+* suit optionnellement le **genre** : « mineur » (optionnellement, « majeur »),
+* suit optionnellement la **nature** : « septième » (cf. <<comvoc-accord-natures, ci-dessous>>),
+* suit optionnellement « sur pédale » pour indiquer que l'accord est joué sur une pédale,
+* suit optionnellement « entre parenthèses » pour mettre l'accord entre des parenthèses.
+
+NOTE: Si un silence trop long (> 3 s) est placé entre les informations, l'accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l'accord doivent être énoncées avec moins de 3 secondes entre chacune d'elle.
+
+[[comvoc-accord-natures]]
+===== Natures des accords =====
+
+|===
+| `septième`          | `7`
+| `septième majeure`  | `7M`
+| `septième diminuée` | `7-` ou `o`
+| `demi diminué`      | `m75-` ou `o/`
+| `quinte diminuée`   | `5-`
+| `sixte augmentée`   | `6+`
+| `sus quatre`        | `+4`
+| `sus deux`          | `+2`
+| `sus six`           | `+6
+|===
+
+[[comvoc-harmonie-stricte]]
+==== Harmonies strictes =====
+
+Pour la commande vocale, comme pour les accords, l'harmonie doit être spécifiée de façon __stricte__, c'est-à-dire : 
+
+[cols="4,1", options="header"]
+|===
+2+| **Les septs degrés**
+| Prononcer…                      | Produira…
+| `Tonique`                       | `I`
+| `Tonique quarte et sixte`       | `I46`
+| `Tonique [1^er^\|2^e^\|second\|3^e^ renversement]`  | `I*`, `I**`, etc.
+| `Sustonique [1^er^\|2^e^\|second\|3^e^] renversement]`  | `II`, `II*`, `II**`, `II***`
+| `Médiante [1^er^\|2^e^\|second\|3^e^ renversement]` | `III`, `III*`, etc.
+| `Sous-dominante [1^er^\|2^e^\|second\|3^e^ renversement]` | `IV`, `IV*`, etc.
+| `Dominante [1^er^\|2^e^\|second\|3^e^ renversement]` | `V`, `V*`, etc.
+| `SusDominante [1^er^\|2^e^\|second\|3^e^ renversement]` | `VI`, `VI*`, etc.
+| `Sub Tonique [x^e^ renversement]` | `VII` et autres
+2+| **Les Dominantes de dominante**
+| `Cinq de Cinq [x^e^ renversement]`     | `V/V`
+| `Cinq de Deux [x^e^ renversement]`     | `V/II`
+| `Cinq de Quatre [x^e^ renversement]`   | `V/IV`
+| `Cinq de Six [x^e^ renversement]`      | `V/VI`
+| `Sept de Cinq [x^e^ renversement]`     | `VII/V`
+| `Sept de Deux [x^e^ renversement]`     | `VII/II`
+| `Sept de Quatre [x^e^ renversement]`   | `VII/IV`
+| `Sept de Six [x^e^ renversement]`      | `VII/VI`
+2+| **Les harmonies particulières**
+| `Napolitaine`                          | `N`
+| `Sixte augmentée`                      | `VI6+`
+|===
+
+NOTE: Comme pour les accords, si un silence trop long (> 3 s) est placé entre les informations, l'harmonie sera incomplète voire fausse. Ou, pour le dire autrement : les différentes caractéristiques de l'harmonie doivent être énoncées avec moins de 3 secondes entre chaque caractéristique.
+
+[[comvoc-types-sans-valeur]]
+==== Liste des types sans valeur ====
+
+Ces types peuvent être posés sous la souris (ou à l'endroit spécifié) simplement en les nommant.
+
+[[comvoc-types-with-valeur]]
+==== Liste des types avec valeur ====
+
+Ces types peuvent être posés sous la souris (ou à l'endroit spécifié) en les nommant puis en donnant la valeur de leur contenu.
+
+[cols="1,2"]
+|===
+| `pédale [<degré>]` | Une pédale, avec un degré qui peut aller de 1 à 7. Sans valeur, c'est la valeur par défaut qui est utilisée.
+| `cadence [<type cadence>]` | Une cadence, où la valeur peut être `parfaite`, `imparfaite`, `italienne`, `rompue`, `fauréenne`.
+| 
+|===
+
+[[comvoc-sous-types-directs]]
+==== Liste des __sous-types direct__ ====
+
+Les « sous-types directs » sont des marques dont le sous-type suffit à définir la nature, sans passer par le type. Par exemple, au lieu de dire `note` puis `appogiature`, on peut dire directement `appogiature`. Cela concerne, en fait, tous les sous-types qui ne peuvent entrer en collision avec d'autres commandes.
+
+[cols="2,2"]
+|===
+2+| **Les marques de forme**
+| `Partie`            | `Forme > Début de Partie (cadre)`
+| `Fin [de] partie`   | `Forme > Fin de partie (cadre)`
+| `Section`           | `Forme > Début de Section (cadre)`
+| `Fin [de] section`  | `Forme > Fin de section (cadre)`
+2+| **Les cadences**
+| `demi cadence`      | Place un signe de demi-cadence sous la souris ou à l'endroit spécifié.
+2+| **Les notes**
+| `note [de] passage [chromatique]` | Place une note de passage, chromatique ou non.
+| __<autres types de note>__ | Place une `broderie`, une `double-broderie`, une `échappé`, un `retard`.
+| `Appogiature [chromatique]`       | `Note > Appogiature [chromatique]`
+| `Broderie [chromatique]`          | `Note > Broderie [chromatique]`
+2+| etc. voir les <<tags-note, sous-types de notes>>.
+2+| **Les textes**
+| `petit\|grand texte` | Un texte de taille petit ou grand
+| `texte mini\|moyen`   | Un texte de taille moyenne ou mini
+|===

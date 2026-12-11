@@ -34,7 +34,7 @@ pose de marques | type de la marque | Description
 2+| **POSE DES __MARQUES D'ANALYSE__**
 | C'est le « gros » du travail de l'application et de l'analyste. Les <<tags, marques>> permettent de procéder à l'analyse, à commencer par les accords, les chiffrages harmoniques et les analyses mélodiques, permettent ensuite de tirer des extraits, marquer la structure, commenter l'analyse dans tous les sens.
 
-.18+| | <<tags-chord, Accord>> | 
+.18+| | <<tags-accord, Accord>> | 
 | <<tags-chiffrage, Harmonie>> | Chiffrage harmonique de l'accord courant
 | <<tags-modulation, Modulation>> | Tonalité de départ ou modulations au cours de la pièce.
 | <<tags-emprunt, Emprunt>> | Emprunt tonal au cours de la pièce.

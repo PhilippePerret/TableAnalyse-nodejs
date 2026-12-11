@@ -1,6 +1,6 @@
 // Variables personnalisées de l'analyse (#399) : panneau « Variables »
 // (table, picto « copier », « × », « + »), enregistrement, remplacement
-// dans les textes, raccourci ⌘ + Maj + v
+// dans les textes, raccourci ⌘ + Alt + v (#429)
 const { AObjet } = await T.imp('AObjet')
 const { Variables } = await T.imp('Variables')
 const { VariablesPanel } = await T.imp('VariablesPanel')
@@ -66,11 +66,16 @@ T.test('panneau : table, ajout, enregistrement, textes, presse-papier', async ()
   }
 })
 
-T.test('⌘ + Maj + v : ouvre et ferme le panneau', async () => {
-  await T.invoke('test:realKey', {key: 'v', cmd: true, modifiers: ['shift']})
+T.test('⌘ + Alt + v : ouvre et ferme le panneau (#429)', async () => {
+  await T.invoke('test:realKey', {key: 'v', cmd: true, modifiers: ['alt']})
   await T.until(() => P(), 'ouvert')
-  await T.invoke('test:realKey', {key: 'v', cmd: true, modifiers: ['shift']})
+  await T.invoke('test:realKey', {key: 'v', cmd: true, modifiers: ['alt']})
   await T.until(() => !P(), 'fermé')
+  const { t } = await T.imp('i18n')
+  const found = []
+  const walk = items => items.forEach(i => { i.label == t('ui.menu.variables') && found.push(i.accelerator) ; i.submenu && walk(i.submenu) })
+  walk(await T.invoke('test:appMenuTree'))
+  T.ok(found.length >= 2 && found.every(a => a == 'CmdOrCtrl+Alt+V'), `raccourci affiché dans les menus (${found.join(', ')})`)
 })
 
 T.test('motif : variable déjà prise par une variable personnalisée refusée', async () => {

@@ -1,0 +1,12 @@
+<!doctype html>
+<!--
+  Commande vocale (cf. .claude/commande_vocale.md) : fenêtre cachée de
+  reconnaissance (Vosk, WebAssembly). Règles propres : Vosk évalue du code
+  ('unsafe-eval'), interdit dans la page de l'application.
+-->
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' data:">
+<title>voice</title>
+<script src="js/vendor/vosk.js"></script>
+<script src="js/voice/listener.js"></script>
+</head><body></body></html>
