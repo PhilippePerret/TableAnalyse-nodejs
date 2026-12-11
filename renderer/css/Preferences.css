@@ -56,7 +56,7 @@ section#preferences-panel div.type-valeur > label { white-space: nowrap; line-he
    des réglages, aligné sur les noms des Traits (#431) */
 section#preferences-panel span.pref-field > label.sub { display: inline-block; width: 6.2em; font-size: 14px; color: #777; }
 /* Réglages : fer à gauche */
-section#preferences-panel span.pref-field { display: flex; align-items: center; gap: 10px; justify-self: start; }
+section#preferences-panel span.pref-field { display: flex; align-items: center; gap: 8px; justify-self: start; }
 /* Bouton « … courante » sur la ligne du champ (#430) */
 section#preferences-panel span.pref-field.with-current { flex-direction: row; align-items: center; gap: 14px; }
 section#preferences-panel span.pref-field span.pref-line { display: flex; align-items: center; gap: 10px; }
@@ -64,7 +64,7 @@ section#preferences-panel span.pref-unit { font-size: 14px; color: #777; min-wid
 section#preferences-panel div.type-valeur > select { width: auto; justify-self: start; }
 section#preferences-panel div.type-valeur input[type="text"] { width: 50px; text-align: center; }
 section#preferences-panel div.type-valeur input[id$="_font"] { width: 120px; text-align: left; }
-section#preferences-panel div.type-valeur input#pref-harmony_values { width: 360px; text-align: left; }
+section#preferences-panel div.type-valeur input#pref-harmony_values { width: 230px; text-align: left; }
 section#preferences-panel div.type-valeur input[id^="pref-color_"] { width: 80px; }
 section#preferences-panel input.pref-color { width: 34px; height: 28px; padding: 0 2px; border: 1px solid #c8c8c8; border-radius: 6px; background: white; cursor: pointer; }
 /* Vraie case à cocher (#306) */
@@ -94,7 +94,7 @@ section#preferences-panel button.pref-step:hover { background: #e6e6e6; }
 section#preferences-panel > div.pref-version { grid-column: 2 / -1; display: flex; gap: 10px; align-items: center; }
 
 /* Cadenas « analyse » (#346) : troisième colonne, tous alignés */
-section#preferences-panel label.pref-lock { margin-left: 18px; display: inline-flex; align-items: center; gap: 5px; justify-self: end; font-size: 14px; color: #9a9a9a; cursor: pointer; white-space: nowrap; }
+section#preferences-panel label.pref-lock { margin-left: 4px; display: inline-flex; align-items: center; gap: 5px; justify-self: end; font-size: 14px; color: #9a9a9a; cursor: pointer; white-space: nowrap; }
 section#preferences-panel label.pref-lock input.lock-cb { display: none; }
 section#preferences-panel label.pref-lock.locked { color: #cc4870; }
 section#preferences-panel label.pref-lock:hover { color: #666; }
@@ -105,11 +105,11 @@ section#preferences-panel span.lt-name { font-size: 15px; color: #444; margin-ri
 section#preferences-panel span.lt-name:not(:first-child) { margin-left: 8px; }
 section#preferences-panel select#pref-long_text_font { width: 13em; }
 section#preferences-panel span.multi-field + span.pref-unit { align-self: flex-end; line-height: 30px; }
-section#preferences-panel span.multi-field input.range-value { width: 2.8em !important; }
+section#preferences-panel span.multi-field input.range-value { width: 2.4em !important; }
 /* Traits (#403) : épaisseur et intensité sur une ligne, nom au-dessus de
    chaque champ (charte : petit, gris) */
 section#preferences-panel span.pref-named { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-section#preferences-panel span.pref-named + span.pref-named { margin-left: 18px; }
+section#preferences-panel span.pref-named + span.pref-named { margin-left: 8px; }
 section#preferences-panel span.pref-name { color: #777; font-size: 12px; line-height: 1.1; }
 section#preferences-panel span.pref-named-field { display: inline-flex; align-items: center; gap: 10px; }
 /* Libellé d'une ligne de Traits : sur la ligne des champs, pas sur celle
@@ -117,3 +117,8 @@ section#preferences-panel span.pref-named-field { display: inline-flex; align-it
 section#preferences-panel div.type-valeur:has(span.pref-named) > label { align-self: end; padding-bottom: 6px; }
 /* Libellé propre d'une case (p.e. « ouvert à l’activation ») */
 #preferences-panel label.cb-label { margin-left: 6px; }
+
+/* Traits : champs un peu plus étroits (largeur étalon : « Marges », #440) */
+section#preferences-panel span.pref-named-field input.range-value { width: 2.2em !important; }
+section#preferences-panel span.pref-named-field { gap: 6px; }
+section#preferences-panel span.with-current input.range-value { width: 3.4em !important; }

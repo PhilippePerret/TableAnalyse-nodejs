@@ -526,7 +526,6 @@ buildLongTextRows(o){
     AObjet.items.forEach(m => m.isLongText && m.updateColumnGuides && m.updateColumnGuides())
   }
   const unit = u => DCreate('SPAN', {class: 'pref-unit', text: u})
-  const name = n => DCreate('SPAN', {class: 'lt-name', text: n})
   // « < [valeur] > » sans curseur
   // (+conv+ : valeur affichée ≠ valeur enregistrée, p.e. taille en pt
   // d'export, #413)
@@ -545,6 +544,9 @@ buildLongTextRows(o){
     }
     return DCreate('SPAN', {class: 'range-stepper', inner: [btn('<', -1), field, btn('>', +1)]})
   }
+  // (suite d'une ligne, réglage nommé en tête de la colonne des réglages,
+  // comme « taille » dans « Mise en page », #440)
+  const sub = n => DCreate('LABEL', {class: 'sub', text: n})
   const row = (label, keys, items) => DCreate('DIV', {class: 'div-data type-valeur lt-row own-lock', inner: [
       DCreate('LABEL', {text: label}), DCreate('SPAN', {class: 'pref-field', inner: items})
     , this.buildLock(keys.map(k => `long_text_${k}`))
@@ -575,7 +577,7 @@ buildLongTextRows(o){
   listen(hyphens, 'change', () => set('hyphens', hyphens.checked))
   // Marges : haut, droite, bas, gauche
   const pads = (marginsOfText(P('padding')))
-  const padding = new MultiField({names: ['top', 'right', 'bottom', 'left'].map(k => t(`ui.panels.border.side_${k}`)), values: pads, min: 0, max: 300, onInput: vs => set('padding', vs.every(v => v == vs[0]) ? vs[0] : vs.join(' '))})
+  const padding = new MultiField({names: ['top', 'right', 'bottom', 'left'].map(k => t(`ui.panels.border.side_${k}`)), values: pads, min: 0, max: 300, steppers: false, onInput: vs => set('padding', vs.every(v => v == vs[0]) ? vs[0] : vs.join(' '))})
   padding.obj.id = 'pref-long_text_padding'
   // Traits : type, épaisseur (0 : sans)
   const line = DCreate('SELECT', {id: 'pref-long_text_line', inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
@@ -588,14 +590,17 @@ buildLongTextRows(o){
   listen(picker, 'input', () => { colorField.value = picker.value.slice(1).toUpperCase() ; set('color', colorField.value) })
   listen(colorField, 'input', () => { /^#?[0-9a-f]{6}$/i.test(colorField.value) && (picker.value = hex(colorField.value), set('color', colorField.value.replace(/^#/, ''))) })
   ;[
-      row(L('font'), ['font', 'size'], [font, stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
+      row(L('font'), ['font'], [font])
+    , row('', ['size'], [sub(L('size')), stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
     , row(L('leading'), ['leading'], [stepper('leading', {min: 0.5, max: 5, step: 0.1, width: '2.8em'})])
     , row(L('align'), ['align'], aligns)
     , row(L('indent'), ['indent'], [stepper('indent', {max: 300}), unit('px')])
     , row(L('hyphens'), ['hyphens'], [hyphens])
     , row(L('margins'), ['padding'], [padding.obj, unit('px')])
-    , row(L('columns'), ['columns', 'gutter'], [stepper('columns', {min: 1, max: 12, width: '2em'}), name(L('gutter')), stepper('gutter', {max: 200}), unit('px')])
-    , row(L('widows_orphans'), ['widows', 'orphans'], [name(L('widows')), stepper('widows', {min: 1, max: 9, width: '2em'}), name(L('orphans')), stepper('orphans', {min: 1, max: 9, width: '2em'})])
+    , row(L('columns'), ['columns'], [stepper('columns', {min: 1, max: 12, width: '2em'})])
+    , row('', ['gutter'], [sub(L('gutter')), stepper('gutter', {max: 200}), unit('px')])
+    , row(L('widows_orphans'), ['widows'], [sub(L('widows')), stepper('widows', {min: 1, max: 9, width: '2em'})])
+    , row('', ['orphans'], [sub(L('orphans')), stepper('orphans', {min: 1, max: 9, width: '2em'})])
     , row(L('traits'), ['line', 'border'], [line, stepper('border', {max: 20, width: '2em'}), unit('px')])
     , row(L('color'), ['color'], [picker, colorField])
   ].forEach(r => o.appendChild(r))

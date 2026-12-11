@@ -126,7 +126,7 @@ export function holdRepeat(btn, action){
  */
 export class MultiField {
 
-  constructor({names, values, min = 0, max = 1000, step = 1, onInput, width = '2.6em'}){
+  constructor({names, values, min = 0, max = 1000, step = 1, onInput, width = '2.6em', steppers = true}){
     this.min = min ; this.max = max ; this.step = step ; this.onInput = onInput
     this.fields = names.map((name, i) => {
       const field = DCreate('INPUT', {type: 'text', inputmode: 'decimal', class: 'range-value', value: String(values[i]), style: `width:${width}`})
@@ -145,10 +145,12 @@ export class MultiField {
     }
     this.minus = btn('<', -1)
     this.plus  = btn('>', +1)
+    // (+steppers+ false : sans « < » ni « > », p.e. marges des
+    // préférences, #440)
     this.obj = DCreate('SPAN', {class: 'multi-field', inner: [
-        this.minus
+        ...(steppers ? [this.minus] : [])
       , ...this.fields.map((f, i) => DCreate('SPAN', {class: 'multi-value', inner: [this.labels[i], f]}))
-      , this.plus
+      , ...(steppers ? [this.plus] : [])
     ]})
   }
 
