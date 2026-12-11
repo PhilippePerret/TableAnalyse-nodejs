@@ -1,14 +1,14 @@
 /* Fond, bords et en-tête : panneau commun (cf. themes.css) */
 div.mini_editeur {
   position: absolute;
-  width: 400px;
+  width: 480px;
   font-size: inherit;
   z-index: 50;
 }
 
 /* Le mini-editeur, en règle générale, peut éditer un texte
   court mais il y a aussi la possibilité d'éditer  un texte long */
-div.mini_editeur:not(.longtext) textarea {
+div.mini_editeur:not(.longtext) textarea:not(.short-text) {
   display:none;
 }
 div.mini_editeur.longtext {
@@ -34,7 +34,8 @@ div.mini_editeur.longtext div.fields {
   flex-direction: column;
   height: 100%;
 }
-div.mini_editeur.longtext input[type="text"] {
+div.mini_editeur.longtext input[type="text"],
+div.mini_editeur.longtext textarea.short-text {
   display:none;
 }
 div.mini_editeur.longtext div.body {
@@ -110,7 +111,8 @@ div.mini_editeur div.suggest-list.philnote span.value {
   line-height: 1.2;
 }
 
-div.mini_editeur input[type="text"] {
+div.mini_editeur input[type="text"],
+div.mini_editeur textarea.short-text {
   width: 100%;
   box-sizing: border-box;
   font-size: 20pt;
@@ -157,10 +159,14 @@ body div.panneau-ui.mini_editeur > div.panneau-head button.type {
   font-size: 13px;
   padding: 3px 12px;
 }
-body div.panneau-ui.mini_editeur input[type="text"]:not(.variable) {
+body div.panneau-ui.mini_editeur input[type="text"]:not(.variable),
+body div.panneau-ui.mini_editeur textarea.short-text {
   padding: 10px 14px;
   border-radius: 8px;
 }
+/* Champ court (#445) : 3 lignes au moins, sans poignée */
+body div.panneau-ui.mini_editeur textarea.short-text { resize: none; line-height: 1.25; }
+body div.panneau-ui.mini_editeur:not(.longtext) textarea.short-text { display: block; }
 body div.panneau-ui.mini_editeur input[type="text"]:focus,
 body div.panneau-ui.mini_editeur textarea:focus {
   outline: none;

@@ -158,7 +158,7 @@ export class Editeur {
     if ( this.isLongText ) {
       return this.textarea.value
     } else {
-      return this.textField.value
+      return this.textField.value.replace(/\n/g, ' ')
     }
   }
 
@@ -179,7 +179,9 @@ export class Editeur {
   }
   build(){
     const o = DCreate('DIV', {class:'mini_editeur hidden'})
-    this.textField = DCreate('INPUT',{type:'text', value:this.value})
+    // Champ de saisie : 3 lignes au moins (texte entier visible, #445) ;
+    // Entrée valide (pas de retour à la ligne)
+    this.textField = DCreate('TEXTAREA', {class: 'short-text', rows: '3'})
     o.appendChild(this.textField)
     this.textarea = DCreate('TEXTAREA',{})
     // Texte long : où trouver les variables
@@ -413,6 +415,12 @@ export class Editeur {
     else return true
   }
   onKeyDown(e){
+    // (champ court : Entrée valide, jamais de retour à la ligne, #445)
+    // (keydown empêché : plus de keypress, validation ici)
+    if ( !this.isLongText && e.key == 'Enter' && e.target === this.textField ) {
+      e.preventDefault()
+      return onRelease(e, () => this.onClickOK.call(this, e))
+    }
     if (this.isLongText && cmdKey(e) && e.key == 'Enter') {
       return onRelease(e, () => this.onClickOK.call(this, e))
     }

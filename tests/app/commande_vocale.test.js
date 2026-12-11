@@ -459,7 +459,7 @@ T.test('pédale, puis cadence, puis tonique : chaque commande ferme ce que la pr
     Voice.onHeard('pédale')
     await T.wait(VOICE_DELAY + 300)
     T.eq(made(), [['ped', null, '5']], 'pédale (valeur par défaut), en édition')
-    T.ok(document.activeElement && document.activeElement.tagName == 'INPUT', 'champ d’édition')
+    T.ok(document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName), 'champ d’édition')
     Voice.mouse = {pageX: 900, pageY: window.scrollY + 400}
     Voice.onHeard('cadence')
     T.eq(lists(), 0, '« cadence » seule : le sous-type est attendu, aucune liste')
