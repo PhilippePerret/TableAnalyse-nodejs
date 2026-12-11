@@ -25,7 +25,7 @@ import { AObjet } from './AObjet.js'
 import { setModified } from './Current.js'
 import { Aspect } from './Aspect.js'
 import { Reglette } from './Reglette.js'
-import { holdRepeat, SLIDER_MIN_STEPS, MultiField } from './RangeField.js'
+import { holdRepeat, MultiField } from './RangeField.js'
 import { Fonts } from './Fonts.js'
 import { alignPicto, LINE_TYPES } from './pictos.js'
 import { toExportPt, fromExportPt, fontSizeUnitOf, FONT_PT_MIN, FONT_PT_MAX } from './ExportSize.js'
@@ -905,9 +905,9 @@ buildNumberControl(params, field){
   // (charte des panneaux, #390 : curseur, puis « < [valeur] > » collés)
   minus.classList.add('range-step') ; plus.classList.add('range-step')
   field.classList.add('range-value')
-  // (curseur seulement pour les grandes plages de valeurs, charte)
-  const withSlider = (max - min) / stepSize >= SLIDER_MIN_STEPS
-  return DCreate('SPAN', {class: 'pref-slider', inner: [...(withSlider ? [slider] : []), DCreate('SPAN', {class: 'range-stepper', inner: [minus, field, plus]})]})
+  // (sans curseur : formulaires courts ; curseur seul quand la valeur
+  // n'est pas affichée, p.e. taux de la réglette)
+  return DCreate('SPAN', {class: 'pref-slider', inner: [...(params.noValue ? [slider] : []), DCreate('SPAN', {class: 'range-stepper', inner: [minus, field, plus]})]})
 }
 
 buildInputText(params){

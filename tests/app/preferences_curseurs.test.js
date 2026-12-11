@@ -93,24 +93,18 @@ T.test('tailles de police : pt d’export, recalculées si la page change (#413)
     T.ok(Number(ctrl('marque_texte_size_1').field.value) < 17, 'plus petite')
   } finally { Preferences.set('export_page_margin', m0) ; PreferencesPanel.refreshFontSizes() }
   T.ok(exportPtPerPx() > 0, 'rapport positif')
-  // Curseur de 7 à 100 pt d'export
-  for ( const k of keys ) {
-    const sl = ctrl(k).slider
-    T.ok(sl, `${k} : curseur`)
-    sl && T.eq([sl.min, sl.max], ['7', '100'], `${k} : 7 à 100 pt`)
-  }
+  // Sans curseur
+  for ( const k of keys ) T.no(ctrl(k).slider, `${k} : sans curseur`)
 })
 
-T.test('toutes les valeurs numériques : curseur, aucun bouton « Appliquer »', async () => {
+T.test('toutes les valeurs numériques : « < [valeur] > » sans curseur, aucun bouton « Appliquer »', async () => {
   const keys = Object.values(PreferencesAppData).filter(dp => !dp.hidden && dp.type == 'inputtext' && dp.typeV == 'number' && panel().querySelector(`#pref-${dp.id}`)).map(dp => dp.id)
   T.ok(keys.length > 30, `valeurs numériques (${keys.length})`)
-  const { SLIDER_MIN_STEPS } = await T.imp('RangeField')
   for ( const k of keys ) {
     const c = ctrl(k)
-    // (curseur seulement pour les grandes plages de valeurs, charte #390)
     T.ok(c.minus && c.plus, `${k} : flèches`)
-    const sl = c.slider
-    if ( sl ) T.ok((Number(sl.max) - Number(sl.min)) / Number(sl.step || 1) >= SLIDER_MIN_STEPS, `${k} : curseur pour une grande plage`)
+    // (curseur seul, sans valeur affichée : taux de la réglette)
+    PreferencesAppData[k].noValue || T.no(c.slider, `${k} : sans curseur`)
     T.no(panel().querySelector(`#pref-${k}`).closest('tr, .div-data').querySelector('button.btn-apply'), `${k} : pas de bouton « Appliquer »`)
   }
 })
@@ -127,19 +121,6 @@ T.test('valeur hors style (haut du premier système) : appliquée par les flèch
   } finally { c.minus.click() }
 })
 
-T.test('distance entre les systèmes : curseur de 0 à 1000 px (#384)', async () => {
-  const c = ctrl('distance_systemes')
-  T.eq([c.slider.min, c.slider.max], ['0', '1000'], 'bornes du curseur')
-})
-
-T.test('curseur seulement pour les grandes plages ; petites plages : « < [valeur] > » seul (charte, #390)', async () => {
-  const { SLIDER_MIN_STEPS } = await T.imp('RangeField')
-  const small = ctrl('thiness_segment_line'), large = ctrl('systeme_width')
-  T.no(small.slider, 'épaisseur (0 à 10) : pas de curseur')
-  T.ok(small.minus && small.plus, 'épaisseur : « < » et « > »')
-  T.ok(large.slider, 'largeur des systèmes : curseur')
-  T.eq(SLIDER_MIN_STEPS, 50, 'seuil : 50 pas')
-})
 
 T.test('section « Traits » : épaisseur et intensité sur une ligne, noms au-dessus, un cadenas (#403)', async () => {
   const rows = [...panel().querySelectorAll('div.pref-row')].filter(r => r.querySelector('#pref-border_circle'))

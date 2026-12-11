@@ -630,8 +630,8 @@ prefs:
   mark_creation_click:    {label: "Création marque"}
   marks_suggestions:      {label: "Suggestions"}
   animate:                {label: "Lancer à ouverture"}
-  notation_display:       {label: "Notes affichées"}
-  notation_input:         {label: "Notes saisies"}
+  notation_display:       {label: "Affichage des notes"}
+  notation_input:         {label: "Saisie des notes"}
   note_char:              {label: "Signe avant note"}
   harmony_values:         {label: "Harmonies par défaut"}
   reglette_hideable:      {label: "Réglette escamotable"}

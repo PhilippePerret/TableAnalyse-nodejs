@@ -71,7 +71,7 @@ T.test('Préférences > Traits : intensité non réglée = celle des traits affi
       T.eq(Preferences.get(`intensity_${k}`), '', `${k} : préférence non réglée`)
       const f = document.querySelector(`#pref-intensity_${k}`)
       T.eq(Number(f.value), expected[k], `${k} : champ = intensité affichée`)
-      T.eq(Number(f.closest('.pref-named-field').querySelector('input[type="range"]').value), expected[k], `${k} : curseur`)
+      T.no(f.closest('.pref-named-field').querySelector('input[type="range"]'), `${k} : sans curseur`)
     }
   } finally { PreferencesPanel.panneau.isOpened && PreferencesPanel.toggle() }
 })

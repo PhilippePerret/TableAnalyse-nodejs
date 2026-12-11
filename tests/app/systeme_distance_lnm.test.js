@@ -62,8 +62,7 @@ T.test('distance jusqu’à 2000 px (panneau du système, préférences) (#294)'
   range.value = '1500' ; range.dispatchEvent(new Event('input'))
   T.eq(Math.round(gap(sys)), 1500, '1500 px appliqués')
   MeasureOffsetEditor.close()
-  const pr = document.querySelector('#pref-measure_line_offset').closest('tr, .div-data').querySelector('input[type="range"]')
-  T.eq(pr.max, '2000', 'préférences : 2000')
+  T.no(document.querySelector('#pref-measure_line_offset').closest('tr, .div-data').querySelector('input[type="range"]'), 'préférences : sans curseur')
 })
 
 // Distance augmentée : tout le reste de la partition repoussé (#300)

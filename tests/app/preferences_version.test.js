@@ -83,3 +83,15 @@ T.test('aide : libellé à gauche, menu étroit à droite ; panneau pas trop lar
     T.ok(pr.width < 1300, `panneau pas trop large (${Math.round(pr.width)} px)`)
   } finally { PreferencesPanel.toggle() }
 })
+
+T.test('boutons de la version dans la colonne des réglages', async () => {
+  const { PreferencesPanel } = await T.imp('PreferencesPanel')
+  PreferencesPanel.isBuilt || PreferencesPanel.build()
+  PreferencesPanel.panneau.isOpened || PreferencesPanel.toggle()
+  try {
+    await T.until(() => document.querySelector('#pref-autosave'), 'panneau')
+    const btn = document.querySelector('#preferences-panel button.btn-check-version')
+    const cb = document.querySelector('#pref-auto_update') || document.querySelector('#pref-autosave')
+    T.eq(Math.round(btn.getBoundingClientRect().left), Math.round(cb.getBoundingClientRect().left), 'aligné sur les réglages')
+  } finally { PreferencesPanel.panneau.isOpened && PreferencesPanel.toggle() }
+})

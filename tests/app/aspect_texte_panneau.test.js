@@ -351,7 +351,7 @@ T.test('texte en cours d’édition sur la table : double-clic sans éditeur', a
   } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
 })
 
-T.test('charte sur tous les panneaux : marges 32 px, préférences « <curseur> < [valeur] > unité », souris tenue', async () => {
+T.test('charte sur tous les panneaux : marges 32 px, préférences « < [valeur] > unité » sans curseur, souris tenue', async () => {
   const { PreferencesPanel } = await T.imp('PreferencesPanel')
   const { MarksSelector } = await T.imp('MarksSelector')
   const { Exporter } = await T.imp('Exporter')
@@ -360,7 +360,7 @@ T.test('charte sur tous les panneaux : marges 32 px, préférences « <curseur> 
     await T.until(() => document.querySelector('#preferences-panel:not(.hidden) span.pref-slider'), 'préférences ouvertes')
     const sl = document.querySelector('#preferences-panel span.pref-slider')
     const kids = [...sl.children].map(e => e.tagName == 'INPUT' ? e.type : e.className)
-    T.eq(kids, ['range', 'range-stepper'], 'préférences : curseur puis « < [valeur] > »')
+    T.eq(kids, ['range-stepper'], 'préférences : « < [valeur] > » sans curseur')
     const st = sl.querySelector('span.range-stepper')
     T.eq([...st.children].map(e => e.tagName == 'INPUT' ? 'champ' : e.textContent), ['<', 'champ', '>'], '« < [valeur] > »')
     T.ok(st.children[1].getBoundingClientRect().left - st.children[0].getBoundingClientRect().right <= 4, 'collés')

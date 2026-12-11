@@ -57,7 +57,7 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   T.eq(opts('reglette_position_har'), ['à gauche', 'à droite', 'en bas', 'Ne pas afficher'], 'positions des harmonies')
   T.eq(opts('reglette_aspect'), ['claire', 'sombre'], 'aspects')
   T.eq(opts('reglette_size'), ['petite', 'moyenne', 'grosse', 'très grosse'], 'tailles')
-  T.ok(document.querySelector('#pref-reglette_transparency').closest('.div-data').querySelector('input[type="range"]'), 'curseur de transparence')
+  T.no(document.querySelector('#pref-reglette_transparency').closest('.div-data').querySelector('input[type="range"]'), 'transparence sans curseur')
   T.eq(['reglette_show', 'reglette_position', 'reglette_split'].map(k => document.querySelector(`#pref-${k}`)), [null, null, null], 'anciennes préférences supprimées')
   T.eq(panel().querySelectorAll('div.description').length, 0, 'aucun texte explicatif')
   const { t } = await T.imp('i18n')
