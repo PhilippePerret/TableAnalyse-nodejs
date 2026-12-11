@@ -25,7 +25,7 @@ import { AObjet } from './AObjet.js'
 import { setModified } from './Current.js'
 import { Aspect } from './Aspect.js'
 import { Reglette } from './Reglette.js'
-import { holdRepeat, MultiField } from './RangeField.js'
+import { holdRepeat, MultiField, repaintRange } from './RangeField.js'
 import { Fonts } from './Fonts.js'
 import { alignPicto, LINE_TYPES } from './pictos.js'
 import { toExportPt, fromExportPt, fontSizeUnitOf, FONT_PT_MIN, FONT_PT_MAX } from './ExportSize.js'
@@ -876,7 +876,7 @@ buildNumberControl(params, field){
   const slider = DCreate('INPUT', {type: 'range', min: String(min), max: String(max), step: String(stepSize)})
   const minus  = DCreate('BUTTON', {class: 'pref-step', text: '<'})
   const plus   = DCreate('BUTTON', {class: 'pref-step', text: '>'})
-  const syncSlider = () => { const n = Number(field.value) ; '' !== field.value && !isNaN(n) && (slider.value = String(n)) }
+  const syncSlider = () => { const n = Number(field.value) ; '' !== field.value && !isNaN(n) && (slider.value = String(n), repaintRange(slider)) }
   syncSlider()
   let borderOld = null
   const set = (value, commit) => {

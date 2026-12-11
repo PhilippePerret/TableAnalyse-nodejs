@@ -38,7 +38,7 @@ export class RangeField {
     listen(this.field, 'input', () => {
       const v = Number(this.field.value)
       if ( '' === this.field.value || isNaN(v) ) return
-      this.range.value = String(v)
+      this.range.value = String(v) ; repaintRange(this.range)
       onInput && onInput(v)
     })
     // Entrée : la valeur est prise sans fermer la boite
@@ -69,6 +69,7 @@ export class RangeField {
   set value(v){
     this.range.value = String(v)
     this.field.value = String(v)
+    repaintRange(this.range)
   }
 }
 
@@ -89,6 +90,17 @@ export function toPrefsButton(onClick){
  * puis en continu après un court délai. Clavier (Espace, Entrée) : une
  * fois.
  */
+/**
+ * Curseur +range+ redessiné après un changement de valeur par le
+ * programme (« < », « > ») : sous un zoom, le pouce peut sinon rester à
+ * son ancienne place à l'écran (#459)
+ */
+export function repaintRange(range){
+  if ( !range || !range.isConnected ) return
+  range.style.opacity = '0.999'
+  requestAnimationFrame(() => range.style.removeProperty('opacity'))
+}
+
 export function holdRepeat(btn, action){
   let delay = null, timer = null
   const stop = () => { clearTimeout(delay) ; clearInterval(timer) ; delay = timer = null }
