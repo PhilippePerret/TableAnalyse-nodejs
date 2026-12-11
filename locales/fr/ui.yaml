@@ -222,6 +222,7 @@ system_menu:
     linux:          "Afficher dans le gestionnaire de fichiers"
 
 buttons:
+  aspect:           "Aspect…"
   edit_mus:         "Éditer code Mus"
   close:            "Fermer"
   save:             "Enregistrer"

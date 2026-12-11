@@ -222,6 +222,7 @@ system_menu:
     linux:          "ファイルマネージャーに表示"
 
 buttons:
+  aspect:           "外観…"
   edit_mus:         "Mus コードを編集"
   close:            "閉じる"
   save:             "保存"

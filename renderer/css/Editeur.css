@@ -191,6 +191,10 @@ body div.panneau-ui.mini_editeur > div.panneau-foot {
 body div.panneau-ui.mini_editeur > div.panneau-foot::after { content: none; }
 /* « Renoncer » à gauche du pied (#451) */
 body div.panneau-ui.mini_editeur > div.panneau-foot button.cancel { margin-right: auto; }
+/* « Aspect… » après « Renoncer », à gauche (#452) */
+body div.panneau-ui.mini_editeur > div.panneau-foot button.cancel:has(+ button.aspect:not(.hidden)) { margin-right: 0; }
+body div.panneau-ui.mini_editeur > div.panneau-foot button.aspect { margin-right: auto; }
+body div.panneau-ui.mini_editeur > div.panneau-foot button.aspect.hidden { display: none; }
 body div.panneau-ui.mini_editeur { background-color: white; }
 body div.panneau-ui.mini_editeur > div.panneau-head { background-color: #f2f2f2; border-bottom-color: #dcdcdc; }
 body div.panneau-ui.mini_editeur > div.panneau-foot { background-color: white; border-top-color: #ececec; }

@@ -64,6 +64,8 @@ export class Editeur {
     this.data.suggestions && this.setSuggestions(this.data.suggestions())
     this.setVariableField()
     this.btnMus.classList.toggle('hidden', !this.hasMusCode)
+    this.btnAspect.classList.add('hidden')
+    this.updateAspectButton()
     this.obj.classList.remove('hidden')
     console.debug("editeur", this)
     this.obj.classList[this.isLongText ? 'add' : 'remove']('longtext')
@@ -209,6 +211,9 @@ export class Editeur {
     this.btnMus = DCreate('BUTTON', {text:t('ui.buttons.edit_mus'), class:'edit-mus hidden', tabindex:'-1'})
     // (« Renoncer » à gauche, comme dans les autres panneaux, #451)
     divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.renounce'), class:'cancel btn-close', tabindex:'-1', style:'float:left;'}))
+    // « Aspect… » : aspect de la marque, même avant de la poser (#452)
+    this.btnAspect = DCreate('BUTTON', {text:t('ui.buttons.aspect'), class:'aspect hidden', tabindex:'-1'})
+    divBoutons.appendChild(this.btnAspect)
     divBoutons.appendChild(this.btnMus)
     divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.ok'), class:'ok btn-default'}))
     o.appendChild(divBoutons)
@@ -234,6 +239,7 @@ export class Editeur {
     listen(this.btnOK,      'click', this.onClickOK.bind(this))
     listen(this.btnCancel,  'click', this.onClickCancel.bind(this))
     listen(this.btnMus,     'click', this.onClickEditMus.bind(this))
+    listen(this.btnAspect,  'click', this.onClickAspect.bind(this))
     this.btnType && listen(this.btnType, 'click', this.onClickType.bind(this))
     listen(this.obj,        'click', e => e.stopPropagation())
     listen(this.obj,        'dblclick', e => {return stopEvent(e)})
@@ -331,6 +337,60 @@ export class Editeur {
 
   get typeButtonLabel(){
     return t(typeHasSubtype(this.owner.type) ? 'ui.buttons.subtype' : 'ui.buttons.type')
+  }
+
+  /**
+   * Bouton « Aspect… » (#452) : marque éditée, ou créée (AMark_Editor),
+   * d'un type qui a un aspect réglable
+   */
+  async updateAspectButton(){
+    const { AMark } = await import('./AMark.js')
+    let probe = this.isAMark ? this.owner : null
+    if ( !probe && this.owner instanceof AMark_Editor && this.owner.amark_type ) {
+      probe = Object.create(AMark.classOf({type: this.owner.amark_type}).prototype)
+      probe.data = {type: this.owner.amark_type, subtype: this.owner.amark_subtype, content: 'x'}
+      Object.assign(probe, {type: this.owner.amark_type, subtype: this.owner.amark_subtype, content: 'x'})
+    }
+    let ok = false
+    try { ok = !!(probe && (probe.borderTarget || probe.textAligns)) } catch(err) { ok = false }
+    this.btnAspect.classList.toggle('hidden', !ok)
+  }
+  /**
+   * « Aspect… » : panneau « Aspect » de la marque éditée ; à la création,
+   * sur une marque provisoire (à la place de la future marque), dont
+   * l'aspect réglé sera celui de la marque créée (#452)
+   */
+  async onClickAspect(){
+    const { BorderEditor } = await import('./BorderEditor.js')
+    if ( this.isAMark ) return BorderEditor.open([this.owner])
+    const creator = this.owner
+    if ( !(creator instanceof AMark_Editor) ) return
+    const { AMark } = await import('./AMark.js')
+    const { AObjet } = await import('./AObjet.js')
+    const { Current } = await import('./Current.js')
+    const params = Object.assign({}, creator.amark_data, creator._amark_aspect || {}, {id: Current.analyse.newId(), content: this.getValue() || 'Aspect'})
+    delete params.clickX
+    const temp = AMark.instanciate(Current.analyse, params)
+    temp.setValues(params)
+    temp.build_and_observe()
+    const forget = () => {
+      AObjet.items = AObjet.items.filter(x => x !== temp)
+      AObjet.table && delete AObjet.table[temp.id]
+      temp.obj && temp.obj.remove()
+    }
+    BorderEditor.open([temp])
+    if ( !BorderEditor.panel ) return forget()
+    // (fermeture du panneau : aspect gardé pour la création, OK ou non)
+    const close = BorderEditor.close.bind(BorderEditor)
+    BorderEditor.close = () => {
+      BorderEditor.close = close
+      close()
+      const ASPECT_KEYS_OUT = ['type', 'subtype', 'content', 'top', 'left', 'id', 'prolong', 'width', 'height', 'variable', 'start', 'level', 'groups', 'locked']
+      const aspect = {}
+      Object.entries(temp.data).forEach(([k, v]) => ASPECT_KEYS_OUT.includes(k) || undefined === v || (aspect[k] = structuredClone(v)))
+      creator._amark_aspect = aspect
+      forget()
+    }
   }
 
   get isAMark(){

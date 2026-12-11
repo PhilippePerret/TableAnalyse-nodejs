@@ -158,6 +158,8 @@ get amark_data(){
   // Marque de forme : endroit du clic, pour la placer sur sa mesure
   // (non enregistré, cf. AMark.createNew)
   this.amark_type == 'frm' && (data.clickX = this.event.pageX)
+  // Aspect réglé avant la création (« Aspect… » de l'éditeur, #452)
+  this._amark_aspect && Object.assign(data, structuredClone(this._amark_aspect))
   return data
 }
 

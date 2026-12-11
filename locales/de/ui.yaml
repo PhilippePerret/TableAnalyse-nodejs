@@ -222,6 +222,7 @@ system_menu:
     linux:          "Im Dateimanager zeigen"
 
 buttons:
+  aspect:           "Aussehen…"
   edit_mus:         "Mus-Code bearbeiten"
   close:            "Schließen"
   save:             "Sichern"
