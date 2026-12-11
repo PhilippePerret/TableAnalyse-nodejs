@@ -20,7 +20,7 @@ T.test('panneau des préférences : groupes et champs', async () => {
     T.ok(document.querySelector(`#pref-${key}`), `champ ${key}`)
   }
   const text = panel.textContent
-  T.ok(text.indexOf('Entrée des notes') < text.indexOf('Affichage des notes'), 'entrée avant affichage')
+  T.ok(text.indexOf('Notes saisies') < text.indexOf('Notes affichées'), 'entrée avant affichage')
   T.ok(text.lastIndexOf('Animation') > text.indexOf('Fenêtre'), 'section Animation en dernier')
   PreferencesPanel.toggle()
 })

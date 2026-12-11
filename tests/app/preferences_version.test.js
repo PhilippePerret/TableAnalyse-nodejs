@@ -11,7 +11,7 @@ const status = () => row().querySelector('.pref-version-status').textContent
 T.test('case à cocher et boutons à la fin de la section « Général »', async () => {
   const cb = document.querySelector('#pref-auto_update')
   T.ok(cb, 'case à cocher')
-  T.eq(cb.closest('label, .div-data').textContent.trim(), 'Actualisation automatique de l’application', 'libellé')
+  T.eq(cb.closest('label, .div-data').textContent.trim(), 'Mise à jour automatique', 'libellé')
   T.ok(row(), 'ligne de la version')
   T.eq(row().querySelector('.btn-check-version').textContent, 'Vérifier la version', 'bouton de vérification')
   T.eq(row().querySelector('.btn-update-now').textContent, 'Actualiser maintenant', 'bouton d’actualisation')
@@ -31,8 +31,8 @@ T.test('sans baratin : libellés exacts, aucune description (#282)', async () =>
     const next = divOf(id).nextElementSibling
     T.no(next && next.classList.contains('description'), `${id} : aucune description`)
   }
-  T.ok(divOf('help_format').textContent.includes('Aide ouverte par le raccourci ⌘ + Maj + m'), 'libellé de l’aide')
-  T.ok(divOf('note_char').textContent.includes('Signe avant une note (texte)'), 'libellé du caractère des notes')
+  T.ok(divOf('help_format').textContent.includes('Aide (⌘ + Maj + m)'), 'libellé de l’aide')
+  T.ok(divOf('note_char').textContent.includes('Signe avant note'), 'libellé du caractère des notes')
   T.eq([...P.querySelectorAll('#pref-note_char option')].map(o => o.textContent), ['_ (_F)', ': (:F)', '! (!F)', '^ (^F)'], 'menu du caractère des notes')
 })
 

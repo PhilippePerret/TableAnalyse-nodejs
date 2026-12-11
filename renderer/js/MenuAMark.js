@@ -16,6 +16,7 @@ import { TextStyles } from './TextStyles.js'
 import { Aspect } from './Aspect.js'
 import { Systeme } from './Systeme.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
+import { MarksListPanel } from './MarksListPanel.js'
 
 export class AmarkMenu extends MenusTool {
 
@@ -113,6 +114,9 @@ export class AmarkMenu extends MenusTool {
   static get selection(){ return AObjet.selection || []}
 
   /* --- OnActivate Methods --- */
+
+  // Liste des marques (#428)
+  static onActivate_marksList(){ MarksListPanel.toggle() }
 
   static onActivate_toggleCoordinates(){
     toggleCoordinates()

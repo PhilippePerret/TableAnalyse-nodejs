@@ -488,8 +488,10 @@ subRow(o, key, main, sub){
   const lab = div.querySelector('label')
   lab.textContent = ''
   main && lab.appendChild(DCreate('SPAN', {class: 'main', text: main}))
-  sub  && lab.appendChild(DCreate('SPAN', {class: 'sub', text: sub}))
-  sub  && lab.classList.add('sublab')
+  // Sous-libellé (« police », « espace avant »…) en tête de la colonne
+  // des réglages, aligné sur les noms des Traits (« épaisseur », #431)
+  const cell = div.querySelector('span.pref-field')
+  sub && cell && cell.insertBefore(DCreate('LABEL', {class: 'sub', for: lab.htmlFor, text: sub}), cell.firstChild)
   div.classList.add('pref-row')
   o.appendChild(div)
 }
@@ -963,7 +965,7 @@ buildInputText(params){
     cell.appendChild(btn)
   }
   }
-  // Bouton de la valeur courante (« Largeur actuelle », « Scroll
+  // Bouton de la valeur courante (« Largeur courante », « Scroll
   // courant »…) : mise dans le champ (et enregistrée), #248
   if ( params.current ) {
     const btn = DCreate('BUTTON', {class:'btn-current', text: t(`ui.prefs_current.${params.current}`)})

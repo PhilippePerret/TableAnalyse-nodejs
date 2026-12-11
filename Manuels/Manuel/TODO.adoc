@@ -2,6 +2,7 @@
 TODO
 DOCUMENTER : 
   * Liste des marques (Cmd+Maj+m)
+    - l'utiliser par exemple quand on n'arrive pas à sélectionner une marque sous d'autres marques
   * Poursuivre le détail du panneau Aspect pour un texte long
   * La nouvelle CB "Réduire les blancs" du panneau export.
 

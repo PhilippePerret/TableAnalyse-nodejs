@@ -114,6 +114,7 @@ options_menu:
   autosave:         "Autosave"
 
 mark_menu:
+  marks_list:       "Marks list…"
   ungray_one:       "Take the mark out of grey mode"
   fix_system_image: "Fix system image"
   ungray_many:      "Take the marks out of grey mode"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "New Analysis"
   new_analyse_id:        "Folder name and identifier of the analysis"
   new_analyse_id_hint:   "(letters, digits, hyphen or underscore only)"
+  use_existing_folder:   "This analysis folder already exists. Should I use it as the analysis folder?"
   new_score:             "Score of the piece"
   new_score_detail:      "Choose the PDF file of the score. You can also provide it later (“Tools > Cut the Score…”)."
   new_score_choose:      "Choose the Score…"
@@ -1034,3 +1036,17 @@ voice_menu:
 voice:
   listening:  "Listening"
   muted:      "Muted"
+
+marks_list:
+  title: "Marks list"
+  type: "Type"
+  all: "All"
+  mark: "Mark"
+  measure: "Bar"
+  system: "System %{n}"
+  show: "Show"
+  edit: "Edit"
+  aspect: "Aspect"
+  lock: "Lock"
+  unlock: "Unlock"
+  delete: "Delete"

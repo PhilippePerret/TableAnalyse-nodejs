@@ -114,6 +114,7 @@ options_menu:
   autosave:         "Automatisch speichern"
 
 mark_menu:
+  marks_list:       "Liste der Marken…"
   ungray_one:       "Markierung aus dem Graumodus nehmen"
   fix_system_image: "Systembild korrigieren"
   ungray_many:      "Markierungen aus dem Graumodus nehmen"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "Neue Analyse"
   new_analyse_id:        "Ordnername und Kennung der Analyse"
   new_analyse_id_hint:   "(nur Buchstaben, Ziffern, Bindestrich oder Unterstrich)"
+  use_existing_folder:   "Dieser Analyseordner existiert bereits. Soll ich ihn als Ordner der Analyse verwenden?"
   new_score:             "Partitur des Stücks"
   new_score_detail:      "Wählen Sie die PDF-Datei der Partitur. Sie können sie auch später angeben („Werkzeuge > Partitur zerschneiden…“)."
   new_score_choose:      "Partitur wählen…"
@@ -1034,3 +1036,17 @@ voice_menu:
 voice:
   listening:  "Hört zu"
   muted:      "Stumm"
+
+marks_list:
+  title: "Liste der Marken"
+  type: "Typ"
+  all: "Alle"
+  mark: "Marke"
+  measure: "Takt"
+  system: "System %{n}"
+  show: "Anzeigen"
+  edit: "Bearbeiten"
+  aspect: "Aussehen"
+  lock: "Sperren"
+  unlock: "Entsperren"
+  delete: "Löschen"

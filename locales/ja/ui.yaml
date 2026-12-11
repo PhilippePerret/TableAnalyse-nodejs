@@ -114,6 +114,7 @@ options_menu:
   autosave:         "自動保存"
 
 mark_menu:
+  marks_list:       "マーク一覧…"
   ungray_one:       "マークをグレーモードから外す"
   fix_system_image: "段の画像を修正"
   ungray_many:      "マークをグレーモードから外す"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "新しい分析"
   new_analyse_id:        "分析のフォルダー名と識別子"
   new_analyse_id_hint:   "（英字、数字、ハイフン、アンダースコアのみ）"
+  use_existing_folder:   "この分析フォルダーはすでに存在します。分析のフォルダーとして使用しますか？"
   new_score:             "曲の楽譜"
   new_score_detail:      "楽譜の PDF ファイルを選んでください。後で指定することもできます（「ツール > 楽譜を切り分ける…」）。"
   new_score_choose:      "楽譜を選ぶ…"
@@ -1033,3 +1035,17 @@ voice_menu:
 voice:
   listening:  "聞き取り中"
   muted:      "ミュート"
+
+marks_list:
+  title: "マーク一覧"
+  type: "種類"
+  all: "すべて"
+  mark: "マーク"
+  measure: "小節"
+  system: "段 %{n}"
+  show: "表示"
+  edit: "編集"
+  aspect: "外観"
+  lock: "ロック"
+  unlock: "ロック解除"
+  delete: "削除"

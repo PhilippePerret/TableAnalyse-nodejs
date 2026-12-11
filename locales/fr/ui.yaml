@@ -114,6 +114,7 @@ options_menu:
   autosave:         "Enregistrement automatique"
 
 mark_menu:
+  marks_list:       "Liste des marques…"
   ungray_one:       "Sortir la marque du mode gris"
   fix_system_image: "Corriger l’image du système"
   ungray_many:      "Sortir les marques du mode gris"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "Nouvelle analyse"
   new_analyse_id:        "Nom du dossier et identifiant de l'analyse"
   new_analyse_id_hint:   "(lettres, chiffres, tiret ou trait plat seulement)"
+  use_existing_folder:   "Ce dossier d’analyse existe déjà. Dois-je l’utiliser comme dossier de l’analyse ?"
   new_score:             "Partition du morceau"
   new_score_detail:      "Choisissez le fichier PDF de la partition. Vous pourrez aussi la donner plus tard (« Outils > Découper la partition… »)."
   new_score_choose:      "Choisir la partition…"
@@ -541,17 +543,17 @@ dialogs:
 # Préférences de l'analyse (label et précision)
 prefs:
   form_position:          {label: "Construction de la forme"}
-  form_height_1:          {label: "Hauteur des marques de partie"}
-  form_height_2:          {label: "Hauteur des marques de section"}
-  form_height_3:          {label: "Hauteur des marques de segment"}
+  form_height_1:          {label: "Hauteur marque parties"}
+  form_height_2:          {label: "Hauteur marque sections"}
+  form_height_3:          {label: "Hauteur marque segments"}
   theme:                  {label: "Aspect de l’analyse"}
   lock_systems:           {label: "Verrouiller les systèmes"}
   grid_horizontal_space:  {label: "Pas horizontal de la grille"}
   grid_vertical_space:    {label: "Pas vertical de la grille"}
   systeme_width:          {label: "Largeur des systèmes"}
-  top_first_system:       {label: "Décalage haut du premier système"}
-  distance_systemes:      {label: "Distance par défaut des systèmes"}
-  max_table_blank:        {label: "Espace blanc vertical maximal (table)"}
+  top_first_system:       {label: "Haut premier système"}
+  distance_systemes:      {label: "Dist. entre systèmes"}
+  max_table_blank:        {label: "Blanc maximal (table)"}
   layout_title_1_font: {label: "Police des titres de niveau 1"}
   layout_title_1_size: {label: "Taille des titres de niveau 1"}
   layout_title_1_before: {label: "Espace avant les titres de niveau 1"}
@@ -564,9 +566,9 @@ prefs:
   layout_title_3_size: {label: "Taille des titres de niveau 3"}
   layout_title_3_before: {label: "Espace avant les titres de niveau 3"}
   layout_title_3_after: {label: "Espace après les titres de niveau 3"}
-  export_systems_gap:     {label: "Espace blanc vertical maximal (export)"}
-  adjust_same_mark:       {label: "Aligner marques de même type"}
-  snap_for_adjust_pos:    {label: "Distance de magnétisation (marques)"}
+  export_systems_gap:     {label: "Blanc maximal (export)"}
+  adjust_same_mark:       {label: "Alignement par type"}
+  snap_for_adjust_pos:    {label: "Magnétisation"}
   marque_accords_size:    {label: "Taille des marques d'accord"}
   marque_harmonie_size:   {label: "Taille des marques d'harmonie"}
   marque_cadence_type_size: {label: "Taille de police du texte de marque de cadence (p.e. “C.P.”)"}
@@ -599,9 +601,9 @@ prefs:
   marque_pedale_size:     {label: "Taille des pédales"}
   marque_texte_size_1:    {label: "Taille des gros textes"}
   marque_texte_size_2:    {label: "Taille des textes moyens"}
-  measure_line_offset:    {label: "Distance système ←→ num. mesures"}
-  distance_after_measure_line: {label: "Distance num. mesures ←→ sys. suivant"}
-  marque_measure:         {label: "Taille des numéros de mesure"}
+  measure_line_offset:    {label: "Distance Système/Numéros"}
+  distance_after_measure_line: {label: "Numéros ←→ système suivant"}
+  marque_measure:         {label: "Taille numéros"}
   marque_texte_size_3:    {label: "Taille des petits textes"}
   marque_texte_size_4:    {label: "Taille des textes très petits"}
   marque_partie_size:     {label: "Taille des parties"}
@@ -610,7 +612,7 @@ prefs:
   window_width:           {label: "Largeur de la fenêtre"}
   window_height:          {label: "Hauteur de la fenêtre"}
   last_scroll:            {label: "Scroll"}
-  color_mesure:           {label: "Couleur des numéros de mesure"}
+  color_mesure:           {label: "Couleur numéros"}
   color_accords:          {label: "Noms d’accords"}
   color_harmonie:         {label: "Chiffrages harmoniques"}
   color_mark_parties:     {label: "Marques de partie"}
@@ -621,22 +623,22 @@ prefs:
   color_segments:         {label: "Segments"}
   animation_tempo:        {label: "Tempo de l’animation"}
   autosave:               {label: "Sauvegarde automatique"}
-  auto_update:            {label: "Actualisation automatique de l’application"}
-  help_format:            {label: "Aide ouverte par le raccourci ⌘ + Maj + m"}
-  voice_mic_open:         {label: "Micro de commande vocale", cb_label: "ouvert à l’activation"}
-  voice_delay:            {label: "Délai max entre parties de commande"}
-  mark_creation_click:    {label: "Création d’une nouvelle marque"}
+  auto_update:            {label: "Mise à jour automatique"}
+  help_format:            {label: "Aide (⌘ + Maj + m)"}
+  voice_mic_open:         {label: "Micro", cb_label: "ouvert à l’activation"}
+  voice_delay:            {label: "Délai entre parties"}
+  mark_creation_click:    {label: "Création marque"}
   marks_suggestions:      {label: "Suggestions"}
-  animate:                {label: "Animer l’animation à l’ouverture"}
-  notation_display:       {label: "Affichage des notes des accords"}
-  notation_input:         {label: "Entrée des notes des accords"}
-  note_char:              {label: "Signe avant une note (texte)"}
-  harmony_values:         {label: "Valeurs par défaut des harmonies"}
+  animate:                {label: "Lancer à ouverture"}
+  notation_display:       {label: "Notes affichées"}
+  notation_input:         {label: "Notes saisies"}
+  note_char:              {label: "Signe avant note"}
+  harmony_values:         {label: "Harmonies par défaut"}
   reglette_hideable:      {label: "Réglette escamotable"}
   reglette_aspect:        {label: "Aspect"}
   reglette_transparency:  {label: "Transparence"}
   reglette_size:          {label: "Taille des marques"}
-  reglette_min_rate:      {label: "Taux d’itérations minimales"}
+  reglette_min_rate:      {label: "Emploi minimal (%)"}
   reglette_position_acc:  {label: "Réglette des accords"}
   reglette_position_har:  {label: "Réglette des harmonies"}
 
@@ -695,8 +697,8 @@ prefs_lock:
   label: "analyse"
   title: "En cochant cette case, le réglage courant, s’il diffère de la valeur par défaut, ne sera appliqué qu’à l’analyse courante."
 prefs_current:
-  width:  "Largeur actuelle"
-  height: "Hauteur actuelle"
+  width:  "Largeur courante"
+  height: "Hauteur courante"
   scroll: "Scroll courant"
 
 reglette:
@@ -1035,3 +1037,17 @@ voice_menu:
 voice:
   listening:  "À l’écoute"
   muted:      "Muette"
+
+marks_list:
+  title: "Liste des marques"
+  type: "Type"
+  all: "Tous"
+  mark: "Marque"
+  measure: "Mes."
+  system: "Système %{n}"
+  show: "Afficher"
+  edit: "Modifier"
+  aspect: "Aspect"
+  lock: "Verrouiller"
+  unlock: "Déverrouiller"
+  delete: "Supprimer"

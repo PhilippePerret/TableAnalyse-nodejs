@@ -45,7 +45,7 @@ T.test('préférences : section « Réglette des accords et harmonies » (après
   for ( let e = group.nextElementSibling ; e && !e.classList.contains('pref-group') ; e = e.nextElementSibling ) {
     const l = e.querySelector('label') ; l && labels.push(l.textContent)
   }
-  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques', 'Taux d’itérations minimales'], 'libellés')
+  T.eq(labels, ['Réglette des accords', 'Réglette des harmonies', 'Réglette escamotable', 'Aspect', 'Transparence', 'Taille des marques', 'Emploi minimal (%)'], 'libellés')
   const it = document.querySelector('#pref-reglette_min_rate').closest('.div-data')
   T.eq([...it.querySelectorAll('button.pref-step')].map(b => b.textContent), ['<', '>'], 'taux : boutons < et >')
   const range = it.querySelector('input[type="range"]')

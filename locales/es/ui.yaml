@@ -114,6 +114,7 @@ options_menu:
   autosave:         "Guardado automático"
 
 mark_menu:
+  marks_list:       "Lista de marcas…"
   ungray_one:       "Sacar la marca del modo gris"
   fix_system_image: "Corregir la imagen del sistema"
   ungray_many:      "Sacar las marcas del modo gris"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "Nuevo análisis"
   new_analyse_id:        "Nombre de la carpeta e identificador del análisis"
   new_analyse_id_hint:   "(solo letras, cifras, guion o guion bajo)"
+  use_existing_folder:   "Esta carpeta de análisis ya existe. ¿Debo usarla como carpeta del análisis?"
   new_score:             "Partitura de la pieza"
   new_score_detail:      "Elija el archivo PDF de la partitura. También puede darla más tarde («Herramientas > Recortar la partitura…»)."
   new_score_choose:      "Elegir la partitura…"
@@ -1034,3 +1036,17 @@ voice_menu:
 voice:
   listening:  "Escuchando"
   muted:      "Silenciado"
+
+marks_list:
+  title: "Lista de marcas"
+  type: "Tipo"
+  all: "Todos"
+  mark: "Marca"
+  measure: "Comp."
+  system: "Sistema %{n}"
+  show: "Mostrar"
+  edit: "Editar"
+  aspect: "Aspecto"
+  lock: "Bloquear"
+  unlock: "Desbloquear"
+  delete: "Eliminar"

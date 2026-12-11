@@ -7,7 +7,7 @@ const { Animation } = await T.imp('Animation')
 if ( T.phase == 1 ) {
   T.test('libellés, aucune animation sans la préférence', async () => {
     const row = document.querySelector('#pref-animate').closest('.div-data')
-    T.eq(row.querySelector('label').textContent, 'Animer l’animation à l’ouverture', 'libellé')
+    T.eq(row.querySelector('label').textContent, 'Lancer à ouverture', 'libellé')
     const tempo = document.querySelector('#pref-animation_tempo').closest('.div-data')
     T.no(tempo.nextElementSibling && tempo.nextElementSibling.classList.contains('description'), 'aucune explication sous le tempo')
     await T.wait(800)

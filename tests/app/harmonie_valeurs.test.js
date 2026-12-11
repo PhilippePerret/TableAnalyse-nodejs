@@ -24,7 +24,7 @@ T.test('préférences : section « Marques » après « Taille des marques », v
   const i = titles.indexOf('Taille des marques')
   T.eq(titles[i + 1], 'Marques', 'section suivante')
   const lab = panel().querySelector('label[for="pref-harmony_values"]')
-  T.eq(lab && lab.textContent, 'Valeurs par défaut des harmonies', 'libellé')
+  T.eq(lab && lab.textContent, 'Harmonies par défaut', 'libellé')
   const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Marques')
   // (après « Création d’une nouvelle marque », #352)
   T.eq(group.nextElementSibling.nextElementSibling.querySelector('label').getAttribute('for'), 'pref-harmony_values', 'champ dans la section')

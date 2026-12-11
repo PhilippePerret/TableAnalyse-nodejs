@@ -886,3 +886,30 @@ div#variables_panel div.vars-add-row { line-height: 0; }
 body[class] div#variables_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
 div#text_styles_panel div.text-styles-intro { margin-top: 20px; font-size: 15px; }
 div#text_styles_panel div.text-styles-intro + textarea.text-styles-code { margin-top: 8px; }
+
+/* Liste des marques (#428, cf. MarksListPanel.js) */
+div#marks_list_panel { position: fixed; top: 100px; left: calc(50% - 250px); z-index: 4500; }
+div#marks_list_panel div.ml-filter { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+div#marks_list_panel div.ml-filter label { font-weight: 550; }
+div#marks_list_panel div.ml-body { max-height: 420px; overflow-y: auto; margin-top: 14px; border-bottom: 1px solid #c8c8c8; }
+div#marks_list_panel table { border-collapse: collapse; font-size: 15px; }
+div#marks_list_panel th { text-align: left; font-weight: 550; font-size: 13px; color: #555; padding: 6px 10px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #f6f6f6; z-index: 1; }
+div#marks_list_panel td { padding: 5px 10px; border-bottom: 1px solid #e6e6e6; background: #fff; cursor: pointer; white-space: nowrap; }
+div#marks_list_panel tr.ml-row:nth-child(even) td { background: #fbfbfb; }
+div#marks_list_panel tr.ml-row.selected td { background: rgba(150,180,250,.4); }
+div#marks_list_panel td.ml-mark { min-width: 9em; }
+div#marks_list_panel td.ml-type { color: #777; padding-right: 4px; }
+div#marks_list_panel td.num, div#marks_list_panel th.num { text-align: center; color: #777; padding-left: 4px; padding-right: 4px; }
+div#marks_list_panel td.ml-acts { padding-left: 14px; }
+div#marks_list_panel tr.ml-sys td { background: #f0f0f0; font-weight: 550; font-size: 13px; color: #555; cursor: default; }
+div#marks_list_panel span.ml-act { display: inline-flex; color: #8a8a8a; margin-left: 10px; vertical-align: middle; }
+div#marks_list_panel span.ml-act:first-child { margin-left: 0; }
+div#marks_list_panel span.ml-act:hover { color: #333; }
+div#marks_list_panel span.ml-act.disabled { opacity: .3; cursor: default; }
+div#marks_list_panel span.ml-act.disabled:hover { color: #8a8a8a; }
+/* Cadenas : grisé ouvert, foncé fermé (marque verrouillée) */
+div#marks_list_panel span.ml-lock { color: #c8c8c8; }
+div#marks_list_panel span.ml-unlock.locked { color: #222; }
+/* Poubelle : rouge pâle, rouge vif au survol */
+div#marks_list_panel span.ml-delete { color: #e2a9a9; }
+div#marks_list_panel span.ml-delete:hover { color: #d9534f; }

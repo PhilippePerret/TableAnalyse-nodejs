@@ -114,6 +114,7 @@ options_menu:
   autosave:         "自动保存"
 
 mark_menu:
+  marks_list:       "标记列表…"
   ungray_one:       "将标记移出灰色模式"
   fix_system_image: "修正系统图像"
   ungray_many:      "将标记移出灰色模式"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "新建分析"
   new_analyse_id:        "分析的文件夹名称和标识符"
   new_analyse_id_hint:   "（仅限字母、数字、连字符或下划线）"
+  use_existing_folder:   "该分析文件夹已存在。要将其用作分析文件夹吗？"
   new_score:             "作品的乐谱"
   new_score_detail:      "选择乐谱的 PDF 文件。也可以稍后提供（“工具 > 切分乐谱…”）。"
   new_score_choose:      "选择乐谱…"
@@ -1033,3 +1035,17 @@ voice_menu:
 voice:
   listening:  "正在聆听"
   muted:      "已静音"
+
+marks_list:
+  title: "标记列表"
+  type: "类型"
+  all: "全部"
+  mark: "标记"
+  measure: "小节"
+  system: "系统 %{n}"
+  show: "显示"
+  edit: "编辑"
+  aspect: "外观"
+  lock: "锁定"
+  unlock: "解锁"
+  delete: "删除"

@@ -36,7 +36,7 @@ T.test('deux colonnes : libellés sur une ligne, réglages fer à gauche, largeu
     const fl = new Set(fields.map(f => Math.round(f.getBoundingClientRect().left)))
     T.eq(fl.size, 1, `réglages fer à gauche (${[...fl].join(', ')})`)
     const gutter = Math.min(...fields.map(f => f.getBoundingClientRect().left)) - Math.max(...labels.map(l => { const r = document.createRange() ; r.selectNodeContents(l) ; return r.getBoundingClientRect().right }))
-    T.ok(gutter >= 60, `gouttière large (${Math.round(gutter)} px)`)
+    T.ok(gutter >= 12 && gutter <= 16, `réglages à 14 px des libellés, #431 (${Math.round(gutter)} px)`)
     const w = P.getBoundingClientRect().width
     T.ok(w < 1150, `largeur raisonnable (${Math.round(w)} px, cadenas compris)`)
     // Largeur figée : la même quel que soit le défilement
@@ -45,7 +45,7 @@ T.test('deux colonnes : libellés sur une ligne, réglages fer à gauche, largeu
   } finally { PreferencesPanel.toggle() }
 })
 
-T.test('case à cocher en colonne 2, sélecteur de couleur, bouton de la valeur courante sous le réglage (#306)', async () => {
+T.test('case à cocher en colonne 2, sélecteur de couleur, bouton de la valeur courante sur la ligne du réglage (#306, #430)', async () => {
   await open()
   try {
     const cb = panel().querySelector('#pref-autosave')
@@ -61,7 +61,7 @@ T.test('case à cocher en colonne 2, sélecteur de couleur, bouton de la valeur 
     T.eq(String(Preferences.get('color_accords')), '123456', 'enregistrée')
     const w = panel().querySelector('#pref-window_width')
     const btn = w.closest('.pref-field').querySelector('button.btn-current')
-    T.ok(btn.getBoundingClientRect().top > w.getBoundingClientRect().bottom, 'bouton « Largeur actuelle » sous le réglage')
+    T.ok(btn.getBoundingClientRect().left > w.getBoundingClientRect().right && btn.getBoundingClientRect().top < w.getBoundingClientRect().bottom, 'bouton « Largeur courante » à droite du réglage')
   } finally { PreferencesPanel.toggle() }
 })
 

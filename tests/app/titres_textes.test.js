@@ -8,9 +8,10 @@ const { Stage } = await T.imp('Exporter')
 T.test('préférences des titres : lignes police, taille, espace avant, espace après (#306)', async () => {
   const P = document.querySelector('#preferences-panel')
   for ( const n of [1, 2, 3] ) {
-    const lab = k => P.querySelector(`label[for="pref-layout_title_${n}_${k}"]`)
+    const lab = k => P.querySelector(`label[for="pref-layout_title_${n}_${k}"]:not(.sub)`)
+    const sub = k => P.querySelector(`label.sub[for="pref-layout_title_${n}_${k}"]`)
     T.eq(lab('font').querySelector('span.main').textContent, `Titres de niveau ${n}`, `niveau ${n} : libellé`)
-    T.eq(['font', 'size', 'before', 'after'].map(k => lab(k).querySelector('span.sub').textContent), ['police', 'taille', 'espace avant', 'espace après'], `niveau ${n} : sous-libellés`)
+    T.eq(['font', 'size', 'before', 'after'].map(k => sub(k) && sub(k).textContent), ['police', 'taille', 'espace avant', 'espace après'], `niveau ${n} : sous-libellés`)
   }
   T.no(document.querySelector('#preferences-panel').textContent.includes('Police des titres de niveau'), 'plus de libellés répétés')
   // Réglage toujours effectif (taille appliquée à chaque frappe, enregistrée)

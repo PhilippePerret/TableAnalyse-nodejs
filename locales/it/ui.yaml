@@ -114,6 +114,7 @@ options_menu:
   autosave:         "Salvataggio automatico"
 
 mark_menu:
+  marks_list:       "Elenco dei segni…"
   ungray_one:       "Togli il segno dalla modalità grigia"
   fix_system_image: "Correggi l’immagine del sistema"
   ungray_many:      "Togli i segni dalla modalità grigia"
@@ -524,6 +525,7 @@ dialogs:
   new_analyse_title:     "Nuova analisi"
   new_analyse_id:        "Nome della cartella e identificatore dell'analisi"
   new_analyse_id_hint:   "(solo lettere, cifre, trattino o trattino basso)"
+  use_existing_folder:   "Questa cartella di analisi esiste già. Devo usarla come cartella dell’analisi?"
   new_score:             "Partitura del brano"
   new_score_detail:      "Scegli il file PDF della partitura. Potrai anche fornirla più tardi («Strumenti > Taglia la partitura…»)."
   new_score_choose:      "Scegli la partitura…"
@@ -1034,3 +1036,17 @@ voice_menu:
 voice:
   listening:  "In ascolto"
   muted:      "Muto"
+
+marks_list:
+  title: "Elenco dei segni"
+  type: "Tipo"
+  all: "Tutti"
+  mark: "Segno"
+  measure: "Batt."
+  system: "Sistema %{n}"
+  show: "Mostra"
+  edit: "Modifica"
+  aspect: "Aspetto"
+  lock: "Blocca"
+  unlock: "Sblocca"
+  delete: "Elimina"
