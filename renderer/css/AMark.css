@@ -1,7 +1,7 @@
 div.amark {
   /*overflow: hidden;*/
   overflow: visible;
-  z-index: 2;
+  z-index: 5;
 }
 div.amark span.content {
   display:inline-block; /* pour pouvoir aligner le texte */
@@ -23,10 +23,13 @@ div.amark.locked:hover {
 @media screen {
   div.amark.locked {opacity: 0.45}
 }
-/* Marque verrouillée : sous toutes les autres marques (même sélectionnée),
-   pour atteindre ce qu'elle recouvre, mais au-dessus des images et des
-   extraits (même niveau, placée après eux, cf. AMark#lock), #286 */
-div.amark.aobj.locked { z-index: 1 !important; }
+/* Ordre d'empilement des marques : images et extraits (1) < marques
+   verrouillées (2) < boîtes : parties, sections… (3) < liaisons (4) <
+   autres marques (5).
+   Marque verrouillée : sous toutes les autres marques (même sélectionnée),
+   boîtes comprises (#433), pour atteindre ce qu'elle recouvre, mais
+   au-dessus des images et des extraits (#286) */
+div.amark.aobj.locked { z-index: 2 !important; }
 div.amark.aobj.img:not(.selected):not(.locked),
 div.amark.aobj.ext:not(.selected):not(.locked) { z-index: 1; }
 
@@ -407,7 +410,7 @@ div.amark span.vline {
 */
 
 div.amark.bbx, div.amark.bbx span.content {
-  z-index: 0 !important;
+  z-index: 3 !important;
 }
 div.amark.bbx:not(.cel):not(.bxt) span.content {
   border-style:solid;
@@ -763,7 +766,7 @@ div.amark.lay.tit span.content {
    sous les marques ; seul le trait (zone élargie) répond à la souris */
 svg.liaison {
   position: absolute;
-  z-index: 1;
+  z-index: 4;
   overflow: visible;
   pointer-events: none;
 }

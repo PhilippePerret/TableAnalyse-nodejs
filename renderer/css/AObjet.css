@@ -7,7 +7,7 @@
 }
 
 .aobj:not(.selected):not(.systeme) {
-  z-index: 2;
+  z-index: 5;
 }
 
 
