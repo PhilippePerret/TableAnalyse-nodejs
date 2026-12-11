@@ -238,11 +238,12 @@ div.amark.seg span.content {
 div.amark.seg { --bwx: var(--cb-width, var(--bw, 4px)); }
 div.amark.mot { --bwx: var(--cb-width, var(--bw, 1px)); }
 div.amark.cel { --bwx: var(--cb-width, var(--bw, 5px)); }
+/* (+ distance au trait réglée, --text-gap, #458) */
 div.amark.seg.h-up span.content {
-  top: calc(-36px - var(--bwx));
+  top: calc(-36px - var(--bwx) - var(--text-gap, 0px));
 }
 div.amark.seg.h-down span.content {
-  bottom: calc(-38px - var(--bwx));
+  bottom: calc(-38px - var(--bwx) - var(--text-gap, 0px));
 }
 
 
@@ -261,12 +262,12 @@ div.amark.seg.v-left
 div.amark.seg.v-left span.content {
   text-align: right;
   width: 150px;
-  left: calc(-166px - var(--bwx));
+  left: calc(-166px - var(--bwx) - var(--text-gap, 0px));
 }
 div.amark.seg.v-right span.content{
   text-align: left;
   width: 150px;
-  right: calc(-166px - var(--bwx));
+  right: calc(-166px - var(--bwx) - var(--text-gap, 0px));
 }
 
 div.amark.seg.h-up {
@@ -451,7 +452,7 @@ div.amark.mot {
 /* Nom toujours au centre du motif (#290) */
 div.amark.mot span.content {
   position: absolute;
-  bottom: calc(100% - 1px + var(--bwx));
+  bottom: calc(100% - 1px + var(--bwx) + var(--text-gap, 0px));
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -465,7 +466,7 @@ div.amark.mot span.content {
 div.amark.mot span.content.left  { left: 0; right: auto; transform: none; text-align: left; }
 div.amark.mot span.content.right { left: auto; right: 0; transform: none; text-align: right; }
 /* Nom au-dessous du cadre (#304) */
-div.amark.mot span.content.below { bottom: auto; top: calc(100% - 1px + var(--bwx)); padding: 2px 0 0; }
+div.amark.mot span.content.below { bottom: auto; top: calc(100% - 1px + var(--bwx) + var(--text-gap, 0px)); padding: 2px 0 0; }
 
 /* Texte dans une boite */
 div.amark.bbx.bxt {

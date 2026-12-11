@@ -6,7 +6,7 @@ const { AObjet } = await T.imp('AObjet')
 const { BorderEditor } = await T.imp('BorderEditor')
 const { Stage } = await T.imp('Exporter')
 
-const rows = () => [...document.querySelectorAll('#border_editor .rows > div.row')]
+const rows = () => [...document.querySelectorAll('#border_editor .rows > div.row:not(.buttons-row)')]
 const labels = () => rows().map(r => r.querySelector('label').textContent).filter(Boolean)
 const row = name => rows().find(r => r.querySelector('label').textContent == name)
 // (textes, #390 : « Rotation » sur la ligne « Intensité »)

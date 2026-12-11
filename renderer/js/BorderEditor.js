@@ -37,7 +37,14 @@ function alignChoice(v, checked, onChange){
 }
 // Rangée des boutons « Valeurs par défaut » et « Définir comme
 // préférence » (à droite, charte des panneaux)
-const buttonsRow = (buttons) => DCreate('DIV', {class: 'row buttons-row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: buttons})]})
+// (sur toute la largeur, à gauche du panneau : il respire, #458)
+const buttonsRow = (buttons) => DCreate('DIV', {class: 'row buttons-row full', inner: [DCreate('DIV', {class: 'fields', inner: buttons})]})
+// Réglages du texte (alignement, position, distance au trait) : sous le
+// curseur de « Texte », libellés discrets (#458)
+const textSubRows = (rows) => DCreate('DIV', {class: 'text-sub', inner: rows.flatMap(([label, inner]) => [
+    DCreate('LABEL', {class: 'sub', text: label})
+  , DCreate('DIV', {class: 'fields', inner})
+])})
 
 // « Thème : <aspect de l'analyse> » dans la bande supérieure, à droite
 // (une intensité de 100 n'y donne pas forcément du noir, #387)
@@ -145,6 +152,8 @@ class BorderEditorClass {
     const withCurve = marks.every(m => m.isSegmentHorizontal)
     const curve = withCurve && new RangeField({min: 0, max: 100, value: marks[0].curve, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewCurve(v))})
     const rotation = new RangeField({min: -90, max: 90, value: marks[0].rotation, onInput: v => v >= -90 && v <= 90 && marks.forEach(m => m.previewRotation(v))})
+    // Distance du texte au trait (motif, segment, #458)
+    const textGap = withBorder && marks.every(m => m.hasTextGap) && new RangeField({min: 0, max: 60, value: marks[0].textGap, slider: false, onInput: v => v >= 0 && marks.forEach(m => m.previewTextGap(v))})
     const curveRows = [
         ...(curve ? [editorField(t('ui.panels.border.curve'), curve.elements)] : [])
       , editorField(t('ui.panels.border.rotation'), [...rotation.elements, DCreate('SPAN', {class: 'unit', text: t('ui.panels.border.degrees')})])
@@ -201,6 +210,7 @@ class BorderEditorClass {
       if ( sidesBox ) { marks.forEach(m => m.previewNaturalSides()) ; sidesBox.refresh() }
       if ( curve ) { marks.forEach(m => m.previewCurve(null)) ; curve.value = 0 }
       marks.forEach(m => m.previewRotation(null)) ; rotation.value = 0
+      if ( textGap ) { marks.forEach(m => m.previewTextGap(null)) ; textGap.value = 0 }
       if ( withColor ) {
         cbText && marks.forEach(m => m.previewTextColor(null))
         picker.value = colorVal.value = '#000000'
@@ -216,7 +226,7 @@ class BorderEditorClass {
       withBorder && marks.forEach(m => m.confirmSides())
       textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
       cbText && marks.forEach(m => m.confirmTextColor())
-      marks.forEach(m => { curve && m.confirmCurve() ; m.confirmRotation() })
+      marks.forEach(m => { curve && m.confirmCurve() ; m.confirmRotation() ; textGap && m.confirmTextGap() })
       // (« Valeur par défaut » : alignement d'origine de chaque marque)
       align && alignTouched && marks.forEach(m => {
         const v = alignReset ? null : align.value
@@ -240,6 +250,7 @@ class BorderEditorClass {
       align && align.value && (a.align = align.value)
       pos && (a.name_pos = pos.value)
       curve && (a.curve = m.curve)
+      textGap && (a.text_gap = m.textGap)
       null == b && delete a.border
       return a
     }
@@ -260,6 +271,7 @@ class BorderEditorClass {
       if ( pos && a.name_pos ) { pos.value = a.name_pos ; previewPos(a.name_pos) }
       if ( curve && null != a.curve ) { marks.forEach(m => m.previewCurve(a.curve)) ; curve.value = a.curve }
       if ( null != a.rotation ) { marks.forEach(m => m.previewRotation(a.rotation)) ; rotation.value = a.rotation }
+      if ( textGap && null != a.text_gap ) { marks.forEach(m => m.previewTextGap(a.text_gap)) ; textGap.value = a.text_gap }
     }
     let aspectsMenu = null, memoRow = null
     if ( aspectKey ) {
@@ -311,8 +323,16 @@ class BorderEditorClass {
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {class: 'unit', text: 'pt'})])] : [])
           , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
           , ...(withBorder ? [] : curveRows)
-          , ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
-          , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
+          // (sous le curseur de « Texte » quand il y en a un, #458)
+          , ...(text && (radios || posRadios || textGap) ? [textSubRows([
+                ...(radios ? [[t('ui.panels.border.align'), radios]] : [])
+              , ...(posRadios ? [[t('ui.panels.border.position'), posRadios]] : [])
+              , ...(textGap ? [[t('ui.panels.border.text_gap'), [...textGap.elements, DCreate('SPAN', {class: 'unit', text: 'px'})]]] : [])
+            ])] : [
+                ...(radios ? [editorField(t('ui.panels.border.align'), radios)] : [])
+              , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
+              , ...(textGap ? [editorField(t('ui.panels.border.text_gap'), [...textGap.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])] : [])
+            ])
           // (cases après la couleur qu'elles concernent, charte des panneaux)
           , ...(withColor ? [editorField(t('ui.panels.border.color'), [picker, colorVal, ...[cbText, cbStroke].filter(Boolean).map(cb => cb.label)])] : [])
           , buttonsRow(withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
@@ -549,7 +569,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.borderTarget && m.cancelSides() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() ; m.cancelTextLayout() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.borderTarget && m.cancelSides() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() ; m.cancelTextGap() ; m.cancelTextLayout() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

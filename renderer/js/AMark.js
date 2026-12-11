@@ -635,6 +635,7 @@ build(){
   this.applyBorder()
   this.applyCurve()
   this.applyRotation()
+  this.applyTextGap()
   this.applyTextSize()
   this.applyTextIntensity()
   this.applyTextLayout()
@@ -1518,6 +1519,32 @@ static migrateRotation(data){
   return true
 }
 cancelRotation(){ delete this.rotationPreview ; this.applyRotation() }
+
+/* --- Distance du texte au trait (motif, segment, #458) --- */
+
+// Marque dont le texte est hors de ses traits (nom d'un motif, légende
+// d'un segment)
+get hasTextGap(){ return ['mot', 'seg'].includes(this.type) }
+// Distance (px) ajoutée entre le trait et le texte (0 par défaut)
+get textGap(){
+  const v = this.textGapPreview !== undefined ? this.textGapPreview : this.data.text_gap
+  return null == v || isNaN(Number(v)) ? 0 : Math.max(0, Number(v))
+}
+applyTextGap(){
+  if ( !this.obj ) return
+  const g = this.textGap
+  g ? this.obj.style.setProperty('--text-gap', px(g)) : this.obj.style.removeProperty('--text-gap')
+}
+previewTextGap(v){ this.textGapPreview = v ; this.applyTextGap() }
+confirmTextGap(){
+  if ( this.textGapPreview === undefined ) return
+  const v = this.textGapPreview
+  delete this.textGapPreview
+  null == v || Number(v) <= 0 ? delete this.data.text_gap : (this.data.text_gap = Number(v))
+  this.applyTextGap()
+  setModified()
+}
+cancelTextGap(){ delete this.textGapPreview ; this.applyTextGap() }
 
 // Couleur +hex+ (#rrggbb) à l'intensité +intensity+ (#366) : 100 la
 // couleur même, 0 blanc

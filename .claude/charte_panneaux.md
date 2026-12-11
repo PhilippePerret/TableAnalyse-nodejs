@@ -13,7 +13,7 @@ Code : `renderer/css/themes.css`, section « CHARTE DES PANNEAUX ». Référence
 8. Curseur seulement pour les grandes plages de valeurs (jamais pour 0 à 3, colonnes, veuves…) : 120 px, avant « < champ > ».
 9. Case à cocher : celle des préférences (#306), APRÈS l'élément qu'elle qualifie (couleur → « texte », « bords »).
 10. Alignement : pictos seuls (mot en infobulle).
-11. Boutons « Valeurs par défaut » et « Définir comme préférence » : dernière ligne, à droite.
+11. Boutons « Valeurs par défaut » et « Définir comme préférence » : dernière ligne, à GAUCHE du panneau (sur toute la largeur, Phil 2026-12-11, #458).
 12. Libellés : même taille, font-weight 550.
 13. Traits : une seule ligne « Traits » = type, épaisseur (sans curseur, sans unité : px), côtés.
 14. Page de maquette : le panneau SEUL, monté dans l'application (vrais composants), rien d'autre.

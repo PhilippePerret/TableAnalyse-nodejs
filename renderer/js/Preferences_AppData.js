@@ -106,6 +106,7 @@ export const PreferencesAppData = {
   , export_color            :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   , export_reduce           :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   , export_blanks           :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true} // (#385)
+  , export_raise_measures   :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true} // (#457)
   , export_theme            :{type:'inputtext'    ,typeV:'string'   ,default:'classique',hidden:true} // (#255, cf. export_themes)
   // Saisie rapide : marque de chaque touche du clavier {lettre: données} (#260)
   , quick_keys              :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}

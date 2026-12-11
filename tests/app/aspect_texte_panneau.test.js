@@ -17,7 +17,7 @@ const { Preferences } = await T.imp('Preferences')
 const { LiaisonEditor } = await T.imp('LiaisonEditor')
 
 const P = () => document.querySelector('#border_editor')
-const rows = () => [...P().querySelectorAll('.rows > div.row')]
+const rows = () => [...P().querySelectorAll('.rows > div.row:not(.buttons-row)')]
 const rowOf = label => rows().find(r => r.querySelector('label').textContent == label)
 const rowWith = sel => { const e = P().querySelector(sel) ; return e && e.closest('.row') }
 const setField = (input, v) => { input.value = String(v) ; input.dispatchEvent(new Event('input')) }
@@ -40,7 +40,7 @@ T.test('rangées du panneau, sans curseur, charte (#390)', async () => {
   try {
     AObjet.deselectAll()
     BorderEditor.open([txt])
-    T.eq(rows().map(r => r.querySelector('label').textContent), ['', '', 'Marges', '', 'Colonnes', 'Traits', '', 'Intensité', ''], 'rangées')
+    T.eq(rows().map(r => r.querySelector('label').textContent), ['', '', 'Marges', '', 'Colonnes', 'Traits', '', 'Intensité'], 'rangées')
     T.ok(rows()[0].querySelector('select.font-menu'), 'police')
     T.eq(rows()[0].querySelector('.fields').lastElementChild.textContent, 'pt', 'taille en points')
     T.eq(Number(sizeField().value), toExportPt(txt.textSize), 'taille de départ (pt d’export)')
@@ -61,14 +61,13 @@ T.test('rangées du panneau, sans curseur, charte (#390)', async () => {
     const inl = rowOf('Intensité').querySelector('label.inline-label')
     T.eq(inl && inl.textContent, 'Rotation', 'rotation sur la ligne de l’intensité')
     T.includes(rowOf('Intensité').textContent, 'degrés', 'degrés')
-    const last = rows().pop()
+    const last = P().querySelector('div.buttons-row')
     T.eq([...last.querySelectorAll('button')].map(b => b.textContent), ['Valeurs par défaut', 'Définir comme préférence'], 'boutons')
     // Charte
     T.eq(getComputedStyle(rowOf('Marges').querySelector('label')).fontWeight, '550', 'libellés un peu plus gras')
     T.eq([getComputedStyle(P()).paddingLeft, getComputedStyle(P()).paddingRight], ['32px', '32px'], 'marges gauche et droite : 32 px')
     T.eq(getComputedStyle(rowOf('Colonnes').querySelector('.fields')).columnGap, '14px', '14 px entre les éléments')
-    const fieldsR = last.querySelector('.fields').getBoundingClientRect().right
-    T.ok(Math.abs(last.querySelector('button:last-child').getBoundingClientRect().right - fieldsR) <= 1, 'boutons à droite')
+    T.ok(last.querySelector('button').getBoundingClientRect().left - P().getBoundingClientRect().left <= 40, 'boutons à gauche du panneau (#458)')
     const st = rowOf('Colonnes').querySelector('span.range-stepper')
     T.ok(st.children[1].getBoundingClientRect().left - st.children[0].getBoundingClientRect().right <= 4, '« < » collé au champ')
     // Marges : 4 champs nommés au-dessus, un seul « < » et « > » (charte)

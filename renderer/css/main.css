@@ -441,6 +441,16 @@ div#measure_offset_editor div.fields { display: flex; align-items: center; }
 div#border_editor select.aspects-menu { grid-column: 1 / -1; justify-self: start; margin-bottom: 8px; }
 div#border_editor div.row.aspect-memorize > * { margin-top: 22px; }
 
+/* Réglages du texte sous le curseur de « Texte » : libellés discrets,
+   réglages alignés (#458) */
+div#border_editor div.text-sub { grid-column: 2; display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: .5em; align-items: center; }
+div#border_editor div.text-sub > label.sub { font-weight: 400; color: #666; font-size: 16px; }
+div#border_editor div.text-sub > div.fields { display: flex; align-items: center; gap: 14px; }
+div#border_editor div.text-sub > div.fields span.unit { margin-left: -8px; }
+/* « Valeurs par défaut », « Définir comme préférence » : à gauche du
+   panneau (#458) */
+div#border_editor div.row.buttons-row.full > div.fields { grid-column: 1 / -1; justify-content: flex-start; }
+
 /* « Aspect » d'un motif : alignement du nom, boutons radio à picto (#299) */
 div#border_editor label.align-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 div#border_editor label.align-choice svg.align-picto { color: #444; }

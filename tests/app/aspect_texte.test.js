@@ -60,10 +60,18 @@ T.test('Aspect : « Texte », taille réglée, gardée par OK, enregistrée, exp
 })
 
 // Motif : alignement du nom dans « Aspect »
+// Réglage +label+ du panneau « Aspect » : rangée, ou réglage sous le
+// curseur de « Texte » (div.text-sub, #458)
+const settingOf = label => {
+  const row = [...document.querySelectorAll('#border_editor .rows > div.row')].find(r => r.querySelector('label') && r.querySelector('label').textContent == label)
+  if ( row ) return row
+  const sub = [...document.querySelectorAll('#border_editor div.text-sub > label.sub')].find(l => l.textContent == label)
+  return sub ? sub.nextElementSibling : null
+}
 T.test('Aspect d’un motif : « Alignement » (à gauche, au centre, à droite)', async () => {
   const mot = await T.mark({type: 'mot', content: 'AlignAspect', top: 400, left: 300})
   const seg = await T.mark({type: 'seg', subtype: 'v-left', content: 'a', top: 1400, left: 300})
-  const alignRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.startsWith('Alignement'))
+  const alignRow = () => settingOf('Alignement')
   const offRight = () => Math.round(mot.obj.getBoundingClientRect().right - mot.contentSpan.getBoundingClientRect().right)
   try {
     AObjet.deselectAll()
@@ -94,17 +102,17 @@ T.test('Aspect d’un motif : « Alignement » (à gauche, au centre, à droite)
 // Motif : position du nom (au-dessus, au-dessous) dans « Aspect » (#304)
 T.test('Aspect d’un motif : « Position » au-dessus / au-dessous (#304)', async () => {
   const mot = await T.mark({type: 'mot', content: 'PosNom', top: 400, left: 300})
-  const posRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.startsWith('Position'))
+  const posRow = () => settingOf('Position')
   const below = () => mot.contentSpan.getBoundingClientRect().top >= mot.obj.getBoundingClientRect().bottom - 2
   const above = () => mot.contentSpan.getBoundingClientRect().bottom <= mot.obj.getBoundingClientRect().top + 2
   try {
     AObjet.deselectAll()
     T.ok(above(), 'au-dessus par défaut')
     BorderEditor.open([mot])
-    const rows = [...document.querySelectorAll('#border_editor .rows > div.row')].map(r => r.querySelector('label').textContent)
-    T.eq(rows.indexOf('Position'), rows.indexOf('Alignement') + 1, 'sous « Alignement »')
+    const subs = [...document.querySelectorAll('#border_editor div.text-sub > label.sub')].map(l => l.textContent)
+    T.eq(subs.indexOf('Position'), subs.indexOf('Alignement') + 1, 'sous « Alignement »')
     const labels = [...posRow().querySelectorAll('label.align-choice')]
-    T.eq(labels.map(l => l.textContent.trim()), ['au-dessus', 'au-dessous'], 'au-dessus, au-dessous')
+    T.eq(labels.map(l => l.textContent.trim()), ['dessus', 'dessous'], 'dessus, dessous (#458)')
     T.ok(labels.every(l => l.querySelector('input[type="radio"]') && l.querySelector('svg.align-picto')), 'radios à picto')
     posRow().querySelector('input[value="below"]').click()
     T.ok(below(), 'aperçu : au-dessous')
