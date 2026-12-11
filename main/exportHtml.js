@@ -103,8 +103,9 @@ export function exportName(){
  */
 export function exportPath(folder, suffix){
   const base = exportName()
-  let p = path.join(folder, base + suffix)
-  for ( let v = 2 ; fs.existsSync(p) ; ++v ) p = path.join(folder, `${base}-v${v}${suffix}`)
+  // (première version : « -v1 », versions bien classées, #455)
+  let v = 1, p
+  do { p = path.join(folder, `${base}-v${v++}${suffix}`) } while ( fs.existsSync(p) )
   return p
 }
 
