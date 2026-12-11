@@ -342,6 +342,9 @@ class ExporterClass {
     const blanksBox = DCreate('INPUT', {type: 'checkbox', id: 'export_blanks'})
     blanksBox.checked = false !== pref('export_blanks')
     const blanksMax = DCreate('SPAN', {class: 'export-blanks-max'})
+    // Numéros de mesure remontés sous harmonies, cadences et pédales (#457)
+    const raiseBox = DCreate('INPUT', {type: 'checkbox', id: 'export_raise_measures'})
+    raiseBox.checked = false !== pref('export_raise_measures')
     const showBlanksMax = () => blanksMax.textContent = T('blanks_max', {value: `${decimal(fromMm(Number(pref('export_systems_gap')) * UNITS.pt, unit))} ${T(`units.${unit}`)}`})
     showBlanksMax()
     listen(selUnit, 'change', () => {
@@ -382,6 +385,7 @@ class ExporterClass {
           , row(T('orientation'), selOrient, ...pageKinds)
           , row(T('margin'), margin.obj, unitSpan())
           , DCreate('DIV', {class: 'row export-blanks-row', inner: [DCreate('LABEL', {for: 'export_blanks', text: T('blanks')}), DCreate('DIV', {class: 'fields', inner: [blanksBox, blanksMax]})]})
+          , DCreate('DIV', {class: 'row export-raise-row', inner: [DCreate('LABEL', {for: 'export_raise_measures', text: T('raise_measures')}), DCreate('DIV', {class: 'fields', inner: [raiseBox]})]})
           , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
@@ -430,6 +434,7 @@ class ExporterClass {
         , double: DGet('#export_page_double', panel).checked
         , gap:    Number(pref('export_systems_gap'))
         , blanks: blanksBox.checked
+        , raiseMeasures: raiseBox.checked
         , document: selDocument.value
         , colors:   colorBox.checked && !colorBox.disabled
         , reduce:   reduceBox.checked && !reduceBox.disabled
@@ -464,7 +469,7 @@ class ExporterClass {
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
       colorBox.disabled || this.remember({export_color: colorBox.checked})
       reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
-      this.remember({export_blanks: blanksBox.checked})
+      this.remember({export_blanks: blanksBox.checked, export_raise_measures: raiseBox.checked})
       close()
       this.export(format, opts)
     })
@@ -550,6 +555,7 @@ class ExporterClass {
     try {
       await stage.build()
       opts.systems && stage.keepSystems(opts.systems)
+      opts.raiseMeasures !== false && stage.raiseMeasures()
       stage.respace(opts)
       stage.addLegend(opts.theme)
       // Export en couleur (case cochée, #247), sinon en niveaux de gris
@@ -641,6 +647,34 @@ export class Stage {
     }
     this.grayCss = rules.join('\n')
     rules.length && this.holder.appendChild(DCreate('STYLE', {text: this.grayCss}))
+  }
+
+  /**
+   * Numéros de mesure de chaque système (et leur ligne) remontés juste
+   * sous le système et ses harmonies, cadences et pédales (#457) : sur la
+   * table, ils peuvent en être éloignés pour laisser la place à des
+   * textes, des extraits…
+   */
+  raiseMeasures(){
+    const GAP = 8
+    const bySys = new Map()
+    this.items.forEach(item => {
+      const i = systemIndexOf(item.el)
+      if ( null === i ) return
+      bySys.has(i) || bySys.set(i, {base: [], nums: []})
+      const g = bySys.get(i), c = item.el.classList
+      if ( c.contains('systeme') || (c.contains('amark') && (c.contains('har') || c.contains('cad') || c.contains('ped'))) ) g.base.push(item)
+      else if ( c.contains('measure-line') || (c.contains('amark') && c.contains('txt') && c.contains('mes')) ) g.nums.push(item)
+    })
+    bySys.forEach(({base, nums}) => {
+      if ( !base.length || !nums.length ) return
+      const bottom = Math.max(...base.map(i => i.bottom))
+      const top = Math.min(...nums.map(i => i.top))
+      const delta = bottom + GAP - top
+      if ( delta >= 0 ) return
+      nums.forEach(i => { i.el.style.top = `${parseFloat(getComputedStyle(i.el).top) + delta}px` })
+    })
+    this.items = this.measureItems()
   }
 
   /**
