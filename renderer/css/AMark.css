@@ -335,6 +335,8 @@ div.amark.cir span.content {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   white-space: nowrap; pointer-events: none;
+  /* centre de l'encre des lettres (cf. AMark#centerInk, #456) */
+  transform: translate(var(--ink-dx, 0), var(--ink-dy, 0));
 }
 
 div.amark.cir,

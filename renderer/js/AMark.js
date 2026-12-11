@@ -578,6 +578,8 @@ get system(){
  */
 build_and_observe(){
   this.build()
+  // (texte d'un cercle : au centre de l'encre, polices chargées, #456)
+  if ( this.type == 'cir' ) { this.centerInk() ; document.fonts && document.fonts.ready.then(() => this.centerInk()) }
   this.observe()
   this.associateWithSystem()
   // Verrouillage enregistré
@@ -2137,6 +2139,29 @@ set content(v){
   this.data.content = v
   this.contentSpan && (this.contentSpan.innerHTML = this.formated_content )
   this.obj && this.isBorne && (this.obj.title = v)
+  this.centerInk()
+}
+
+/**
+ * Texte d'un cercle au centre exact du cercle : centre de l'encre des
+ * lettres (« a » et « m », « a » et « d » ne sont ni de même largeur ni
+ * de même hauteur), et non de leur boite (#456). Décalage en em (cf.
+ * AMark.css --ink-dx, --ink-dy), quelle que soit la taille.
+ */
+centerInk(){
+  if ( this.type != 'cir' || !this.contentSpan ) return
+  const text = this.contentSpan.textContent
+  if ( !text.trim() ) return this.contentSpan.style.removeProperty('--ink-dx'), this.contentSpan.style.removeProperty('--ink-dy')
+  const cs = getComputedStyle(this.contentSpan)
+  const ctx = (AMark._inkCtx || (AMark._inkCtx = document.createElement('canvas').getContext('2d')))
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`
+  const mt = ctx.measureText(text)
+  // centre de l'encre (depuis le début du texte) et centre de la boite
+  const inkX = (mt.actualBoundingBoxRight - mt.actualBoundingBoxLeft) / 2
+  const ddx = mt.width / 2 - inkX
+  const ddy = ((mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) - (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent)) / 2
+  this.contentSpan.style.setProperty('--ink-dx', `${(ddx / 100).toFixed(4)}em`)
+  this.contentSpan.style.setProperty('--ink-dy', `${(ddy / 100).toFixed(4)}em`)
 }
 
   get domId(){return this._domid || (this._domid = `amark-${this.id}`)}
