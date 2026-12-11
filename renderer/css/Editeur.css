@@ -34,7 +34,7 @@ div.mini_editeur.longtext div.fields {
   flex-direction: column;
   height: 100%;
 }
-div.mini_editeur.longtext input[type="text"],
+/* (champ « Variable » gardé : toute marque, #401, #451) */
 div.mini_editeur.longtext textarea.short-text {
   display:none;
 }
@@ -178,6 +178,8 @@ body div.panneau-ui.mini_editeur textarea {
   border-radius: 8px;
   line-height: 1.45;
 }
+/* Texte long : champ en taille lisible (#451) */
+body div.panneau-ui.mini_editeur.longtext textarea { font-size: 18px; }
 body div.panneau-ui.mini_editeur > div.panneau-foot {
   margin: 24px -32px -24px;
   bottom: -24px;
@@ -187,6 +189,8 @@ body div.panneau-ui.mini_editeur > div.panneau-foot {
   gap: 10px;
 }
 body div.panneau-ui.mini_editeur > div.panneau-foot::after { content: none; }
+/* « Renoncer » à gauche du pied (#451) */
+body div.panneau-ui.mini_editeur > div.panneau-foot button.cancel { margin-right: auto; }
 body div.panneau-ui.mini_editeur { background-color: white; }
 body div.panneau-ui.mini_editeur > div.panneau-head { background-color: #f2f2f2; border-bottom-color: #dcdcdc; }
 body div.panneau-ui.mini_editeur > div.panneau-foot { background-color: white; border-top-color: #ececec; }

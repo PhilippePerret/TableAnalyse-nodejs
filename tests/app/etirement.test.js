@@ -66,7 +66,7 @@ T.test('accord étiré, édité puis validé : il garde son trait (#276)', async
       if ( how == 'nouveau texte' ) e.textField.value = 'G7'
       if ( how == 'Entrée' ) {
         e.textField.focus()
-        for ( const type of ['keydown', 'keypress', 'keyup'] ) e.textField.dispatchEvent(new KeyboardEvent(type, {bubbles: true, cancelable: true, key: 'Enter', code: 'Enter'}))
+        for ( const type of ['keydown', 'keypress', 'keyup'] ) e.textField.dispatchEvent(new KeyboardEvent(type, {bubbles: true, cancelable: true, key: 'Enter', code: 'Enter', metaKey: true}))
       } else {
         const ok = e.btnOK.getBoundingClientRect()
         await real(ok.left + ok.width / 2, ok.top + ok.height / 2)

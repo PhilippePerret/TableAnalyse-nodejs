@@ -158,7 +158,7 @@ export class Editeur {
     if ( this.isLongText ) {
       return this.textarea.value
     } else {
-      return this.textField.value.replace(/\n/g, ' ')
+      return this.textField.value
     }
   }
 
@@ -167,7 +167,7 @@ export class Editeur {
     if ( this.isLongText ) {
       this.textarea.value = v.replace(/__RET__/g,"\n")
     } else {
-      this.textField.value = v
+      this.textField.value = String(v).replace(/__RET__/g, "\n")
     }
   }
 
@@ -180,7 +180,7 @@ export class Editeur {
   build(){
     const o = DCreate('DIV', {class:'mini_editeur hidden'})
     // Champ de saisie : 3 lignes au moins (texte entier visible, #445) ;
-    // Entrée valide (pas de retour à la ligne)
+    // Cmd + Entrée valide
     this.textField = DCreate('TEXTAREA', {class: 'short-text', rows: '3'})
     o.appendChild(this.textField)
     this.textarea = DCreate('TEXTAREA',{})
@@ -200,15 +200,16 @@ export class Editeur {
     ]})
     // Aspect (#262, « carte à entête ») : entête avec le titre et le
     // bouton du type, champ dans le corps, valeurs déjà utilisées en
-    // grille sous le champ, « Renoncer » et « OK » à droite du pied
+    // grille sous le champ, « Renoncer » à gauche du pied, « OK » à droite
     o.appendChild(DCreate('DIV', {class:'body', inner:[DCreate('DIV', {class:'fields', inner:[this.suggestMenu, this.textField, this.textarea, this.variablesHint, this.variableRow]}), this.suggestPane]}))
     const divBoutons = DCreate('DIV', {class:'buttons'})
     // « Renoncer » hors de l'ordre des tabulations ; OK le dernier
     // Image construite depuis du code Mus (boite à outils, #330) : son
     // code, à éditer dans la boite à outils
     this.btnMus = DCreate('BUTTON', {text:t('ui.buttons.edit_mus'), class:'edit-mus hidden', tabindex:'-1'})
+    // (« Renoncer » à gauche, comme dans les autres panneaux, #451)
+    divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.renounce'), class:'cancel btn-close', tabindex:'-1', style:'float:left;'}))
     divBoutons.appendChild(this.btnMus)
-    divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.renounce'), class:'cancel btn-close', tabindex:'-1'}))
     divBoutons.appendChild(DCreate('BUTTON', {text:t('ui.buttons.ok'), class:'ok btn-default'}))
     o.appendChild(divBoutons)
     this.obj = o
@@ -400,28 +401,17 @@ export class Editeur {
     // console.log("e.key = '%s'", e.key)
     // Bouton sélectionné (Tab) : Entrée le joue (comportement normal)
     if ( e.target.tagName == 'BUTTON' ) return true
+    // Champ de texte (court ou long) : Entrée, retour à la ligne ;
+    // Cmd + Entrée valide (cf. onKeyDown)
     if (e.key == 'Enter') {
-      if ( this.isLongText ) {
-        if ( cmdKey(e) ) {
-          
-        } else {
-          return true 
-        }
-      } else { 
-        return onRelease(e, () => this.onClickOK.call(this, e))
-      }
+      if ( !cmdKey(e) ) return true
     }
     else if (e.key == 'Backspace') return stopEvent(e)
     else return true
   }
   onKeyDown(e){
-    // (champ court : Entrée valide, jamais de retour à la ligne, #445)
-    // (keydown empêché : plus de keypress, validation ici)
-    if ( !this.isLongText && e.key == 'Enter' && e.target === this.textField ) {
-      e.preventDefault()
-      return onRelease(e, () => this.onClickOK.call(this, e))
-    }
-    if (this.isLongText && cmdKey(e) && e.key == 'Enter') {
+    // Cmd + Entrée : validation (champ court comme texte long, #445)
+    if (cmdKey(e) && e.key == 'Enter') {
       return onRelease(e, () => this.onClickOK.call(this, e))
     }
   }
