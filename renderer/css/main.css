@@ -888,10 +888,16 @@ div#text_styles_panel div.text-styles-intro { margin-top: 20px; font-size: 15px;
 div#text_styles_panel div.text-styles-intro + textarea.text-styles-code { margin-top: 8px; }
 
 /* Liste des marques (#428, cf. MarksListPanel.js) */
-div#marks_list_panel { position: fixed; top: 100px; left: calc(50% - 250px); z-index: 4500; }
+/* Tiroir : bord droit, toute la hauteur sous la bande du titre */
+div#marks_list_panel.drawer {
+  position: fixed !important; top: var(--drawer-top, 0px) !important; right: 0 !important; bottom: 0 !important;
+  left: auto !important; transform: none !important; z-index: 4500;
+  display: flex; flex-direction: column; border-radius: 0; max-height: none !important;
+}
+div#marks_list_panel.drawer > div.panneau-head { cursor: default; }
 div#marks_list_panel div.ml-filter { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
 div#marks_list_panel div.ml-filter label { font-weight: 550; }
-div#marks_list_panel div.ml-body { max-height: 420px; overflow-y: auto; margin-top: 14px; border-bottom: 1px solid #c8c8c8; }
+div#marks_list_panel div.ml-body { flex: 1; min-height: 0; overflow-y: auto; margin-top: 14px; border-bottom: 1px solid #c8c8c8; }
 div#marks_list_panel table { border-collapse: collapse; font-size: 15px; }
 div#marks_list_panel th { text-align: left; font-weight: 550; font-size: 13px; color: #555; padding: 6px 10px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #f6f6f6; z-index: 1; }
 div#marks_list_panel td { padding: 5px 10px; border-bottom: 1px solid #e6e6e6; background: #fff; cursor: pointer; white-space: nowrap; }

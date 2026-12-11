@@ -624,7 +624,7 @@ prefs:
   animation_tempo:        {label: "Tempo de la animación"}
   autosave:               {label: "Guardado automático"}
   auto_update:            {label: "Actualización automática de la aplicación"}
-  help_format:            {label: "Ayuda abierta con el atajo ⌘ + Mayús + m"}
+  help_format:            {label: "Ayuda abierta con el atajo ⌘ + Mayús + h"}
   voice_mic_open:         {label: "Micrófono del control por voz", cb_label: "abierto al activar"}
   voice_delay:            {label: "Pausa máx. entre partes del comando"}
   mark_creation_click:    {label: "Creación de una nueva marca"}

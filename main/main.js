@@ -620,13 +620,13 @@ function buildMenu(){
         , {label: t('ui.menu.save'),            accelerator: 'CmdOrCtrl+S', click: () => sendMenuCommand('save')}
         , {type: 'separator'}
         , {label: t('ui.menu.infos'),           accelerator: 'CmdOrCtrl+Shift+I', click: () => sendMenuCommand('infosAnalyse')}
-        , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+Shift+H', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
+        , {label: t('ui.menu.history'),         click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
         , {label: t('ui.menu.show_in_finder'),  click: () => current && showInFinder(current.path, true)}
         , {type: 'separator'}
         , {label: t('ui.menu.help'), submenu: [
-              {label: t('ui.menu.help_manual'), accelerator: 'CmdOrCtrl+Shift+M', registerAccelerator: false, click: openManualPref}
+              {label: t('ui.menu.help_manual'), accelerator: 'CmdOrCtrl+Shift+H', registerAccelerator: false, click: openManualPref}
             , {type: 'separator'}
             , {label: t('ui.menu.help_html'),   click: () => openManual('html')}
             , {label: t('ui.menu.help_pdf'),    click: () => openManual('pdf')}

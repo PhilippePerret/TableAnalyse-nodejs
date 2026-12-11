@@ -1,6 +1,8 @@
 /**
  * Liste des marques (#428)
  * ------------------------
+ * Tiroir sur le bord droit de la fenêtre, sur toute sa hauteur (sous la
+ * bande du titre).
  * Toutes les marques de l'analyse, par système, dans l'ordre où elles
  * apparaissent sur le système (de gauche à droite ; au même endroit, de
  * haut en bas). Menu « Marque > Liste des marques… ».
@@ -22,6 +24,8 @@ import { Systeme } from './Systeme.js'
 import { AMARQUES_TYPES } from './Constants.js'
 import { BorderEditor } from './BorderEditor.js'
 import { addPanelHead } from './Panneau.js'
+import { draggable } from './lib/interact.js'
+import { topInset } from './handies.js'
 import { setModified } from './Current.js'
 import { on } from './events.js'
 import { t } from './i18n.js'
@@ -89,21 +93,27 @@ class MarksListPanelClass {
       , this.tbody
     ]})
     const btnClose = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.close'), style: 'float:left;'})
-    this.panel = DCreate('DIV', {id: 'marks_list_panel', inner: [
+    this.panel = DCreate('DIV', {id: 'marks_list_panel', class: 'drawer', inner: [
         DCreate('DIV', {class: 'ml-filter', inner: [DCreate('LABEL', {text: T('type')}), this.select]})
       , DCreate('DIV', {class: 'ml-body', inner: [table]})
       , DCreate('DIV', {class: 'buttons', inner: [btnClose]})
     ]})
     document.body.appendChild(this.panel)
-    addPanelHead(this.panel, {title: T('title'), onClose: this.close.bind(this)})
+    addPanelHead(this.panel, {title: T('title'), onClose: this.close.bind(this), place: false})
+    // Tiroir : fixé au bord droit, sous la bande du titre
+    draggable(this.panel, 'disable')
+    this.setTop()
     listen(btnClose, 'click', (e) => { e.stopPropagation() ; this.close() })
     this.build()
     if ( !this.observed ) {
       this.observed = true
       on('selection:changed', () => this.panel && this.markSelection())
       on('analyse:modified', () => this.panel && this.schedule())
+      window.addEventListener('resize', () => this.panel && this.setTop())
     }
   }
+
+  setTop(){ this.panel.style.setProperty('--drawer-top', `${topInset()}px`) }
 
   close(){
     this.panel && this.panel.remove()

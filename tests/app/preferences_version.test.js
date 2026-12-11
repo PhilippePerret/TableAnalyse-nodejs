@@ -31,7 +31,7 @@ T.test('sans baratin : libellés exacts, aucune description (#282)', async () =>
     const next = divOf(id).nextElementSibling
     T.no(next && next.classList.contains('description'), `${id} : aucune description`)
   }
-  T.ok(divOf('help_format').textContent.includes('Aide (⌘ + Maj + m)'), 'libellé de l’aide')
+  T.ok(divOf('help_format').textContent.includes('Aide (⌘ + Maj + h)'), 'libellé de l’aide')
   T.ok(divOf('note_char').textContent.includes('Signe avant note'), 'libellé du caractère des notes')
   T.eq([...P.querySelectorAll('#pref-note_char option')].map(o => o.textContent), ['_ (_F)', ': (:F)', '! (!F)', '^ (^F)'], 'menu du caractère des notes')
 })

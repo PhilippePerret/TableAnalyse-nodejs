@@ -624,7 +624,7 @@ prefs:
   animation_tempo:        {label: "アニメーションのテンポ"}
   autosave:               {label: "自動保存"}
   auto_update:            {label: "アプリケーションの自動更新"}
-  help_format:            {label: "⌘ + Shift + m で開くヘルプ"}
+  help_format:            {label: "⌘ + Shift + h で開くヘルプ"}
   voice_mic_open:         {label: "音声コマンドのマイク", cb_label: "有効化時にオン"}
   voice_delay:            {label: "コマンド区切りの最大待ち時間"}
   mark_creation_click:    {label: "新しいマークの作成"}

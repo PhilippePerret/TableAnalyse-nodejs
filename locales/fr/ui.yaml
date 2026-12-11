@@ -624,7 +624,7 @@ prefs:
   animation_tempo:        {label: "Tempo de l’animation"}
   autosave:               {label: "Sauvegarde automatique"}
   auto_update:            {label: "Mise à jour automatique"}
-  help_format:            {label: "Aide (⌘ + Maj + m)"}
+  help_format:            {label: "Aide (⌘ + Maj + h)"}
   voice_mic_open:         {label: "Micro", cb_label: "ouvert à l’activation"}
   voice_delay:            {label: "Délai entre parties"}
   mark_creation_click:    {label: "Création marque"}

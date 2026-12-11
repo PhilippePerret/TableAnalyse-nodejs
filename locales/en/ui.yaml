@@ -624,7 +624,7 @@ prefs:
   animation_tempo:        {label: "Animation tempo"}
   autosave:               {label: "Autosave"}
   auto_update:            {label: "Automatic application update"}
-  help_format:            {label: "Help opened by the ⌘ + Shift + m shortcut"}
+  help_format:            {label: "Help opened by the ⌘ + Shift + h shortcut"}
   voice_mic_open:         {label: "Voice command microphone", cb_label: "open on activation"}
   voice_delay:            {label: "Max delay between command parts"}
   mark_creation_click:    {label: "New mark creation"}

@@ -12,7 +12,7 @@ import { AnalyseSaver } from './AnalyseSaver.js'
 import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
 import { Animation } from './Animation.js'
-import { History } from './History.js'
+import { MarksListPanel } from './MarksListPanel.js'
 import { MarksClipboard } from './MarksClipboard.js'
 import { Groups } from './Groups.js'
 import { Split } from './Split.js'
@@ -193,9 +193,9 @@ export function onKeyDownUniversel(e){
         if ( inTextField(e) ) return null
         return onRelease(e, () => e.shiftKey ? Cancel.unzLast(e) : Cancel.zLast(e))
       case 'm':
-        // Manuel (format choisi dans les préférences) : ⌘/Ctrl + Maj + M (#258)
+        // Liste des marques : ⌘/Ctrl + Maj + m (#428)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => invoke('app:openManualPref').catch(err => console.error(err)))
+        return onRelease(e, () => Analyse.current && MarksListPanel.toggle())
       case 'p':
         // Partition rapide : ⌘/Ctrl + Maj + p (#333) ; ⌘ et Maj encore
         // tenus : panneau ouvert sans attendre leur relâchement (#421)
@@ -210,9 +210,10 @@ export function onKeyDownUniversel(e){
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Voice.toggle())
       case 'h':
-        // Historique de l'analyse : ⌘/Ctrl + Maj + h (#363)
+        // Manuel (format choisi dans les préférences) : ⌘/Ctrl + Maj + h
+        // (#258, #428)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => Analyse.current && History.show())
+        return onRelease(e, () => invoke('app:openManualPref').catch(err => console.error(err)))
       case 'w':
         // Fermer l'analyse : ⌘/Ctrl + w (#361)
         if ( e.shiftKey || e.altKey ) return null

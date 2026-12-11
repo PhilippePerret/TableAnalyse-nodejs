@@ -624,7 +624,7 @@ prefs:
   animation_tempo:        {label: "애니메이션 템포"}
   autosave:               {label: "자동 저장"}
   auto_update:            {label: "애플리케이션 자동 업데이트"}
-  help_format:            {label: "⌘ + Shift + m 단축키로 여는 도움말"}
+  help_format:            {label: "⌘ + Shift + h 단축키로 여는 도움말"}
   voice_mic_open:         {label: "음성 명령 마이크", cb_label: "활성화 시 켜기"}
   voice_delay:            {label: "명령 부분 사이 최대 대기 시간"}
   mark_creation_click:    {label: "새 표시 만들기"}
