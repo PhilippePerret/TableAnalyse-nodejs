@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "Tamaño de las marcas de préstamo"}
   marque_cellule_size:    {label: "Tamaño de los nombres de células"}
   marque_motif_size:      {label: "Tamaño de los nombres de motivos"}
+  marque_ntx_l_size:      {label: "Tamaño de las letras en círculo"}
+  marque_ntx_n_size:      {label: "Tamaño de los números de nota"}
   thiness_segment_line:   {label: "Grosor del trazo de segmentos"}
   thiness_cellule_line:   {label: "Grosor del trazo de células"}
   thiness_motif_line:     {label: "Grosor del marco de los motivos"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "Grosor del trazo de los préstamos"}
   border_cadence:         {label: "Grosor del trazo de las cadencias"}
   border_note:            {label: "Grosor del óvalo de los tipos de nota"}
+  border_text_note:       {label: "Grosor del círculo de las letras"}
   border_form:            {label: "Grosor del marco de las formas (versión marco)"}
   border_measure:         {label: "Grosor del marco de los números de compás (línea)"}
   intensity_circle:       {label: "Intensidad del borde de los círculos"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "Intensidad del trazo de los préstamos"}
   intensity_cadence:      {label: "Intensidad del trazo de las cadencias"}
   intensity_note:         {label: "Intensidad del óvalo de los tipos de nota"}
+  intensity_text_note:    {label: "Intensidad del círculo de las letras"}
   intensity_form:         {label: "Intensidad del marco de las formas (versión marco)"}
   intensity_measure:      {label: "Intensidad del marco de los números de compás (línea)"}
   marque_pedale_size:     {label: "Tamaño de los pedales"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "Partes"
     section: "Secciones"
     segment: "Segmentos"
+    ntx_l: "Letras en círculo"
+    ntx_n: "Números de nota"
 
 prefs_rows:
   thickness: "grosor"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "Contorno de tipo de nota"
     form: "Porción (marco)"
     measure: "Borde núm. compás"
+    text_note: "Letra en círculo"
 
 prefs_lock:
   label: "análisis"
@@ -774,6 +781,7 @@ marks:
     seg: {name: "Segmento",      message: "Leyenda (vacía si no hay)", default: "miembro 1"}
     img: {name: "Imagen",        message: "Imagen que insertar (ruta en la carpeta 'images')"}
     txt: {name: "Texto",         message: "Texto que mostrar"}
+    ntx: {name: "Nota de texto", message: "Letra o número de la nota"}
     ped: {name: "Pedal",         message: "Grado del pedal"}
     cir: {name: "Círculo"}
     ext: {name: "Fragmento de partitura", message: "Compás(es) a extraer (p. ej. 12, 12-13 o 1,3,5)"}
@@ -784,6 +792,9 @@ marks:
     cel:  {name: "Célula"}
     bxt:  {name: "Texto en recuadro", default: "Texto **con estilo** y _con estilo_."}
     box:  {name: "Recuadro simple"}
+  text_notes:
+    l: {name: "Letra en un círculo"}
+    n: {name: "Número de nota"}
   texts:
     size1: {name: "Grande",           default: "Texto grande"}
     size2: {name: "Mediano",          default: "Texto mediano"}

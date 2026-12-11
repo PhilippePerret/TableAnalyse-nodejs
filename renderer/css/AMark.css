@@ -1061,3 +1061,22 @@ span.circled { position: relative; top: .08em; margin: 0 .04em; }
 
 /* Code (« `texte` ») : police réduite à la hauteur du texte qui l'entoure (#454) */
 div.amark span.content code { font-size: .82em; }
+
+/* Notes de texte (#461) : lettre dans un cercle, comme un cercle (lettre
+   au centre de l'encre, cf. AMark#centerInk) ; numéro entre crochets */
+/* (tailles : préférences marque_ntx_l_size, marque_ntx_n_size) */
+div.amark.ntx.l {
+  /* (cercle de la même taille, lettre plus grande dedans) */
+  width: 1.26em; height: 1.26em; box-sizing: border-box;
+  border: 2px solid #333; border-radius: 50%; /* (épaisseur : préférence border_text_note) */
+}
+div.amark.ntx.l span.content {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; pointer-events: none;
+  transform: translate(var(--ink-dx, 0), var(--ink-dy, 0));
+}
+div.amark.ntx.n span.content { white-space: nowrap; }
+div.amark.ntx.n span.content::before { content: "["; }
+div.amark.ntx.n span.content::after  { content: "]"; }
+div.amark.ntx span.content { padding: 0; }

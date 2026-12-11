@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "Größe der Ausweichungsmarkierungen"}
   marque_cellule_size:    {label: "Größe der Zellennamen"}
   marque_motif_size:      {label: "Größe der Motivnamen"}
+  marque_ntx_l_size:      {label: "Größe der Buchstaben im Kreis"}
+  marque_ntx_n_size:      {label: "Größe der Notiznummern"}
   thiness_segment_line:   {label: "Linienstärke der Segmente"}
   thiness_cellule_line:   {label: "Linienstärke der Zellen"}
   thiness_motif_line:     {label: "Rahmenstärke der Motive"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "Linienstärke der Ausweichungen"}
   border_cadence:         {label: "Linienstärke der Kadenzen"}
   border_note:            {label: "Stärke des Ovals der Notentypen"}
+  border_text_note:       {label: "Kreisstärke der Buchstaben"}
   border_form:            {label: "Rahmenstärke der Formteile (Rahmenversion)"}
   border_measure:         {label: "Rahmenstärke der Taktnummern (Zeile)"}
   intensity_circle:       {label: "Randintensität der Kreise"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "Linienintensität der Ausweichungen"}
   intensity_cadence:      {label: "Linienintensität der Kadenzen"}
   intensity_note:         {label: "Intensität des Ovals der Notentypen"}
+  intensity_text_note:    {label: "Kreisintensität der Buchstaben"}
   intensity_form:         {label: "Rahmenintensität der Formteile (Rahmenversion)"}
   intensity_measure:      {label: "Rahmenintensität der Taktnummern (Zeile)"}
   marque_pedale_size:     {label: "Größe der Orgelpunkte"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "Teile"
     section: "Abschnitte"
     segment: "Segmente"
+    ntx_l: "Buchstaben im Kreis"
+    ntx_n: "Notiznummern"
 
 prefs_rows:
   thickness: "Stärke"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "Notentyp-Umriss"
     form: "Abschnitt (Rahmen)"
     measure: "Rand Taktnr."
+    text_note: "Buchstabe im Kreis"
 
 prefs_lock:
   label: "Analyse"
@@ -774,6 +781,7 @@ marks:
     seg: {name: "Segment",       message: "Beschriftung (leer, wenn keine)", default: "Glied 1"}
     img: {name: "Bild",          message: "Einzufügendes Bild (Pfad im Ordner 'images')"}
     txt: {name: "Text",          message: "Anzuzeigender Text"}
+    ntx: {name: "Textnotiz", message: "Buchstabe oder Nummer der Notiz"}
     ped: {name: "Orgelpunkt",    message: "Stufe des Orgelpunkts"}
     cir: {name: "Kreis"}
     ext: {name: "Partiturausschnitt", message: "Zu extrahierende Takt(e) (z. B. 12, 12-13 oder 1,3,5)"}
@@ -784,6 +792,9 @@ marks:
     cel:  {name: "Zelle"}
     bxt:  {name: "Text im Rahmen",   default: "**Formatierter** und _formatierter_ Text."}
     box:  {name: "Einfacher Rahmen"}
+  text_notes:
+    l: {name: "Buchstabe im Kreis"}
+    n: {name: "Notiznummer"}
   texts:
     size1: {name: "Groß",             default: "Großer Text"}
     size2: {name: "Mittel",           default: "Mittlerer Text"}

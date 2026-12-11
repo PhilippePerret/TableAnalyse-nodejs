@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "借用标记大小"}
   marque_cellule_size:    {label: "动机单元名称大小"}
   marque_motif_size:      {label: "动机名称的大小"}
+  marque_ntx_l_size:      {label: "圆圈字母大小"}
+  marque_ntx_n_size:      {label: "注释编号大小"}
   thiness_segment_line:   {label: "片段线条粗细"}
   thiness_cellule_line:   {label: "动机单元线条粗细"}
   thiness_motif_line:     {label: "动机框线粗细"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "借用线条粗细"}
   border_cadence:         {label: "终止式线条粗细"}
   border_note:            {label: "音符类型椭圆粗细"}
+  border_text_note:       {label: "字母圆圈粗细"}
   border_form:            {label: "曲式框粗细（框版本）"}
   border_measure:         {label: "小节号框粗细（行）"}
   intensity_circle:       {label: "圆圈边框浓度"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "借用线条浓度"}
   intensity_cadence:      {label: "终止式线条浓度"}
   intensity_note:         {label: "音符类型椭圆浓度"}
+  intensity_text_note:    {label: "字母圆圈强度"}
   intensity_form:         {label: "曲式框浓度（框版本）"}
   intensity_measure:      {label: "小节号框浓度（行）"}
   marque_pedale_size:     {label: "持续音大小"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "部"
     section: "段"
     segment: "片段"
+    ntx_l: "圆圈字母"
+    ntx_n: "注释编号"
 
 prefs_rows:
   thickness: "粗细"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "音符类型轮廓"
     form: "部分（框）"
     measure: "小节号边框"
+    text_note: "圆圈字母"
 
 prefs_lock:
   label: "分析"
@@ -773,6 +780,7 @@ marks:
     seg: {name: "片段",          message: "说明（无则留空）", default: "成员 1"}
     img: {name: "图像",          message: "要插入的图像（'images' 文件夹中的路径）"}
     txt: {name: "文本",          message: "要显示的文本"}
+    ntx: {name: "文本注释", message: "注释的字母或编号"}
     ped: {name: "持续音",        message: "持续音的级数"}
     cir: {name: "圆圈"}
     ext: {name: "乐谱片段", message: "要提取的小节（例如 12、12-13 或 1,3,5）"}
@@ -783,6 +791,9 @@ marks:
     cel:  {name: "动机单元"}
     bxt:  {name: "方框内文本",       default: "**带格式**和_带格式_的文本。"}
     box:  {name: "简单方框"}
+  text_notes:
+    l: {name: "圆圈字母"}
+    n: {name: "注释编号"}
   texts:
     size1: {name: "大",               default: "大号文本"}
     size2: {name: "中",               default: "中号文本"}

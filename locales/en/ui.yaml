@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "Size of borrowing marks"}
   marque_cellule_size:    {label: "Size of cell names"}
   marque_motif_size:      {label: "Motif name size"}
+  marque_ntx_l_size:      {label: "Circled letter size"}
+  marque_ntx_n_size:      {label: "Note number size"}
   thiness_segment_line:   {label: "Segment line thickness"}
   thiness_cellule_line:   {label: "Cell line thickness"}
   thiness_motif_line:     {label: "Motif frame thickness"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "Borrowing line thickness"}
   border_cadence:         {label: "Cadence line thickness"}
   border_note:            {label: "Note type oval thickness"}
+  border_text_note:       {label: "Circled letter border width"}
   border_form:            {label: "Form frame thickness (frame version)"}
   border_measure:         {label: "Bar number box thickness (line)"}
   intensity_circle:       {label: "Circle border intensity"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "Borrowing line intensity"}
   intensity_cadence:      {label: "Cadence line intensity"}
   intensity_note:         {label: "Note type oval intensity"}
+  intensity_text_note:    {label: "Circled letter border intensity"}
   intensity_form:         {label: "Form frame intensity (frame version)"}
   intensity_measure:      {label: "Bar number box intensity (line)"}
   marque_pedale_size:     {label: "Size of pedals"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "Parts"
     section: "Sections"
     segment: "Segments"
+    ntx_l: "Circled letters"
+    ntx_n: "Note numbers"
 
 prefs_rows:
   thickness: "thickness"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "Note type outline"
     form: "Portion (frame)"
     measure: "Measure no. border"
+    text_note: "Circled letter"
 
 prefs_lock:
   label: "analysis"
@@ -774,6 +781,7 @@ marks:
     seg: {name: "Segment",       message: "Caption (empty if none)", default: "member 1"}
     img: {name: "Image",         message: "Image to insert (path in the 'images' folder)"}
     txt: {name: "Text",          message: "Text to display"}
+    ntx: {name: "Text note", message: "Letter or number of the note"}
     ped: {name: "Pedal",         message: "Degree of the pedal"}
     cir: {name: "Circle"}
     ext: {name: "Score Excerpt", message: "Bar(s) to extract (e.g. 12, 12-13 or 1,3,5)"}
@@ -784,6 +792,9 @@ marks:
     cel:  {name: "Cell"}
     bxt:  {name: "Text in box",      default: "**Styled** and _styled_ text."}
     box:  {name: "Simple box"}
+  text_notes:
+    l: {name: "Circled letter"}
+    n: {name: "Note number"}
   texts:
     size1: {name: "Large",            default: "Large text"}
     size2: {name: "Medium",           default: "Medium text"}

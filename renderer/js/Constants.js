@@ -24,6 +24,32 @@ export const TAILLES_TEXTE = {
   , 'idx'   : {name:t('ui.marks.texts.idx.name')  ,value:'idx'    ,shortcut:'i' ,default:t('ui.marks.texts.idx.default')}
 }
 
+/**
+ * Notes de texte (#461) : lettre dans un cercle (a… z, aa, ab…) ou numéro
+ * entre crochets ([1], [2]…) ; par défaut, la suivante de celles qui
+ * existent
+ */
+export function textNoteIndex(sub, v){
+  v = String(v ?? '').trim().toLowerCase()
+  if ( sub == 'n' ) return /^\d+$/.test(v) ? Number(v) : 0
+  if ( !/^[a-z]+$/.test(v) ) return 0
+  return [...v].reduce((n, c) => n * 26 + (c.charCodeAt(0) - 96), 0)
+}
+export function textNoteValue(sub, i){
+  if ( sub == 'n' ) return String(i)
+  let s = ''
+  for ( let n = i ; n > 0 ; n = Math.floor((n - 1) / 26) ) s = String.fromCharCode(97 + (n - 1) % 26) + s
+  return s
+}
+export function nextTextNote(sub){
+  const max = Math.max(0, ...AObjet.items.filter(m => m.type == 'ntx' && m.subtype == sub).map(m => textNoteIndex(sub, m.content)))
+  return textNoteValue(sub, max + 1)
+}
+export const TYPES_NOTE_TEXTE = {
+    'l' : {name:t('ui.marks.text_notes.l.name'), value:'l', shortcut:'l', default: () => nextTextNote('l')}
+  , 'n' : {name:t('ui.marks.text_notes.n.name'), value:'n', shortcut:'n', default: () => nextTextNote('n')}
+}
+
 // :full, nom entier (nomenclature de l'export) quand :name est abrégé
 export const TYPES_NOTES = {
   'np': {name:t('ui.marks.notes.np')   , value:'np', autocontent:'NP'  , shortcut:'p'}
@@ -105,6 +131,7 @@ export const AMARQUES_TYPES = {
   , 'seg': {name:t('ui.marks.types.seg.name')      , shortcut:'s', value:'seg', subtype:true   , emptyOk:true, default:t('ui.marks.types.seg.default'), message:t('ui.marks.types.seg.message')}
   , 'img': {name:t('ui.marks.types.img.name')        , shortcut:'i', value:'img' , default:'image.jpg'  , message:t('ui.marks.types.img.message')}
   , 'txt': {name:t('ui.marks.types.txt.name')        , shortcut:'t', ajustX:0,   ajustY:23       ,value:'txt', subdata:TAILLES_TEXTE,  message:t('ui.marks.types.txt.message')}
+  , 'ntx': {name:t('ui.marks.types.ntx.name')        , shortcut:'L', value:'ntx', subdata:TYPES_NOTE_TEXTE, message:t('ui.marks.types.ntx.message')}
   , 'ped': {name:t('ui.marks.types.ped.name')       , shortcut:'p', ajustX:20,  ajustY:10,    value:'ped', default:'5', message:t('ui.marks.types.ped.message')}
   , 'cir': {name:t('ui.marks.types.cir.name')       , shortcut:'r', value:'cir'}
   , 'lay': {name:t('ui.marks.types.lay.name')       , shortcut:'P', value:'lay', subdata:TYPES_MISE_EN_PAGE, message:t('ui.marks.types.lay.message')}

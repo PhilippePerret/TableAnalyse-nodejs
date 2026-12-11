@@ -36,14 +36,14 @@ const LINES_KEYS = [
     ['circle', 'border_circle'], ['box', 'border_box'], ['cellule', 'thiness_cellule_line']
   , ['text', 'thiness_border'], ['motif', 'thiness_motif_line'], ['segment', 'thiness_segment_line']
   , ['emprunt', 'border_emprunt'], ['cadence', 'border_cadence'], ['note', 'border_note']
-  , ['form', 'border_form'], ['measure', 'border_measure']
+  , ['form', 'border_form'], ['measure', 'border_measure'], ['text_note', 'border_text_note']
 ]
 // Classes d'une marque de chaque type de trait (et bord sur son contenu)
 // : intensité des traits sans réglage (cf. naturalIntensity, #410)
 const NATURAL_PROBES = {
     circle: ['cir'], box: ['bbx box'], cellule: ['bbx cel'], text: ['bbx bxt']
   , motif: ['mot'], segment: ['seg h-up'], emprunt: ['emp'], cadence: ['cad']
-  , note: ['not', true], form: ['bbx prt', true], measure: ['txt mes on-line', true]
+  , note: ['not', true], form: ['bbx prt', true], measure: ['txt mes on-line', true], text_note: ['ntx l']
 }
 // Tailles (tableau de la section « Taille des marques », #281) : [nom,
 // préférence]
@@ -51,6 +51,7 @@ const MARKS_KEYS = [
     ['accords', 'marque_accords_size'], ['harmonie', 'marque_harmonie_size'], ['cadence', 'marque_cadence_type_size']
   , ['modulation', 'marque_modulation_size'], ['emprunt', 'marque_emprunt_size'], ['cellule', 'marque_cellule_size']
   , ['motif', 'marque_motif_size'], ['pedale', 'marque_pedale_size']
+  , ['ntx_l', 'marque_ntx_l_size'], ['ntx_n', 'marque_ntx_n_size']
   , ['partie', 'marque_partie_size'], ['section', 'marque_section_size'], ['segment', 'marque_segment_size']
   , ['texte_1', 'marque_texte_size_1'], ['texte_2', 'marque_texte_size_2'], ['texte_3', 'marque_texte_size_3'], ['texte_4', 'marque_texte_size_4']
 ]

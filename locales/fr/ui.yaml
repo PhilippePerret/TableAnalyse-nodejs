@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "Taille des marques d'emprunt"}
   marque_cellule_size:    {label: "Taille des noms de cellules"}
   marque_motif_size:      {label: "Taille des noms de motifs"}
+  marque_ntx_l_size:      {label: "Taille des lettres cerclées"}
+  marque_ntx_n_size:      {label: "Taille des numéros de note"}
   thiness_segment_line:   {label: "Épaisseur trait segments"}
   thiness_cellule_line:   {label: "Épaisseur trait cellules"}
   thiness_motif_line:     {label: "Épaisseur du cadre des motifs"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "Épaisseur du trait des emprunts"}
   border_cadence:         {label: "Épaisseur du trait des cadences"}
   border_note:            {label: "Épaisseur de l'ovale des types de note"}
+  border_text_note:       {label: "Épaisseur du cercle des lettres"}
   border_form:            {label: "Épaisseur du cadre des formes (version cadre)"}
   border_measure:         {label: "Épaisseur du cadre des numéros de mesure (ligne)"}
   intensity_circle:       {label: "Intensité du bord des cercles"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "Intensité du trait des emprunts"}
   intensity_cadence:      {label: "Intensité du trait des cadences"}
   intensity_note:         {label: "Intensité de l'ovale des types de note"}
+  intensity_text_note:    {label: "Intensité du cercle des lettres"}
   intensity_form:         {label: "Intensité du cadre des formes (version cadre)"}
   intensity_measure:      {label: "Intensité du cadre des numéros de mesure (ligne)"}
   marque_pedale_size:     {label: "Taille des pédales"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "Parties"
     section: "Sections"
     segment: "Segments"
+    ntx_l: "Lettres cerclées"
+    ntx_n: "Numéros de note"
 
 prefs_rows:
   thickness: "épaisseur"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "Contour type de note"
     form: "Portion (cadre)"
     measure: "Bord num. mesure"
+    text_note: "Lettre cerclée"
 
 prefs_lock:
   label: "analyse"
@@ -774,6 +781,7 @@ marks:
     seg: {name: "Segment",       message: "Légende (vide si aucune)", default: "membre 1"}
     img: {name: "Image",         message: "Image à insérer (path dans le dossier 'images')"}
     txt: {name: "Texte",         message: "Texte à afficher"}
+    ntx: {name: "Note de texte", message: "Lettre ou numéro de la note"}
     ped: {name: "Pédale",        message: "Degré de la pédale"}
     cir: {name: "Cercle"}
     ext: {name: "Extrait partition", message: "Mesure(s) à extraire (p.e. 12, 12-13 ou 1,3,5)"}
@@ -784,6 +792,9 @@ marks:
     cel:  {name: "Cellule"}
     bxt:  {name: "Texte dans cadre", default: "Texte **stylé** et _stylé_."}
     box:  {name: "Cadre simple"}
+  text_notes:
+    l: {name: "Lettre dans un cercle"}
+    n: {name: "Numéro de note"}
   texts:
     size1: {name: "Gros",             default: "Gros texte"}
     size2: {name: "Moyen",            default: "Texte moyen"}

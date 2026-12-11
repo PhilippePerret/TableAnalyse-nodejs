@@ -34,6 +34,9 @@ export const PreferencesAppData = {
   , marque_modulation_size  :{type:'inputtext'    ,typeV:'number'   ,default:26    ,unite:'pt' ,selector:'div.aobj.mod span.content', selector_value:'font-size:__VALUE__pt;' ,apply:true}
   , marque_emprunt_size     :{type:'inputtext'    ,typeV:'number'   ,default:24     ,unite:'pt' ,selector:'div.aobj.emp span.content', selector_value:'font-size:__VALUE__pt;' ,apply:true}
   , marque_motif_size       :{type:'inputtext'    ,typeV:'number'   ,default:24      ,unite:'px' ,selector:'div.amark.mot span.content', selector_value:'font-size:__VALUE__px;' ,apply:true}
+  // Notes de texte (#461) : lettre dans un cercle, numéro entre crochets
+  , marque_ntx_l_size       :{type:'inputtext'    ,typeV:'number'   ,default:28      ,unite:'px' ,selector:'div.amark.ntx.l', selector_value:'font-size:__VALUE__px;' ,apply:true}
+  , marque_ntx_n_size       :{type:'inputtext'    ,typeV:'number'   ,default:26      ,unite:'px' ,selector:'div.amark.ntx.n', selector_value:'font-size:__VALUE__px;' ,apply:true}
   , marque_cellule_size     :{type:'inputtext'    ,typeV:'number'   ,default:26      ,unite:'pt' ,selector:'div.amark.cel span.content', selector_value:'font-size:__VALUE__pt;' ,apply:true}
   , thiness_segment_line    :{type:'inputtext'    ,typeV:'number'   ,default:4         ,unite:'px' ,selector:'div.amark.seg'   ,selector_value:'border-width:__VALUE__px;--bw:__VALUE__px;' ,border:'width',apply:true}
   , thiness_cellule_line    :{type:'inputtext'    ,typeV:'number'   ,default:5         ,unite:'px' ,selector:'div.amark.cel'   ,selector_value:'border-width:__VALUE__px;--bw:__VALUE__px;' ,border:'width',apply:true}
@@ -44,6 +47,7 @@ export const PreferencesAppData = {
   , border_emprunt          :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.emp' ,selector_value:'border-top-width:__VALUE__px;border-left-width:__VALUE__px;border-right-width:__VALUE__px;' ,border:'width',apply:true}
   , border_cadence          :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cad' ,selector_value:'border-right-width:__VALUE__px;border-bottom-width:__VALUE__px;' ,border:'width',apply:true}
   , border_note             :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.not span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
+  , border_text_note        :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.ntx.l' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_form             :{type:'inputtext'    ,typeV:'number'   ,default:4  ,unite:'px' ,selector:'div.amark.bbx.prt span.content, div.amark.bbx.prtz span.content, div.amark.bbx.sec span.content, div.amark.bbx.secz span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_measure          :{type:'inputtext'    ,typeV:'number'   ,default:1  ,unite:'px' ,selector:'div.amark.txt.mes.on-line span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , marque_pedale_size      :{type:'inputtext'    ,typeV:'number'   ,default:40             ,unite:'px' ,selector:'div.aobj.ped span.content', selector_value:'font-size:__VALUE__px;width:calc(__VALUE__px / 2);height:calc(__VALUE__px / 2);line-height:calc(__VALUE__px / 2);' ,apply:true}
@@ -216,6 +220,7 @@ const BORDER_KINDS = {
   , emprunt: {width: 'border_emprunt',       selector: 'div.amark.emp'}
   , cadence: {width: 'border_cadence',       selector: 'div.amark.cad'}
   , note:    {width: 'border_note',          selector: 'div.amark.not span.content'}
+  , text_note: {width: 'border_text_note',   selector: 'div.amark.ntx.l'}
   , form:    {width: 'border_form',          selector: 'div.amark.bbx.prt span.content, div.amark.bbx.prtz span.content, div.amark.bbx.sec span.content, div.amark.bbx.secz span.content'}
   , measure: {width: 'border_measure',       selector: 'div.amark.txt.mes.on-line span.content'}
 }

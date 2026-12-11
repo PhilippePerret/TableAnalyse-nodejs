@@ -19,9 +19,13 @@ T.test('« a », « m », « d », « g » : décalage propre à chaque lettre, 
       const range = document.createRange() ; range.selectNodeContents(span)
       const g = range.getBoundingClientRect()
       const fs = parseFloat(st.fontSize), base = g.top + (g.height - (mt.fontBoundingBoxAscent + mt.fontBoundingBoxDescent)) / 2 + mt.fontBoundingBoxAscent
-      const inkX = g.left + (mt.actualBoundingBoxRight - mt.actualBoundingBoxLeft) / 2
+      // (horizontalement : centre de masse de l'encre, centrage optique)
+      const { AMark } = await T.imp('AMark')
+      const k = parseFloat(st.fontSize) / 100
+      ctx.font = `${st.fontStyle} ${st.fontWeight} 100px ${st.fontFamily}`
+      const inkX = g.left + AMark.inkCentroidX(c, ctx.font, ctx.measureText(c)) * k
       const inkY = base + (mt.actualBoundingBoxDescent - mt.actualBoundingBoxAscent) / 2
-      T.ok(Math.abs(inkX - (r.left + r.width / 2)) <= 1.5, `${c} : centré horizontalement (${(inkX - r.left - r.width / 2).toFixed(1)})`)
+      T.ok(Math.abs(inkX - (r.left + r.width / 2)) <= 1.5, `${c} : centré horizontalement (centre de masse) (${(inkX - r.left - r.width / 2).toFixed(1)})`)
       T.ok(Math.abs(inkY - (r.top + r.height / 2)) <= 1.5, `${c} : centré verticalement (${(inkY - r.top - r.height / 2).toFixed(1)})`)
       void fs
     } finally { AObjet.remove(m) }

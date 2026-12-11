@@ -68,9 +68,9 @@ class BorderEditorClass {
 
   open(marks){
     this.close()
-    marks = [marks].flat().filter(m => m.borderTarget || m.textAligns)
+    marks = [marks].flat().filter(m => m.borderTarget || m.textAligns || m.type == 'ntx')
     // (marques sans bord, p.e. textes : alignement seul, toutes alignables)
-    marks.some(m => !m.borderTarget) && (marks = marks.filter(m => m.textAligns))
+    marks.some(m => !m.borderTarget) && (marks = marks.filter(m => m.textAligns || m.type == 'ntx'))
     if ( !marks.length ) return
     // Textes : panneau propre (#390)
     if ( marks.every(m => m.isTextAspect) ) return this.openText(marks)

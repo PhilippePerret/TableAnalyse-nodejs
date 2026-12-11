@@ -586,6 +586,8 @@ prefs:
   marque_emprunt_size:    {label: "Dimensione dei segni di prestito"}
   marque_cellule_size:    {label: "Dimensione dei nomi delle cellule"}
   marque_motif_size:      {label: "Dimensione dei nomi dei motivi"}
+  marque_ntx_l_size:      {label: "Dimensione delle lettere cerchiate"}
+  marque_ntx_n_size:      {label: "Dimensione dei numeri di nota"}
   thiness_segment_line:   {label: "Spessore linea dei segmenti"}
   thiness_cellule_line:   {label: "Spessore linea delle cellule"}
   thiness_motif_line:     {label: "Spessore della cornice dei motivi"}
@@ -595,6 +597,7 @@ prefs:
   border_emprunt:         {label: "Spessore della linea dei prestiti"}
   border_cadence:         {label: "Spessore della linea delle cadenze"}
   border_note:            {label: "Spessore dell'ovale dei tipi di nota"}
+  border_text_note:       {label: "Spessore del cerchio delle lettere"}
   border_form:            {label: "Spessore della cornice delle forme (versione cornice)"}
   border_measure:         {label: "Spessore della cornice dei numeri di battuta (linea)"}
   intensity_circle:       {label: "Intensità del bordo dei cerchi"}
@@ -606,6 +609,7 @@ prefs:
   intensity_emprunt:      {label: "Intensità della linea dei prestiti"}
   intensity_cadence:      {label: "Intensità della linea delle cadenze"}
   intensity_note:         {label: "Intensità dell'ovale dei tipi di nota"}
+  intensity_text_note:    {label: "Intensità del cerchio delle lettere"}
   intensity_form:         {label: "Intensità della cornice delle forme (versione cornice)"}
   intensity_measure:      {label: "Intensità della cornice dei numeri di battuta (linea)"}
   marque_pedale_size:     {label: "Dimensione dei pedali"}
@@ -677,6 +681,8 @@ prefs_marks:
     partie: "Parti"
     section: "Sezioni"
     segment: "Segmenti"
+    ntx_l: "Lettere cerchiate"
+    ntx_n: "Numeri di nota"
 
 prefs_rows:
   thickness: "spessore"
@@ -702,6 +708,7 @@ prefs_lines:
     note: "Contorno tipo di nota"
     form: "Porzione (riquadro)"
     measure: "Bordo num. battuta"
+    text_note: "Lettera cerchiata"
 
 prefs_lock:
   label: "analisi"
@@ -774,6 +781,7 @@ marks:
     seg: {name: "Segmento",      message: "Didascalia (vuota se nessuna)", default: "membro 1"}
     img: {name: "Immagine",      message: "Immagine da inserire (percorso nella cartella 'images')"}
     txt: {name: "Testo",         message: "Testo da mostrare"}
+    ntx: {name: "Nota di testo", message: "Lettera o numero della nota"}
     ped: {name: "Pedale",        message: "Grado del pedale"}
     cir: {name: "Cerchio"}
     ext: {name: "Estratto partitura", message: "Battuta/e da estrarre (es. 12, 12-13 o 1,3,5)"}
@@ -784,6 +792,9 @@ marks:
     cel:  {name: "Cellula"}
     bxt:  {name: "Testo in riquadro", default: "Testo **formattato** e _formattato_."}
     box:  {name: "Riquadro semplice"}
+  text_notes:
+    l: {name: "Lettera cerchiata"}
+    n: {name: "Numero di nota"}
   texts:
     size1: {name: "Grande",           default: "Testo grande"}
     size2: {name: "Medio",            default: "Testo medio"}

@@ -579,7 +579,7 @@ get system(){
 build_and_observe(){
   this.build()
   // (texte d'un cercle : au centre de l'encre, polices chargées, #456)
-  if ( this.type == 'cir' ) { this.centerInk() ; document.fonts && document.fonts.ready.then(() => this.centerInk()) }
+  if ( this.type == 'cir' || this.type == 'ntx' ) { this.centerInk() ; document.fonts && document.fonts.ready.then(() => this.centerInk()) }
   this.observe()
   this.associateWithSystem()
   // Verrouillage enregistré
@@ -1130,7 +1130,8 @@ get contextMenuItems(){
   ]
   // « Aspect… » juste sous « Verrouiller » (#388) : bord, taille et
   // alignement du texte (#287, #348)
-  ;(this.borderTarget || this.textAligns) && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
+  // (note de texte : « Aspect… », numéro compris, #461)
+  ;(this.borderTarget || this.textAligns || this.type == 'ntx') && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
   items.push(
       {label: T('edit'), value: 'edit'}
     , {type: 'separator'}
@@ -1224,6 +1225,8 @@ get borderTarget(){
   // Textes : bords réglables (« Aspect », #390)
   if ( this.isTextAspect ) return 'content'
   if ( ['cir', 'mot', 'seg', 'emp', 'cad'].includes(this.type) ) return 'obj'
+  // Note de texte, lettre dans un cercle : comme un cercle (#461)
+  if ( this.type == 'ntx' && this.subtype == 'l' ) return 'obj'
   if ( this.type == 'bbx' && ['box', 'cel', 'bxt'].includes(this.subtype) ) return 'obj'
   return null
 }
@@ -1704,7 +1707,7 @@ get borderPrefKey(){
   if ( this.isFormeCadre ) return 'border_form'
   if ( this.type == 'bbx' ) return {box: 'border_box', cel: 'thiness_cellule_line', bxt: 'thiness_border'}[this.subtype]
   if ( this.isTextAspect ) return null // (textes : aucune préférence de bord, #390)
-  return {cir: 'border_circle', mot: 'thiness_motif_line', seg: 'thiness_segment_line', emp: 'border_emprunt', cad: 'border_cadence', not: 'border_note', txt: 'border_measure'}[this.type]
+  return {cir: 'border_circle', mot: 'thiness_motif_line', seg: 'thiness_segment_line', emp: 'border_emprunt', cad: 'border_cadence', not: 'border_note', txt: 'border_measure', ntx: 'border_text_note'}[this.type]
 }
 // Préférence de la propriété +prop+ ('width', 'intensity') du bord
 borderPrefKeyOf(prop){
@@ -2170,21 +2173,45 @@ set content(v){
 }
 
 /**
+ * Abscisse (px, police +font+ à 100 px) du centre de masse de l'encre du
+ * texte +text+, depuis son point de départ (#461)
+ */
+static inkCentroidX(text, font, mt){
+  const pad = 20
+  const w = Math.ceil(mt.actualBoundingBoxLeft + mt.actualBoundingBoxRight) + 2 * pad
+  const h = Math.ceil(mt.actualBoundingBoxAscent + mt.actualBoundingBoxDescent) + 2 * pad
+  if ( !(w > 0 && h > 0) ) return (mt.actualBoundingBoxRight - mt.actualBoundingBoxLeft) / 2
+  const c = document.createElement('canvas') ; c.width = w ; c.height = h
+  const g = c.getContext('2d', {willReadFrequently: true})
+  g.font = font
+  const x0 = pad + mt.actualBoundingBoxLeft
+  g.fillText(text, x0, pad + mt.actualBoundingBoxAscent)
+  const data = g.getImageData(0, 0, w, h).data
+  let sum = 0, sx = 0
+  for ( let y = 0 ; y < h ; y++ ) for ( let x = 0 ; x < w ; x++ ) {
+    const a = data[(y * w + x) * 4 + 3]
+    if ( a ) { sum += a ; sx += a * x }
+  }
+  return sum ? sx / sum - x0 : (mt.actualBoundingBoxRight - mt.actualBoundingBoxLeft) / 2
+}
+
+/**
  * Texte d'un cercle au centre exact du cercle : centre de l'encre des
  * lettres (« a » et « m », « a » et « d » ne sont ni de même largeur ni
  * de même hauteur), et non de leur boite (#456). Décalage en em (cf.
  * AMark.css --ink-dx, --ink-dy), quelle que soit la taille.
  */
 centerInk(){
-  if ( this.type != 'cir' || !this.contentSpan ) return
+  if ( !(this.type == 'cir' || (this.type == 'ntx' && this.subtype == 'l')) || !this.contentSpan ) return
   const text = this.contentSpan.textContent
   if ( !text.trim() ) return this.contentSpan.style.removeProperty('--ink-dx'), this.contentSpan.style.removeProperty('--ink-dy')
   const cs = getComputedStyle(this.contentSpan)
   const ctx = (AMark._inkCtx || (AMark._inkCtx = document.createElement('canvas').getContext('2d')))
   ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`
   const mt = ctx.measureText(text)
-  // centre de l'encre (depuis le début du texte) et centre de la boite
-  const inkX = (mt.actualBoundingBoxRight - mt.actualBoundingBoxLeft) / 2
+  // Horizontalement : centre de masse de l'encre (centrage optique : la
+  // panse d'un « b » pèse plus que sa haste), depuis le début du texte
+  const inkX = AMark.inkCentroidX(text, ctx.font, mt)
   const ddx = mt.width / 2 - inkX
   const ddy = ((mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) - (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent)) / 2
   this.contentSpan.style.setProperty('--ink-dx', `${(ddx / 100).toFixed(4)}em`)
