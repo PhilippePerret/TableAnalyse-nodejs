@@ -69,6 +69,7 @@ export class Editeur {
     this.obj.classList.remove('hidden')
     console.debug("editeur", this)
     this.obj.classList[this.isLongText ? 'add' : 'remove']('longtext')
+    this.obj.classList.toggle('textmark', this.isTextMark)
     keepInView(this.obj)
     var fieldText ;
     if ( this.isLongText ) {
@@ -121,8 +122,7 @@ export class Editeur {
    */
   setFont(f, s){
     this.init()
-    this.textField.style.fontFamily = f
-    s && (this.textField.style.fontSize = s)
+    ;[this.inputField, this.shortArea].forEach(fd => { fd.style.fontFamily = f ; s && (fd.style.fontSize = s) })
   }
 
   onClickOK(){
@@ -169,7 +169,9 @@ export class Editeur {
     if ( this.isLongText ) {
       this.textarea.value = v.replace(/__RET__/g,"\n")
     } else {
-      this.textField.value = String(v).replace(/__RET__/g, "\n")
+      // (les deux champs : le type peut encore changer, cf. changeType)
+      this.shortArea.value  = String(v).replace(/__RET__/g, "\n")
+      this.inputField.value = String(v).replace(/__RET__/g, ' ')
     }
   }
 
@@ -181,10 +183,11 @@ export class Editeur {
   }
   build(){
     const o = DCreate('DIV', {class:'mini_editeur hidden'})
-    // Champ de saisie : 3 lignes au moins (texte entier visible, #445) ;
-    // Cmd + Entrée valide
-    this.textField = DCreate('TEXTAREA', {class: 'short-text', rows: '3'})
-    o.appendChild(this.textField)
+    // Champ de saisie : champ d'une ligne (Entrée valide) ; marque de type
+    // texte, zone de 3 lignes (texte entier visible, Cmd + Entrée valide,
+    // #445), cf. textField
+    this.inputField = DCreate('INPUT', {type: 'text', class: 'main-field'})
+    this.shortArea  = DCreate('TEXTAREA', {class: 'short-text', rows: '3'})
     this.textarea = DCreate('TEXTAREA',{})
     // Texte long : où trouver les variables
     this.variablesHint = DCreate('DIV', {class:'variables-hint', text:t('ui.marks.variable.hint', {menu: `${t('ui.menu.tools_menu')} > ${t('ui.menu.variable')}`})})
@@ -203,7 +206,7 @@ export class Editeur {
     // Aspect (#262, « carte à entête ») : entête avec le titre et le
     // bouton du type, champ dans le corps, valeurs déjà utilisées en
     // grille sous le champ, « Renoncer » à gauche du pied, « OK » à droite
-    o.appendChild(DCreate('DIV', {class:'body', inner:[DCreate('DIV', {class:'fields', inner:[this.suggestMenu, this.textField, this.textarea, this.variablesHint, this.variableRow]}), this.suggestPane]}))
+    o.appendChild(DCreate('DIV', {class:'body', inner:[DCreate('DIV', {class:'fields', inner:[this.suggestMenu, this.inputField, this.shortArea, this.textarea, this.variablesHint, this.variableRow]}), this.suggestPane]}))
     const divBoutons = DCreate('DIV', {class:'buttons'})
     // « Renoncer » hors de l'ordre des tabulations ; OK le dernier
     // Image construite depuis du code Mus (boite à outils, #330) : son
@@ -243,9 +246,11 @@ export class Editeur {
     this.btnType && listen(this.btnType, 'click', this.onClickType.bind(this))
     listen(this.obj,        'click', e => e.stopPropagation())
     listen(this.obj,        'dblclick', e => {return stopEvent(e)})
-    listen(this.textField,  'focus', this.onFocusTextField.bind(this))
-    listen(this.textField,  'blur',  this.onBlurTextField.bind(this))
-    listen(this.textField,  'keydown', this.onKeyDownTextField.bind(this))
+    ;[this.inputField, this.shortArea].forEach(f => {
+      listen(f, 'focus', this.onFocusTextField.bind(this))
+      listen(f, 'blur',  this.onBlurTextField.bind(this))
+      listen(f, 'keydown', this.onKeyDownTextField.bind(this))
+    })
     listen(this.textarea,   'focus', this.onFocusTextField.bind(this))
     listen(this.textarea,   'blur',  this.onBlurTextField.bind(this))
     listen(this.variableField, 'focus', this.onFocusTextField.bind(this))
@@ -393,6 +398,11 @@ export class Editeur {
     }
   }
 
+  // Marque de type texte (hors texte long) : zone de 3 lignes (#445)
+  get isTextMark(){ return this.markType == 'txt' && !this.isLongText }
+  // Champ de saisie courant (cf. build)
+  get textField(){ return this.isTextMark ? this.shortArea : this.inputField }
+
   get isAMark(){
     return !!(this.owner && this.owner.data && this.owner.data.type && 'function' == typeof this.owner.setValue)
   }
@@ -440,6 +450,7 @@ export class Editeur {
       msg && (this.titre = msg)
       this.btnType.textContent = this.typeButtonLabel
       this.obj.classList[this.isLongText ? 'add' : 'remove']('longtext')
+      this.obj.classList.toggle('textmark', this.isTextMark)
       this.setVariableField()
       keepInView(this.obj)
       this.value = value
@@ -461,16 +472,19 @@ export class Editeur {
     // console.log("e.key = '%s'", e.key)
     // Bouton sélectionné (Tab) : Entrée le joue (comportement normal)
     if ( e.target.tagName == 'BUTTON' ) return true
-    // Champ de texte (court ou long) : Entrée, retour à la ligne ;
-    // Cmd + Entrée valide (cf. onKeyDown)
+    // Zone de texte (marque de type texte, texte long) : Entrée, retour à
+    // la ligne, Cmd + Entrée valide (cf. onKeyDown) ; champ d'une ligne :
+    // Entrée valide
     if (e.key == 'Enter') {
-      if ( !cmdKey(e) ) return true
+      if ( cmdKey(e) ) return
+      if ( e.target === this.inputField ) return onRelease(e, () => this.onClickOK.call(this, e))
+      return true
     }
     else if (e.key == 'Backspace') return stopEvent(e)
     else return true
   }
   onKeyDown(e){
-    // Cmd + Entrée : validation (champ court comme texte long, #445)
+    // Cmd + Entrée : validation (zones de texte, #445)
     if (cmdKey(e) && e.key == 'Enter') {
       return onRelease(e, () => this.onClickOK.call(this, e))
     }

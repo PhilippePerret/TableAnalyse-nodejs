@@ -13,7 +13,7 @@ T.test('création d’un motif : « Aspect… » après « Renoncer », aspect r
   const btn = ed().querySelector('button.aspect'), cancel = ed().querySelector('button.cancel'), ok = ed().querySelector('button.ok')
   T.eq(btn.textContent, 'Aspect…', 'libellé')
   T.ok(btn.getBoundingClientRect().left > cancel.getBoundingClientRect().right && btn.getBoundingClientRect().right < ok.getBoundingClientRect().left - 100, 'après « Renoncer », à gauche')
-  ed().querySelector('textarea.short-text').value = 'Motif aspect'
+  ed().querySelector('input.main-field').value = 'Motif aspect'
   btn.click()
   await T.until(() => BorderEditor.panel, 'panneau « Aspect »')
   BorderEditor.width.value = 6 ; BorderEditor.marks[0].previewBorder({width: 6})

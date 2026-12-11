@@ -11,6 +11,12 @@ div.mini_editeur {
 div.mini_editeur:not(.longtext) textarea:not(.short-text) {
   display:none;
 }
+/* Champ d'une ligne, ou zone de 3 lignes pour une marque de type texte
+   (#445) */
+div.mini_editeur:not(.textmark) textarea.short-text,
+div.mini_editeur.textmark input.main-field {
+  display: none !important;
+}
 div.mini_editeur.longtext {
   width:  740px;
   height: 620px;
@@ -35,7 +41,8 @@ div.mini_editeur.longtext div.fields {
   height: 100%;
 }
 /* (champ « Variable » gardé : toute marque, #401, #451) */
-div.mini_editeur.longtext textarea.short-text {
+div.mini_editeur.longtext textarea.short-text,
+div.mini_editeur.longtext input.main-field {
   display:none;
 }
 div.mini_editeur.longtext div.body {

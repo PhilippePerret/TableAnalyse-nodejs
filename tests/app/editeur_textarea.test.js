@@ -26,3 +26,20 @@ T.test('champ : 3 lignes ; Entrée : retour à la ligne ; Cmd + Entrée valide',
     await T.until(() => m.content == 'Nouveau__RET__texte', 'validé par Cmd + Entrée, retour à la ligne gardé')
   } finally { AObjet.remove(m) }
 })
+
+T.test('autres marques (accord, motif) : champ d’une ligne, Entrée valide', async () => {
+  for ( const [d, v] of [[{type: 'acc', content: 'C'}, 'G'], [{type: 'mot', content: 'M'}, 'N']] ) {
+    const m = await T.mark(Object.assign({top: 600, left: 300}, d))
+    try {
+      AObjet.deselectAll()
+      m.edit()
+      const ed = document.querySelector('div.mini_editeur:not(.hidden)')
+      T.no(ed.querySelector('textarea.short-text').getClientRects().length, `${d.type} : pas de zone de texte`)
+      const f = ed.querySelector('input.main-field')
+      T.ok(f.getClientRects().length, `${d.type} : champ d’une ligne`)
+      f.focus() ; f.value = v
+      await T.invoke('test:realKey', {key: 'Return'})
+      await T.until(() => m.content == v, `${d.type} : validé par Entrée`)
+    } finally { AObjet.remove(m) }
+  }
+})
