@@ -21,7 +21,7 @@ div.amark.locked:hover {
 }
 /* Marque verrouillée : plus claire à l'écran (classe retirée à l'export) */
 @media screen {
-  div.amark.locked {opacity: 0.45}
+  div.amark.locked {opacity: 0.65}
 }
 /* Ordre d'empilement des marques : images et extraits (1) < marques
    verrouillées (2) < boîtes : parties, sections… (3) < liaisons (4) <
