@@ -101,3 +101,102 @@ T.test('Backspace : suppression de la sélection (#428)', async () => {
   MarksListPanel.close()
   T.no(P(), 'panneau fermé')
 })
+
+// --- #437, #438, #439 ---
+
+T.test('ouverture rapide : numéros de mesure relevés une fois par système (#437)', async () => {
+  const { Forme } = await T.imp('Forme')
+  MarksListPanel.close()
+  const raw = Forme.measureMarksOfRaw
+  let n = 0
+  Forme.measureMarksOfRaw = function(sys){ n++ ; return raw.call(this, sys) }
+  try {
+    MarksListPanel.open()
+    const systems = new Set(MarksListPanel.marks.map(m => m.system)).size
+    T.ok(n <= systems, `relevés : ${n} pour ${systems} systèmes`)
+  } finally { Forme.measureMarksOfRaw = raw ; MarksListPanel.close() }
+})
+
+T.test('tiroir : menu des types dans la bande, ni titre, ni pied de page, table pleine largeur, entête fixe (#439)', async () => {
+  const { topInset } = await T.imp('handies')
+  MarksListPanel.open()
+  try {
+    const head = P().querySelector('div.panneau-head')
+    T.eq(head.querySelector('label').textContent, 'Types de marques affichés', 'libellé du menu')
+    T.ok(head.querySelector('select.ml-filter-type'), 'menu dans la bande')
+    T.no(head.textContent.includes('Liste des marques'), 'pas de titre')
+    T.no(P().querySelector('div.buttons, div.panneau-foot, button.btn-close'), 'ni pied de page ni « Fermer »')
+    T.ok(head.querySelector('span.panneau-close'), 'bouton rouge')
+    const r = P().getBoundingClientRect()
+    T.ok(Math.abs(r.top - topInset()) <= 1, 'collé sous la bande du titre')
+    const t = P().querySelector('table').getBoundingClientRect()
+    T.ok(Math.abs(t.left - r.left) <= 2 && Math.abs(t.right - r.right) <= 2 + 16, `table sur toute la largeur (${Math.round(t.left - r.left)}, ${Math.round(r.right - t.right)})`)
+    const body = P().querySelector('div.ml-body')
+    body.scrollTop = 200
+    await T.wait(50)
+    const th = P().querySelector('th').getBoundingClientRect()
+    T.ok(Math.abs(th.top - head.getBoundingClientRect().bottom) <= 2, 'entête collée sous la bande, même défilée')
+    // Escape (au relâchement) : fermé
+    await T.invoke('test:realKey', {key: 'Escape'})
+    await T.until(() => !P(), 'fermé par Escape')
+  } finally { MarksListPanel.close() }
+})
+
+T.test('largeur fixe, même sans marque du type choisi (#438)', async () => {
+  MarksListPanel.open()
+  try {
+    const w = P().getBoundingClientRect().width
+    MarksListPanel.select.value = 'ped' ; MarksListPanel.select.dispatchEvent(new Event('change'))
+    T.eq(P().querySelectorAll('tr.ml-row').length, 0, 'aucune pédale')
+    T.eq(P().getBoundingClientRect().width, w, 'même largeur')
+    T.eq(P().getBoundingClientRect().height, window.innerHeight - P().getBoundingClientRect().top, 'même hauteur')
+  } finally { MarksListPanel.select.value = '' ; MarksListPanel.select.dispatchEvent(new Event('change')) ; MarksListPanel.close() ; MarksListPanel.filter = '' }
+})
+
+T.test('extraits : « Mesure(s) … » ; notes : nom abrégé ; clic sur « Système n » : le système en haut (#438)', async () => {
+  const { labelOf } = await T.imp('MarksListPanel')
+  T.eq(labelOf({type: 'ext', content: '12'}), 'Mesure 12', 'une mesure')
+  T.eq(labelOf({type: 'ext', content: '4-6'}), 'Mesures 4 à 6', 'plage')
+  T.eq(labelOf({type: 'ext', content: '1,3,5'}), 'Mesures 1, 3, 5', 'liste')
+  T.eq(labelOf({type: 'not', subtype: 'dc', content: 'DC'}), 'dbl. brod. chrom.', 'double broderie chromatique')
+  T.eq(labelOf({type: 'not', subtype: 'np', content: 'NP'}), 'note de passage', 'note de passage')
+  const sys = Systeme.all[2]
+  const m = await T.mark({type: 'acc', content: 'Zsys', top: sys.top - 40, left: 500})
+  MarksListPanel.open()
+  try {
+    window.scrollTo({top: 0, behavior: 'instant'})
+    const row = [...P().querySelectorAll('tr.ml-sys')].find(r => r.textContent == 'Système 3')
+    row.click()
+    await T.wait(50)
+    const top = sys.obj.getBoundingClientRect().top
+    const { topInset } = await T.imp('handies')
+    T.ok(top >= topInset() && top <= topInset() + 60, `système 3 en haut de la fenêtre (${Math.round(top)})`)
+  } finally { MarksListPanel.close() ; AObjet.remove(m) }
+})
+
+T.test('marque verrouillée : sélectionnée par la liste, déplaçable, puis de nouveau fixe (#438)', async () => {
+  const sys = Systeme.all[1]
+  window.scrollTo({top: sys.top - 100, behavior: 'instant'})
+  const m = await T.mark({type: 'mot', content: 'Verrou', top: sys.top + 20, left: 400})
+  m.lock()
+  AObjet.deselectAll()
+  MarksListPanel.open()
+  try {
+    await click(rowOf(m).querySelector('td.ml-mark'))
+    T.ok(m.isSelected, 'sélectionnée')
+    T.ok(m.isLocked, 'toujours verrouillée')
+    const left0 = m.left
+    const { AMark } = await T.imp('AMark')
+    AMark.moveSelection('right', 10, 4)
+    T.ok(m.left > left0, `déplacée au clavier (${left0} → ${m.left})`)
+    const r = m.obj.getBoundingClientRect()
+    await T.invoke('test:realDrag', {x: Math.round(r.left + 2), y: Math.round(r.top + r.height / 2), dx: 40, dy: 0})
+    await T.wait(100)
+    T.ok(m.obj.getBoundingClientRect().left > r.left + 20, 'déplacée à la souris')
+    AObjet.deselectAll()
+    const r2 = m.obj.getBoundingClientRect()
+    await T.invoke('test:realDrag', {x: Math.round(r2.left + 2), y: Math.round(r2.top + r2.height / 2), dx: 40, dy: 0})
+    await T.wait(100)
+    T.ok(Math.abs(m.obj.getBoundingClientRect().left - r2.left) < 2, 'désélectionnée : plus déplaçable')
+  } finally { MarksListPanel.close() ; m.unlock() ; AObjet.remove(m) }
+})

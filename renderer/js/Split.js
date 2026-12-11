@@ -8,6 +8,7 @@ import { t } from './i18n.js'
 import { Systeme } from './Systeme.js'
 import { Editeur } from './Editeur.js'
 import { Forme } from './Forme.js'
+import { Preferences } from './Preferences.js'
 import { keepPanelsInView } from './Panneau.js'
 import { isSplitShortcut, splitAccelerator } from './KeyboardEvents.js'
 /**
@@ -71,6 +72,11 @@ export class Split {
     this.on = on
     const option = DGet('#options_tool option[value="toggleSplit"]')
     option && (option.dataset.checked = on ? 'true' : 'false')
+    if ( this.toSave ) {
+      const {measure} = this.toSave
+      this.toSave = null
+      ;[['split_on', !!on], ['split_measure', on && measure ? Number(measure) : '']].forEach(([k, v]) => { Preferences.set(k, v) ; Preferences.saveData(k, v) })
+    }
   }
 
   /**
@@ -92,7 +98,10 @@ export class Split {
     if ( isNaN(num) ) return
     this.open(num)
   }
-  static open(measure){
+  static open(measure, {restore = false} = {}){
+    // (état et mesure gardés avec l'analyse, fenêtre scindée remise à son
+    // ouverture ; seulement à la demande de l'utilisateur, #441)
+    restore || (this.toSave = {measure})
     invoke('split:toggle', {measure}).catch(err => erreur(err.message))
   }
 

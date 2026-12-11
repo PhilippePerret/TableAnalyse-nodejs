@@ -30,7 +30,33 @@ export class OptionsTool extends MenusTool {
     on('systems:loaded', () => {
       this.setLockMeasuresMenu(!!pref('lock_measures'))
       this.hideMeasures(!!pref('hide_measures'))
+      this.restoreOptions()
     })
+  }
+
+  /**
+   * Options cochées gardées avec l'analyse et remises à son ouverture
+   * (#441) : version couleur, magnétismes, coordonnées, fenêtre scindée
+   * (commande vocale exceptée)
+   */
+  static saveOption(key, value){
+    Preferences.set(key, value)
+    Preferences.saveData(key, value)
+  }
+  static restoreOptions(){
+    const opt = v => DGet(`option[value="${v}"]`, this.menu)
+    const color = !!pref('color_mode')
+    Current.analyse && Current.analyse.toggleModeColor(color)
+    opt('toggleColor').dataset.checked = color ? 'true' : 'false'
+    ;[['vertical', 'grid_v', 'toggleGridV'], ['horizontal', 'grid_h', 'toggleGridH']].forEach(([dir, key, value]) => {
+      const on = !!pref(key)
+      if ( on == (opt(value).dataset.checked == 'true') ) return
+      Grid.toggleGridMode(dir, on)
+      opt(value).dataset.checked = on ? 'true' : 'false'
+      UI.toggleGridDisplay()
+    })
+    toggleCoordinates(!!pref('show_coordinates'))
+    pref('split_on') && !Split.on && Split.open(Number(pref('split_measure')) || undefined, {restore: true})
   }
 
   /**
@@ -66,6 +92,7 @@ export class OptionsTool extends MenusTool {
     var colorMode = not(option.dataset.checked == 'true')
     Current.analyse && Current.analyse.toggleModeColor(colorMode)
     option.dataset.checked = colorMode ? 'true' : 'false'
+    this.saveOption('color_mode', colorMode)
   }
 
   static onActivate_toggleGridV(e, option){ this.toggleGrid('vertical', option) }
@@ -80,10 +107,12 @@ export class OptionsTool extends MenusTool {
     Grid.toggleGridMode(dir, modeON)
     option.dataset.checked = modeON ? 'true' : 'false'
     UI.toggleGridDisplay()
+    this.saveOption(dir == 'vertical' ? 'grid_v' : 'grid_h', modeON)
   }
 
   static onActivate_toggleCoordinates(){
     toggleCoordinates()
+    this.saveOption('show_coordinates', document.body.classList.contains('show-coordinates'))
   }
 
   static onActivate_toggleSplit(){

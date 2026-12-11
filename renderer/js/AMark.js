@@ -705,7 +705,7 @@ markdownize(str){
           .replace(/\*(.+?)\*/g, '<i>$1</i>')
           .replace(/\b_(.+?)_\b/g, '<u>$1</u>')
           .replace(/¡(.+?)¡/g,'<span class="smaller">$1</span>')
-  return supize(str).split('__RET__').map(l => titleLine(inline(l)))
+  return circled(supize(str)).split('__RET__').map(l => titleLine(inline(l)))
           .reduce((out, l, i, all) => out + l.html + (i < all.length - 1 && !l.title ? '<br>' : ''), '')
           .replace(/\[#([0-9]+?)\]/, '<span class="goto-tag" data-tag="$1">⎆</span>')
 }
@@ -1840,11 +1840,15 @@ setSelected(){
   this.obj.classList.add('selected')
   this.obj.style.zIndex = 10
   this.isSelected = true
+  // (verrouillée, sélectionnée depuis la liste des marques : déplaçable
+  // tant qu'elle est sélectionnée, #438)
+  this.isLocked && draggable(this.obj, 'enable')
 }
 unsetSelected(){
   this.obj.classList.remove('selected')
   this.obj.style.zIndex = null
   this.isSelected = false
+  this.isLocked && draggable(this.obj, 'disable')
 }
 
 /**
@@ -2606,6 +2610,18 @@ edit(){
  * - Titres « = Titre = » (niveaux 1 à 3).
  */
 const STYLE_NAME = '[A-Za-z][\\w-]*'
+/**
+ * Lettres encerclées (#444) : « (a) » → ⓐ, « (A) » → Ⓐ (caractère
+ * encerclé de la police, ramené sur la ligne de base du texte, cf.
+ * AMark.css span.circled)
+ */
+export function circled(str){
+  return String(str).replace(/\(([a-zA-Z])\)/g, (all, l) => {
+    const code = l >= 'a' ? 0x24D0 + l.charCodeAt(0) - 97 : 0x24B6 + l.charCodeAt(0) - 65
+    return `<span class="circled">${String.fromCodePoint(code)}</span>`
+  })
+}
+
 export function longMarkup(str){
   const inline = (line) => line
     .replace(new RegExp(`(?:\\{|\\[)\\.(${STYLE_NAME})(?:\\}|\\])#(.+?)#`, 'g'), '<span class="$1">$2</span>')
@@ -2631,7 +2647,7 @@ export function longMarkup(str){
     let cls = ''
     const m = lines[0].match(new RegExp(`^\\{\\.(${STYLE_NAME})\\}(?!#)`))
     if ( m ) { cls = ' ' + m[1] ; lines[0] = lines[0].slice(m[0].length) }
-    const html = lines.map(l => title(l) || supize(inline(l))).join('<br>')
+    const html = lines.map(l => title(l) || circled(supize(inline(l)))).join('<br>')
     return `<div class="para${cls}">${html}</div>`
   }).join('')
 }

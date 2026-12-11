@@ -57,6 +57,27 @@ export function extractOf(content){
   return (sp > EXTRACT_LENGTH / 2 ? cut.slice(0, sp) : cut) + ' …'
 }
 
+/**
+ * Texte d'une marque dans la liste (#438) : extrait de partition, « Mesure
+ * 12 », « Mesures 12 à 14 », « Mesures 1, 3, 5 » ; note, nom abrégé de
+ * son type (« dbl. brod. chrom. ») ; sinon extrait du contenu
+ */
+export function labelOf(m){
+  if ( m.type == 'ext' ) {
+    const c = String(m.content ?? '').replace(/\s+/g, '')
+    const range = c.match(/^(\d+)-(\d+)$/)
+    if ( range ) return T('measures_range', {from: range[1], to: range[2]})
+    const list = c.split(',').filter(Boolean)
+    if ( list.length > 1 ) return T('measures_list', {list: list.join(', ')})
+    if ( /^\d+$/.test(c) ) return T('measure_one', {n: c})
+  }
+  if ( m.type == 'not' && m.subtype ) {
+    const name = t(`ui.marks_list.notes.${m.subtype}`)
+    if ( name && !name.startsWith('ui.') ) return name
+  }
+  return extractOf(m.content)
+}
+
 // Nom du type (sans les points de suspension du menu)
 function typeName(type){
   const d = AMARQUES_TYPES[type]
@@ -92,18 +113,20 @@ class MarksListPanelClass {
         ]})]})
       , this.tbody
     ]})
-    const btnClose = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.close'), style: 'float:left;'})
+    // (ni pied de page ni bouton « Fermer » : toute la place pour la
+    // liste ; fermeture par le bouton rouge ou Escape, #439)
     this.panel = DCreate('DIV', {id: 'marks_list_panel', class: 'drawer', inner: [
-        DCreate('DIV', {class: 'ml-filter', inner: [DCreate('LABEL', {text: T('type')}), this.select]})
-      , DCreate('DIV', {class: 'ml-body', inner: [table]})
-      , DCreate('DIV', {class: 'buttons', inner: [btnClose]})
+        DCreate('DIV', {class: 'ml-body', inner: [table]})
     ]})
     document.body.appendChild(this.panel)
-    addPanelHead(this.panel, {title: T('title'), onClose: this.close.bind(this), place: false})
+    addPanelHead(this.panel, {title: '', onClose: this.close.bind(this), place: false, foot: false})
+    // Bande du panneau : menu des types affichés à la place du titre
+    const title = this.panel.querySelector('div.panneau-head span.panneau-title')
+    title.appendChild(DCreate('LABEL', {class: 'ml-filter-label', text: T('types_shown')}))
+    title.appendChild(this.select)
     // Tiroir : fixé au bord droit, sous la bande du titre
     draggable(this.panel, 'disable')
     this.setTop()
-    listen(btnClose, 'click', (e) => { e.stopPropagation() ; this.close() })
     this.build()
     if ( !this.observed ) {
       this.observed = true
@@ -136,28 +159,46 @@ class MarksListPanelClass {
   }
 
   build(){
-    const scroll = this.tbody.parentNode.parentNode.scrollTop
-    this.tbody.innerHTML = ''
+    const body = this.tbody.parentNode.parentNode
+    const scroll = body.scrollTop
+    // (mesures relevées avant toute construction, une fois par système :
+    // sans relayout à chaque ligne, #437)
+    const marks = this.marks
+    const nums = Forme.withMeasureCache(() => marks.map(m => Forme.measureOf(m)))
+    const frag = document.createDocumentFragment()
     this.rows = []
     let sys = null
-    this.marks.forEach(m => {
+    marks.forEach((m, i) => {
       if ( m.system !== sys ) {
         sys = m.system
-        this.tbody.appendChild(DCreate('TR', {class: 'ml-sys', inner: [DCreate('TD', {colspan: 4, text: T('system', {n: Systeme.all.indexOf(sys) + 1})})]}))
+        frag.appendChild(this.buildSysRow(sys))
       }
-      const row = this.buildRow(m)
+      const row = this.buildRow(m, nums[i])
       this.rows.push(row)
-      this.tbody.appendChild(row)
+      frag.appendChild(row)
     })
-    this.tbody.parentNode.parentNode.scrollTop = scroll
+    this.tbody.innerHTML = ''
+    this.tbody.appendChild(frag)
+    body.scrollTop = scroll
     this.markSelection()
   }
 
-  buildRow(m){
-    const num = Forme.measureOf(m)
+  // Ligne d'un système : un clic l'amène en haut de la fenêtre (#438)
+  buildSysRow(sys){
+    const row = DCreate('TR', {class: 'ml-sys', inner: [DCreate('TD', {colspan: 4, text: T('system', {n: Systeme.all.indexOf(sys) + 1})})]})
+    listen(row, 'click', (e) => { e.stopPropagation() ; this.showSystem(sys) })
+    return row
+  }
+
+  showSystem(sys){
+    const top = sys.obj.getBoundingClientRect().top + window.scrollY - topInset() - 20
+    window.scrollTo({top: Math.max(0, top), behavior: 'instant'})
+  }
+
+  buildRow(m, num){
     const acts = DCreate('TD', {class: 'ml-acts'})
     const row = DCreate('TR', {class: 'ml-row', inner: [
-        DCreate('TD', {class: 'ml-mark', text: extractOf(m.content)})
+        DCreate('TD', {class: 'ml-mark', text: labelOf(m)})
       , DCreate('TD', {class: 'ml-type', text: typeName(m.type)})
       , DCreate('TD', {class: 'num', text: null === num ? '' : String(num)})
       , acts
@@ -188,11 +229,11 @@ class MarksListPanelClass {
     e.stopPropagation()
     if ( e.altKey ) {
       if ( m.isSelected ) { AObjet.removeFromSelection(m) ; return this.markSelection() }
-      AObjet.addToSelection(m)
+      AObjet.addToSelection(m, {locked: true})
     } else if ( e.shiftKey && this.anchor ) {
       const marks = this.rows.map(r => r.mark)
       const [a, b] = [marks.indexOf(this.anchor), marks.indexOf(m)].sort((x, y) => x - y)
-      marks.slice(a, b + 1).forEach(mk => AObjet.addToSelection(mk))
+      marks.slice(a, b + 1).forEach(mk => AObjet.addToSelection(mk, {locked: true}))
     } else {
       this.show(m)
     }
@@ -210,10 +251,11 @@ class MarksListPanelClass {
   }
 
   // Marque sélectionnée (seule) et amenée dans la fenêtre
+  // (verrouillée comprise : sélectionnée pour être déplacée, #438)
   show(m){
     m.obj.scrollIntoView({block: 'center', inline: 'nearest'})
     AObjet.deselectAll()
-    AObjet.addToSelection(m)
+    AObjet.addToSelection(m, {locked: true})
     this.lastClicked = m
   }
 

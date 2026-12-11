@@ -130,7 +130,7 @@ export function blockPageScroll(obj){
   }, {passive: false})
 }
 
-export function addPanelHead(obj, {title, onClose, target, place = true, messages = false}){
+export function addPanelHead(obj, {title, onClose, target, place = true, messages = false, foot = true}){
   obj.classList.add('panneau-ui')
   // Jamais hors de la fenêtre : à l'ouverture et à chaque changement de
   // taille (contenu, fenêtre)
@@ -184,6 +184,8 @@ export function addPanelHead(obj, {title, onClose, target, place = true, message
     if ( !btn ) return
     return onRelease(e, () => btn.click())
   })
+  // (sans pied de page, p.e. liste des marques, #439)
+  if ( !foot ) return head
   let buttons = obj.querySelector(':scope > div.buttons')
   buttons || obj.appendChild(buttons = DCreate('DIV', {class: 'buttons'}))
   // Pied de page déjà dessiné par le panneau : laissé tel quel

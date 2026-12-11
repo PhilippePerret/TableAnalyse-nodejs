@@ -138,14 +138,19 @@ export class AObjet {
    * 
    * Note : s'il y ait déjà, on ne l'ajoute pas deux fois
    */
-  static addToSelection(aobjet) {
+  static addToSelection(aobjet, {locked = false} = {}) {
     if ( undefined == this.selection ) {
       this.resetSelection()
     } else if ( this.selectionTbl[aobjet.id] ) {
       return // Ne pas enregistrer deux fois un objet
     }
-    // Marque verrouillée : jamais sélectionnée (cf. AMark#lock)
-    if ( aobjet.isLocked ) return
+    // Marque verrouillée : jamais sélectionnée (cf. AMark#lock), sauf
+    // depuis la liste des marques (+locked+, #438), pour la déplacer
+    if ( aobjet.isLocked ) {
+      if ( !locked ) return
+      this.insertUniqObjectInSelection(aobjet)
+      return this.setMenusState()
+    }
     // Marque groupée : tout son groupe (le plus extérieur, cf. Groups.js)
     this.groupOf(aobjet).forEach(ao => ao.isLocked || this.insertUniqObjectInSelection(ao))
     this.setMenusState()

@@ -43,6 +43,11 @@ async loadAppPrefs(){
   }
   // Réglages de l'application pour toutes les analyses (#346)
   try { this.appDefaults = await invoke('app:getDefaults') || {} } catch(err) { console.error(err) }
+  // Cercle à intensité 0 (trait invisible, #442) : intensité par défaut
+  if ( 0 === Number(this.appDefaults.intensity_circle) && '' !== this.appDefaults.intensity_circle && null != this.appDefaults.intensity_circle ) {
+    this.appDefaults.intensity_circle = ''
+    invoke('app:setDefault', {key: 'intensity_circle', value: ''}).catch(err => console.error(err))
+  }
   Object.keys(this.data).forEach(k => this.isLockable(k) && !this.data[k].locked && (this.data[k].value = this.appDefaults[k]))
 }
 

@@ -199,6 +199,22 @@ export class Forme {
 
   // Numéros de mesure du système +sys+, de gauche à droite
   static measureMarksOf(sys){
+    // (cache le temps d'un calcul groupé, cf. withMeasureCache)
+    if ( this.mmCache ) {
+      this.mmCache.has(sys) || this.mmCache.set(sys, this.measureMarksOfRaw(sys))
+      return this.mmCache.get(sys)
+    }
+    return this.measureMarksOfRaw(sys)
+  }
+  /**
+   * +fn+ exécutée avec les numéros de mesure de chaque système relevés
+   * une seule fois (p.e. liste des marques, #437)
+   */
+  static withMeasureCache(fn){
+    this.mmCache = new Map()
+    try { return fn() } finally { this.mmCache = null }
+  }
+  static measureMarksOfRaw(sys){
     return AObjet.select(ao => ao.subtype == 'mes' && ao.obj && Systeme.getSystemeAssociated(ao) === sys)
       .sort((a, b) => a.left - b.left)
   }

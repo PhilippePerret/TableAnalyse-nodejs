@@ -13,6 +13,13 @@ export const PreferencesAppData = {
   // menu Options (#295)
   , lock_measures           :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
   , hide_measures           :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  // Options du menu « Options » gardées avec l'analyse (#441)
+  , color_mode              :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , grid_v                  :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , grid_h                  :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , show_coordinates        :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , split_on                :{type:'checkbox'     ,typeV:'boolean'  ,default:false, hidden:true}
+  , split_measure           :{type:'inputtext'    ,typeV:'number'   ,default:'',    hidden:true}
   , grid_horizontal_space   :{type:'inputtext'    ,typeV:'number'   ,default:50 ,unite:'px' ,apply:true}
   , grid_vertical_space     :{type:'inputtext'    ,typeV:'number'   ,default:50 ,unite:'px' ,apply:true}
   , systeme_width           :{type:'inputtext'    ,typeV:'number'   ,default:1860, selector:'img.systeme', selector_value:"width:__VALUE__px;" ,unite:'px' ,apply:true}
@@ -32,7 +39,7 @@ export const PreferencesAppData = {
   , thiness_cellule_line    :{type:'inputtext'    ,typeV:'number'   ,default:5         ,unite:'px' ,selector:'div.amark.cel'   ,selector_value:'border-width:__VALUE__px;--bw:__VALUE__px;' ,border:'width',apply:true}
   , thiness_motif_line      :{type:'inputtext'    ,typeV:'number'   ,default:1         ,unite:'px' ,selector:'div.amark.mot'   ,selector_value:'border-width:__VALUE__px;--bw:__VALUE__px;' ,border:'width',apply:true}
   , thiness_border          :{type:'inputtext'    ,typeV:'number'   ,default:4  ,unite:'px' ,selector:'div.amark.bbx.bxt' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
-  , border_circle           :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cir' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
+  , border_circle           :{type:'inputtext'    ,typeV:'number'   ,default:3  ,unite:'px' ,selector:'div.amark.cir' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_box              :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.box' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_emprunt          :{type:'inputtext'    ,typeV:'number'   ,default:2  ,unite:'px' ,selector:'div.amark.emp' ,selector_value:'border-top-width:__VALUE__px;border-left-width:__VALUE__px;border-right-width:__VALUE__px;' ,border:'width',apply:true}
   , border_cadence          :{type:'inputtext'    ,typeV:'number'   ,default:5  ,unite:'px' ,selector:'div.amark.cad' ,selector_value:'border-right-width:__VALUE__px;border-bottom-width:__VALUE__px;' ,border:'width',apply:true}
@@ -230,6 +237,7 @@ export const ANALYSE_ONLY_PREFS = [
     'window_width', 'window_height', 'zoom', 'last_scroll'
   , 'form_built', 'form_top', 'form_height', 'form_place'
   , 'reglette_pins', 'quick_keys', 'checks_dismissed', 'lock_systems', 'lock_measures', 'hide_measures'
+  , 'color_mode', 'grid_v', 'grid_h', 'show_coordinates', 'split_on', 'split_measure'
 ]
 ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
 // Réglages de l'export verrouillés par la case « Mémoriser ces réglages

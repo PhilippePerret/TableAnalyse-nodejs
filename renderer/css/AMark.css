@@ -326,10 +326,15 @@ div.amark.not span.pline {
   top: 10px;
 }
 
-div.amark.cir span.content, 
 div.amark.box span.content 
 {
   display: none;
+}
+/* Texte d'un cercle : exactement au centre (#443) */
+div.amark.cir span.content {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; pointer-events: none;
 }
 
 div.amark.cir,
@@ -339,7 +344,7 @@ div.amark.box
 }
 
 div.amark.cir {
-  border-width: 5px;
+  border-width: 3px;
   border-style: solid;
   border-radius: 50%;
   width: 50px;
@@ -1046,3 +1051,7 @@ div.amark.invisible-line { --invisible-line: dotted; --invisible-color: rgba(0,0
    invisibles, ainsi que leur ligne (#420) */
 body.hide-measures div.amark.mes,
 body.hide-measures div.measure-line { visibility: hidden !important; }
+
+/* Lettre encerclée dans les textes (« (a) », #444) : caractère encerclé
+   de la police, ramené sur la ligne de base du texte */
+span.circled { position: relative; top: .08em; margin: 0 .04em; }
