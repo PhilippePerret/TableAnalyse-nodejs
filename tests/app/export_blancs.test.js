@@ -14,11 +14,11 @@ T.test('case « Réduire les blancs », hauteur max. non modifiable, plus d’ex
     T.no(panel().querySelector('#export_gap'), 'plus de champ « Espace blanc vertical maximal »')
     T.no(panel().textContent.includes('Plus grand espace'), 'plus d’explication')
     const row = box().closest('.row')
-    T.eq(row.querySelector(':scope > label').textContent, 'Réduire les blancs', 'libellé à gauche')
+    T.eq(row.querySelector('label[for="export_blanks"]').textContent, 'Réduire les blancs', 'libellé après la case (#460)')
     T.ok(box().checked, 'cochée par défaut')
     const max = row.querySelector('span.export-blanks-max')
     const v = String(Math.round(Number(Preferences.get('export_systems_gap')) * 25.4 / 72 * 100) / 100).replace('.', ',')
-    T.eq(max.textContent, `(hauteur max. = ${v} mm)`, 'valeur de la préférence')
+    T.eq(max.textContent, `(max. ${v} mm)`, 'valeur de la préférence')
     T.no(row.querySelector('input[type="text"]'), 'non modifiable')
   } finally { closePanel() }
 })

@@ -11,7 +11,7 @@ T.test('case du panneau d’export, cochée par défaut', async () => {
     const box = document.querySelector('#export_raise_measures')
     T.ok(box, 'case')
     T.ok(box.checked, 'cochée par défaut')
-    T.eq(box.closest('.row').querySelector('label').textContent, 'Numéros de mesure sous les harmonies', 'libellé')
+    T.eq(document.querySelector('label[for="export_raise_measures"]').textContent, 'Sous les harmonies', 'libellé (section « Numéros de mesure », #460)')
     T.eq(pref('export_raise_measures'), true, 'préférence par défaut')
   } finally { const c = document.querySelector('#export_panel button.btn-close') ; c && c.click() }
 })

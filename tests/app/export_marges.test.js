@@ -27,10 +27,12 @@ const getM = () => mfields().map(f => f.value)
 const setM = vs => mfields().forEach((f, i) => { f.value = String(vs[i]) ; f.dispatchEvent(new Event('input')) })
 const open = () => { closePanel() ; Exporter.ask() ; field('export_type').value = 'pdf' ; field('export_type').dispatchEvent(new Event('change')) }
 
-T.test('case « Mémoriser ces réglages dans l’analyse » : tout en bas (#341)', async () => {
+T.test('case « Mémoriser dans l’analyse » : tout en bas, à droite (#341, #460)', async () => {
   open()
-  const rows = [...panel().querySelectorAll('div.rows > div.row')].filter(r => !r.hidden)
-  T.ok(rows.pop().querySelector('#export_remember'), 'dernière ligne des réglages')
+  const rem = panel().querySelector('div.export-remember')
+  T.ok(rem && rem.querySelector('#export_remember'), 'à part, sous les réglages')
+  T.eq(rem.nextElementSibling && rem.nextElementSibling.classList.contains('buttons') || rem.nextElementSibling && rem.nextElementSibling.classList.contains('panneau-msg'), true, 'juste avant le pied de page')
+  T.ok(panel().getBoundingClientRect().right - rem.querySelector('label').getBoundingClientRect().right < 60, 'à droite')
   const r = field('export_remember').getBoundingClientRect()
   for ( const id of ['export_orientation', 'export_margin', 'export_blanks'] ) {
     T.ok(field(id).getBoundingClientRect().bottom < r.top, `sous « ${id} »`)

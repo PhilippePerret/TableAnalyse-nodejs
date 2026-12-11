@@ -371,6 +371,14 @@ div#export_panel div.fields,
 div#export_custom_size div.fields { display: flex; align-items: center; }
 div#export_panel div.fields.column { flex-direction: column; align-items: flex-start; gap: .2em; }
 div#export_panel div.fields.explication { display: block; }
+/* Deux colonnes, sections titrées (#460) */
+div#export_panel div.export-cols { display: flex; gap: 48px; align-items: flex-start; }
+div#export_panel div.export-col { align-content: start; }
+div#export_panel div.export-col[hidden] { display: none; }
+div#export_panel div.export-section-title { grid-column: 1 / -1; font-weight: 600; color: #cc4870; padding-bottom: 6px; border-bottom: 1px solid #d6d6d6; margin-top: .7em; }
+div#export_panel div.export-col > div.export-section:first-child div.export-section-title { margin-top: 0; }
+div#export_panel div.export-remember { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 28px !important; }
+div#export_panel div.export-remember[hidden] { display: none; }
 /* « Réduire les blancs » : hauteur maximale (préférence), non modifiable (#385) */
 div#export_panel span.export-blanks-max { color: #888; margin-left: 10px; }
 

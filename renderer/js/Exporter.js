@@ -368,26 +368,37 @@ class ExporterClass {
 
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.cancel'), style: 'float:left;'})
     const btnExport = DCreate('BUTTON', {class: 'btn-default', text: T('export')})
+    // Deux colonnes (#460) : document et numéros de mesure à gauche,
+    // pages à droite ; « Mémoriser » à part, en bas
+    const section = (key) => DCreate('DIV', {class: 'row export-section', inner: [DCreate('DIV', {class: 'export-section-title', text: T(`sec_${key}`)})]})
+    const check = (box, text, cls = '', extra = []) => DCreate('DIV', {class: `row ${cls}`, inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [box, DCreate('LABEL', {for: box.id, text}), ...extra]})]})
+    const colLeft = DCreate('DIV', {class: 'rows export-col', inner: [
+        section('document')
+      , DCreate('DIV', {class: 'row export-type-row', inner: [DCreate('LABEL', {text: T('type')}), DCreate('DIV', {class: 'fields', inner: [selType]})]})
+      , row(T('document'), selDocument)
+      , row(T('theme'), selTheme)
+      , check(colorBox, T('color'), 'export-color-row')
+      , check(reduceBox, T('reduce'), 'pdf-only export-reduce-row disabled')
+      , check(blanksBox, T('blanks'), 'export-blanks-row', [blanksMax])
+      , section('measures')
+      , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
+            DCreate('DIV', {inner: measuresRadio('all', true)})
+          , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
+        ]})]})
+      , check(raiseBox, T('raise_measures'), 'export-raise-row')
+    ]})
+    const colRight = DCreate('DIV', {class: 'rows export-col', inner: [
+        section('pages')
+      , DCreate('DIV', {class: 'row pdf-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
+      , row(T('unit'), selUnit)
+      , row(T('size'), selFormat)
+      , row(T('orientation'), selOrient, ...pageKinds)
+      , row(T('margin'), margin.obj, unitSpan())
+    ]})
+    const rememberBox = DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})})
     const inner = [
-        DCreate('DIV', {class: 'rows', inner: [
-            row(T('type'), selType)
-          , row(T('document'), selDocument)
-          , row(T('theme'), selTheme)
-          , DCreate('DIV', {class: 'row export-color-row', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [colorBox, DCreate('LABEL', {for: 'export_color', text: T('color')})]})]})
-          , DCreate('DIV', {class: 'row pdf-only export-reduce-row disabled', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [reduceBox, DCreate('LABEL', {for: 'export_reduce', text: T('reduce')})]})]})
-          , DCreate('DIV', {class: 'row pdf-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
-          , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
-                DCreate('DIV', {inner: measuresRadio('all', true)})
-              , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
-            ]})]})
-          , row(T('unit'), selUnit)
-          , row(T('size'), selFormat)
-          , row(T('orientation'), selOrient, ...pageKinds)
-          , row(T('margin'), margin.obj, unitSpan())
-          , DCreate('DIV', {class: 'row export-blanks-row', inner: [DCreate('LABEL', {for: 'export_blanks', text: T('blanks')}), DCreate('DIV', {class: 'fields', inner: [blanksBox, blanksMax]})]})
-          , DCreate('DIV', {class: 'row export-raise-row', inner: [DCreate('LABEL', {for: 'export_raise_measures', text: T('raise_measures')}), DCreate('DIV', {class: 'fields', inner: [raiseBox]})]})
-          , row(null, DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})}), DCreate('LABEL', {for: 'export_remember', text: T('remember')}))
-        ]})
+        DCreate('DIV', {class: 'export-cols', inner: [colLeft, colRight]})
+      , DCreate('DIV', {class: 'export-remember', inner: [rememberBox, DCreate('LABEL', {for: 'export_remember', text: T('remember')})]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
     ]
     const panel = DCreate('DIV', {id: 'export_panel', inner})
@@ -396,7 +407,10 @@ class ExporterClass {
     // Éléments selon le format ; page unique (PDF) : pas de taille de page
     const setMode = () => {
       const type = selType.value
-      panel.querySelectorAll('div.rows > div.row').forEach((e, i) => e.hidden = i > 0 && type == 'html')
+      // (HTML : le format seul)
+      panel.querySelectorAll('div.rows > div.row:not(.export-type-row)').forEach(e => e.hidden = type == 'html')
+      panel.querySelectorAll('div.export-col').forEach(c => c.hidden = type == 'html' && !c.querySelector('.export-type-row'))
+      DGet('div.export-remember', panel).hidden = type == 'html'
       panel.querySelectorAll('.pdf-only').forEach(e => e.hidden = type != 'pdf')
       panel.querySelectorAll('.svg-only').forEach(e => e.hidden = type != 'svg')
       const book = type == 'svg' || DGet('#export_mode_book', panel).checked

@@ -13,7 +13,7 @@ T.test('case « Réduire la taille » : PDF seulement, accessible avec Ghostscri
   await T.invoke('test:noGhostscript', {on: false})
   await openPanel()
   T.ok(box(), 'case présente')
-  T.eq(document.querySelector('label[for="export_reduce"]').textContent, 'Réduire la taille', 'libellé')
+  T.eq(document.querySelector('label[for="export_reduce"]').textContent, 'Réduire taille fichier', 'libellé')
   T.ok(!box().disabled, 'accessible (Ghostscript présent)')
   T.no(box().closest('.row').classList.contains('disabled'), 'rangée accessible')
   setType('svg')
