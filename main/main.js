@@ -15,7 +15,7 @@ import path from 'node:path'
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, protocol, screen, shell, systemPreferences, WebContentsView } from 'electron'
 import { Analyse, isSystemImage } from './Analyse.js'
 import { AppPrefs } from './AppPrefs.js'
-import { createAnalyse, createAnalyseHere, newAnalyseError } from './createAnalyse.js'
+import { createAnalyse, createAnalyseHere, newAnalyseError, canUseExistingFolder } from './createAnalyse.js'
 import { exportToHtml } from './exportHtml.js'
 import { exportToPdf, exportToSvg } from './exportPdfSvg.js'
 import { findGhostscript, setGhostscriptMissingForTests } from './pdfReduce.js'
@@ -59,6 +59,7 @@ let current     = null    // {Analyse} analyse courante
 let closeAllowed = false
 let closeTimer = null
 let justCut     = false   // la partition vient d'être découpée (message au rechargement)
+let testUseExistingAnswer = null  // tests : réponse à « dossier existant » (#432)
 let formShown   = false   // menu « Forme > Voir la forme » coché
 let formEnabled = false   // menu « Voir la forme » accessible (bornes de forme, #373)
 let variableNames = {general: [], custom: [], motifs: []} // menu « Outils > Variable »
@@ -977,6 +978,22 @@ function registerIpc(){
       fs.copyFileSync(path.join(app.getAppPath(), from), dest)
       return true
     })
+    // Nouvelle analyse dans un dossier existant (#432) : réponse donnée à
+    // la question, dossier conteneur temporaire (+sub+ : dossiers et
+    // fichiers à y créer), création sans ouverture
+    handle('test:useExistingAnswer', ({yes}) => { testUseExistingAnswer = yes ? 1 : 0 ; return true })
+    handle('test:tmpFolder', ({files = []}) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tba-new-'))
+      files.forEach(f => {
+        const p = path.join(dir, f)
+        if ( f.endsWith('/') ) return fs.mkdirSync(p, {recursive: true})
+        fs.mkdirSync(path.dirname(p), {recursive: true})
+        fs.writeFileSync(p, 'x')
+      })
+      return dir
+    })
+    handle('test:createAnalyse', (data) => createAnalyse(data, APP_VERSION).path)
+    handle('test:listDir', ({path: p}) => fs.existsSync(p) ? fs.readdirSync(p).sort() : null)
     handle('test:listFiles', ({rel}) => {
       const p = path.join(requireCurrent().path, rel || '')
       return fs.existsSync(p) ? fs.readdirSync(p) : null
@@ -1169,8 +1186,21 @@ function registerIpc(){
     setTimeout(reloadWindow, 10)
   })
 
-  // Nom du dossier d'une nouvelle analyse : message d'erreur ou null
-  handle('analyse:checkNew', ({folder, id}) => newAnalyseError(folder, id))
+  // Nom du dossier d'une nouvelle analyse : {error} ou null.
+  // Dossier existant qui n'est pas une analyse : proposé comme dossier de
+  // l'analyse ; réponse « non » → message d'erreur (#432)
+  handle('analyse:checkNew', async ({folder, id}) => {
+    const error = newAnalyseError(folder, id)
+    if ( !error || !canUseExistingFolder(folder, id) ) return error ? {error} : null
+    const ask = null !== testUseExistingAnswer ? {response: testUseExistingAnswer} : await dialog.showMessageBox(mainWindow, {
+        type:      'question'
+      , message:   t('ui.dialogs.use_existing_folder')
+      , buttons:   [t('ui.buttons.answer_no'), t('ui.buttons.answer_yes')]
+      , defaultId: 1
+      , cancelId:  0
+    })
+    return ask.response === 1 ? {use_existing: true} : {error}
+  })
 
   /*
    * Partition d'une nouvelle analyse : null (donnée plus tard) ou {pdf,

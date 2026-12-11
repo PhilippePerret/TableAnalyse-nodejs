@@ -644,10 +644,10 @@ checkSystems(){
     try {
       const folder = await invoke('dialog:chooseFolder', {title: t('ui.dialogs.new_analyse_folder')})
       if ( !folder ) return
-      const id = await this.askNewAnalyseId(folder)
-      if ( !id ) return
+      const res = await this.askNewAnalyseId(folder)
+      if ( !res ) return
       const score = await invoke('dialog:newAnalyseScore')
-      const data = {folder, analyse_id: id}
+      const data = {folder, analyse_id: res.id, use_existing: res.use_existing}
       score && Object.assign(data, {score: score.pdf, cut: score.cut, countFirst: score.countFirst})
       data.cut && Sablier.show(t('messages.cutting_score'))
       await invoke('analyse:create', data)
@@ -660,7 +660,8 @@ checkSystems(){
   /**
    * Nom du dossier de la nouvelle analyse (dans +folder+), redemandé
    * tant qu'il n'est pas valide (erreur affichée sous le champ)
-   * @return le nom, ou null (renoncement)
+   * @return {id, use_existing} (dossier existant utilisé, #432), ou null
+   * (renoncement)
    */
   static askNewAnalyseId(folder){
     return new Promise(resolve => {
@@ -682,9 +683,9 @@ checkSystems(){
       btnNo.addEventListener('click', () => close(null))
       btnOK.addEventListener('click', async () => {
         const id = field.value.trim()
-        const err = await invoke('analyse:checkNew', {folder, id})
-        if ( !err ) return close(id)
-        error.textContent = err
+        const res = await invoke('analyse:checkNew', {folder, id})
+        if ( !res || res.use_existing ) return close({id, use_existing: !!(res && res.use_existing)})
+        error.textContent = res.error
         field.focus()
         field.select()
       })

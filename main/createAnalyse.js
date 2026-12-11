@@ -9,20 +9,36 @@ import { t } from './i18n.js'
 
 /**
  * Erreur (message) du dossier +folder+ et du nom +id+ du dossier d'une
- * nouvelle analyse, ou null s'ils conviennent
+ * nouvelle analyse, ou null s'ils conviennent.
+ * +useExisting+ : le dossier +id+ existant (qui n'est pas une analyse)
+ * devient le dossier de l'analyse (#432)
  */
-export function newAnalyseError(folder, id){
+export function newAnalyseError(folder, id, useExisting = false){
   if ( !folder ) return t('errors.creation.folder_required')
   if ( path.resolve(folder) == APP_FOLDER ) return t('errors.creation.folder_is_app')
   if ( !fs.existsSync(folder) ) return t('errors.creation.folder_not_found', {folder})
   id = id || ''
   if ( id == '' || id.replace(/[a-zA-Z0-9_\-]/g, '') != '' ) return t('errors.creation.invalid_id', {id})
-  if ( fs.existsSync(path.join(folder, id)) ) return t('errors.creation.already_exists', {id, folder})
+  if ( fs.existsSync(path.join(folder, id)) && !(useExisting && canUseExistingFolder(folder, id)) ) return t('errors.creation.already_exists', {id, folder})
   return null
 }
 
+/**
+ * true si le dossier +id+ existe dans +folder+ et peut devenir le
+ * dossier de la nouvelle analyse : dossier qui n'est pas déjà une
+ * analyse (#432)
+ */
+export function canUseExistingFolder(folder, id){
+  const p = path.join(folder, id || '')
+  try {
+    return !!id && fs.statSync(p).isDirectory() && !Analyse.isConform(p)
+  } catch(err) {
+    return false
+  }
+}
+
 function checkData(data){
-  const error = newAnalyseError(data.folder, data.analyse_id)
+  const error = newAnalyseError(data.folder, data.analyse_id, !!data.use_existing)
   if ( error ) throw new Error(error)
 }
 
@@ -45,8 +61,10 @@ export function createAnalyse(data, appVersion){
   checkData(data)
   const analysePath = path.join(data.folder, data.analyse_id)
   const analyse = initAnalyse(analysePath, data, appVersion)
-  // Partition du morceau (PDF), gardée dans le dossier de l'analyse
-  data.score && fs.copyFileSync(data.score, path.join(analysePath, path.basename(data.score)))
+  // Partition du morceau (PDF), gardée dans le dossier de l'analyse (sauf
+  // si elle s'y trouve déjà, #432)
+  const scoreDest = data.score && path.join(analysePath, path.basename(data.score))
+  scoreDest && path.resolve(data.score) != path.resolve(scoreDest) && fs.copyFileSync(data.score, scoreDest)
   return analyse
 }
 
