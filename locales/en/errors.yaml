@@ -57,6 +57,7 @@ manual_not_found: "Manual not found: %{path}"
 analyse_not_found: "Analysis not found: %{path}"
 analyse_folder_missing: "Analysis folder not found (renamed or moved): %{path}"
 liaison_type_name: "The link type needs a name."
+aspect_name: "The aspect needs a name."
 
 # Partage à distance (cf. main/Partage.js)
 partage:

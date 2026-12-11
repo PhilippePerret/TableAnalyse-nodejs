@@ -470,6 +470,9 @@ panels:
     side_outer:       "外側"
     theme:            "テーマ：%{name}"
     page_margins_double: "余白：内 %{left} mm / 外 %{right} mm"
+    aspect_memorize:  "名前を付けて保存"
+    aspect_choose:    "外観を選択…"
+    aspect_none:      "（保存された外観なし）"
   liaison:
     title:            "連結線"
     type:             "保存された連結線"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "分析を始めるために楽譜の段が取り出されます。"
   cut_now_yes:           "切り分ける"
   replace_liaison:       "保存された連結線「%{name}」は既にあります。置き換えますか？"
+  replace_aspect:        "保存された外観「%{name}」は既にあります。置き換えますか？"
   replace:               "置き換え"
   unsaved:               "分析は保存されていません。"
   unsaved_detail:        "保存せずに終了すると、最近の変更は失われます。"

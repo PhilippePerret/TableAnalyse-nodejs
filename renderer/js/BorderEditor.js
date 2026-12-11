@@ -1,4 +1,5 @@
 import { DCreate, listen } from './dom.js'
+import { invoke } from './api.js'
 import { TextStyles } from './TextStyles.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
 import { t } from './i18n.js'
@@ -47,6 +48,13 @@ function addThemeToHead(panel){
   const theme = (Preferences.themesAsMenu() || []).find(th => th.value == id)
   const name = theme ? theme.name : (id || '')
   name && head.appendChild(DCreate('SPAN', {class: 'panneau-theme', text: t('ui.panels.border.theme', {name})}))
+}
+
+// Type de marque des aspects mémorisés (#435) : type et sous-type, commun
+// à toutes les marques +marks+ (sinon null)
+function aspectKeyOf(marks){
+  const keys = new Set(marks.map(m => m.subtype ? `${m.type}.${m.subtype}` : m.type))
+  return keys.size == 1 ? [...keys][0] : null
 }
 
 class BorderEditorClass {
@@ -219,9 +227,83 @@ class BorderEditorClass {
       this.restoreAlign = null
       this.close()
     })
+    // Aspects mémorisés (#435) : par type de marque (toutes les marques
+    // éditées du même type), menu en haut, « Mémoriser comme » en bas
+    const aspectKey = withBorder && aspectKeyOf(marks)
+    const current = () => {
+      const m = marks[0], b = mark.border
+      const a = {border: {width: Number(width.value), line: line.value, intensity: Number(intensity.value)}, sides: Object.assign({}, m.sides), rotation: m.rotation}
+      const stroke = Object.assign({}, m.data.border, m.borderPreview).color
+      stroke && (a.border.color = stroke)
+      text && (a.text_size = m.textSize)
+      cbText && m.textColor && (a.text_color = m.textColor)
+      align && align.value && (a.align = align.value)
+      pos && (a.name_pos = pos.value)
+      curve && (a.curve = m.curve)
+      null == b && delete a.border
+      return a
+    }
+    const applyAspect = (a) => {
+      if ( a.border ) {
+        mark.previewBorder({width: a.border.width, line: a.border.line, intensity: a.border.intensity, color: a.border.color || null})
+        width.value = a.border.width ; line.value = a.border.line ; intensity.value = a.border.intensity
+      }
+      if ( a.sides && sidesBox ) { marks.forEach(m => SIDES.forEach(d => m.previewSide(d, !!a.sides[d]))) ; sidesBox.refresh() }
+      if ( text && a.text_size ) { marks.forEach(m => m.previewTextSize(a.text_size)) ; text.value = toExportPt(a.text_size) }
+      if ( cbText ) marks.forEach(m => m.previewTextColor(a.text_color || null))
+      if ( withColor ) {
+        picker.value = colorVal.value = a.text_color || (a.border && a.border.color) || '#000000'
+        cbText && (cbText.input.checked = !!a.text_color || !(a.border && a.border.color))
+        cbStroke && (cbStroke.input.checked = !!(a.border && a.border.color) || !a.text_color)
+      }
+      if ( align && a.align ) { align.value = a.align ; previewAlign(a.align) ; alignReset = false ; alignTouched = true }
+      if ( pos && a.name_pos ) { pos.value = a.name_pos ; previewPos(a.name_pos) }
+      if ( curve && null != a.curve ) { marks.forEach(m => m.previewCurve(a.curve)) ; curve.value = a.curve }
+      if ( null != a.rotation ) { marks.forEach(m => m.previewRotation(a.rotation)) ; rotation.value = a.rotation }
+    }
+    let aspectsMenu = null, memoRow = null
+    if ( aspectKey ) {
+      aspectsMenu = DCreate('SELECT', {class: 'aspects-menu'})
+      this.aspectsMenu = aspectsMenu
+      const fill = () => {
+        const all = this.aspects[aspectKey] || {}
+        const names = Object.keys(all).sort((a, b) => a.localeCompare(b))
+        aspectsMenu.innerHTML = ''
+        aspectsMenu.appendChild(DCreate('OPTION', {value: '', text: t(`ui.panels.border.${names.length ? 'aspect_choose' : 'aspect_none'}`)}))
+        names.forEach(n => aspectsMenu.appendChild(DCreate('OPTION', {value: n, text: n})))
+        aspectsMenu.value = ''
+      }
+      this.aspects = {}
+      fill()
+      this.aspectsReady = invoke('aspects:get').then(all => { this.aspects = all || {} ; fill() }).catch(err => console.error(err))
+      listen(aspectsMenu, 'change', () => {
+        const a = (this.aspects[aspectKey] || {})[aspectsMenu.value]
+        a && applyAspect(a)
+        aspectsMenu.value = ''
+      })
+      const name  = DCreate('INPUT', {type: 'text', class: 'aspect-name', style: 'width:12em;'})
+      const btnMemo = DCreate('BUTTON', {class: 'btn-memorize', text: t('ui.buttons.ok')})
+      const memorize = async () => {
+        const n = name.value.trim()
+        if ( !n ) { panelMessage(this.panel, t('errors.aspect_name'), {error: true}) ; return name.focus() }
+        const all = this.aspects[aspectKey] || {}
+        if ( all[n] && !await invoke('aspects:confirmReplace', {name: n}) ) return name.select()
+        this.aspects = Object.assign({}, this.aspects, {[aspectKey]: Object.assign({}, all, {[n]: current()})})
+        try {
+          await invoke('aspects:save', {aspects: this.aspects})
+          panelMessage(this.panel, t('messages.aspect_saved', {name: n}))
+          name.value = ''
+        } catch(err) { panelMessage(this.panel, err.message || String(err), {error: true}) }
+        fill()
+      }
+      listen(btnMemo, 'click', memorize)
+      memoRow = editorField(t('ui.panels.border.aspect_memorize'), [name, btnMemo])
+      memoRow.classList.add('aspect-memorize')
+    }
     const panel = DCreate('DIV', {id: 'border_editor', inner: [
         DCreate('DIV', {class: 'rows', inner: [
-            ...(withBorder ? [
+            ...(aspectsMenu ? [aspectsMenu] : [])
+          , ...(withBorder ? [
                 editorField(t('ui.panels.border.intensity'), intensity.elements)
               , editorField(t('ui.panels.border.strokes'), [line, ...width.elements, sidesBox.obj])
               , ...curveRows
@@ -234,6 +316,7 @@ class BorderEditorClass {
           // (cases après la couleur qu'elles concernent, charte des panneaux)
           , ...(withColor ? [editorField(t('ui.panels.border.color'), [picker, colorVal, ...[cbText, cbStroke].filter(Boolean).map(cb => cb.label)])] : [])
           , buttonsRow(withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
+          , ...(memoRow ? [memoRow] : [])
         ]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
     ]})

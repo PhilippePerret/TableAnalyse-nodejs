@@ -101,7 +101,7 @@ T.test('Aspect d’un motif : « Position » au-dessus / au-dessous (#304)', asy
     AObjet.deselectAll()
     T.ok(above(), 'au-dessus par défaut')
     BorderEditor.open([mot])
-    const rows = [...document.querySelectorAll('#border_editor .rows > *')].map(r => r.querySelector('label').textContent)
+    const rows = [...document.querySelectorAll('#border_editor .rows > div.row')].map(r => r.querySelector('label').textContent)
     T.eq(rows.indexOf('Position'), rows.indexOf('Alignement') + 1, 'sous « Alignement »')
     const labels = [...posRow().querySelectorAll('label.align-choice')]
     T.eq(labels.map(l => l.textContent.trim()), ['au-dessus', 'au-dessous'], 'au-dessus, au-dessous')

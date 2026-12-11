@@ -14,6 +14,7 @@ const DEFAULT_PREFERENCES = {
   , last_dialog_folder: null
   , lilypond_command:   null   // chemin de LilyPond (partition rapide, #328) ; null : cherché
   , link_types:         {}     // types de liaison {nom: style}
+  , mark_aspects:       {}     // aspects mémorisés {type de marque: {nom: aspect}} (#435)
   , auto_update:        true   // vérification de la version au lancement (#249)
   , help_format:        'html' // manuel ouvert par ⌘/Ctrl + Maj + M (#258)
   , voice_mic_open:     true   // micro ouvert à l'activation de la commande vocale

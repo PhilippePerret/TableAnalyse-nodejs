@@ -470,6 +470,9 @@ panels:
     side_outer:       "extérieure"
     theme:            "Thème : %{name}"
     page_margins_double: "marges : int. %{left} mm / ext. %{right} mm"
+    aspect_memorize:  "Mémoriser comme"
+    aspect_choose:    "Choisir un aspect…"
+    aspect_none:      "(aucun aspect mémorisé)"
   liaison:
     title:            "Liaison"
     type:             "Liaisons mémorisées"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "Les systèmes de la partition seront extraits pour commencer l'analyse."
   cut_now_yes:           "Découper"
   replace_liaison:       "Une liaison mémorisée « %{name} » existe déjà. La remplacer ?"
+  replace_aspect:        "Un aspect mémorisé « %{name} » existe déjà. Le remplacer ?"
   replace:               "Remplacer"
   unsaved:               "L'analyse n'est pas enregistrée."
   unsaved_detail:        "Les dernières modifications seront perdues si vous quittez sans enregistrer."

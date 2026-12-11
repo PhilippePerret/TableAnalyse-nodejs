@@ -57,6 +57,7 @@ manual_not_found: "Manuel introuvable : %{path}"
 analyse_not_found: "Analyse introuvable : %{path}"
 analyse_folder_missing: "Dossier de l'analyse introuvable (renommé ou déplacé) : %{path}"
 liaison_type_name: "Il faut donner un nom au type de liaison."
+aspect_name: "Il faut donner un nom à l’aspect."
 
 # Partage à distance (cf. main/Partage.js)
 partage:

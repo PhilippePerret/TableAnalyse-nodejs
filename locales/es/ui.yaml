@@ -470,6 +470,9 @@ panels:
     side_outer:       "exterior"
     theme:            "Tema: %{name}"
     page_margins_double: "márgenes: int. %{left} mm / ext. %{right} mm"
+    aspect_memorize:  "Memorizar como"
+    aspect_choose:    "Elegir un aspecto…"
+    aspect_none:      "(ningún aspecto memorizado)"
   liaison:
     title:            "Unión"
     type:             "Uniones memorizadas"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "Los sistemas de la partitura se extraerán para empezar el análisis."
   cut_now_yes:           "Recortar"
   replace_liaison:       "Ya existe una unión memorizada « %{name} ». ¿Reemplazarla?"
+  replace_aspect:        "Ya existe un aspecto memorizado « %{name} ». ¿Reemplazarlo?"
   replace:               "Reemplazar"
   unsaved:               "El análisis no está guardado."
   unsaved_detail:        "Los últimos cambios se perderán si sale sin guardar."

@@ -470,6 +470,9 @@ panels:
     side_outer:       "outside"
     theme:            "Theme: %{name}"
     page_margins_double: "margins: in. %{left} mm / out. %{right} mm"
+    aspect_memorize:  "Save as"
+    aspect_choose:    "Choose an aspect…"
+    aspect_none:      "(no saved aspect)"
   liaison:
     title:            "Link"
     type:             "Saved links"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "The systems of the score will be extracted to start the analysis."
   cut_now_yes:           "Cut"
   replace_liaison:       "A saved link “%{name}” already exists. Replace it?"
+  replace_aspect:        "A saved aspect “%{name}” already exists. Replace it?"
   replace:               "Replace"
   unsaved:               "The analysis is not saved."
   unsaved_detail:        "The latest changes will be lost if you quit without saving."

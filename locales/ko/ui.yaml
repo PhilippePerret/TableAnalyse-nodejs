@@ -470,6 +470,9 @@ panels:
     side_outer:       "바깥쪽"
     theme:            "테마: %{name}"
     page_margins_double: "여백: 안 %{left} mm / 바깥 %{right} mm"
+    aspect_memorize:  "다른 이름으로 저장"
+    aspect_choose:    "모양 선택…"
+    aspect_none:      "(저장된 모양 없음)"
   liaison:
     title:            "연결선"
     type:             "저장된 연결선"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "분석을 시작하기 위해 악보의 단을 추출합니다."
   cut_now_yes:           "자르기"
   replace_liaison:       "저장된 연결선 “%{name}”이(가) 이미 있습니다. 바꾸시겠습니까?"
+  replace_aspect:        "저장된 모양 “%{name}”이(가) 이미 있습니다. 바꾸시겠습니까?"
   replace:               "바꾸기"
   unsaved:               "분석이 저장되지 않았습니다."
   unsaved_detail:        "저장하지 않고 종료하면 최근 변경 사항이 사라집니다."

@@ -57,6 +57,7 @@ manual_not_found: "找不到手册：%{path}"
 analyse_not_found: "找不到分析：%{path}"
 analyse_folder_missing: "找不到分析文件夹（已重命名或移动）：%{path}"
 liaison_type_name: "连线类型需要名称。"
+aspect_name: "外观需要名称。"
 
 # Partage à distance (cf. main/Partage.js)
 partage:

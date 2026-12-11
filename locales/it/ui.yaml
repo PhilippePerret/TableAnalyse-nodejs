@@ -470,6 +470,9 @@ panels:
     side_outer:       "esterno"
     theme:            "Tema: %{name}"
     page_margins_double: "margini: int. %{left} mm / est. %{right} mm"
+    aspect_memorize:  "Memorizza come"
+    aspect_choose:    "Scegli un aspetto…"
+    aspect_none:      "(nessun aspetto memorizzato)"
   liaison:
     title:            "Collegamento"
     type:             "Collegamenti memorizzati"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "I sistemi della partitura verranno estratti per iniziare l'analisi."
   cut_now_yes:           "Taglia"
   replace_liaison:       "Esiste già un collegamento memorizzato « %{name} ». Sostituirlo?"
+  replace_aspect:        "Esiste già un aspetto memorizzato « %{name} ». Sostituirlo?"
   replace:               "Sostituisci"
   unsaved:               "L'analisi non è salvata."
   unsaved_detail:        "Le ultime modifiche andranno perse se esci senza salvare."

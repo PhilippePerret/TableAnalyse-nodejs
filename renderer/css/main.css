@@ -435,6 +435,12 @@ div#liaison_editor div.fields,
 div#border_editor div.fields,
 div#measure_offset_editor div.fields { display: flex; align-items: center; }
 
+/* Aspects mémorisés (#435) : menu en haut, à gauche (aligné sur
+   « Mémoriser comme »), légèrement détaché ; « Mémoriser comme » en bas,
+   aéré */
+div#border_editor select.aspects-menu { grid-column: 1 / -1; justify-self: start; margin-bottom: 8px; }
+div#border_editor div.row.aspect-memorize > * { margin-top: 22px; }
+
 /* « Aspect » d'un motif : alignement du nom, boutons radio à picto (#299) */
 div#border_editor label.align-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 div#border_editor label.align-choice svg.align-picto { color: #444; }

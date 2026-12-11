@@ -470,6 +470,9 @@ panels:
     side_outer:       "außen"
     theme:            "Thema: %{name}"
     page_margins_double: "Ränder: innen %{left} mm / außen %{right} mm"
+    aspect_memorize:  "Speichern als"
+    aspect_choose:    "Aussehen wählen…"
+    aspect_none:      "(kein gespeichertes Aussehen)"
   liaison:
     title:            "Verbindung"
     type:             "Gespeicherte Verbindungen"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "Die Systeme der Partitur werden für den Beginn der Analyse extrahiert."
   cut_now_yes:           "Zerschneiden"
   replace_liaison:       "Eine gespeicherte Verbindung „%{name}“ existiert bereits. Ersetzen?"
+  replace_aspect:        "Ein gespeichertes Aussehen „%{name}“ existiert bereits. Ersetzen?"
   replace:               "Ersetzen"
   unsaved:               "Die Analyse ist nicht gespeichert."
   unsaved_detail:        "Die letzten Änderungen gehen verloren, wenn Sie ohne Speichern beenden."

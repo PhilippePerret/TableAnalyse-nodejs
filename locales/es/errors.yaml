@@ -57,6 +57,7 @@ manual_not_found: "Manual no encontrado: %{path}"
 analyse_not_found: "Análisis no encontrado: %{path}"
 analyse_folder_missing: "Carpeta del análisis no encontrada (renombrada o movida): %{path}"
 liaison_type_name: "El tipo de unión necesita un nombre."
+aspect_name: "El aspecto necesita un nombre."
 
 # Partage à distance (cf. main/Partage.js)
 partage:

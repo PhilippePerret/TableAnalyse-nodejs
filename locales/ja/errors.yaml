@@ -57,6 +57,7 @@ manual_not_found: "マニュアルが見つかりません：%{path}"
 analyse_not_found: "分析が見つかりません：%{path}"
 analyse_folder_missing: "分析フォルダが見つかりません（名前変更または移動）：%{path}"
 liaison_type_name: "連結線の種類に名前が必要です。"
+aspect_name: "外観に名前が必要です。"
 
 # Partage à distance (cf. main/Partage.js)
 partage:

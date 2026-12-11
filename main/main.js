@@ -1342,6 +1342,19 @@ function registerIpc(){
   // toutes les analyses
   handle('liaisons:getTypes', () => AppPrefs.get('link_types') || {})
   handle('liaisons:saveTypes', ({types}) => AppPrefs.set({link_types: types}))
+  // Aspects mémorisés des marques, par type de marque (#435)
+  handle('aspects:get', () => AppPrefs.get('mark_aspects') || {})
+  handle('aspects:save', ({aspects}) => AppPrefs.set({mark_aspects: aspects}))
+  handle('aspects:confirmReplace', async ({name}) => {
+    const {response} = await dialog.showMessageBox(mainWindow, {
+        type:      'question'
+      , message:   t('ui.dialogs.replace_aspect', {name})
+      , buttons:   [t('ui.dialogs.replace'), t('ui.buttons.cancel')]
+      , defaultId: 0
+      , cancelId:  1
+    })
+    return response == 0
+  })
   handle('liaisons:confirmReplace', async ({name}) => {
     const {response} = await dialog.showMessageBox(mainWindow, {
         type:      'question'

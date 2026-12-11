@@ -470,6 +470,9 @@ panels:
     side_outer:       "外侧"
     theme:            "主题：%{name}"
     page_margins_double: "边距：内 %{left} mm / 外 %{right} mm"
+    aspect_memorize:  "保存为"
+    aspect_choose:    "选择外观…"
+    aspect_none:      "（无已保存的外观）"
   liaison:
     title:            "连线"
     type:             "已保存的连线"
@@ -534,6 +537,7 @@ dialogs:
   cut_now_detail:        "将提取乐谱的声部组以开始分析。"
   cut_now_yes:           "切分"
   replace_liaison:       "已存在名为“%{name}”的已保存连线。是否替换？"
+  replace_aspect:        "已存在名为“%{name}”的已保存外观。是否替换？"
   replace:               "替换"
   unsaved:               "分析尚未保存。"
   unsaved_detail:        "如果不保存就退出，最近的修改将会丢失。"
