@@ -80,7 +80,7 @@ class BorderEditorClass {
     // Textes (marques sans bord) : taille et intensité du texte (#360)
     const textOnly = !withBorder
     // (taille en pt d'export, enregistrée en px de la table, #413)
-    const text = (withText || textOnly) && new RangeField({min: FONT_PT_MIN, max: FONT_PT_MAX, value: toExportPt(marks[0].textSize), onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(fromExportPt(v)))})
+    const text = (withText || textOnly) && new RangeField({min: FONT_PT_MIN, max: FONT_PT_MAX, step: 0.5, value: toExportPt(marks[0].textSize), onInput: v => v > 0 && marks.forEach(m => m.previewTextSize(fromExportPt(v)))})
     const textIntensity = textOnly && new RangeField({min: 0, max: 100, value: marks[0].textIntensity, onInput: v => v >= 0 && v <= 100 && marks.forEach(m => m.previewTextIntensity(v))})
     this.withText = withText
     // Alignement du texte (#348) : motif (nom), segment horizontal,
@@ -354,7 +354,7 @@ class BorderEditorClass {
     Fonts.systemFamilies().then(fams => this.marks === marks && fillFonts(fams))
     listen(font, 'change', () => each(m => m.previewTextLayout({font: font.value})))
     // Taille en points d'export (enregistrée en px de la table, #413)
-    const size = new RangeField({min: FONT_PT_MIN, max: FONT_PT_MAX, value: toExportPt(m0.textSize), slider: false, onInput: v => v > 0 && each(m => m.previewTextSize(fromExportPt(v)))})
+    const size = new RangeField({min: FONT_PT_MIN, max: FONT_PT_MAX, step: 0.5, value: toExportPt(m0.textSize), slider: false, onInput: v => v > 0 && each(m => m.previewTextSize(fromExportPt(v)))})
     // Alignement
     const ALIGNS = ['left', 'center', 'right', 'justify']
     let alignValue = m0.textAlign, alignTouched = false
