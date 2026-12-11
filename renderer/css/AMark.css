@@ -1055,3 +1055,6 @@ body.hide-measures div.measure-line { visibility: hidden !important; }
 /* Lettre encerclée dans les textes (« (a) », #444) : caractère encerclé
    de la police, ramené sur la ligne de base du texte */
 span.circled { position: relative; top: .08em; margin: 0 .04em; }
+
+/* Code (« `texte` ») : police réduite à la hauteur du texte qui l'entoure (#454) */
+div.amark span.content code { font-size: .82em; }
