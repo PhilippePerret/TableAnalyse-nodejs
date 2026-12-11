@@ -36,6 +36,18 @@ import { emit } from './events.js'
 // Marge (px) à droite des systèmes dans la fenêtre (barre de défilement)
 const SYSTEMS_MARGIN = 40
 
+// Préférence d'intensité des traits (section « Traits ») des marques du
+// sélecteur +sel+ (cf. BORDER_KINDS), ou null
+const INTENSITY_OF_CLASS = [
+    [/\.cel\b/, 'intensity_cellule'], [/\.mot\b/, 'intensity_motif'], [/\.seg\b/, 'intensity_segment']
+  , [/\.emp\b/, 'intensity_emprunt'], [/\.(prtz?|secz?)\b/, 'intensity_form'], [/\.cad\b/, 'intensity_cadence']
+  , [/\.cir\b/, 'intensity_circle']
+]
+function intensityKeyOf(sel){
+  const hit = INTENSITY_OF_CLASS.find(([re]) => re.test(sel))
+  return hit ? hit[1] : null
+}
+
 // Nuance de gris (hexadécimal sans « # ») de la couleur +hex+ (luminance,
 // #321)
 export function grayHex(hex){
@@ -204,10 +216,16 @@ stylesForModeColor(colors = this.colorMode){
   var styles = []
   if ( !colors && Aspect.isGray ) return ''
   Object.values(PreferencesAppData).forEach(dp =>{
-    if ( dp.typeV != 'color' ) return
+    if ( dp.typeV != 'color' || !dp.selectors ) return
     var color = Preferences.get(dp.id)
     colors || (color = grayHex(color))
-    styles.push(`${dp.selectors} {border-color:#${color}!important;color:#${color}!important;}`)
+    // Traits : couleur modulée par l'intensité des préférences (section
+    // « Traits ») du type de marque, si elle est réglée (#436)
+    dp.selectors.split(',').map(sel => sel.trim()).forEach(sel => {
+      const ikey = intensityKeyOf(sel), i = ikey ? Preferences.get(ikey) : ''
+      const border = '' === i || null == i ? `#${color}` : AMark.colorAt(`#${color}`, i)
+      styles.push(`${sel} {border-color:${border}!important;color:#${color}!important;}`)
+    })
   })
   return "\n/* Ce code est produit automatiquement en fonction des préférences */\n" + 
     styles.join("\n") + "\n"

@@ -325,6 +325,8 @@ insertStylesCSSInHead(){
  */
 updateStylesInHead(){
   this.stylesTagInHead.innerHTML = this.buildSelectorsInHead()
+  // (couleurs des traits modulées par leur intensité, #436)
+  Current.analyse && DGet('style#mode_couleur') && Current.analyse.updateModeColor()
   // Tailles, écriture des accords : chevauchements à recontrôler
   Verifications.schedule()
 }
