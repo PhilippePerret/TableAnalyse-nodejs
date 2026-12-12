@@ -1062,6 +1062,8 @@ observe(){
  */
 memoriseTailleAvantResize(widthOnly){
   this.data.width  || (this.data.width  = this.getWidth())
+  // (texte long : largeur désormais réglée, plus de maximum, #471)
+  this.obj.style.removeProperty('max-width')
   widthOnly || this.data.height || (this.data.height = this.getHeight())
 }
 
@@ -1394,6 +1396,10 @@ applyTextLayout(){
     this.setLeft(this.left)
     this.data.width && this.applyWidth(this.width)
   }
+  // Texte long sans largeur réglée : au plus la moitié de la largeur des
+  // systèmes (#471)
+  const maxW = this.isLongText && !L.full_width && !this.data.width
+  maxW ? this.obj.style.setProperty('max-width', px(Math.round(Number(pref('systeme_width')) / 2))) : this.obj.style.removeProperty('max-width')
 }
 get isFullWidth(){ return this.isTextAspect && !!this.textLayout.full_width }
 // Position horizontale : pleine largeur, toujours au bord des systèmes
@@ -2119,6 +2125,7 @@ set height(v){
 
 applyWidth(v) {
   const my  = this
+  this.data.width && this.obj.style.removeProperty('max-width')
   if ( my.hasProlongLine ) {
     my.setProlongLineWidth(v)
   } else {
