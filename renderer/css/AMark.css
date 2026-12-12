@@ -1030,15 +1030,6 @@ div.amark.cel span.content.right  { left: auto; right: 0; }
 div.amark.bxt:has(> span.content.left)  { justify-content: flex-start; }
 div.amark.bxt:has(> span.content.right) { justify-content: flex-end; }
 
-/* Texte édité sur la table (#390) : texte brut, sélectionnable */
-div.amark.txt span.content.inline-edit {
-  -webkit-user-select: text;
-  user-select: text;
-  cursor: text;
-  white-space: pre-wrap;
-  outline: none;
-}
-
 /* Texte long en colonnes : bord du bloc et gouttières, pointillés très
    légers, sur la table seulement (#393) */
 div.amark.txt.long div.col-guides { position: absolute; box-sizing: border-box; border: 1px dotted rgba(0,0,0,.3); pointer-events: none; }

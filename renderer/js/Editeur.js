@@ -1,4 +1,4 @@
-import { DCreate, DGet, listen, stopEvent, cmdKey } from './dom.js'
+import { DCreate, DGet, listen, stopEvent, cmdKey, IS_MAC } from './dom.js'
 import { onRelease, isCleanRelease } from './KeyRelease.js'
 import { px, uiZoom, keepInView, escapeLt } from './handies.js'
 import { UI } from './UI.js'
@@ -488,6 +488,48 @@ export class Editeur {
     if (cmdKey(e) && e.key == 'Enter') {
       return onRelease(e, () => this.onClickOK.call(this, e))
     }
+    // Texte long : ⌘ + i / ⌘ + b (Ctrl ailleurs), italique / gras autour
+    // de la sélection (asciidoc), #397
+    const mod = IS_MAC ? e.metaKey : e.ctrlKey
+    const mark = e.target === this.textarea && this.isLongText && mod && !e.altKey && {i: '_', b: '*'}[String(e.key).toLowerCase()]
+    if ( mark ) {
+      e.preventDefault()
+      return onRelease(e, () => this.wrapSelection(mark))
+    }
+  }
+  // Sélection du texte long entourée de +mark+ (« _ », « * ») ; sans
+  // sélection : les deux marques, curseur entre elles
+  wrapSelection(mark){
+    const ta = this.textarea
+    const a = ta.selectionStart, b = ta.selectionEnd
+    const text = ta.value.slice(a, b)
+    ta.focus()
+    document.execCommand('insertText', false, `${mark}${text}${mark}`)
+    text || ta.setSelectionRange(a + mark.length, a + mark.length)
+  }
+
+  /**
+   * Curseur du texte long à la position +pos+, sa ligne au milieu du champ
+   * (double-clic sur le texte, #464)
+   */
+  placeCaret(pos){
+    const ta = this.textarea
+    if ( !this.isLongText || null == pos ) return
+    pos = Math.max(0, Math.min(ta.value.length, pos))
+    ta.focus()
+    ta.setSelectionRange(pos, pos)
+    // (hauteur du curseur : copie invisible du champ, texte jusqu'au curseur)
+    const cs = getComputedStyle(ta)
+    const m = DCreate('DIV', {})
+    ;['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingLeft', 'paddingRight', 'tabSize', 'wordBreak'].forEach(k => m.style[k] = cs[k])
+    const inner = ta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+    Object.assign(m.style, {position: 'absolute', visibility: 'hidden', top: '0', left: '-10000px', boxSizing: 'content-box', width: `${inner}px`, whiteSpace: 'pre-wrap', overflowWrap: 'break-word'})
+    m.textContent = ta.value.slice(0, pos)
+    const mk = DCreate('SPAN', {}) ; mk.textContent = '\u200b' ; m.appendChild(mk)
+    document.body.appendChild(m)
+    const y = mk.offsetTop + mk.offsetHeight / 2
+    m.remove()
+    ta.scrollTop = Math.max(0, y - ta.clientHeight / 2)
   }
   onKeyUp(e){
     // console.log("e.key = '%s'", e)

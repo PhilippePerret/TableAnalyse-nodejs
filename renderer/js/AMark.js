@@ -5,8 +5,6 @@ import { px, escapeLt } from './handies.js'
 import { analyseUrl, invoke } from './api.js'
 import { draggable, resizable } from './lib/interact.js'
 import { AObjet } from './AObjet.js'
-import { IS_MAC } from './dom.js'
-import { onRelease } from './KeyRelease.js'
 import { Cancel } from './CancelManager.js'
 import { Current, setModified } from './Current.js'
 import { pref } from './Preferences.js'
@@ -227,12 +225,9 @@ onDoubleClick(e){
   // double-clic, suivant la préférence) crée une marque, comme sur la
   // table (cf. TableAnalyse.onClick et onDblClick)
   if ( this.isLocked ) { e.preventDefault() ; return }
-  // Texte long : jamais édité par le double-clic (édition sur la table,
-  // par un clic) ; en cours d'édition, le double-clic reste au texte (p.e.
-  // sélection d'un mot)
-  if ( this.isLongText ) { e.stopPropagation() ; return }
   try{
-    this.edit()
+    // Texte long : éditeur, curseur à l'endroit double-cliqué (#464)
+    this.edit(this.isLongText ? {caret: this.rawOffsetAtPoint(e.clientX, e.clientY)} : undefined)
   } catch(err){
     console.error(err)
   }
@@ -240,69 +235,49 @@ onDoubleClick(e){
 }
 
 /**
- * Édition du texte sur la table (#390) : le texte brut (balises de
- * style, variables) remplace le rendu, à sa place ; en sortant (clic
- * ailleurs, ⌘ + Entrée), il est enregistré et le rendu revient.
+ * Position dans le texte brut (balises de style, variables) du point
+ * (+x+, +y+) du texte rendu (#464) : texte rendu jusqu'au point, aligné
+ * sur le texte brut (caractères des balises sautés). null hors du texte.
  */
-editInPlace(){
+rawOffsetAtPoint(x, y){
   const span = this.contentSpan
-  if ( !span || this.inlineEditing ) return
-  this.inlineEditing = true
+  if ( !span || null == x ) return null
+  const r = document.caretRangeFromPoint && document.caretRangeFromPoint(x, y)
+  if ( !r || !span.contains(r.startContainer) ) return null
+  const before = document.createRange()
+  before.setStart(span, 0) ; before.setEnd(r.startContainer, r.startOffset)
   const raw = String(this.content || '').replace(/__RET__/g, '\n')
-  span.classList.add('inline-edit')
-  span.textContent = raw
-  span.contentEditable = 'plaintext-only'
-  const stop = (e) => e.stopPropagation()
-  // (double-clic laissé à la marque : éditeur, cf. onDoubleClick)
-  const events = ['mousedown', 'pointerdown', 'click']
-  events.forEach(ev => span.addEventListener(ev, stop))
-  const onKey = (e) => {
-    e.stopPropagation()
-    // ⌘ + i / ⌘ + b (Ctrl ailleurs) : italique / gras autour de la
-    // sélection (asciidoc), seulement ici (#397)
-    const mod = IS_MAC ? e.metaKey : e.ctrlKey
-    const mark = mod && !e.altKey && {i: '_', b: '*'}[String(e.key).toLowerCase()]
-    if ( mark ) {
-      e.preventDefault()
-      e.type == 'keydown' && onRelease(e, () => wrapSelection(span, mark))
-      return
+  return AMark.alignedOffset(raw, span.textContent, before.toString().length)
+}
+/**
+ * Position dans +raw+ du caractère +k+ de +shown+ (texte rendu de +raw+) :
+ * position qui garde le plus de caractères communs avant et après elle
+ * (plus longue sous-suite commune, blancs équivalents), de préférence
+ * juste devant ce même caractère
+ */
+static alignedOffset(raw, shown, k){
+  const ws = c => /\s/.test(c)
+  const same = (a, b) => a == b || (ws(a) && ws(b))
+  const m = raw.length
+  // F[p] : sous-suite commune de shown[0, k) et raw[0, p)
+  const lcs = (a, b) => {
+    let prev = new Uint32Array(b.length + 1), cur = new Uint32Array(b.length + 1)
+    for ( let x = 0 ; x < a.length ; ++x ) {
+      for ( let y = 1 ; y <= b.length ; ++y ) cur[y] = same(a[x], b[y - 1]) ? prev[y - 1] + 1 : Math.max(prev[y], cur[y - 1])
+      ;[prev, cur] = [cur, prev]
     }
-    e.type == 'keyup' && e.key == 'Enter' && (e.metaKey || e.ctrlKey) && finish()
+    return prev
   }
-  ;['keydown', 'keyup'].forEach(ev => span.addEventListener(ev, onKey))
-  // (clic hors du texte : fin de l'édition, même sans perte du focus)
-  // Ce clic ne fait rien d'autre (pas de création de marque sur la table)
-  const outside = (e) => {
-    if ( span.contains(e.target) ) return
-    finish()
-    const swallow = (ev) => { ev.stopPropagation() ; ev.preventDefault() }
-    document.addEventListener('click', swallow, {capture: true, once: true})
-    setTimeout(() => document.removeEventListener('click', swallow, {capture: true}), 600)
+  const F = lcs(shown.slice(0, k), raw)
+  // B[p] : sous-suite commune de shown[k…] et raw[p…]
+  const Br = lcs([...shown.slice(k)].reverse().join(''), [...raw].reverse().join(''))
+  let best = -1, at = 0
+  for ( let p = 0 ; p <= m ; ++p ) {
+    const v = F[p] + Br[m - p]
+    const bonus = p < m && k < shown.length && same(raw[p], shown[k])
+    if ( v > best || (v == best && bonus) ) { best = v ; at = p }
   }
-  const onBlur = () => finish()
-  // (+commit+ false : texte d'origine remis, rien d'enregistré)
-  const finish = (commit = true) => {
-    if ( !this.inlineEditing ) return
-    this._inlineFinish = null
-    span.removeEventListener('blur', onBlur)
-    document.removeEventListener('pointerdown', outside, true)
-    events.forEach(ev => span.removeEventListener(ev, stop))
-    ;['keydown', 'keyup'].forEach(ev => span.removeEventListener(ev, onKey))
-    const value = span.innerText.replace(/\n$/, '')
-    span.contentEditable = 'false'
-    span.removeAttribute('contenteditable')
-    span.classList.remove('inline-edit')
-    this.inlineEditing = false
-    commit && value != raw ? this.setValue(value) : (span.innerHTML = this.formated_content)
-    this.applyTextIntensity()
-  }
-  this._inlineFinish = finish
-  span.addEventListener('blur', onBlur)
-  document.addEventListener('pointerdown', outside, true)
-  span.focus()
-  const sel = window.getSelection(), range = document.createRange()
-  range.selectNodeContents(span) ; range.collapse(false)
-  sel.removeAllRanges() ; sel.addRange(range)
+  return at
 }
 
 /**
@@ -313,7 +288,8 @@ editInPlace(){
  * autre
  * 
  */
-edit(){
+// (+opts.caret+ : position du curseur dans le texte, texte long, #464)
+edit(opts = {}){
   // Type de note : son texte ne se change jamais ; rééditer, c'est
   // choisir un autre sous-type, directement (#303)
   if ( this.type == 'not' ) return this.editNoteSubtype()
@@ -325,6 +301,7 @@ edit(){
   // (accord, harmonie : trait réglé par l'étirement, cf. stretchTo, #276)
   this.editor.value = contentForField(this.type, this.content) + (this.hasProlongLine && !this.isStretchable ? '--' : '')
   this.editor.show({top:this.top, left:this.left}, AMARQUES_TYPES[this.type].message)
+  opts && null != opts.caret && this.editor.placeCaret(opts.caret)
 }
 
 // Liste des sous-types de note, à la place de la marque ; le choix
@@ -1088,15 +1065,8 @@ memoriseTailleAvantResize(widthOnly){
 onClick(e){
   // Marque verrouillée : le clic remonte jusqu'à la table (création)
   if ( this.isLocked ) return
-  // (texte en cours d'édition sur la table : le clic place le curseur)
-  if ( this.inlineEditing ) return stopEvent(e)
   if ( this.justMoved ) {
     this.justMoved = false
-  } else if ( !e.shiftKey && this.isLongText && (AObjet.selection || []).length == 1 && AObjet.selection[0] === this ) {
-    // Clic dans un texte long déjà sélectionné : édition sur la table, en
-    // texte brut (styles, variables), #390 ; les autres textes s'éditent
-    // par le double-clic (éditeur)
-    this.editInPlace()
   } else if ( e.shiftKey ) {
     this.toggleFromSelection(/* keep_other = */ true)
   } else {
@@ -1173,7 +1143,7 @@ onContextChoice(choice){
       setModified()
       break
     // (texte long : édition sur la table, jamais l'éditeur)
-    case 'edit':          return this.isLongText ? this.editInPlace() : this.edit()
+    case 'edit':          return this.edit()
     case 'toggleGray':
       const out = !this.isUngray
       targets.forEach(m => m.setUngray(out))
@@ -2752,16 +2722,3 @@ export function longMarkup(str){
   }).join('')
 }
 
-// Sélection du texte édité (+span+) entourée de +mark+ (« _ », « * ») ;
-// sans sélection : les deux marques, curseur entre elles
-function wrapSelection(span, mark){
-  const sel = window.getSelection()
-  if ( !sel.rangeCount || !span.contains(sel.anchorNode) ) return
-  const text = sel.toString()
-  document.execCommand('insertText', false, `${mark}${text}${mark}`)
-  if ( !text ) {
-    const r = sel.getRangeAt(0)
-    r.setStart(r.startContainer, Math.max(0, r.startOffset - mark.length)) ; r.collapse(true)
-    sel.removeAllRanges() ; sel.addRange(r)
-  }
-}

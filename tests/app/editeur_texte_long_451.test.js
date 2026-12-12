@@ -17,3 +17,19 @@ T.test('texte long : champ « Variable » visible, « Renoncer » à gauche, pol
     T.eq(getComputedStyle(ed.querySelector('textarea:not(.short-text)')).fontSize, '18px', 'police du champ : 18 px')
   } finally { const ed = document.querySelector('div.mini_editeur:not(.hidden) button.cancel') ; ed && ed.click() ; AObjet.remove(m) }
 })
+
+T.test('texte long : curseur placé loin dans le texte, sa ligne visible dans le champ (#464)', async () => {
+  const lines = Array.from({length: 120}, (_, i) => `Ligne ${i + 1}`)
+  const m = await T.mark({type: 'txt', subtype: 'long', content: lines.join('\n'), top: 600, left: 300})
+  try {
+    AObjet.deselectAll()
+    const pos = lines.slice(0, 99).join('\n').length + 1
+    m.edit({caret: pos})
+    const ta = m.editor.textarea
+    T.eq([ta.selectionStart, ta.selectionEnd], [pos, pos], 'curseur à sa place')
+    T.eq(ta.value.slice(pos, pos + 9), 'Ligne 100', 'devant « Ligne 100 »')
+    const lh = parseFloat(getComputedStyle(ta).lineHeight)
+    const y = 99 * lh
+    T.ok(ta.scrollTop > 0 && y >= ta.scrollTop && y <= ta.scrollTop + ta.clientHeight, `ligne visible (y ${Math.round(y)}, défilement ${Math.round(ta.scrollTop)})`)
+  } finally { const ed = document.querySelector('div.mini_editeur:not(.hidden) button.cancel') ; ed && ed.click() ; AObjet.remove(m) }
+})

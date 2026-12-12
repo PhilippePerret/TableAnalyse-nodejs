@@ -150,26 +150,23 @@ T.test('feuille de styles de l’analyse : panneau, aperçu, OK, fichier, export
   }
 })
 
-T.test('édition sur la table : ⌘ i / ⌘ b entourent la sélection (asciidoc)', async () => {
-  window.scrollTo(0, 0)
+T.test('éditeur du texte long : ⌘ i / ⌘ b entourent la sélection (asciidoc)', async () => {
   const long = await T.mark({type: 'txt', subtype: 'long', content: 'mot', top: 300, left: 500})
   try {
-    AObjet.deselectAll() ; await paint()
-    await T.invoke('test:realClick', center(span(long)))
-    await new Promise(r => setTimeout(r, 600))
-    await T.invoke('test:realClick', center(span(long)))
-    await T.until(() => long.inlineEditing, 'édition')
-    const sel = window.getSelection(), r = document.createRange()
-    r.selectNodeContents(span(long)) ; sel.removeAllRanges() ; sel.addRange(r)
+    AObjet.deselectAll()
+    long.edit()
+    const ta = long.editor.textarea
+    await T.until(() => document.activeElement === ta, 'champ actif')
+    ta.setSelectionRange(0, ta.value.length)
     await T.invoke('test:realKey', {key: 'b', cmd: true})
-    await T.until(() => span(long).textContent == '*mot*', '⌘ b : *mot*')
-    r.selectNodeContents(span(long)) ; sel.removeAllRanges() ; sel.addRange(r)
+    await T.until(() => ta.value == '*mot*', '⌘ b : *mot*')
+    ta.setSelectionRange(0, ta.value.length)
     await T.invoke('test:realKey', {key: 'i', cmd: true})
-    await T.until(() => span(long).textContent == '_*mot*_', '⌘ i : _*mot*_')
-    long._inlineFinish(true)
-    T.eq(long.data.content, '_*mot*_', 'enregistré')
+    await T.until(() => ta.value == '_*mot*_', '⌘ i : _*mot*_')
+    long.editor.onClickOK()
+    await T.until(() => long.data.content == '_*mot*_', 'enregistré')
     T.ok(span(long).querySelector('i b, b i'), 'rendu : gras italique')
-  } finally { AObjet.deselectAll() ; long.inlineEditing && long._inlineFinish(false) ; AObjet.remove(long) }
+  } finally { AObjet.deselectAll() ; long.editor && !long.editor.obj.classList.contains('hidden') && long.editor.onClickCancel() ; AObjet.remove(long) }
 })
 
 T.test('colonnes visibles sur la table (bord du bloc, gouttières), jamais à l’export', async () => {

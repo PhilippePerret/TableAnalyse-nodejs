@@ -249,37 +249,62 @@ T.test('menu « Marques » : « Aspect… » pour un texte', async () => {
   } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
 })
 
-T.test('clic dans un texte long sélectionné : édition sur la table, texte brut', async () => {
+T.test('texte long : jamais édité sur la table ; double-clic = éditeur, curseur à l’endroit double-cliqué (#464)', async () => {
   window.scrollTo(0, 0)
-  const raw = 'Du **gras** pour {title}'
+  const raw = 'Du *gras* pour {title}\n\nSecond paragraphe avec _italique_ et cible ici même'
   const txt = await T.mark({type: 'txt', subtype: 'long', content: raw, top: 300, left: 400})
   try {
     AObjet.deselectAll()
     await paint()
-    T.no(span(txt).textContent.includes('**'), 'rendu : sans balises')
+    T.no(span(txt).textContent.includes('*'), 'rendu : sans balises')
     const nItems = AObjet.items.length
     await T.invoke('test:realClick', center(span(txt)))
     T.eq(AObjet.selection, [txt], 'premier clic : sélection')
-    T.no(txt.inlineEditing, 'pas encore en édition')
     await new Promise(r => setTimeout(r, 600))
     await T.invoke('test:realClick', center(span(txt)))
-    await T.until(() => txt.inlineEditing, 'clic dans le texte sélectionné : édition')
-    T.eq(span(txt).textContent, raw, 'texte brut à sa place')
-    T.eq(document.activeElement, span(txt), 'curseur dans le texte')
-    await T.invoke('test:realType', {text: ' fin'})
-    await T.until(() => span(txt).textContent.endsWith(' fin'), 'frappe dans le texte')
-    T.ok(document.body.contains(txt.obj) && AObjet.items.includes(txt), 'touches sans effet sur la table')
-    T.eq(AObjet.items.length, nItems, 'aucune marque créée par la frappe')
-    // Clic ailleurs sur la table : fin de l'édition
-    await T.invoke('test:realClick', {x: 200, y: 700})
-    T.no(txt.inlineEditing, 'sortie : fin de l’édition')
-    await new Promise(r => setTimeout(r, 400))
-    T.eq(AObjet.items.length, nItems, 'clic de sortie : aucune marque créée')
-    T.no(document.querySelector('div.mini_editeur:not(.hidden), div.container_getter_in_list:not(.hidden)'), 'clic de sortie : aucun éditeur ouvert')
-    T.eq(txt.data.content, raw + ' fin', 'texte enregistré')
-    T.ok(span(txt).querySelector('b'), 'rendu revenu (gras)')
-    T.no(span(txt).textContent.includes('{title}'), 'variable remplacée')
-  } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
+    await new Promise(r => setTimeout(r, 300))
+    T.no(span(txt).isContentEditable, 'clic dans le texte sélectionné : rien à éditer sur la table')
+    T.no(txt.editor && !txt.editor.obj.classList.contains('hidden'), 'clic : aucun éditeur')
+    T.eq(AObjet.items.length, nItems, 'aucune marque créée')
+    // Double-clic au début du mot « cible » : curseur juste avant lui
+    const tw = document.createTreeWalker(span(txt), NodeFilter.SHOW_TEXT)
+    let node ; while ( (node = tw.nextNode()) && !node.textContent.includes('cible') ) {}
+    const wordAt = node.textContent.indexOf('cible')
+    const rg = document.createRange() ; rg.setStart(node, wordAt) ; rg.setEnd(node, wordAt + 1)
+    const rc = rg.getBoundingClientRect()
+    await new Promise(r => setTimeout(r, 600))
+    await T.invoke('test:realClick', {x: Math.round(rc.left + 1), y: Math.round(rc.top + rc.height / 2), clickCount: 2})
+    await T.until(() => txt.editor && !txt.editor.obj.classList.contains('hidden'), 'double-clic : éditeur ouvert')
+    const ta = txt.editor.textarea
+    T.eq(document.activeElement, ta, 'curseur dans le champ')
+    T.eq(ta.selectionStart, ta.selectionEnd, 'curseur, aucune sélection')
+    T.eq(ta.value.slice(ta.selectionStart, ta.selectionStart + 5), 'cible', `curseur devant « cible » (${ta.selectionStart} / ${ta.value.indexOf('cible')})`)
+    T.ok(span(txt).querySelector('b'), 'texte de la table intact (rendu)')
+    txt.editor.onClickCancel()
+    T.eq(txt.data.content, raw.replace(/\n/g, '__RET__'), 'rien de changé')
+  } finally { AObjet.deselectAll() ; txt.editor && txt.editor.onClickCancel() ; AObjet.remove(txt) }
+})
+
+T.test('texte long : position du curseur dans le texte brut (balises, variables, paragraphes) (#464)', async () => {
+  const raw = 'Un *mot* et _deux_ {title}\n\nSuite :\nligne deux'
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: raw, top: 300, left: 400})
+  try {
+    const shown = span(txt).textContent
+    for ( const w of ['mot', 'deux', 'Suite', 'ligne'] ) {
+      T.eq(AMark.alignedOffset(raw, shown, shown.indexOf(w)), raw.indexOf(w), `« ${w} »`)
+    }
+    T.eq(AMark.alignedOffset(raw, shown, shown.length), raw.length, 'fin du texte')
+  } finally { AObjet.remove(txt) }
+})
+
+T.test('éditeur du texte long : un peu plus grand (#464)', async () => {
+  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Grand', top: 300, left: 400})
+  try {
+    txt.edit()
+    const r = txt.editor.obj.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-zoom')) || 1
+    T.ok(r.width / z > 800 && r.height / z > 680, `taille : ${Math.round(r.width / z)} × ${Math.round(r.height / z)}`)
+    txt.editor.onClickCancel()
+  } finally { AObjet.remove(txt) }
 })
 
 T.test('charte : épaisseur sur la ligne « Traits » des liaisons, sans curseur ni unité', async () => {
@@ -310,43 +335,12 @@ T.test('texte (pas long) : double-clic = éditeur ; clic sur le texte sélection
     await new Promise(r => setTimeout(r, 600))
     await T.invoke('test:realClick', center(span(txt)))
     await new Promise(r => setTimeout(r, 300))
-    T.no(txt.inlineEditing, 'clic : pas d’édition sur la table')
+    T.no(span(txt).isContentEditable, 'clic : pas d’édition sur la table')
     await new Promise(r => setTimeout(r, 400))
     await T.invoke('test:realClick', Object.assign(center(span(txt)), {clickCount: 2}))
     await T.until(() => txt.editor && !txt.editor.obj.classList.contains('hidden'), 'double-clic : éditeur ouvert')
     T.eq(span(txt).textContent, 'Double', 'texte rendu intact')
     txt.editor.onClickCancel()
-  } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
-})
-
-T.test('texte long : jamais d’éditeur au double-clic', async () => {
-  window.scrollTo(0, 0)
-  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Texte long', top: 300, left: 400})
-  try {
-    AObjet.deselectAll()
-    await paint()
-    await T.invoke('test:realClick', Object.assign(center(span(txt)), {clickCount: 2}))
-    await new Promise(r => setTimeout(r, 400))
-    T.no(txt.editor && !txt.editor.obj.classList.contains('hidden'), 'aucun éditeur')
-    txt.inlineEditing && txt._inlineFinish(false)
-  } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
-})
-
-T.test('texte en cours d’édition sur la table : double-clic sans éditeur', async () => {
-  window.scrollTo(0, 0)
-  const txt = await T.mark({type: 'txt', subtype: 'long', content: 'Deux mots', top: 300, left: 400})
-  try {
-    AObjet.deselectAll()
-    await paint()
-    await T.invoke('test:realClick', center(span(txt)))
-    await new Promise(r => setTimeout(r, 600))
-    await T.invoke('test:realClick', center(span(txt)))
-    await T.until(() => txt.inlineEditing, 'édition sur la table')
-    await new Promise(r => setTimeout(r, 800))
-    await T.invoke('test:realClick', Object.assign(center(span(txt)), {clickCount: 2}))
-    T.ok(txt.inlineEditing, 'toujours en édition')
-    T.no(txt.editor && !txt.editor.obj.classList.contains('hidden'), 'aucun éditeur')
-    txt._inlineFinish(false)
   } finally { AObjet.deselectAll() ; AObjet.remove(txt) }
 })
 
@@ -378,7 +372,7 @@ T.test('charte sur tous les panneaux : marges 32 px, préférences « < [valeur]
 })
 
 
-T.test('menu contextuel : « Aspect… » juste sous « Verrouiller » (#388) ; « Éditer… » d’un texte long : sur la table', async () => {
+T.test('menu contextuel : « Aspect… » juste sous « Verrouiller » (#388) ; « Éditer… » d’un texte long : éditeur (#464)', async () => {
   const mot = await T.mark({type: 'mot', content: 'M', top: 400, left: 300})
   const long = await T.mark({type: 'txt', subtype: 'long', content: 'Long', top: 600, left: 300})
   try {
@@ -387,9 +381,9 @@ T.test('menu contextuel : « Aspect… » juste sous « Verrouiller » (#388) ; 
       T.eq(vals.slice(0, 2), ['lock', 'border'], `${m.type} : Verrouiller puis Aspect`)
     }
     long.onContextChoice('edit')
-    T.ok(long.inlineEditing, 'texte long : édition sur la table')
-    T.no(long.editor && !long.editor.obj.classList.contains('hidden'), 'texte long : pas d’éditeur')
-    long._inlineFinish(false)
+    T.ok(long.editor && !long.editor.obj.classList.contains('hidden'), 'texte long : éditeur')
+    T.no(span(long).isContentEditable, 'texte long : pas d’édition sur la table')
+    long.editor.onClickCancel()
   } finally { [mot, long].forEach(m => AObjet.remove(m)) }
 })
 

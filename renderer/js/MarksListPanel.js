@@ -221,7 +221,7 @@ class MarksListPanelClass {
     const hasAspect = !!(m.borderTarget || m.textAligns)
     ;[
         ['show',   () => this.show(m)]
-      , ['edit',   () => m.isLongText ? m.editInPlace() : m.edit()]
+      , ['edit',   () => m.edit()]
       , ['aspect', () => hasAspect && BorderEditor.open([m]), !hasAspect]
       , [m.isLocked ? 'unlock' : 'lock', () => this.toggleLock(m)]
       , ['delete', () => this.remove(m)]
