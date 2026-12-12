@@ -1019,8 +1019,8 @@ div.amark.ui-draggable-dragging { z-index: 1000 !important; }
 /* Alignement du texte choisi dans « Aspect » (#348) : segment
    horizontal, emprunt, cellule, texte dans un cadre (textes : règles
    générales span.content.left… en tête) */
-div.amark.seg span.content.left,
-div.amark.seg span.content.right { box-sizing: border-box; }
+/* (centré compris : marges intérieures dans la largeur, #468) */
+div.amark.seg span.content { box-sizing: border-box; }
 div.amark.seg span.content.left  { text-align: left; }
 div.amark.seg span.content.right { text-align: right; }
 div.amark.emp:has(> span.content.center) { text-align: center; }
