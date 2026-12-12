@@ -80,7 +80,7 @@ const PREFS_GROUPS = [
   , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
   , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
   , {id: 'systems',  keys: ['lock_systems', 'systeme_width', 'top_first_system', 'distance_systemes', 'max_table_blank', 'export_systems_gap']}
-  , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure']}
+  , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure', 'measure_in_texts']}
   , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
   , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
   , {id: 'mark_values', keys: ['mark_creation_click', 'harmony_values', 'marks_suggestions']}
@@ -128,6 +128,12 @@ apply(key, old){
  */
 async applyBorder(key, old){
   this.updateStylesInHead()
+}
+
+// Mesure des notes de texte dans les textes (#465) : textes réécrits
+// (après l'enregistrement de la valeur)
+onChange_measure_in_texts(){
+  setTimeout(() => emit('variables:refresh'), 0)
 }
 
 // +old+ (valeur précédente) : tout ce qui suit la ligne de chaque système

@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "윈도우 높이"}
   last_scroll:            {label: "스크롤"}
   color_mesure:           {label: "마디 번호 색"}
+  measure_in_texts:       {label: "텍스트에서"}
   color_accords:          {label: "코드 이름"}
   color_harmonie:         {label: "화성 기호"}
   color_mark_parties:     {label: "부분 표시"}
@@ -1046,6 +1047,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "마디"
+  measure_word:     "마디"
   and:              "및"
 
 # Commande vocale (cf. renderer/js/Voice.js)

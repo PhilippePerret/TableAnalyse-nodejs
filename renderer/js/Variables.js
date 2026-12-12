@@ -6,6 +6,7 @@ import { Current } from './Current.js'
 import { invoke } from './api.js'
 import { message, erreur } from './lib/Message.js'
 import { t } from './i18n.js'
+import { pref } from './Preferences.js'
 /**
  * Variables des textes
  * --------------------
@@ -34,6 +35,9 @@ const hasVariable = ao => ao.isMark && !!ao.data.variable
 const MEASURE_SUFFIX = /^(.+)-(start|end|mesures|measures|length|count)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
+// Mesure d'une note de texte (#465) : {mesure(a)} (lettre dans un
+// cercle), {mesure(1)} (numéro entre crochets)
+const NOTE_MEASURE_REG = /\{\s*mesure\(\s*([a-zA-Z]+|\d+)\s*\)\s*\}/g
 
 export class Variables {
 
@@ -54,6 +58,7 @@ export class Variables {
     // (ouverture : mesures lisibles seulement une fois les systèmes et
     // leurs numéros placés, #405)
     on('systems:loaded', () => this.refresh())
+    on('variables:refresh', () => this.refresh())
   }
 
   static async loadCustom(){
@@ -154,9 +159,26 @@ export class Variables {
     return this.measureValueOf(name)
   }
 
+  /**
+   * Mesure de la note de texte +ref+ (« a », « 1 »), #465 : « mes. 12 » ;
+   * null si aucune note +ref+ (relevée dans this.missingNotes) ;
+   * undefined si sa mesure n'est pas (encore) connue
+   */
+  static textNoteMeasure(ref){
+    ref = String(ref).trim().toLowerCase()
+    const sub = /^\d+$/.test(ref) ? 'n' : 'l'
+    const mark = AObjet.select(ao => ao.isMark && ao.type == 'ntx' && ao.subtype == sub && String(ao.content || '').trim().toLowerCase() == ref)[0]
+    if ( !mark ) { this.missingNotes.add(ref) ; return null }
+    const n = Forme.measureOf(mark)
+    const word = pref('measure_in_texts') == 'full' ? t('ui.variables.measure_word') : t('ui.variables.measures_abbr')
+    return null === n || undefined === n ? undefined : `${word} ${n}`
+  }
+  static missingNotes = new Set()
+
   // @return +str+ dont les variables connues sont remplacées
   static replaceIn(str){
     if ( !str || !String(str).includes('{') ) return str
+    str = String(str).replace(NOTE_MEASURE_REG, (tout, ref) => this.textNoteMeasure(ref) ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {
       const value = this.valueOf(name)
       return undefined === value ? tout : value
@@ -168,11 +190,18 @@ export class Variables {
    * modification des infos de l'analyse ou d'un motif)
    */
   static refresh(){
+    this.missingNotes = new Set()
     AObjet.each(ao => {
-      if ( ao.isMark && ao.contentSpan && !ao.inlineEditing && String(ao.content || '').includes('{') ) {
+      if ( ao.isMark && ao.contentSpan && String(ao.content || '').includes('{') ) {
         ao.contentSpan.innerHTML = ao.formated_content
       }
     })
+    // Notes de texte introuvables ({mesure(x)}) : signalées une fois
+    // (de nouveau si elles manquent encore après avoir été trouvées), #465
+    const shown = this._missingShown || new Set()
+    const fresh = [...this.missingNotes].filter(r => !shown.has(r))
+    fresh.length && erreur(fresh.map(ref => t('errors.marks.text_note_missing', {ref})).join('<br>'))
+    this._missingShown = new Set(this.missingNotes)
     this.updateMenus()
   }
 

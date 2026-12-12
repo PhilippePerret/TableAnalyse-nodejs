@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "Altezza della finestra"}
   last_scroll:            {label: "Scorrimento"}
   color_mesure:           {label: "Colore dei numeri di battuta"}
+  measure_in_texts:       {label: "Nei testi"}
   color_accords:          {label: "Nomi degli accordi"}
   color_harmonie:         {label: "Cifrature armoniche"}
   color_mark_parties:     {label: "Segni di parte"}
@@ -1047,6 +1048,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "batt."
+  measure_word:     "battuta"
   and:              "e"
 
 # Commande vocale (cf. renderer/js/Voice.js)

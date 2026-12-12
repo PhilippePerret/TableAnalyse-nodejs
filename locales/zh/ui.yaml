@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "窗口高度"}
   last_scroll:            {label: "滚动位置"}
   color_mesure:           {label: "小节号颜色"}
+  measure_in_texts:       {label: "文本中"}
   color_accords:          {label: "和弦名称"}
   color_harmonie:         {label: "和声级数标记"}
   color_mark_parties:     {label: "部分标记"}
@@ -1046,6 +1047,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "小节"
+  measure_word:     "小节"
   and:              "和"
 
 # Commande vocale (cf. renderer/js/Voice.js)

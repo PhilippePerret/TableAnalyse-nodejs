@@ -104,3 +104,67 @@ T.test('numéro centré verticalement entre ses crochets, à l’écran et dans 
     T.ok(y7 && yb && Math.abs((y7 - yb) - want) < 0.5, `export : chiffre abaissé (${y7} / ${yb})`)
   } finally { AObjet.remove(n) }
 })
+
+T.test('{mesure(a)}, {mesure(1)} : mesure de la note de texte dans un texte, à l’écran et à l’export ; erreur si la note manque (#465)', async () => {
+  const { Variables } = await T.imp('Variables')
+  const { Forme } = await T.imp('Forme')
+  const { Systeme } = await T.imp('Systeme')
+  const { Stage } = await T.imp('Exporter')
+  const s = Systeme.all[1]
+  const a = await T.mark({type: 'ntx', subtype: 'l', content: 'a', top: s.top + 20, left: 400})
+  const one = await T.mark({type: 'ntx', subtype: 'n', content: '1', top: s.top + 20, left: 1300})
+  let txt, long
+  try {
+    const na = Forme.measureOf(a), n1 = Forme.measureOf(one)
+    T.ok(na > 0 && n1 > 0 && na != n1, `mesures des notes (${na}, ${n1})`)
+    txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Voir {mesure(a)} et {mesure(1)}.', top: 300, left: 300})
+    T.eq(txt.contentSpan.textContent, `Voir mes. ${na} et mes. ${n1}.`, 'texte : « mes. X »')
+    long = await T.mark({type: 'txt', subtype: 'long', content: 'Note {mesure(A)}', top: 400, left: 300})
+    T.includes(long.contentSpan.textContent, `Note mes. ${na}`, 'texte long ; majuscule acceptée')
+    const stage = new Stage() ; await stage.build()
+    T.includes(stage.content.textContent, `Voir mes. ${na} et mes. ${n1}.`, 'export')
+    stage.remove()
+    // Note manquante : code laissé, erreur signalée (une fois)
+    const { Message } = await T.imp('lib/Message')
+    T.eq(Variables.textNoteMeasure('zz'), null, 'note « zz » : introuvable')
+    txt.setValue('Voir {mesure(zz)}')
+    Variables.refresh()
+    T.includes(txt.contentSpan.textContent, '{mesure(zz)}', 'note manquante : code laissé')
+    T.includes(Message.divContent.textContent, 'Aucune note de texte « zz »', 'note manquante : erreur affichée')
+    Message.divContent.innerHTML = ''
+    Variables.refresh()
+    T.eq(Message.divContent.textContent, '', 'signalée une seule fois')
+  } finally { [a, one, txt, long].filter(Boolean).forEach(m => AObjet.remove(m)) }
+})
+
+T.test('préférence « Dans les textes » (Numéros de mesure) : « mes. 12 » ou « mesure 12 », libellé expliqué au survol (#465)', async () => {
+  const { Preferences } = await T.imp('Preferences')
+  const { PreferencesPanel } = await T.imp('PreferencesPanel')
+  const { Forme } = await T.imp('Forme')
+  const { Systeme } = await T.imp('Systeme')
+  const s = Systeme.all[1]
+  const a = await T.mark({type: 'ntx', subtype: 'l', content: 'a', top: s.top + 20, left: 400})
+  const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Voir {mesure(a)}', top: 300, left: 300})
+  const v0 = Preferences.get('measure_in_texts')
+  try {
+    const n = Forme.measureOf(a)
+    T.eq(v0, 'abbr', 'par défaut : abrégé')
+    T.eq(txt.contentSpan.textContent, `Voir mes. ${n}`, 'mes. X')
+    PreferencesPanel.isBuilt || PreferencesPanel.build()
+    const sel = document.querySelector('#pref-measure_in_texts')
+    T.ok(sel, 'menu dans les préférences')
+    const row = sel.closest('div.div-data')
+    T.eq(row.querySelector('label').textContent, 'Dans les textes', 'libellé')
+    T.eq(row.querySelector('label').title, 'Dans les textes, remplacement de la marque {mesure(a|1)} par le numéro de mesure', 'survol du libellé')
+    T.eq([...sel.options].map(o => o.textContent), ['mes. 12', 'mesure 12'], 'choix')
+    let prev = row.previousElementSibling
+    while ( prev && !prev.querySelector('#pref-color_mesure') && !prev.matches('h3, .pref-title, [class*="title"]') ) prev = prev.previousElementSibling
+    T.ok(prev && prev.querySelector('#pref-color_mesure'), 'section « Numéros de mesure », sous « Couleur numéros »')
+    sel.value = 'full' ; sel.dispatchEvent(new Event('change'))
+    await T.until(() => txt.contentSpan.textContent == `Voir mesure ${n}`, '« mesure X »')
+    T.eq(Preferences.get('measure_in_texts'), 'full', 'enregistré')
+  } finally {
+    Preferences.set('measure_in_texts', v0) ; Preferences.saveData && Preferences.saveData('measure_in_texts', v0)
+    AObjet.remove(txt) ; AObjet.remove(a)
+  }
+})

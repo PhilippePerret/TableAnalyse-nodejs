@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "ウインドウの高さ"}
   last_scroll:            {label: "スクロール位置"}
   color_mesure:           {label: "小節番号の色"}
+  measure_in_texts:       {label: "テキスト内"}
   color_accords:          {label: "コードネーム"}
   color_harmonie:         {label: "和声記号"}
   color_mark_parties:     {label: "部分のマーク"}
@@ -1046,6 +1047,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "小節"
+  measure_word:     "小節"
   and:              "と"
 
 # Commande vocale (cf. renderer/js/Voice.js)

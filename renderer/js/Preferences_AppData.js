@@ -140,6 +140,12 @@ export const PreferencesAppData = {
   , form_height_1           :{type:'inputtext'    ,typeV:'number'   ,default:160 ,unite:'px'}
   , form_height_2           :{type:'inputtext'    ,typeV:'number'   ,default:120 ,unite:'px'}
   , form_height_3           :{type:'inputtext'    ,typeV:'number'   ,default:80  ,unite:'px'}
+  // Mesure d'une note de texte dans les textes, {mesure(a)} (#465) :
+  // « mes. 12 » ou « mesure 12 »
+  , measure_in_texts        :{type:'select'       ,typeV:'string'   ,default:'abbr', values: () => [
+        {name: `${t('ui.variables.measures_abbr')} 12`, value: 'abbr'}
+      , {name: `${t('ui.variables.measure_word')} 12`, value: 'full'}
+    ]}
   , form_position           :{type:'select'       ,typeV:'string'   ,default:'after', values: [
         {name: t('ui.form_position.before'), value: 'before'}
       , {name: t('ui.form_position.after'),  value: 'after'}

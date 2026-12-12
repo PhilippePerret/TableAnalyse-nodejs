@@ -13,7 +13,7 @@ const { History } = await T.imp('History')
 // Données de toutes les marques (comme l'historique), sans les clés
 // propres à l'affichage
 const marksData = () => History.snapshot().marks
-const PREFS = {marque_accords_size: 30, color_accords: '123456', notation_display: 'it', notation_input: 'it', form_position: 'before', animation_tempo: 90, autosave: false}
+const PREFS = {marque_accords_size: 30, color_accords: '123456', notation_display: 'it', notation_input: 'it', form_position: 'before', measure_in_texts: 'full', animation_tempo: 90, autosave: false}
 
 if ( T.phase == 1 ) {
   T.test('préparation : marques, réglages, préférences, infos, systèmes', async () => {

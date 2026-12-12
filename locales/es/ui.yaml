@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "Altura de la ventana"}
   last_scroll:            {label: "Desplazamiento"}
   color_mesure:           {label: "Color de los números de compás"}
+  measure_in_texts:       {label: "En los textos"}
   color_accords:          {label: "Nombres de acordes"}
   color_harmonie:         {label: "Cifrados armónicos"}
   color_mark_parties:     {label: "Marcas de parte"}
@@ -1047,6 +1048,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "comp."
+  measure_word:     "compás"
   and:              "y"
 
 # Commande vocale (cf. renderer/js/Voice.js)

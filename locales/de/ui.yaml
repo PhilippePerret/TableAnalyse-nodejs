@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "Fensterhöhe"}
   last_scroll:            {label: "Bildlauf"}
   color_mesure:           {label: "Farbe der Taktnummern"}
+  measure_in_texts:       {label: "In Texten"}
   color_accords:          {label: "Akkordnamen"}
   color_harmonie:         {label: "Harmonische Bezifferung"}
   color_mark_parties:     {label: "Teilmarkierungen"}
@@ -1047,6 +1048,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "T."
+  measure_word:     "Takt"
   and:              "und"
 
 # Commande vocale (cf. renderer/js/Voice.js)

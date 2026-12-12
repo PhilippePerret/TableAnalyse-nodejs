@@ -627,6 +627,7 @@ prefs:
   window_height:          {label: "Hauteur de la fenêtre"}
   last_scroll:            {label: "Scroll"}
   color_mesure:           {label: "Couleur numéros"}
+  measure_in_texts:       {label: "Dans les textes"}
   color_accords:          {label: "Noms d’accords"}
   color_harmonie:         {label: "Chiffrages harmoniques"}
   color_mark_parties:     {label: "Marques de partie"}
@@ -1048,6 +1049,7 @@ variables_panel:
 # Variables de mesure (#401) : « mes. 12-30 », « mes. 3, 7 et 12 »
 variables:
   measures_abbr:    "mes."
+  measure_word:     "mesure"
   and:              "et"
 
 # Commande vocale (cf. renderer/js/Voice.js)
