@@ -413,6 +413,7 @@ panels:
     mask_title: "Rectangle blanc pour couvrir les scories (touche Effacer : suppression du masque choisi)"
     numbers: "Numéros de mesure"
     number_size: "Taille des numéros (px)"
+    legend: "Légende"
   animation:
     title:            "Animation"
     play:             "Lancer"
@@ -440,6 +441,10 @@ panels:
     distance:         "Distance"
   border:
     aspect:           "Aspect"
+    style:            "Style"
+    style_italic:     "italique"
+    style_bold:       "gras"
+    style_underline:  "souligné"
     text:             "Texte"
     align:            "Alignement"
     align_left:       "gauche"

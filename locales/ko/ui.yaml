@@ -413,6 +413,7 @@ panels:
     mask_title: "잡티를 가리는 흰색 사각형 (삭제 키: 선택한 마스크 삭제)"
     numbers: "마디 번호"
     number_size: "번호 크기 (px)"
+    legend: "캡션"
   animation:
     title:            "애니메이션"
     play:             "재생"
@@ -440,6 +441,10 @@ panels:
     distance:         "거리"
   border:
     aspect:           "모양"
+    style:            "스타일"
+    style_italic:     "기울임"
+    style_bold:       "굵게"
+    style_underline:  "밑줄"
     text:             "텍스트"
     align:            "정렬"
     align_left:       "왼쪽"

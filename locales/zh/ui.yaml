@@ -413,6 +413,7 @@ panels:
     mask_title: "用于遮盖杂点的白色矩形（删除键：删除所选遮罩）"
     numbers: "小节号"
     number_size: "编号大小（px）"
+    legend: "图注"
   animation:
     title:            "动画"
     play:             "播放"
@@ -440,6 +441,10 @@ panels:
     distance:         "距离"
   border:
     aspect:           "外观"
+    style:            "样式"
+    style_italic:     "斜体"
+    style_bold:       "粗体"
+    style_underline:  "下划线"
     text:             "文本"
     align:            "对齐"
     align_left:       "左"

@@ -409,6 +409,7 @@ export class ExtraitComposer {
   buildPanel(){
     const T = k => t(`ui.panels.extract.${k}`)
     this.field = DCreate('INPUT', {type: 'text', value: this.mark.content || ''})
+    this.legendField = DCreate('INPUT', {type: 'text', id: 'ext_legend', class: 'ext-legend-field', value: this.mark.legend || ''})
     const btnCancel   = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;', tabindex: '-1'})
     const btnOK       = DCreate('BUTTON', {class: 'btn-default', text: T('assemble')})
     const btnMask     = DCreate('BUTTON', {class: 'btn-mask', text: T('mask'), title: T('mask_title')})
@@ -422,6 +423,8 @@ export class ExtraitComposer {
       , DCreate('DIV', {class: 'row', inner: [
             DCreate('LABEL', {text: T('measures')}), this.field
           , this.numbersBox, DCreate('LABEL', {for: 'ext_numbers', text: T('numbers')})
+          // Légende (#469) : texte associé à l'extrait (« Aspect… »)
+          , DCreate('LABEL', {for: 'ext_legend', text: T('legend')}), this.legendField
         ]})
       , frame
       , DCreate('DIV', {class: 'buttons', inner: [btnOK, btnCancel]})
@@ -468,6 +471,7 @@ export class ExtraitComposer {
     if ( this.masks.length ) { mark.data.masks = this.masks } else { delete mark.data.masks }
     mark.data.scale  = this.markScale
     this.measures && (mark.content = this.measures)
+    this.legendField.value.trim() != mark.legend && mark.setLegend(this.legendField.value)
     mark.assemble().catch(err => erreur(err.message))
     setModified()
     this.close()

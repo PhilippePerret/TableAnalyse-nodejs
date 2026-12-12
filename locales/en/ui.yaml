@@ -413,6 +413,7 @@ panels:
     mask_title: "White rectangle to cover blemishes (Delete key: remove the chosen mask)"
     numbers: "Bar numbers"
     number_size: "Number size (px)"
+    legend: "Caption"
   animation:
     title:            "Animation"
     play:             "Play"
@@ -440,6 +441,10 @@ panels:
     distance:         "Distance"
   border:
     aspect:           "Appearance"
+    style:            "Style"
+    style_italic:     "italic"
+    style_bold:       "bold"
+    style_underline:  "underlined"
     text:             "Text"
     align:            "Alignment"
     align_left:       "left"

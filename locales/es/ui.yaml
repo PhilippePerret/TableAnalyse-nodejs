@@ -413,6 +413,7 @@ panels:
     mask_title: "Rectángulo blanco para cubrir impurezas (tecla Suprimir: elimina la máscara elegida)"
     numbers: "Números de compás"
     number_size: "Tamaño de los números (px)"
+    legend: "Leyenda"
   animation:
     title:            "Animación"
     play:             "Reproducir"
@@ -440,6 +441,10 @@ panels:
     distance:         "Distancia"
   border:
     aspect:           "Aspecto"
+    style:            "Estilo"
+    style_italic:     "cursiva"
+    style_bold:       "negrita"
+    style_underline:  "subrayado"
     text:             "Texto"
     align:            "Alineación"
     align_left:       "izquierda"

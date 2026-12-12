@@ -490,11 +490,13 @@ applyCss(){
   if ( this.data.css ) {
     this.data.css.forEach(classe => this.obj.classList.add(classe))
   }
-  if ( this.data.align ) {
+  // (extrait : sur sa légende, posée après, cf. AMExtrait#build)
+  if ( this.data.align && this.spanContent ) {
     this.spanContent.classList.add(this.data.align)
   }
-  // Motif : nom au-dessous du cadre (#304)
-  this.type == 'mot' && this.data.name_pos == 'below' && this.spanContent.classList.add('below')
+  // Motif : nom au-dessous du cadre (#304) ; extrait : légende au-dessus
+  // ou au-dessous (#469)
+  this.applyNamePos()
   // Numéro de mesure sur la ligne des numéros (boite, cf. AMark.css)
   if ( this.data.line ) this.obj.classList.add('on-line')
 }
@@ -615,6 +617,7 @@ build(){
   this.applyTextGap()
   this.applyTextSize()
   this.applyTextIntensity()
+  this.applyTextStyle()
   this.applyTextLayout()
   this.observeColumns()
   this.applyOpenSides()
@@ -1189,6 +1192,18 @@ onContextChoice(choice){
  * (son contenu) ou null (marque sans bord). Cf. « Épaisseur des
  * bords… » (BorderEditor.js).
  */
+// Position du texte au-dessus ou au-dessous de la marque (motif : nom,
+// au-dessus par défaut, #304 ; extrait : légende, au-dessous, #469)
+get hasNamePos(){ return this.type == 'mot' || (this.type == 'ext' && this.hasText) }
+get defaultNamePos(){ return this.type == 'ext' ? 'below' : 'above' }
+get namePos(){ return ['above', 'below'].includes(this.data.name_pos) ? this.data.name_pos : this.defaultNamePos }
+// (+v+ : aperçu, sinon la position enregistrée)
+applyNamePos(v){
+  if ( !this.spanContent || !['mot', 'ext'].includes(this.type) ) return
+  v = v || this.namePos
+  this.spanContent.classList.toggle('below', v == 'below')
+  this.spanContent.classList.toggle('above', v == 'above')
+}
 // Marque réglable par « Aspect… » (bord, alignement, ou texte seul :
 // note de texte, degré de note)
 get hasAspect(){ return !!(this.borderTarget || this.textAligns || ['ntx', 'deg'].includes(this.type)) }
@@ -1198,6 +1213,8 @@ get borderTarget(){
   // Textes : bords réglables (« Aspect », #390)
   if ( this.isTextAspect ) return 'content'
   if ( ['cir', 'mot', 'seg', 'emp', 'cad'].includes(this.type) ) return 'obj'
+  // Extrait : trait réglable autour de lui (#469)
+  if ( this.type == 'ext' ) return 'obj'
   // Note de texte, lettre dans un cercle : comme un cercle (#461)
   if ( this.type == 'ntx' && this.subtype == 'l' ) return 'obj'
   if ( this.type == 'bbx' && ['box', 'cel', 'bxt'].includes(this.subtype) ) return 'obj'
@@ -1215,6 +1232,8 @@ get hasAspectText(){
 // texte n'est pas alignable (pas de texte, cercle, cadence, modulation,
 // cadre de forme, segment vertical…). Textes : justifié en plus.
 get textAligns(){
+  // Extrait : sa légende (#469)
+  if ( this.type == 'ext' ) return this.hasText ? ['left', 'center', 'right'] : null
   if ( '' === String(this.content || '').trim() ) return null
   const LCR = ['left', 'center', 'right']
   switch(this.type){
@@ -1230,7 +1249,7 @@ get textAligns(){
 get defaultTextAlign(){
   // Texte long : alignement des préférences (« Textes longs », #391)
   if ( this.isLongText ) return pref('long_text_align') || 'left'
-  return ['mot', 'seg'].includes(this.type) || (this.type == 'bbx' && this.subtype == 'bxt') ? 'center' : 'left'
+  return ['mot', 'seg', 'ext'].includes(this.type) || (this.type == 'bbx' && this.subtype == 'bxt') ? 'center' : 'left'
 }
 // Alignement courant du texte (réglé, sinon celui par défaut)
 get textAlign(){
@@ -1306,6 +1325,35 @@ confirmTextColor(){
   setModified()
 }
 cancelTextColor(){ delete this.textColorPreview ; this.applyTextIntensity() }
+
+/* --- Style du texte (#469) : italique, gras, souligné, cumulables ---
+   data.text_style : liste ('italic', 'bold', 'underline'), aperçu dans
+   textStylePreview (gardé par confirmTextStyle) */
+static TEXT_STYLES = ['italic', 'bold', 'underline']
+get textStyle(){
+  const v = this.textStylePreview !== undefined ? this.textStylePreview : this.data.text_style
+  return AMark.TEXT_STYLES.filter(k => (v || []).includes(k))
+}
+applyTextStyle(){
+  const span = this.contentSpan
+  if ( !span ) return
+  const st = this.textStyle
+  st.includes('italic') ? span.style.setProperty('font-style', 'italic', 'important') : span.style.removeProperty('font-style')
+  st.includes('bold') ? span.style.setProperty('font-weight', 'bold', 'important') : span.style.removeProperty('font-weight')
+  st.includes('underline') ? span.style.setProperty('text-decoration', 'underline', 'important') : span.style.removeProperty('text-decoration')
+  // (encre recentrée : cercles, notes de texte)
+  this.centerInk && this.centerInk()
+}
+// (+v+ : liste des styles, null : aucun)
+previewTextStyle(v){ this.textStylePreview = v ; this.applyTextStyle() }
+confirmTextStyle(){
+  if ( this.textStylePreview === undefined ) return
+  const v = (this.textStylePreview || []).filter(k => AMark.TEXT_STYLES.includes(k))
+  v.length ? (this.data.text_style = v) : delete this.data.text_style
+  delete this.textStylePreview
+  setModified()
+}
+cancelTextStyle(){ delete this.textStylePreview ; this.applyTextStyle() }
 
 /* --- Mise en forme des textes (#390) ---
    Police (data.font), marges intérieures (data.padding, px), colonnes
@@ -1576,6 +1624,9 @@ applyBorder(){
    with_<côté>_border. Aucune restriction. Classes gardées dans data.css,
    aperçu dans sidesPreview (gardé par confirmSides). */
 
+// Marque sans bord par nature (texte, extrait) : le trait réglé ne trace
+// que les côtés choisis (#463, #469) ; classe qui porte ce trait
+get chosenSidesClass(){ return this.borderTarget == 'content' ? 'cb-content' : (this.type == 'ext' ? 'cb-obj' : null) }
 // Élément qui porte les bords
 get sideTarget(){
   return this.borderTarget == 'content' ? this.contentSpan : this.obj
@@ -1593,13 +1644,16 @@ naturalSides(){
   if ( !el || !this.obj ) return res
   // (côtés de la marque elle-même, hors sélection, #412 ; texte : hors
   // trait réglé, qui ne trace que les côtés choisis, #463)
-  const classes = [...SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]), 'selected', ...(this.borderTarget == 'content' ? ['cb-content'] : [])].filter(c => this.obj.classList.contains(c))
+  const classes = [...SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]), 'selected', ...(this.chosenSidesClass ? [this.chosenSidesClass] : [])].filter(c => this.obj.classList.contains(c))
   classes.forEach(c => this.obj.classList.remove(c))
   const props = SIDES.flatMap(d => ['width', 'style', 'color'].map(k => `border-${d}-${k}`))
   const saved = props.map(p => [p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)])
   props.forEach(p => el.style.removeProperty(p))
   const cs = getComputedStyle(el)
-  SIDES.forEach(d => res[d] = parseFloat(cs.getPropertyValue(`border-${d}-width`)) > 0 && !['none', 'hidden'].includes(cs.getPropertyValue(`border-${d}-style`)))
+  // (bord transparent, p.e. celui de toute marque pour la sélection : pas
+  // un côté tracé)
+  const clear = c => /^(transparent|rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\))$/.test(String(c).trim())
+  SIDES.forEach(d => res[d] = parseFloat(cs.getPropertyValue(`border-${d}-width`)) > 0 && !['none', 'hidden'].includes(cs.getPropertyValue(`border-${d}-style`)) && !clear(cs.getPropertyValue(`border-${d}-color`)))
   const ref = SIDES.find(d => res[d])
   this._sideRef = ref
     ? {width: cs.getPropertyValue(`border-${ref}-width`), style: cs.getPropertyValue(`border-${ref}-style`), color: cs.getPropertyValue(`border-${ref}-color`)}
@@ -1630,7 +1684,7 @@ applySides(){
   const el = this.sideTarget
   if ( !el || !this.obj ) return
   // (texte au trait réglé : côtés choisis seulement, #463)
-  const textTrait = this.borderTarget == 'content' && this.obj.classList.contains('cb-content')
+  const textTrait = !!this.chosenSidesClass && this.obj.classList.contains(this.chosenSidesClass)
   if ( !this.hasSideSettings && !this._sidesApplied && !textTrait ) return
   const nat = this.naturalSides(), sides = this.sides, ref = this._sideRef
   SIDES.forEach(d => {
@@ -1640,7 +1694,7 @@ applySides(){
     if ( nat[d] && !sides[d] ) el.style.setProperty(`border-${d}-color`, 'transparent', 'important')
     if ( !nat[d] && sides[d] ) ['width', 'style', 'color'].forEach(k => el.style.setProperty(`border-${d}-${k}`, ref[k], 'important'))
     // (texte : côté non choisi, jamais tracé par le trait réglé, #463)
-    if ( !nat[d] && !sides[d] && this.borderTarget == 'content' ) el.style.setProperty(`border-${d}-width`, '0', 'important')
+    if ( !nat[d] && !sides[d] && this.chosenSidesClass ) el.style.setProperty(`border-${d}-width`, '0', 'important')
   })
   this._sidesApplied = this.hasSideSettings || textTrait
 }
@@ -2538,6 +2592,38 @@ buildSpanContent(){
   this.showImage()
   return this.img
 }
+
+/**
+ * Légende de l'extrait (#469, data.legend, réglée dans l'assembleur) :
+ * texte de la marque pour « Aspect… » (taille, style, couleur,
+ * intensité, alignement, au-dessus ou au-dessous)
+ */
+build(){
+  super.build()
+  this.legendSpan = DCreate('SPAN', {class: 'content ext-legend'})
+  this.obj.appendChild(this.legendSpan)
+  // (réglages du texte appliqués à la légende, pas à l'image)
+  ;['font-size', 'font-style', 'font-weight', 'text-decoration', 'color'].forEach(k => this.img.style.removeProperty(k))
+  this.contentSpan = this.spanContent = this.legendSpan
+  this.renderLegend()
+  this.data.align && this.legendSpan.classList.add(this.data.align)
+  this.applyNamePos()
+  this.applyTextSize() ; this.applyTextIntensity() ; this.applyTextStyle()
+}
+get legend(){ return String(this.data.legend || '') }
+setLegend(v){
+  v = String(v || '').trim()
+  v ? (this.data.legend = v) : delete this.data.legend
+  this.renderLegend()
+  setModified()
+}
+renderLegend(){
+  if ( !this.legendSpan ) return
+  this.legendSpan.innerHTML = Variables.replaceIn(escapeLt(this.legend))
+  this.legendSpan.classList.toggle('hidden', !this.hasText)
+}
+get hasText(){ return '' !== this.legend.trim() }
+get hasAspectText(){ return this.hasText }
 
 /**
  * Affichage de l'image de l'extrait : son fichier (images/, modifiable

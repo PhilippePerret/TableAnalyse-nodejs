@@ -46,6 +46,26 @@ const textSubRows = (rows) => DCreate('DIV', {class: 'text-sub', inner: rows.fla
   , DCreate('DIV', {class: 'fields', inner})
 ])})
 
+// Style du texte (#469) : italique, gras, souligné, cumulables (cases)
+// sur toutes les marques +marks+ ; valeurs de départ : la première
+function textStyleChoice(marks){
+  const st0 = marks[0].textStyle
+  const boxes = AMark.TEXT_STYLES.map(k => {
+    const input = DCreate('INPUT', {type: 'checkbox', class: `text-style-${k}`, value: k})
+    input.checked = st0.includes(k)
+    return {k, input, label: DCreate('LABEL', {class: `color-choice text-style text-style-${k}`, inner: [input, DCreate('SPAN', {text: t(`ui.panels.border.style_${k}`)})]})}
+  })
+  const value = () => boxes.filter(b => b.input.checked).map(b => b.k)
+  boxes.forEach(b => listen(b.input, 'change', () => marks.forEach(m => m.previewTextStyle(value()))))
+  return {
+      elements: boxes.map(b => b.label)
+    , get value(){ return value() }
+    , set value(v){ boxes.forEach(b => b.input.checked = (v || []).includes(b.k)) ; marks.forEach(m => m.previewTextStyle(value())) }
+    , reset(){ boxes.forEach(b => b.input.checked = false) ; marks.forEach(m => m.previewTextStyle(null)) }
+    , confirm(){ marks.forEach(m => m.confirmTextStyle()) }
+  }
+}
+
 // « Thème : <aspect de l'analyse> » dans la bande supérieure, à droite
 // (une intensité de 100 n'y donne pas forcément du noir, #387)
 function addThemeToHead(panel){
@@ -107,10 +127,11 @@ class BorderEditorClass {
       , set value(v){ radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == v }) }
     }
     // Motifs : position du nom, au-dessus ou au-dessous du cadre (#304)
-    const withPos = marks.every(m => m.type == 'mot')
+    // (extrait : position de sa légende, #469)
+    const withPos = marks.every(m => m.hasNamePos)
     const POSITIONS = ['above', 'below']
-    const posOf = m => m.data.name_pos == 'below' ? 'below' : 'above'
-    const previewPos = v => marks.forEach(m => m.spanContent.classList.toggle('below', v == 'below'))
+    const posOf = m => m.namePos
+    const previewPos = v => marks.forEach(m => m.applyNamePos(v || m.defaultNamePos))
     const posPicto = v => {
       const NS = 'http://www.w3.org/2000/svg'
       const svg = document.createElementNS(NS, 'svg')
@@ -134,7 +155,7 @@ class BorderEditorClass {
     if ( align ) {
       this.restoreAlign = () => marks.forEach(m => {
         ALL_ALIGNS.forEach(a => m.spanContent.classList.toggle(a, a == m.data.align))
-        m.type == 'mot' && m.spanContent.classList.toggle('below', m.data.name_pos == 'below')
+        m.applyNamePos()
       })
     }
     const T = (k) => t(`ui.panels.liaison.${k}`)
@@ -194,6 +215,8 @@ class BorderEditorClass {
     listen(colorVal, 'input', () => { const h = hexOf(colorVal.value) ; if ( h ) { picker.value = h ; colorTouched = true ; applyColor() } })
     ;[cbText, cbStroke].forEach(cb => cb && listen(cb.input, 'change', () => { colorTouched = true ; applyColor() }))
     const withColor = cbText || cbStroke
+    // Style du texte (#469) : toute marque à texte
+    const textStyle = colorText && textStyleChoice(marks)
     const btnDefault = DCreate('BUTTON', {text: t('ui.panels.border.default')})
     listen(btnDefault, 'click', () => {
       if ( withBorder ) {
@@ -206,11 +229,12 @@ class BorderEditorClass {
       if ( text ) { marks.forEach(m => m.previewTextSize(null)) ; text.value = toExportPt(marks[0].textSize) }
       if ( textIntensity ) { marks.forEach(m => m.previewTextIntensity(null)) ; textIntensity.value = marks[0].textIntensity }
       if ( align ) { align.value = marks[0].defaultTextAlign ; previewAlign(null) ; alignReset = alignTouched = true }
-      if ( pos ) { pos.value = 'above' ; previewPos('above') }
+      if ( pos ) { pos.value = marks[0].defaultNamePos ; previewPos(null) }
       if ( sidesBox ) { marks.forEach(m => m.previewNaturalSides()) ; sidesBox.refresh() }
       if ( curve ) { marks.forEach(m => m.previewCurve(null)) ; curve.value = 0 }
       marks.forEach(m => m.previewRotation(null)) ; rotation.value = 0
       if ( textGap ) { marks.forEach(m => m.previewTextGap(null)) ; textGap.value = 0 }
+      textStyle && textStyle.reset()
       if ( withColor ) {
         cbText && marks.forEach(m => m.previewTextColor(null))
         picker.value = colorVal.value = '#000000'
@@ -226,6 +250,7 @@ class BorderEditorClass {
       withBorder && marks.forEach(m => m.confirmSides())
       textOnly && marks.forEach(m => { m.confirmTextSize() ; m.confirmTextIntensity() })
       cbText && marks.forEach(m => m.confirmTextColor())
+      textStyle && textStyle.confirm()
       marks.forEach(m => { curve && m.confirmCurve() ; m.confirmRotation() ; textGap && m.confirmTextGap() })
       // (« Valeur par défaut » : alignement d'origine de chaque marque)
       align && alignTouched && marks.forEach(m => {
@@ -233,7 +258,7 @@ class BorderEditorClass {
         !v || v == m.defaultTextAlign ? delete m.data.align : (m.data.align = v)
         setModified()
       })
-      pos && marks.forEach(m => { pos.value == 'below' ? (m.data.name_pos = 'below') : delete m.data.name_pos ; setModified() })
+      pos && marks.forEach(m => { pos.value == m.defaultNamePos ? delete m.data.name_pos : (m.data.name_pos = pos.value) ; setModified() })
       this.restoreAlign = null
       this.close()
     })
@@ -251,6 +276,7 @@ class BorderEditorClass {
       pos && (a.name_pos = pos.value)
       curve && (a.curve = m.curve)
       textGap && (a.text_gap = m.textGap)
+      textStyle && (a.text_style = textStyle.value)
       null == b && delete a.border
       return a
     }
@@ -272,6 +298,7 @@ class BorderEditorClass {
       if ( curve && null != a.curve ) { marks.forEach(m => m.previewCurve(a.curve)) ; curve.value = a.curve }
       if ( null != a.rotation ) { marks.forEach(m => m.previewRotation(a.rotation)) ; rotation.value = a.rotation }
       if ( textGap && null != a.text_gap ) { marks.forEach(m => m.previewTextGap(a.text_gap)) ; textGap.value = a.text_gap }
+      if ( textStyle && a.text_style ) textStyle.value = a.text_style
     }
     let aspectsMenu = null, memoRow = null
     if ( aspectKey ) {
@@ -333,6 +360,8 @@ class BorderEditorClass {
               , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
               , ...(textGap ? [editorField(t('ui.panels.border.text_gap'), [...textGap.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])] : [])
             ])
+          // (style du texte : après ses réglages, avant la couleur, #469)
+          , ...(textStyle ? [editorField(t('ui.panels.border.style'), textStyle.elements)] : [])
           // (cases après la couleur qu'elles concernent, charte des panneaux)
           , ...(withColor ? [editorField(t('ui.panels.border.color'), [picker, colorVal, ...[cbText, cbStroke].filter(Boolean).map(cb => cb.label)])] : [])
           , buttonsRow(withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])
@@ -427,9 +456,12 @@ class BorderEditorClass {
     // Intensité (texte et bords) et rotation
     const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, slider: false, onInput: v => v >= 0 && v <= 100 && each(m => { m.previewTextIntensity(v) ; m.previewBorder({intensity: v}) })})
     const rotation  = new RangeField({min: -90, max: 90, value: m0.rotation, slider: false, onInput: v => v >= -90 && v <= 90 && each(m => m.previewRotation(v))})
+    // Style du texte (#469)
+    const textStyle = textStyleChoice(marks)
     // Valeurs par défaut
     const btnDefault = DCreate('BUTTON', {class: 'btn-defaults', text: B('default')})
     listen(btnDefault, 'click', () => {
+      textStyle.reset()
       each(m => {
         m.previewTextLayout({font: null, padding: null, columns: null, gutter: null, full_width: null})
         m.previewTextSize(null) ; m.previewTextIntensity(null) ; m.previewTextColor(null) ; m.previewRotation(null)
@@ -461,7 +493,7 @@ class BorderEditorClass {
     listen(btnOk, 'click', () => {
       each(m => {
         m.confirmTextLayout() ; m.confirmTextSize() ; m.confirmTextIntensity() ; m.confirmTextColor()
-        m.confirmRotation() ; m.confirmBorder() ; m.confirmSides()
+        m.confirmRotation() ; m.confirmBorder() ; m.confirmSides() ; m.confirmTextStyle()
         if ( alignTouched ) { alignValue == m.defaultTextAlign ? delete m.data.align : (m.data.align = alignValue) ; setModified() }
       })
       this.restoreAlign = null
@@ -470,6 +502,7 @@ class BorderEditorClass {
     const panel = DCreate('DIV', {id: 'border_editor', class: 'text-aspect', inner: [
         DCreate('DIV', {class: 'rows', inner: [
             editorField('', [font, ...size.elements, span('pt', 'unit')])
+          , editorField(B('style'), textStyle.elements)
           , editorField('', radios)
           , editorField(B('margins'), [padding.obj, span('px', 'unit')])
           , editorField('', [full.label, marginsHint])
@@ -569,7 +602,7 @@ class BorderEditorClass {
   // Fermeture sans OK (Renoncer, croix…) : les marques reprennent leurs
   // bords
   close(){
-    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.borderTarget && m.cancelSides() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() ; m.cancelTextGap() ; m.cancelTextLayout() })
+    this.marks && this.marks.forEach(m => { m.borderTarget && m.cancelBorder() ; m.borderTarget && m.cancelSides() ; m.cancelTextSize() ; m.cancelTextIntensity() ; m.cancelTextColor() ; m.cancelCurve() ; m.cancelRotation() ; m.cancelTextGap() ; m.cancelTextLayout() ; m.cancelTextStyle() })
     this.restoreAlign && this.restoreAlign()
     this.restoreAlign = null
     this.panel && this.panel.remove()

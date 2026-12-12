@@ -1247,6 +1247,12 @@ ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
     const {ascent, descent} = fontMetrics(cs)
     const fill = color(cs.color)
     if ( !fill ) return ''
+    // Souligné (style du texte, #469) : propre à l'élément ou à un parent
+    // dans la marque (text-decoration ne s'hérite pas)
+    let underline = false
+    for ( let el = node.parentElement ; el && !underline ; el = el.classList.contains('amark') ? null : el.parentElement ) {
+      underline = /underline/.test(getComputedStyle(el).textDecorationLine)
+    }
     const attrs = [
         `font-family="${cs.fontFamily.replace(/"/g, "'")}"`
       , `font-size="${num(parseFloat(cs.fontSize))}"`
@@ -1255,6 +1261,7 @@ ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
       // (petites capitales : titre du thème « Tableau », #255)
       , cs.fontVariantCaps == 'small-caps' ? 'font-variant="small-caps"' : ''
       , cs.letterSpacing != 'normal' ? `letter-spacing="${num(parseFloat(cs.letterSpacing))}"` : ''
+      , underline ? 'text-decoration="underline"' : ''
       , `fill="${fill.rgb}"`, fill.a < 1 ? `fill-opacity="${num(fill.a)}"` : ''
     ].filter(Boolean).join(' ')
     return runs.map(run => {
@@ -1422,6 +1429,8 @@ function inlineSvg(code, r){
 }
 
 async function dataUrl(src){
+  // (image déjà en data URL, p.e. extrait pas encore enregistré)
+  if ( /^data:/.test(src) ) return src
   const res = await fetch(src)
   if ( !res.ok ) throw new Error(t('errors.image_not_found', {src}))
   const blob = await res.blob()

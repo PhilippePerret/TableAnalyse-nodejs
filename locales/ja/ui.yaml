@@ -413,6 +413,7 @@ panels:
     mask_title: "汚れを隠す白い長方形（削除キー：選択したマスクを削除）"
     numbers: "小節番号"
     number_size: "番号のサイズ（px）"
+    legend: "キャプション"
   animation:
     title:            "アニメーション"
     play:             "再生"
@@ -440,6 +441,10 @@ panels:
     distance:         "距離"
   border:
     aspect:           "外観"
+    style:            "スタイル"
+    style_italic:     "斜体"
+    style_bold:       "太字"
+    style_underline:  "下線"
     text:             "テキスト"
     align:            "揃え"
     align_left:       "左"

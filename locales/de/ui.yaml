@@ -413,6 +413,7 @@ panels:
     mask_title: "Weißes Rechteck zum Abdecken von Störstellen (Löschtaste: gewählte Maske entfernen)"
     numbers: "Taktnummern"
     number_size: "Größe der Nummern (px)"
+    legend: "Legende"
   animation:
     title:            "Animation"
     play:             "Abspielen"
@@ -440,6 +441,10 @@ panels:
     distance:         "Abstand"
   border:
     aspect:           "Aussehen"
+    style:            "Stil"
+    style_italic:     "kursiv"
+    style_bold:       "fett"
+    style_underline:  "unterstrichen"
     text:             "Text"
     align:            "Ausrichtung"
     align_left:       "links"
