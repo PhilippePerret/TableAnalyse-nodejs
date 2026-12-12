@@ -395,6 +395,9 @@ build(){
     row.appendChild(key && Preferences.hasLockUI(key) ? this.buildLock(key) : DCreate('SPAN', {class: 'pref-lock-none'}))
   })
 
+  // Explication de chaque libellé au survol (#467)
+  this.applyTitles(o)
+
   // Pied de page : « Réglages par défaut », « Enregistrer » (bouton par
   // défaut)
   const btnDefaults = DCreate('BUTTON', {class:'btn-defaults', text: t('ui.buttons.defaults')})
@@ -611,6 +614,40 @@ buildLongTextRows(o){
     , row(L('traits'), ['line', 'border'], [line, stepper('border', {max: 20, width: '2em'}), unit('px')])
     , row(L('color'), ['color'], [picker, colorField])
   ].forEach(r => o.appendChild(r))
+}
+
+/**
+ * Explication courte de chaque libellé (title), cf. ui.prefs_titles
+ * (#467) : propre à la préférence, sinon commune à sa section (tailles,
+ * traits, couleurs, titres) ; sous-libellés (taille, gouttière,
+ * épaisseur…) : la leur
+ */
+applyTitles(o){
+  const T = (k, p) => { const v = t(`ui.prefs_titles.${k}`, p) ; return v == `ui.prefs_titles.${k}` ? null : v }
+  const keyOf = el => {
+    if ( el.htmlFor ) return el.htmlFor.replace(/^pref-/, '')
+    const box = el.closest('span.pref-named') || el.parentNode
+    let f = box.querySelector('[id^="pref-"]')
+    if ( !f ) { const r = box.querySelector('input[type="radio"][name^="pref-"]') ; return r ? r.name.replace(/^pref-/, '') : null }
+    return f.id.replace(/^pref-/, '')
+  }
+  const lineKeys = new Set(LINES_KEYS.map(([, k]) => k))
+  const markKeys = new Set(MARKS_KEYS.map(([, k]) => k))
+  o.querySelectorAll('label, span.pref-name').forEach(el => {
+    if ( el.closest('label.pref-lock, label.align-choice') || el.classList.contains('cb-label') ) return
+    const label = el.textContent.trim()
+    if ( !label ) return
+    const key = keyOf(el)
+    if ( !key ) return
+    const sub = el.classList.contains('sub') || el.classList.contains('pref-name')
+    let title
+    const layout = key.match(/^layout_title_(\d)_(font|size|before|after)$/)
+    if ( el.classList.contains('pref-name') ) title = T(key.startsWith('intensity_') ? 'sub_intensity' : 'sub_thickness')
+    else if ( layout ) title = sub ? T(`sub_layout_${layout[2]}`) : T('_layout', {n: layout[1]})
+    else if ( !sub && key == 'long_text_widows' ) title = T('long_text_widows_orphans')
+    else title = T(key) || (markKeys.has(key) && T('_size_mark', {label})) || (lineKeys.has(key) && T('_line', {label})) || (/^color_/.test(key) && T('_color', {label}))
+    title && (el.title = title)
+  })
 }
 
 // Tailles (section « Taille des marques ») : une ligne par marque (#281)
