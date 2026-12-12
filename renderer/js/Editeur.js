@@ -378,6 +378,9 @@ export class Editeur {
     const temp = AMark.instanciate(Current.analyse, params)
     temp.setValues(params)
     temp.build_and_observe()
+    // (marque provisoire jamais montrée sur la table : la marque n'est pas
+    // encore posée, #470)
+    temp.obj.style.setProperty('visibility', 'hidden', 'important')
     const forget = () => {
       AObjet.items = AObjet.items.filter(x => x !== temp)
       AObjet.table && delete AObjet.table[temp.id]
