@@ -13,7 +13,7 @@ T.test('motif : distance du nom au trait, aperçu, OK, enregistrée', async () =
     BorderEditor.open([m])
     const sub = P().querySelector('div.text-sub')
     T.ok(sub, 'réglages du texte groupés')
-    T.eq([...sub.querySelectorAll(':scope > label.sub')].map(l => l.textContent), ['Alignement', 'Position', 'Distance trait'], 'libellés')
+    T.eq([...sub.querySelectorAll(':scope > label.sub')].map(l => l.textContent), ['Style', 'Alignement', 'Position', 'Distance trait'], 'libellés')
     const texte = [...P().querySelectorAll('div.rows > div.row')].find(r => r.querySelector('label') && r.querySelector('label').textContent == 'Texte')
     const slider = texte.querySelector('input[type="range"]')
     T.ok(Math.abs(sub.getBoundingClientRect().left - slider.getBoundingClientRect().left) <= 2, 'sous le curseur de « Texte »')

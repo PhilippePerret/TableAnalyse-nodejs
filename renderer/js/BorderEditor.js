@@ -46,14 +46,16 @@ const textSubRows = (rows) => DCreate('DIV', {class: 'text-sub', inner: rows.fla
   , DCreate('DIV', {class: 'fields', inner})
 ])})
 
-// Style du texte (#469) : italique, gras, souligné, cumulables (cases)
-// sur toutes les marques +marks+ ; valeurs de départ : la première
+// Style du texte (#469) : italique, gras, souligné, cumulables, sur
+// toutes les marques +marks+ (valeurs de départ : la première). Case et
+// lettre dans son style (I, G, S), le mot au survol, comme l'alignement
 function textStyleChoice(marks){
   const st0 = marks[0].textStyle
   const boxes = AMark.TEXT_STYLES.map(k => {
     const input = DCreate('INPUT', {type: 'checkbox', class: `text-style-${k}`, value: k})
     input.checked = st0.includes(k)
-    return {k, input, label: DCreate('LABEL', {class: `color-choice text-style text-style-${k}`, inner: [input, DCreate('SPAN', {text: t(`ui.panels.border.style_${k}`)})]})}
+    const letter = DCreate('SPAN', {class: `style-letter style-${k}`, text: t(`ui.panels.border.style_letter_${k}`)})
+    return {k, input, label: DCreate('LABEL', {class: `align-choice text-style text-style-${k}`, title: t(`ui.panels.border.style_${k}`), inner: [input, letter]})}
   })
   const value = () => boxes.filter(b => b.input.checked).map(b => b.k)
   boxes.forEach(b => listen(b.input, 'change', () => marks.forEach(m => m.previewTextStyle(value()))))
@@ -348,11 +350,11 @@ class BorderEditorClass {
               , ...curveRows
             ] : [])
           , ...(text ? [editorField(t('ui.panels.border.text'), [...text.elements, DCreate('SPAN', {class: 'unit', text: 'pt'})])] : [])
-          , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
-          , ...(withBorder ? [] : curveRows)
           // (sous le curseur de « Texte » quand il y en a un, #458)
-          , ...(text && (radios || posRadios || textGap) ? [textSubRows([
-                ...(radios ? [[t('ui.panels.border.align'), radios]] : [])
+          , ...(text && (textStyle || radios || posRadios || textGap) ? [textSubRows([
+                // (style du texte : premier réglage sous la taille, #469)
+                ...(textStyle ? [[t('ui.panels.border.style'), textStyle.elements]] : [])
+              , ...(radios ? [[t('ui.panels.border.align'), radios]] : [])
               , ...(posRadios ? [[t('ui.panels.border.position'), posRadios]] : [])
               , ...(textGap ? [[t('ui.panels.border.text_gap'), [...textGap.elements, DCreate('SPAN', {class: 'unit', text: 'px'})]]] : [])
             ])] : [
@@ -360,8 +362,10 @@ class BorderEditorClass {
               , ...(posRadios ? [editorField(t('ui.panels.border.position'), posRadios)] : [])
               , ...(textGap ? [editorField(t('ui.panels.border.text_gap'), [...textGap.elements, DCreate('SPAN', {class: 'unit', text: 'px'})])] : [])
             ])
-          // (style du texte : après ses réglages, avant la couleur, #469)
-          , ...(textStyle ? [editorField(t('ui.panels.border.style'), textStyle.elements)] : [])
+          , ...(textIntensity ? [editorField(t('ui.panels.border.intensity'), textIntensity.elements)] : [])
+          , ...(withBorder ? [] : curveRows)
+          // (sans taille du texte : style seul, avant la couleur)
+          , ...(!text && textStyle ? [editorField(t('ui.panels.border.style'), textStyle.elements)] : [])
           // (cases après la couleur qu'elles concernent, charte des panneaux)
           , ...(withColor ? [editorField(t('ui.panels.border.color'), [picker, colorVal, ...[cbText, cbStroke].filter(Boolean).map(cb => cb.label)])] : [])
           , buttonsRow(withBorder ? [btnDefault, toPrefsButton(() => this.toPrefs())] : [btnDefault])

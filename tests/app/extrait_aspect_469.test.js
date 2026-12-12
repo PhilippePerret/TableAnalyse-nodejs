@@ -57,7 +57,7 @@ T.test('extrait : « Aspect… » ; trait sur les côtés choisis, légende (tai
     T.ok(P(), 'panneau « Aspect »')
     T.ok(rowOf('Traits') && P().querySelector('.sides-box'), 'traits et côtés')
     T.ok(rowOf('Texte'), 'taille de la légende')
-    T.ok(rowOf('Style'), 'style de la légende')
+    T.ok(P().querySelector('label.text-style'), 'style de la légende')
     T.ok(P().querySelector('label.align-center') && P().querySelector('label.pos-above'), 'alignement et position')
     // Trait : épaisseur 3, quatre côtés
     const w = rowOf('Traits').querySelector('input.range-value')
@@ -113,8 +113,14 @@ T.test('« Style » (italique, gras, souligné) dans tout panneau « Aspect » �
         AObjet.deselectAll()
         BorderEditor.open([m])
         if ( !P() ) { T.ok(false, `${name} : panneau`) ; continue }
-        T.ok(rowOf('Style'), `${name} : « Style »`)
-        T.eq([...rowOf('Style').querySelectorAll('.fields label')].map(l => l.textContent), ['italique', 'gras', 'souligné'], `${name} : italique, gras, souligné`)
+        const styleLabels = [...P().querySelectorAll('label.text-style')]
+        T.eq(styleLabels.map(l => l.title), ['italique', 'gras', 'souligné'], `${name} : italique, gras, souligné (survol)`)
+        T.eq(styleLabels.map(l => l.textContent), ['I', 'G', 'S'], `${name} : lettres I, G, S`)
+        T.eq([getComputedStyle(styleLabels[0].querySelector('span')).fontStyle, getComputedStyle(styleLabels[1].querySelector('span')).fontWeight, getComputedStyle(styleLabels[2].querySelector('span')).textDecorationLine], ['italic', '700', 'underline'], `${name} : lettres dans leur style`)
+        // Sous la taille du texte (premier réglage après elle)
+        const sizeRow = rowOf('Texte') || [...P().querySelectorAll('.rows > div.row')][0]
+        const next = sizeRow.nextElementSibling
+        T.ok(next && next.contains(styleLabels[0]) && (!next.querySelector('label.sub') || next.querySelector('label.sub').textContent == 'Style'), `${name} : « Style » juste sous la taille du texte`)
         check(styleBox('bold'), true)
         ok()
         T.eq(m.data.text_style, ['bold'], `${name} : enregistré`)
