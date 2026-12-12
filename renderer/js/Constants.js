@@ -173,7 +173,7 @@ export const CADENCES = {
   , 'ita': {name:t('ui.marks.cadences.ita'),  value:'ita', abbr:t('ui.marks.cadences_abbr.ita'), autocontent:'I',  shortcut:'i'}
   , 'rom': {name:t('ui.marks.cadences.rom'),     value:'rom', abbr:t('ui.marks.cadences_abbr.rom'), autocontent:'VI', shortcut:'r'}
   , 'pla': {name:t('ui.marks.cadences.pla'),    value:'pla', abbr:t('ui.marks.cadences_abbr.pla'), autocontent:'I',  shortcut:'g'}
-  , 'fau': {name:t('ui.marks.cadences.fau'),  value:'fau', abbr:t('ui.marks.cadences_abbr.fau'), autocontent:'I',  shortcut:'f'}
+  , 'fau': {name:t('ui.marks.cadences.fau'),  value:'fau', abbr:t('ui.marks.cadences_abbr.fau'), autocontent:'V',  shortcut:'f'}
 }
 
 
