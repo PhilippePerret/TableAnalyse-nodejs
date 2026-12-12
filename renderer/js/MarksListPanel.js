@@ -25,7 +25,7 @@ import { AMARQUES_TYPES } from './Constants.js'
 import { BorderEditor } from './BorderEditor.js'
 import { addPanelHead } from './Panneau.js'
 import { draggable } from './lib/interact.js'
-import { topInset } from './handies.js'
+import { topInset, uiZoom } from './handies.js'
 import { setModified } from './Current.js'
 import { on } from './events.js'
 import { t } from './i18n.js'
@@ -136,10 +136,14 @@ class MarksListPanelClass {
       on('selection:changed', () => this.panel && this.markSelection())
       on('analyse:modified', () => this.panel && this.schedule())
       window.addEventListener('resize', () => this.panel && this.setTop())
+      // (zoom de l'interface changé après le redimensionnement, #473)
+      new MutationObserver(() => this.panel && this.setTop()).observe(document.documentElement, {attributes: true, attributeFilter: ['style']})
     }
   }
 
-  setTop(){ this.panel.style.setProperty('--drawer-top', `${topInset()}px`) }
+  // (bord haut collé sous la bande de la fenêtre, zoom de l'interface
+  // compris : le tiroir est lui-même zoomé, cf. main.css, #473)
+  setTop(){ this.panel.style.setProperty('--drawer-top', `${topInset() / uiZoom()}px`) }
 
   close(){
     this.panel && this.panel.remove()
