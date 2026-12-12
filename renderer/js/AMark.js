@@ -1588,8 +1588,9 @@ get hasSideSettings(){
 naturalSides(){
   const el = this.sideTarget, res = {}
   if ( !el || !this.obj ) return res
-  // (côtés de la marque elle-même, hors sélection, #412)
-  const classes = [...SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]), 'selected'].filter(c => this.obj.classList.contains(c))
+  // (côtés de la marque elle-même, hors sélection, #412 ; texte : hors
+  // trait réglé, qui ne trace que les côtés choisis, #463)
+  const classes = [...SIDES.flatMap(d => [`no_${d}_border`, `with_${d}_border`]), 'selected', ...(this.borderTarget == 'content' ? ['cb-content'] : [])].filter(c => this.obj.classList.contains(c))
   classes.forEach(c => this.obj.classList.remove(c))
   const props = SIDES.flatMap(d => ['width', 'style', 'color'].map(k => `border-${d}-${k}`))
   const saved = props.map(p => [p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)])
@@ -1625,7 +1626,9 @@ get sides(){
 applySides(){
   const el = this.sideTarget
   if ( !el || !this.obj ) return
-  if ( !this.hasSideSettings && !this._sidesApplied ) return
+  // (texte au trait réglé : côtés choisis seulement, #463)
+  const textTrait = this.borderTarget == 'content' && this.obj.classList.contains('cb-content')
+  if ( !this.hasSideSettings && !this._sidesApplied && !textTrait ) return
   const nat = this.naturalSides(), sides = this.sides, ref = this._sideRef
   SIDES.forEach(d => {
     ;['width', 'style', 'color'].forEach(k => el.style.removeProperty(`border-${d}-${k}`))
@@ -1633,8 +1636,10 @@ applySides(){
     this.obj.classList.toggle(`with_${d}_border`, !nat[d] && sides[d])
     if ( nat[d] && !sides[d] ) el.style.setProperty(`border-${d}-color`, 'transparent', 'important')
     if ( !nat[d] && sides[d] ) ['width', 'style', 'color'].forEach(k => el.style.setProperty(`border-${d}-${k}`, ref[k], 'important'))
+    // (texte : côté non choisi, jamais tracé par le trait réglé, #463)
+    if ( !nat[d] && !sides[d] && this.borderTarget == 'content' ) el.style.setProperty(`border-${d}-width`, '0', 'important')
   })
-  this._sidesApplied = this.hasSideSettings
+  this._sidesApplied = this.hasSideSettings || textTrait
 }
 // Côté +dir+ tracé (+on+) ou non, aussitôt (menu « Marques › Bords »)
 setSide(dir, on){
