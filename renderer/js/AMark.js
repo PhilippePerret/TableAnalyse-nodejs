@@ -2202,6 +2202,7 @@ static inkCentroidX(text, font, mt){
  * AMark.css --ink-dx, --ink-dy), quelle que soit la taille.
  */
 centerInk(){
+  if ( this.type == 'ntx' && this.subtype == 'n' ) return this.centerNumberInBrackets()
   if ( !(this.type == 'cir' || (this.type == 'ntx' && this.subtype == 'l')) || !this.contentSpan ) return
   const text = this.contentSpan.textContent
   if ( !text.trim() ) return this.contentSpan.style.removeProperty('--ink-dx'), this.contentSpan.style.removeProperty('--ink-dy')
@@ -2216,6 +2217,23 @@ centerInk(){
   const ddy = ((mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) - (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent)) / 2
   this.contentSpan.style.setProperty('--ink-dx', `${(ddx / 100).toFixed(4)}em`)
   this.contentSpan.style.setProperty('--ink-dy', `${(ddy / 100).toFixed(4)}em`)
+}
+
+/**
+ * Numéro d'une note de texte centré verticalement entre ses crochets :
+ * centre de l'encre des chiffres sur celui de l'encre des crochets
+ * (#466). Décalage en em (cf. AMark.css --num-dy).
+ */
+centerNumberInBrackets(){
+  if ( !this.contentSpan ) return
+  const text = this.contentSpan.textContent
+  if ( !text.trim() ) return this.contentSpan.style.removeProperty('--num-dy')
+  const cs = getComputedStyle(this.contentSpan)
+  const ctx = (AMark._inkCtx || (AMark._inkCtx = document.createElement('canvas').getContext('2d')))
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`
+  const center = s => { const mt = ctx.measureText(s) ; return (mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) / 2 }
+  const dy = center(text) - center('[]')
+  this.contentSpan.style.setProperty('--num-dy', `${(dy / 100).toFixed(4)}em`)
 }
 
   get domId(){return this._domid || (this._domid = `amark-${this.id}`)}

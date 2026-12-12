@@ -79,3 +79,28 @@ T.test('« Aspect… » pour la lettre cerclée et le numéro ; tailles et cercl
     T.ok(document.querySelector('#pref-border_text_note') && document.querySelector('#pref-intensity_text_note'), 'préférences : traits du cercle')
   } finally { AObjet.remove(l) ; AObjet.remove(n) }
 })
+
+T.test('numéro centré verticalement entre ses crochets, à l’écran et dans l’export SVG (#466)', async () => {
+  const { Stage } = await T.imp('Exporter')
+  const n = await T.mark({type: 'ntx', subtype: 'n', content: '7', top: 600, left: 500})
+  try {
+    const span = n.contentSpan, st = getComputedStyle(span), fs = parseFloat(st.fontSize)
+    const ctx = document.createElement('canvas').getContext('2d')
+    ctx.font = `${st.fontStyle} ${st.fontWeight} 100px ${st.fontFamily}`
+    const center = s => { const mt = ctx.measureText(s) ; return (mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) / 2 * fs / 100 }
+    const want = center('7') - center('[]')
+    T.ok(want > 1, `chiffre plus haut que le centre des crochets sans correction (${want.toFixed(1)} px)`)
+    const before = getComputedStyle(span, '::before')
+    T.ok(Math.abs(parseFloat(st.top) - want) < 0.3, `chiffre abaissé (${parseFloat(st.top).toFixed(2)} / ${want.toFixed(2)})`)
+    T.ok(Math.abs(parseFloat(before.top) + want) < 0.3, `crochets à leur place (${parseFloat(before.top).toFixed(2)})`)
+    // Export SVG : chiffre plus bas que les crochets de ce même décalage
+    const opts = {mode: 'book', width: 210, height: 297, margin: 10, gap: 20}
+    const stage = new Stage()
+    await stage.build() ; stage.respace(opts)
+    const svg = (await stage.svgPages(stage.layout(opts))).join('')
+    stage.remove()
+    const m = svg.match(/<text [^>]*y="([\d.]+)"[^>]*>\[<\/text>\s*<text [^>]*y="([\d.]+)"[^>]*>7</)
+    const yb = m && Number(m[1]), y7 = m && Number(m[2])
+    T.ok(y7 && yb && Math.abs((y7 - yb) - want) < 0.5, `export : chiffre abaissé (${y7} / ${yb})`)
+  } finally { AObjet.remove(n) }
+})

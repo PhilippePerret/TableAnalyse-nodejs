@@ -1076,7 +1076,8 @@ div.amark.ntx.l span.content {
   white-space: nowrap; pointer-events: none;
   transform: translate(var(--ink-dx, 0), var(--ink-dy, 0));
 }
-div.amark.ntx.n span.content { white-space: nowrap; }
-div.amark.ntx.n span.content::before { content: "["; }
-div.amark.ntx.n span.content::after  { content: "]"; }
+/* (numéro centré verticalement entre ses crochets : AMark#centerNumberInBrackets, #466) */
+div.amark.ntx.n span.content { white-space: nowrap; position: relative; top: var(--num-dy, 0); }
+div.amark.ntx.n span.content::before { content: "["; position: relative; top: calc(-1 * var(--num-dy, 0em)); }
+div.amark.ntx.n span.content::after  { content: "]"; position: relative; top: calc(-1 * var(--num-dy, 0em)); }
 div.amark.ntx span.content { padding: 0; }
