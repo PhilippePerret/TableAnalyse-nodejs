@@ -18,7 +18,7 @@ import { toExportPt, fromExportPt, FONT_PT_MIN, FONT_PT_MAX } from './ExportSize
 /**
  * BorderEditor
  * ------------
- * Boite « Bord/trait… » des marques à bord (cf. AMark#borderTarget),
+ * Boite « Aspect… » des marques à bord (cf. AMark#borderTarget),
  * réglages communs à toutes (valeurs de départ : celles de la première).
  * Intensité : 0 (blanc) à 100 (noir). « → préfs » : épaisseur et
  * intensité deviennent celles des préférences. : épaisseur (curseur) et type de trait (continu,
@@ -68,9 +68,9 @@ class BorderEditorClass {
 
   open(marks){
     this.close()
-    marks = [marks].flat().filter(m => m.borderTarget || m.textAligns || m.type == 'ntx')
+    marks = [marks].flat().filter(m => m.hasAspect)
     // (marques sans bord, p.e. textes : alignement seul, toutes alignables)
-    marks.some(m => !m.borderTarget) && (marks = marks.filter(m => m.textAligns || m.type == 'ntx'))
+    marks.some(m => !m.borderTarget) && (marks = marks.filter(m => m.textAligns || ['ntx', 'deg'].includes(m.type)))
     if ( !marks.length ) return
     // Textes : panneau propre (#390)
     if ( marks.every(m => m.isTextAspect) ) return this.openText(marks)
@@ -342,7 +342,7 @@ class BorderEditorClass {
     ]})
     document.body.appendChild(panel)
     this.panel = panel
-    addPanelHead(panel, {title: t(withText || !withBorder ? 'ui.panels.border.aspect' : 'ui.panels.border.title'), onClose: this.close.bind(this), target: marks.map(m => m.obj), messages: true})
+    addPanelHead(panel, {title: t('ui.panels.border.aspect'), onClose: this.close.bind(this), target: marks.map(m => m.obj), messages: true})
     addThemeToHead(panel)
   }
 

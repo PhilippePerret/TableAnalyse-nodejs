@@ -48,7 +48,7 @@ const NATURAL_PROBES = {
 // Tailles (tableau de la section « Taille des marques », #281) : [nom,
 // préférence]
 const MARKS_KEYS = [
-    ['accords', 'marque_accords_size'], ['harmonie', 'marque_harmonie_size'], ['cadence', 'marque_cadence_type_size']
+    ['accords', 'marque_accords_size'], ['harmonie', 'marque_harmonie_size'], ['degre', 'marque_degre_size'], ['cadence', 'marque_cadence_type_size']
   , ['modulation', 'marque_modulation_size'], ['emprunt', 'marque_emprunt_size'], ['cellule', 'marque_cellule_size']
   , ['motif', 'marque_motif_size'], ['pedale', 'marque_pedale_size']
   , ['ntx_l', 'marque_ntx_l_size'], ['ntx_n', 'marque_ntx_n_size']

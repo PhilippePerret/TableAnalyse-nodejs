@@ -218,7 +218,7 @@ class MarksListPanelClass {
       , acts
     ]})
     row.mark = m
-    const hasAspect = !!(m.borderTarget || m.textAligns)
+    const hasAspect = !!m.hasAspect
     ;[
         ['show',   () => this.show(m)]
       , ['edit',   () => m.edit()]

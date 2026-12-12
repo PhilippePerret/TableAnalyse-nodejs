@@ -357,7 +357,7 @@ export class Editeur {
       Object.assign(probe, {type: this.owner.amark_type, subtype: this.owner.amark_subtype, content: 'x'})
     }
     let ok = false
-    try { ok = !!(probe && (probe.borderTarget || probe.textAligns)) } catch(err) { ok = false }
+    try { ok = !!(probe && probe.hasAspect) } catch(err) { ok = false }
     this.btnAspect.classList.toggle('hidden', !ok)
   }
   /**

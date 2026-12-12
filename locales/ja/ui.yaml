@@ -190,7 +190,6 @@ mark_context:
   lock:             "ロック"
   unlock:           "ロックを解除"
   edit:             "編集…"
-  border:           "枠線/線…"
   aspect:           "外観…"
   align:            "同じ種類のマークに揃える"
   align_harmony:    "和声記号に揃える"
@@ -440,7 +439,6 @@ panels:
     title:            "番号との距離"
     distance:         "距離"
   border:
-    title:            "枠線"
     aspect:           "外観"
     text:             "テキスト"
     align:            "揃え"
@@ -669,6 +667,7 @@ prefs_marks:
   kinds:
     accords: "コード"
     harmonie: "和声"
+    degre: "音の度数"
     cadence: "カデンツ（テキスト）"
     modulation: "転調"
     emprunt: "借用"

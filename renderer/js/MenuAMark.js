@@ -56,9 +56,9 @@ export class AmarkMenu extends MenusTool {
     DGet('option[value="unlink"]', this.menu).disabled = !Liaison.linkOf(sel)
     // Bords (cf. BorderEditor.js) : marques à bord de la sélection
     const optBorder = DGet('option[value="border"]', this.menu)
-    optBorder.disabled = !sel.some(m => m.borderTarget || m.textAligns)
+    optBorder.disabled = !sel.some(m => m.hasAspect)
     // (« Aspect… » quand un texte est concerné, comme le menu contextuel, #390)
-    optBorder.textContent = t(`ui.mark_context.${sel.some(m => m.hasAspectText || (!m.borderTarget && m.textAligns)) ? 'aspect' : 'border'}`)
+    optBorder.textContent = t('ui.mark_context.aspect')
     // Mode gris (cf. Aspect.js) : sortir les marques du mode gris ou les y remettre
     const grays = sel.filter(m => m.setUngray && !m.isLongText)
     const regray = grays.length > 0 && grays.every(m => m.isUngray)

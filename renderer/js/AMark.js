@@ -1100,8 +1100,8 @@ get contextMenuItems(){
   ]
   // « Aspect… » juste sous « Verrouiller » (#388) : bord, taille et
   // alignement du texte (#287, #348)
-  // (note de texte : « Aspect… », numéro compris, #461)
-  ;(this.borderTarget || this.textAligns || this.type == 'ntx') && items.push({label: T(this.hasAspectText || !this.borderTarget ? 'aspect' : 'border'), value: 'border'})
+  // (note de texte : « Aspect… », numéro compris, #461 ; degré de note)
+  ;this.hasAspect && items.push({label: T('aspect'), value: 'border'})
   items.push(
       {label: T('edit'), value: 'edit'}
     , {type: 'separator'}
@@ -1189,6 +1189,9 @@ onContextChoice(choice){
  * (son contenu) ou null (marque sans bord). Cf. « Épaisseur des
  * bords… » (BorderEditor.js).
  */
+// Marque réglable par « Aspect… » (bord, alignement, ou texte seul :
+// note de texte, degré de note)
+get hasAspect(){ return !!(this.borderTarget || this.textAligns || ['ntx', 'deg'].includes(this.type)) }
 get borderTarget(){
   if ( this.isFormeCadre || this.type == 'not' ) return 'content'
   if ( this.type == 'txt' && this.subtype == 'mes' && this.data.line ) return 'content'

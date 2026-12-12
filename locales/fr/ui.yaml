@@ -190,7 +190,6 @@ mark_context:
   lock:             "Verrouiller"
   unlock:           "Déverrouiller"
   edit:             "Éditer…"
-  border:           "Bord/trait…"
   aspect:           "Aspect…"
   align:            "Aligner sur les marques de même type"
   align_harmony:    "Aligner sur l’harmonie"
@@ -440,7 +439,6 @@ panels:
     title:            "Distance avec la numérotation"
     distance:         "Distance"
   border:
-    title:            "Bords"
     aspect:           "Aspect"
     text:             "Texte"
     align:            "Alignement"
@@ -669,6 +667,7 @@ prefs_marks:
   kinds:
     accords: "Accords"
     harmonie: "Harmonies"
+    degre: "Degrés de note"
     cadence: "Cadences (texte)"
     modulation: "Modulations"
     emprunt: "Emprunts"

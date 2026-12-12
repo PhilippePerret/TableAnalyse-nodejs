@@ -76,7 +76,7 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
       T.ok(m, `${k} créée`)
       if ( !m ) continue
       T.no(m.textAligns, `${k} : pas d’alignement`)
-      if ( labels(m).includes('Aspect…') || labels(m).includes('Bord/trait…') ) {
+      if ( labels(m).includes('Aspect…') ) {
         BorderEditor.open([m]) ; T.no(alignRow(), `${k} : pas de réglage « Alignement »`) ; BorderEditor.close()
       }
     }

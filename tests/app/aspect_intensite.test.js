@@ -1,4 +1,4 @@
-// « Aspect » / « Bord/trait » : intensité par défaut = celle du trait
+// « Aspect » : intensité par défaut = celle du trait
 // affiché, jamais 0 quand la préférence d'intensité est vide (#358)
 const { AObjet } = await T.imp('AObjet')
 const { AMark } = await T.imp('AMark')

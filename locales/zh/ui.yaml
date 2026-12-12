@@ -190,7 +190,6 @@ mark_context:
   lock:             "锁定"
   unlock:           "解锁"
   edit:             "编辑…"
-  border:           "边框/线条…"
   aspect:           "外观…"
   align:            "与同类标记对齐"
   align_harmony:    "与和声标记对齐"
@@ -440,7 +439,6 @@ panels:
     title:            "与编号的距离"
     distance:         "距离"
   border:
-    title:            "边框"
     aspect:           "外观"
     text:             "文本"
     align:            "对齐"
@@ -669,6 +667,7 @@ prefs_marks:
   kinds:
     accords: "和弦"
     harmonie: "和声"
+    degre: "音级"
     cadence: "终止式（文本）"
     modulation: "转调"
     emprunt: "借用"

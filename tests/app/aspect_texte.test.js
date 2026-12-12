@@ -11,7 +11,7 @@ const labels = m => m.contextMenuItems.map(i => i.label).filter(Boolean)
 const fontPx = m => Math.round(parseFloat(getComputedStyle(m.contentSpan).fontSize))
 const textRow = () => [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.includes('Texte'))
 
-T.test('menu : « Aspect » pour trait + texte, « Bord/trait… » sinon (#287)', async () => {
+T.test('menu : « Aspect… » pour toute marque réglable, jamais « Bord/trait… » ; panneau toujours « Aspect »', async () => {
   const mot = await T.mark({type: 'mot', content: 'Thème', top: 1200, left: 300})
   const seg = await T.mark({type: 'seg', subtype: 'h-up', content: 'a', top: 1400, left: 300})
   const acc = await T.mark({type: 'acc', content: 'C', top: 1600, left: 300})
@@ -19,6 +19,30 @@ T.test('menu : « Aspect » pour trait + texte, « Bord/trait… » sinon (#287)
     T.ok(labels(mot).includes('Aspect…') && !labels(mot).includes('Bord/trait…'), 'motif : « Aspect… »')
     T.ok(labels(seg).includes('Aspect…'), 'segment : Aspect')
     T.no(labels(acc).includes('Aspect…'), 'accord : pas d’Aspect')
+    // Toutes les marques réglables : « Aspect… », panneau « Aspect »
+    const { AMARQUES_TYPES } = await T.imp('Constants')
+    const made = []
+    try {
+      for ( const [type, d] of Object.entries(AMARQUES_TYPES) ) {
+        const subs = d.subdata ? Object.keys(d.subdata) : [undefined]
+        for ( const subtype of subs ) {
+          const m = await T.mark({type, subtype, content: 'X', top: 1800, left: 300})
+          if ( !m ) continue
+          made.push(m)
+          const ls = labels(m)
+          T.no(ls.some(l => /Bord|trait…/.test(l)), `${type}${subtype ? '.' + subtype : ''} : jamais « Bord/trait… »`)
+          if ( !m.hasAspect ) continue
+          T.ok(ls.includes('Aspect…'), `${type}${subtype ? '.' + subtype : ''} : « Aspect… »`)
+          AObjet.deselectAll()
+          BorderEditor.open([m])
+          const title = document.querySelector('#border_editor .panneau-title, #border_editor .panel-title, #border_editor h2, #border_editor header')
+          title && T.eq(title.textContent.trim(), 'Aspect', `${type}${subtype ? '.' + subtype : ''} : panneau « Aspect »`)
+          BorderEditor.close()
+        }
+      }
+    } finally { made.forEach(m => AObjet.remove(m)) }
+    const menu = document.querySelector('option[value="border"]')
+    T.eq(menu && menu.textContent, 'Aspect…', 'menu « Marques » : « Aspect… »')
   } finally { [mot, seg, acc].forEach(m => AObjet.remove(m)) }
 })
 
