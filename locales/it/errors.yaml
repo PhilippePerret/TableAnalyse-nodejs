@@ -37,7 +37,7 @@ tools:
 marks:
   extract_bad_measures: "Battute non valide: «%{spec}» (es. 12, 12-13 o 1,3,5)."
   extract_type: "Un estratto di partitura non può cambiare tipo, né un altro segno diventare un estratto."
-  measure_ref_missing: "Nessun segno con la variabile «%{ref}» né nota di testo «%{ref}» (codice «{mesure(%{ref})}»)."
+  measure_ref_missing: "Nessun segno con la variabile «%{ref}» né nota di testo «%{ref}»."
   no_autocontent: "Impossibile definire il contenuto automatico del tipo '%{type}'…"
   no_subtype: "Il tipo '%{type}' non definisce il suo sottotipo…"
   no_form_start: "Nessuna marca « %{name} » sulla tavola."

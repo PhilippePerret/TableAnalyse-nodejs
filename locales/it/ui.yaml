@@ -1057,6 +1057,12 @@ variables:
   measures_abbr:    "batt."
   measure_word:     "battuta"
   measures_word:    "battute"
+  system_abbr:      "sist."
+  system_word:      "sistema"
+  systems_word:     "sistemi"
+  page_abbr:        "p."
+  page_word:        "pagina"
+  pages_word:       "pagine"
   and:              "e"
 
 # Commande vocale (cf. renderer/js/Voice.js)

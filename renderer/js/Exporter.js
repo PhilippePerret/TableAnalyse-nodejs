@@ -17,6 +17,8 @@ import { EXPORT_THEMES, exportTheme } from './export_themes/index.js'
 import { Forme } from './Forme.js'
 import { Liaison } from './Liaison.js'
 import { FormeBuilder } from './FormeBuilder.js'
+import { Pagination } from './Pagination.js'
+import { emit } from './events.js'
 /**
 
   Exporter
@@ -152,6 +154,25 @@ export function marginsOf(v){
 export function pageMargins(layout, index){
   const m = marginsOf(layout.margin)
   return layout.double && index % 2 == 1 ? Object.assign({}, m, {left: m.right, right: m.left}) : m
+}
+/**
+ * Réglages de l'export enregistrés (mode livre) : ceux que prendrait le
+ * panneau d'export (page, marges, double page, blancs, numéros remontés,
+ * thème), cf. Pagination
+ */
+export function exportOptionsFromPrefs(){
+  let [width, height] = PAGE_FORMATS[pref('export_page_format')] || [Number(pref('export_page_width')), Number(pref('export_page_height'))]
+  if ( (pref('export_page_orientation') == 'landscape') != (width > height) ) [width, height] = [height, width]
+  return {
+      mode: 'book', width, height
+    , margin: marginsOf(pref('export_page_margin'))
+    , double: !!pref('export_double_page')
+    , gap: Number(pref('export_systems_gap'))
+    , blanks: pref('export_blanks') !== false
+    , raiseMeasures: pref('export_raise_measures') !== false
+    , document: pref('export_document') || 'screen'
+    , theme: pref('export_theme')
+  }
 }
 const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
 const vMargins = (v) => { const m = marginsOf(v) ; return m.top + m.bottom }
@@ -580,6 +601,8 @@ class ExporterClass {
         ? await invoke('analyse:exportPdf', {...await stage.pdfData(layout), reduce: !!opts.reduce})
         : await invoke('analyse:exportSvg', {pages: await stage.svgPages(layout)})
       message(t(`messages.exported_${format}`, {path: Analyse.current.relativePath(res)}))
+      // (réglages de l'export peut-être changés : pages des textes, {page(x)})
+      Pagination.invalidate() ; emit('variables:refresh')
     } catch(err) {
       console.error(err)
       erreur(t('errors.export_failed', {error: err.message || err}))
@@ -979,6 +1002,23 @@ export class Stage {
     // les hirondelles (traits de coupe), cf. cropMarks
     const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
     return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double}
+  }
+
+  /**
+   * Page (1 : première, pages liminaires comprises) de chaque marque de
+   * la copie, d'après les pages +layout+ (cf. layout) : celle qui contient
+   * le milieu de la marque. @return Map(id de la marque => page)
+   */
+  pagesOfMarks(layout){
+    const res = new Map()
+    this.items.forEach(item => {
+      const m = item.el.id.match(/^amark-(\d+)$/)
+      if ( !m ) return
+      const y = (item.top + item.bottom) / 2
+      const i = layout.slices.findIndex(([y0, y1]) => y >= y0 && y < y1)
+      i >= 0 && res.set(Number(m[1]), i + 1)
+    })
+    return res
   }
 
   /**

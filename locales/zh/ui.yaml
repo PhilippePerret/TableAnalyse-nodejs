@@ -1056,6 +1056,12 @@ variables:
   measures_abbr:    "小节"
   measure_word:     "小节"
   measures_word:    "小节"
+  system_abbr:      "谱行"
+  system_word:      "谱行"
+  systems_word:     "谱行"
+  page_abbr:        "页"
+  page_word:        "页"
+  pages_word:       "页"
   and:              "和"
 
 # Commande vocale (cf. renderer/js/Voice.js)

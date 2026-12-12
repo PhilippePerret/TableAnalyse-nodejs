@@ -1057,6 +1057,12 @@ variables:
   measures_abbr:    "bars"
   measure_word:     "bar"
   measures_word:    "bars"
+  system_abbr:      "syst."
+  system_word:      "system"
+  systems_word:     "systems"
+  page_abbr:        "p."
+  page_word:        "page"
+  pages_word:       "pages"
   and:              "and"
 
 # Commande vocale (cf. renderer/js/Voice.js)

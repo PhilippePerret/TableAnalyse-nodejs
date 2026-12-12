@@ -1057,6 +1057,12 @@ variables:
   measures_abbr:    "T."
   measure_word:     "Takt"
   measures_word:    "Takte"
+  system_abbr:      "Syst."
+  system_word:      "System"
+  systems_word:     "Systeme"
+  page_abbr:        "S."
+  page_word:        "Seite"
+  pages_word:       "Seiten"
   and:              "und"
 
 # Commande vocale (cf. renderer/js/Voice.js)

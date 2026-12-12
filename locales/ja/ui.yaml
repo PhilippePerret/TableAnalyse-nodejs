@@ -1056,6 +1056,12 @@ variables:
   measures_abbr:    "小節"
   measure_word:     "小節"
   measures_word:    "小節"
+  system_abbr:      "段"
+  system_word:      "段"
+  systems_word:     "段"
+  page_abbr:        "p."
+  page_word:        "ページ"
+  pages_word:       "ページ"
   and:              "と"
 
 # Commande vocale (cf. renderer/js/Voice.js)

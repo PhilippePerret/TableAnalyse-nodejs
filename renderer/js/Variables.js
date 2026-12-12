@@ -7,6 +7,7 @@ import { invoke } from './api.js'
 import { message, erreur } from './lib/Message.js'
 import { t } from './i18n.js'
 import { pref } from './Preferences.js'
+import { Pagination } from './Pagination.js'
 /**
  * Variables des textes
  * --------------------
@@ -36,10 +37,12 @@ const hasVariable = ao => ao.isMark && !!ao.data.variable
 const MEASURE_SUFFIX = /^(.+)-(start|end|length|count)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
-// Mesure(s) d'une marque : {mesure(<ref>)} ou {mesures(<ref>)}, +ref+ :
-// variable d'une ou plusieurs marques (#401), sinon note de texte
-// (« a » : lettre dans un cercle, « 1 » : numéro entre crochets, #465)
-const MEASURE_REF_REG = /\{\s*mesures?\(\s*([\p{L}\p{N}_\-]+)\s*\)\s*\}/gu
+// Mesure(s), système(s), page(s) d'une marque : {mesure(<ref>)},
+// {mesures(<ref>)}, {systeme(<ref>)}, {page(<ref>)}… +ref+ : variable
+// d'une ou plusieurs marques (#401), sinon note de texte (« a » : lettre
+// dans un cercle, « 1 » : numéro entre crochets, #465)
+const REF_REG = /\{\s*(mesures?|syst[eè]mes?|pages?)\(\s*([\p{L}\p{N}_\-]+)\s*\)\s*\}/gu
+const REF_KIND = w => w.startsWith('mes') ? 'measure' : (w.startsWith('page') ? 'page' : 'system')
 
 export class Variables {
 
@@ -61,6 +64,8 @@ export class Variables {
     // leurs numéros placés, #405)
     on('systems:loaded', () => this.refresh())
     on('variables:refresh', () => this.refresh())
+    // (pages de l'export : à recalculer quand l'analyse change)
+    on('analyse:modified', () => Pagination.invalidate())
   }
 
   static async loadCustom(){
@@ -157,29 +162,74 @@ export class Variables {
   }
 
   /**
-   * {mesure(<ref>)}, {mesures(<ref>)} : mesure(s) des marques de la
-   * variable +ref+ (#401), sinon de la note de texte +ref+ (« a », « 1 »,
-   * #465) : « mes. 12 », « mes. 12-30 » (portion de forme), « mes. 3, 7
-   * et 12 » (plusieurs marques) ; « mesure 12 », « mesures 3 et 7 »
-   * suivant la préférence « Dans les textes » (measure_in_texts).
-   * @return null si aucune marque +ref+ (relevée dans this.missingNotes) ;
-   * undefined si la mesure n'est pas (encore) connue
+   * Marques désignées par +ref+ : celles de la variable +ref+ (#401),
+   * sinon la note de texte +ref+ (#465) ; [] (relevé dans
+   * this.missingNotes) si aucune
    */
-  static measureRef(ref){
+  static marksOfRef(ref){
     ref = String(ref).trim()
     let marks = this.marksOf(ref)
     if ( !marks.length ) marks = this.textNotesOf(ref)
-    if ( !marks.length ) { this.missingNotes.add(ref) ; return null }
+    marks.length || this.missingNotes.add(ref)
+    return marks
+  }
+
+  // « 3 », « 3-5 » (+range+ : [premier, dernier]), « 3, 7 et 12 »
+  static listText(nums){
+    const list = [...new Set(nums)]
+    return list.length == 1 ? String(list[0]) : `${list.slice(0, -1).join(', ')} ${t('ui.variables.and')} ${list[list.length - 1]}`
+  }
+  // « mes. 12 » / « mesure 12 », « mesures 3 et 7 » (+kind+ : measure,
+  // system, page ; préférence « Dans les textes », measure_in_texts)
+  static refText(kind, txt, several){
+    const K = {measure: ['measures_abbr', 'measure_word', 'measures_word'], system: ['system_abbr', 'system_word', 'systems_word'], page: ['page_abbr', 'page_word', 'pages_word']}[kind]
+    const word = pref('measure_in_texts') != 'full' ? K[0] : (several ? K[2] : K[1])
+    return `${t(`ui.variables.${word}`)} ${txt}`
+  }
+
+  /**
+   * {mesure(<ref>)}, {mesures(<ref>)} : mesure(s) des marques +ref+ :
+   * « mes. 12 », « mes. 12-30 » (portion de forme), « mes. 3, 7 et 12 »
+   * (plusieurs marques) ; « mesure 12 », « mesures 3 et 7 » suivant la
+   * préférence « Dans les textes » (measure_in_texts).
+   * @return null si aucune marque +ref+ ; undefined si la mesure n'est pas
+   * (encore) connue
+   */
+  static measureRef(ref){
+    const marks = this.marksOfRef(ref)
+    if ( !marks.length ) return null
     const r = this.measuresOfMarks(marks)
     if ( !r ) return undefined
-    const list = r.list ? [...new Set(r.list)] : null
-    const several = list ? list.length > 1 : r.first != r.last
-    const txt = list
-      ? (list.length == 1 ? String(list[0]) : `${list.slice(0, -1).join(', ')} ${t('ui.variables.and')} ${list[list.length - 1]}`)
-      : (r.first == r.last ? String(r.first) : `${r.first}-${r.last}`)
-    const word = pref('measure_in_texts') != 'full' ? t('ui.variables.measures_abbr') : t(several ? 'ui.variables.measures_word' : 'ui.variables.measure_word')
-    return `${word} ${txt}`
+    if ( r.list ) return this.refText('measure', this.listText(r.list), new Set(r.list).size > 1)
+    return this.refText('measure', r.first == r.last ? String(r.first) : `${r.first}-${r.last}`, r.first != r.last)
   }
+
+  /**
+   * {systeme(<ref>)} : système(s) des marques +ref+ (numéro d'ordre),
+   * « syst. 3 » ou « système 3 », « systèmes 2 et 5 »
+   */
+  static systemRef(ref){
+    const marks = this.marksOfRef(ref)
+    if ( !marks.length ) return null
+    const nums = marks.map(m => Systeme.all.indexOf(Systeme.getSystemeAssociated(m)) + 1).filter(n => n > 0)
+    if ( !nums.length ) return undefined
+    return this.refText('system', this.listText(nums), new Set(nums).size > 1)
+  }
+
+  /**
+   * {page(<ref>)} : page(s) de l'export des marques +ref+ (réglages de
+   * l'export enregistrés, cf. Pagination), « p. 12 » ou « page 12 »,
+   * « pages 3 et 8 ». undefined tant que les pages ne sont pas calculées
+   * (calcul lancé par refresh)
+   */
+  static pageRef(ref){
+    const marks = this.marksOfRef(ref)
+    if ( !marks.length ) return null
+    const nums = marks.map(m => Pagination.pageOf(m)).filter(n => n > 0)
+    if ( !nums.length ) return undefined
+    return this.refText('page', this.listText(nums.sort((a, b) => a - b)), new Set(nums).size > 1)
+  }
+
   // Note de texte +ref+ : lettre dans un cercle (« a », « aa ») ou numéro
   // entre crochets (« 1 »), [] si aucune
   static textNotesOf(ref){
@@ -193,7 +243,7 @@ export class Variables {
   // @return +str+ dont les variables connues sont remplacées
   static replaceIn(str){
     if ( !str || !String(str).includes('{') ) return str
-    str = String(str).replace(MEASURE_REF_REG, (tout, ref) => this.measureRef(ref) ?? tout)
+    str = String(str).replace(REF_REG, (tout, w, ref) => ({measure: () => this.measureRef(ref), system: () => this.systemRef(ref), page: () => this.pageRef(ref)})[REF_KIND(w)]() ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {
       const value = this.valueOf(name)
       return undefined === value ? tout : value
@@ -218,6 +268,9 @@ export class Variables {
     fresh.length && erreur(fresh.map(ref => t('errors.marks.measure_ref_missing', {ref})).join('<br>'))
     this._missingShown = new Set(this.missingNotes)
     this.updateMenus()
+    // Pages de l'export demandées par un texte : calculées, puis textes
+    // réécrits
+    if ( Pagination.stale && Pagination.needed ) Pagination.compute().then(() => Pagination.stale || this.refresh())
   }
 
   /**
