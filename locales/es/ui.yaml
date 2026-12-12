@@ -1056,6 +1056,7 @@ variables_panel:
 variables:
   measures_abbr:    "comp."
   measure_word:     "compás"
+  measures_word:    "compases"
   and:              "y"
 
 # Commande vocale (cf. renderer/js/Voice.js)

@@ -7,7 +7,7 @@ const { Variables } = await T.imp('Variables')
 const { Forme } = await T.imp('Forme')
 const { Systeme } = await T.imp('Systeme')
 
-T.test('{v-mesures} sans numéros de mesure : barres de la découpe', async () => {
+T.test('{mesures(v)} sans numéros de mesure : barres de la découpe', async () => {
   const s = Systeme.all[0]
   const nums = Forme.measureMarksOf(s)
   // (cercles posés un peu avant le début relevé des mesures 2 et 4, sur la barre)
@@ -17,10 +17,10 @@ T.test('{v-mesures} sans numéros de mesure : barres de la découpe', async () =
   const cercles = []
   for ( const left of lefts ) cercles.push(await T.mark({type: 'cir', top: s.top + 20, left}))
   cercles.forEach(c => c.setVariable('fond'))
-  const txt = await T.mark({type: 'txt', subtype: 'size2', content: '{fond-count} : {fond-mesures}', top: s.top + 400, left: 300})
+  const txt = await T.mark({type: 'txt', subtype: 'size2', content: '{fond-count} : {mesures(fond)}', top: s.top + 400, left: 300})
   try {
     T.eq(cercles.map(c => Forme.measureOf(c)), [2, 4], 'mesures des cercles')
-    T.eq(Variables.valueOf('fond-mesures'), 'mes. 2 et 4', '{fond-mesures}')
+    T.eq(Variables.measureRef('fond'), 'mes. 2 et 4', '{mesures(fond)}')
     T.eq(txt.contentSpan.textContent, '2 : mes. 2 et 4', 'dans le texte')
   } finally { [...cercles, txt].forEach(m => AObjet.remove(m)) }
 })

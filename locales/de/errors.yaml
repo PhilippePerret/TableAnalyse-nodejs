@@ -37,7 +37,7 @@ tools:
 marks:
   extract_bad_measures: "Ungültige Takte: „%{spec}“ (z. B. 12, 12-13 oder 1,3,5)."
   extract_type: "Ein Partiturausschnitt kann seinen Typ nicht ändern, und keine andere Markierung kann zu einem Ausschnitt werden."
-  text_note_missing: "Keine Textnote „%{ref}“ auf dem Tisch (Code „{mesure(%{ref})}“)."
+  measure_ref_missing: "Keine Markierung mit der Variable „%{ref}“ und keine Textnote „%{ref}“ (Code „{mesure(%{ref})}“)."
   no_autocontent: "Der automatische Inhalt des Typs '%{type}' kann nicht festgelegt werden…"
   no_subtype: "Der Typ '%{type}' legt seinen Untertyp nicht fest…"
   no_form_start: "Keine Marke „%{name}“ auf der Tafel."

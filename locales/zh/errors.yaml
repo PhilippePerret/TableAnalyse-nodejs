@@ -37,7 +37,7 @@ tools:
 marks:
   extract_bad_measures: "无效的小节：“%{spec}”（例如 12、12-13 或 1,3,5）。"
   extract_type: "乐谱片段不能更改类型，其他标记也不能变为片段。"
-  text_note_missing: "桌面上没有文本注释“%{ref}”（代码“{mesure(%{ref})}”）。"
+  measure_ref_missing: "没有变量为“%{ref}”的标记，也没有文本注释“%{ref}”（代码“{mesure(%{ref})}”）。"
   no_autocontent: "无法定义类型 '%{type}' 的自动内容…"
   no_subtype: "类型 '%{type}' 未定义其子类型…"
   no_form_start: "表上没有“%{name}”标记。"

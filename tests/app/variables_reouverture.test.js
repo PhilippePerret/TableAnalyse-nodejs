@@ -1,4 +1,4 @@
-// Variables de mesure (#405) : {<v>-count} et {<v>-mesures} avec des
+// Variables de mesure (#405) : {<v>-count} et {mesures(<v>)} avec des
 // cercles, aussi à la réouverture de l'analyse (T.phase) ; copie et
 // duplication sans variable (#406) ; marque invisible (#407)
 const { AObjet } = await T.imp('AObjet')
@@ -11,12 +11,12 @@ const byContent = c => AObjet.items.find(m => m.isMark && m.content == c)
 
 if ( T.phase == 1 ) {
 
-  T.test('cercles de variable « fond » : {fond-count}, {fond-mesures}', async () => {
+  T.test('cercles de variable « fond » : {fond-count}, {mesures(fond)}', async () => {
     const s = Systeme.all[1]
     const c1 = await T.mark({type: 'cir', top: s.top + 20, left: 400})
     const c2 = await T.mark({type: 'cir', top: s.top + 20, left: 1200})
     c1.setVariable('fond') ; c2.setVariable('fond')
-    const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Fonds : {fond-count}, {fond-mesures}', top: 300, left: 300})
+    const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Fonds : {fond-count}, {mesures(fond)}', top: 300, left: 300})
     const nums = [Forme.measureOf(c1), Forme.measureOf(c2)]
     T.ok(nums.every(n => n > 0), `mesures (${nums})`)
     T.eq(Variables.valueOf('fond-count'), '2', 'nombre de marques')
@@ -86,8 +86,8 @@ if ( T.phase == 1 ) {
 
 } else {
 
-  T.test('réouverture : {fond-count}, {fond-mesures} calculés une fois les systèmes placés (#405)', async () => {
-    const txt = byContent('Fonds : {fond-count}, {fond-mesures}')
+  T.test('réouverture : {fond-count}, {mesures(fond)} calculés une fois les systèmes placés (#405)', async () => {
+    const txt = byContent('Fonds : {fond-count}, {mesures(fond)}')
     T.ok(txt, 'texte retrouvé')
     const cercles = AObjet.items.filter(m => m.isMark && m.data.variable == 'fond')
     T.eq(cercles.length, 2, 'cercles retrouvés')

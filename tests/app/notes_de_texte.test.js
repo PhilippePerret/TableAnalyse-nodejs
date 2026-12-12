@@ -126,11 +126,11 @@ T.test('{mesure(a)}, {mesure(1)} : mesure de la note de texte dans un texte, à 
     stage.remove()
     // Note manquante : code laissé, erreur signalée (une fois)
     const { Message } = await T.imp('lib/Message')
-    T.eq(Variables.textNoteMeasure('zz'), null, 'note « zz » : introuvable')
+    T.eq(Variables.measureRef('zz'), null, 'note « zz » : introuvable')
     txt.setValue('Voir {mesure(zz)}')
     Variables.refresh()
     T.includes(txt.contentSpan.textContent, '{mesure(zz)}', 'note manquante : code laissé')
-    T.includes(Message.divContent.textContent, 'Aucune note de texte « zz »', 'note manquante : erreur affichée')
+    T.includes(Message.divContent.textContent, 'Aucune marque de variable « zz » ni note de texte « zz »', 'note manquante : erreur affichée')
     Message.divContent.innerHTML = ''
     Variables.refresh()
     T.eq(Message.divContent.textContent, '', 'signalée une seule fois')

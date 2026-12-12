@@ -1,5 +1,5 @@
-// Variables de mesure (#401) : {<v>-start}, {<v>-end}, {<v>-mesures},
-// {<v>-measures}, {<v>-length} ; variables « multi-marques » ; toute
+// Variables de mesure (#401) : {<v>-start}, {<v>-end}, {mesure(<v>)},
+// {mesures(<v>)}, {<v>-length} ; variables « multi-marques » ; toute
 // marque peut définir sa variable
 const { AObjet } = await T.imp('AObjet')
 const { Variables } = await T.imp('Variables')
@@ -8,6 +8,7 @@ const { Systeme } = await T.imp('Systeme')
 
 const sys = () => Systeme.all[1]
 const V = n => Variables.valueOf(n)
+const M = r => Variables.measureRef(r)
 
 T.test('portion de forme : début, fin, « mes. a-b », nombre de mesures', async () => {
   const s = sys()
@@ -19,11 +20,11 @@ T.test('portion de forme : début, fin, « mes. a-b », nombre de mesures', asyn
     T.ok(r && r.first > 0, `portion mesurée (${r && r.first}-${r && r.last})`)
     T.eq(V('expo-start'), String(r.first), 'début')
     T.eq(V('expo-end'), String(r.last), 'fin')
-    T.eq(V('expo-mesures'), `mes. ${r.first}-${r.last}`, 'mesures')
-    T.eq(V('expo-measures'), V('expo-mesures'), 'measures = mesures')
+    T.eq(M('expo'), `mes. ${r.first}-${r.last}`, 'mesures')
+    T.eq(V('expo-mesures'), undefined, 'ancien code {expo-mesures} : plus remplacé')
     T.eq(V('expo-length'), String(r.last - r.first + 1), 'nombre de mesures')
     T.eq(V('expo'), 'Exposition', 'variable elle-même : nom de la portion')
-    const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Exposition {expo-mesures} ({expo-length})', top: 300, left: 300})
+    const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'Exposition {mesures(expo)} ({expo-length}) {mesure(expo)}', top: 300, left: 300})
     T.includes(txt.contentSpan.textContent, `mes. ${r.first}-${r.last} (${r.last - r.first + 1})`, 'dans un texte')
     AObjet.remove(txt)
   } finally { AObjet.remove(frm) }
@@ -43,8 +44,8 @@ T.test('variable multi-marques : première, dernière, liste avec « et », long
     T.eq(V('theme-end'), String(nums[nums.length - 1]), 'dernière marque')
     T.eq(V('theme-length'), '', 'longueur : rien')
     const expected = list.length == 1 ? `mes. ${list[0]}` : `mes. ${list.slice(0, -1).join(', ')} et ${list[list.length - 1]}`
-    T.eq(V('theme-mesures'), expected, 'liste « et » à la fin, sans virgule avant')
-    T.no(/, et /.test(V('theme-mesures')), 'pas de virgule avant « et »')
+    T.eq(M('theme'), expected, 'liste « et » à la fin, sans virgule avant')
+    T.no(/, et /.test(M('theme')), 'pas de virgule avant « et »')
     T.eq(V('theme'), 'Thème', 'variable elle-même : texte de la première')
   } finally { mots.forEach(m => AObjet.remove(m)) }
 })
@@ -58,7 +59,7 @@ T.test('toute marque : champ « Variable » ; une seule marque : sa mesure', asy
     acc.editor.onClickCancel()
     acc.setVariable('cadence')
     const n = Forme.measureOf(acc)
-    T.eq([V('cadence-start'), V('cadence-end'), V('cadence-mesures'), V('cadence-length')], [String(n), String(n), `mes. ${n}`, '1'], 'mesure de la marque')
+    T.eq([V('cadence-start'), V('cadence-end'), M('cadence'), V('cadence-length')], [String(n), String(n), `mes. ${n}`, '1'], 'mesure de la marque')
   } finally { AObjet.remove(acc) }
 })
 
@@ -77,4 +78,29 @@ T.test('marque déplacée : textes actualisés', async () => {
     setModified()
     await T.until(() => txt.contentSpan.textContent.includes(`À ${n1}`), 'texte actualisé')
   } finally { [mot, txt].forEach(m => AObjet.remove(m)) }
+})
+
+T.test('{mesure(<v>)}, {mesures(<v>)} : toute marque à variable ; « mesure(s) » en toutes lettres suivant la préférence ; note de texte ; erreur sinon', async () => {
+  const { Preferences } = await T.imp('Preferences')
+  const s = sys()
+  const xs = [300, 1500]
+  const mots = []
+  const v0 = Preferences.get('measure_in_texts')
+  for ( const x of xs ) mots.push(await T.mark({type: 'mot', content: 'Sensible', top: s.top + 20, left: x}))
+  const one = await T.mark({type: 'cir', content: '', top: s.top + 20, left: 900})
+  try {
+    mots.forEach(m => m.setVariable('sensible'))
+    one.setVariable('fond')
+    const nums = mots.map(m => Forme.measureOf(m)), n1 = Forme.measureOf(one)
+    const txt = await T.mark({type: 'txt', subtype: 'size2', content: '{mesures(sensible)} / {mesure(fond)}', top: 300, left: 300})
+    T.eq(txt.contentSpan.textContent, `mes. ${nums[0]} et ${nums[1]} / mes. ${n1}`, 'abrégé : mes.')
+    Preferences.set('measure_in_texts', 'full')
+    txt.setValue('{mesures(sensible)} / {mesure(fond)}')
+    T.eq(txt.contentSpan.textContent, `mesures ${nums[0]} et ${nums[1]} / mesure ${n1}`, 'en toutes lettres : mesures (plusieurs), mesure (une)')
+    T.eq(M('sensible'), M('sensible'), 'mesure() et mesures() : même valeur')
+    txt.setValue('{sensible-mesures}')
+    T.eq(txt.contentSpan.textContent, '{sensible-mesures}', 'ancien code : plus remplacé')
+    T.eq(M('inconnue'), null, 'variable inconnue : introuvable (erreur signalée)')
+    AObjet.remove(txt)
+  } finally { Preferences.set('measure_in_texts', v0) ; mots.forEach(m => AObjet.remove(m)) ; AObjet.remove(one) }
 })

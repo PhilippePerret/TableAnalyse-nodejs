@@ -32,12 +32,14 @@ const INFOS_VARIABLES = {
 // « multi-marques »)
 const hasVariable = ao => ao.isMark && !!ao.data.variable
 // Suffixes des variables de mesure (#401) : {<variable>-start}…
-const MEASURE_SUFFIX = /^(.+)-(start|end|mesures|measures|length|count)$/
+// ({mesure(<v>)}, {mesures(<v>)} : cf. MEASURE_REF_REG)
+const MEASURE_SUFFIX = /^(.+)-(start|end|length|count)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
-// Mesure d'une note de texte (#465) : {mesure(a)} (lettre dans un
-// cercle), {mesure(1)} (numéro entre crochets)
-const NOTE_MEASURE_REG = /\{\s*mesure\(\s*([a-zA-Z]+|\d+)\s*\)\s*\}/g
+// Mesure(s) d'une marque : {mesure(<ref>)} ou {mesures(<ref>)}, +ref+ :
+// variable d'une ou plusieurs marques (#401), sinon note de texte
+// (« a » : lettre dans un cercle, « 1 » : numéro entre crochets, #465)
+const MEASURE_REF_REG = /\{\s*mesures?\(\s*([\p{L}\p{N}_\-]+)\s*\)\s*\}/gu
 
 export class Variables {
 
@@ -102,14 +104,27 @@ export class Variables {
   }
 
   /**
+   * Mesures des marques +marks+ :
+   * - une marque de forme (portion) : {first, last} de la portion ;
+   * - une autre marque : {first, last} de sa mesure ;
+   * - plusieurs marques : {list} de leurs mesures (dans l'ordre).
+   * @return null si aucune n'est (encore) connue
+   */
+  static measuresOfMarks(marks){
+    if ( marks.length == 1 ) {
+      const mark = marks[0]
+      const start = mark.isForme && Forme.portionStartOf(mark)
+      return start ? Forme.rangeOf(start) : (n => null === n || undefined === n ? null : {first: n, last: n})(Forme.measureOf(mark))
+    }
+    const nums = marks.map(mk => Forme.measureOf(mk)).filter(n => null !== n && undefined !== n)
+    return nums.length ? {list: nums, first: nums[0], last: nums[nums.length - 1]} : null
+  }
+
+  /**
    * Valeur d'une variable de mesure (#401) : {<v>-start}, {<v>-end},
-   * {<v>-mesures} (ou -measures), {<v>-length}, {<v>-count} (nombre de
-   * marques de la variable, #405).
-   * - Une marque de forme (portion) : première et dernière mesures de la
-   *   portion, « mes. 12-30 », nombre de mesures.
-   * - Une autre marque : sa mesure.
-   * - Plusieurs marques (même variable) : mesure de la première, de la
-   *   dernière, liste « mes. 3, 7 et 12 », longueur vide.
+   * {<v>-length} (portion de forme : nombre de mesures ; plusieurs
+   * marques : vide), {<v>-count} (nombre de marques de la variable,
+   * #405). Les mesures elles-mêmes : {mesure(<v>)} (cf. measureRef).
    * @return undefined si +name+ n'en est pas une
    */
   static measureValueOf(name){
@@ -119,30 +134,12 @@ export class Variables {
     const marks = this.marksOf(base)
     if ( !marks.length ) return undefined
     if ( kind == 'count' ) return String(marks.length)
-    const abbr = t('ui.variables.measures_abbr')
-    if ( marks.length == 1 ) {
-      const mark = marks[0]
-      const start = mark.isForme && Forme.portionStartOf(mark)
-      const range = start ? Forme.rangeOf(start) : (n => null === n ? null : {first: n, last: n})(Forme.measureOf(mark))
-      if ( !range ) return ''
-      switch(kind){
-        case 'start':  return String(range.first)
-        case 'end':    return String(range.last)
-        case 'length': return String(range.last - range.first + 1)
-        default:       return `${abbr} ${range.first == range.last ? range.first : `${range.first}-${range.last}`}`
-      }
-    }
-    const nums = marks.map(mk => Forme.measureOf(mk)).filter(n => null !== n)
-    if ( !nums.length ) return ''
+    const r = this.measuresOfMarks(marks)
+    if ( !r ) return ''
     switch(kind){
-      case 'start':  return String(nums[0])
-      case 'end':    return String(nums[nums.length - 1])
-      case 'length': return ''
-      default: {
-        const list = [...new Set(nums)]
-        const txt = list.length == 1 ? String(list[0]) : `${list.slice(0, -1).join(', ')} ${t('ui.variables.and')} ${list[list.length - 1]}`
-        return `${abbr} ${txt}`
-      }
+      case 'start':  return String(r.first)
+      case 'end':    return String(r.last)
+      case 'length': return r.list ? '' : String(r.last - r.first + 1)
     }
   }
 
@@ -160,25 +157,43 @@ export class Variables {
   }
 
   /**
-   * Mesure de la note de texte +ref+ (« a », « 1 »), #465 : « mes. 12 » ;
-   * null si aucune note +ref+ (relevée dans this.missingNotes) ;
-   * undefined si sa mesure n'est pas (encore) connue
+   * {mesure(<ref>)}, {mesures(<ref>)} : mesure(s) des marques de la
+   * variable +ref+ (#401), sinon de la note de texte +ref+ (« a », « 1 »,
+   * #465) : « mes. 12 », « mes. 12-30 » (portion de forme), « mes. 3, 7
+   * et 12 » (plusieurs marques) ; « mesure 12 », « mesures 3 et 7 »
+   * suivant la préférence « Dans les textes » (measure_in_texts).
+   * @return null si aucune marque +ref+ (relevée dans this.missingNotes) ;
+   * undefined si la mesure n'est pas (encore) connue
    */
-  static textNoteMeasure(ref){
+  static measureRef(ref){
+    ref = String(ref).trim()
+    let marks = this.marksOf(ref)
+    if ( !marks.length ) marks = this.textNotesOf(ref)
+    if ( !marks.length ) { this.missingNotes.add(ref) ; return null }
+    const r = this.measuresOfMarks(marks)
+    if ( !r ) return undefined
+    const list = r.list ? [...new Set(r.list)] : null
+    const several = list ? list.length > 1 : r.first != r.last
+    const txt = list
+      ? (list.length == 1 ? String(list[0]) : `${list.slice(0, -1).join(', ')} ${t('ui.variables.and')} ${list[list.length - 1]}`)
+      : (r.first == r.last ? String(r.first) : `${r.first}-${r.last}`)
+    const word = pref('measure_in_texts') != 'full' ? t('ui.variables.measures_abbr') : t(several ? 'ui.variables.measures_word' : 'ui.variables.measure_word')
+    return `${word} ${txt}`
+  }
+  // Note de texte +ref+ : lettre dans un cercle (« a », « aa ») ou numéro
+  // entre crochets (« 1 »), [] si aucune
+  static textNotesOf(ref){
     ref = String(ref).trim().toLowerCase()
+    if ( !/^([a-z]+|\d+)$/.test(ref) ) return []
     const sub = /^\d+$/.test(ref) ? 'n' : 'l'
-    const mark = AObjet.select(ao => ao.isMark && ao.type == 'ntx' && ao.subtype == sub && String(ao.content || '').trim().toLowerCase() == ref)[0]
-    if ( !mark ) { this.missingNotes.add(ref) ; return null }
-    const n = Forme.measureOf(mark)
-    const word = pref('measure_in_texts') == 'full' ? t('ui.variables.measure_word') : t('ui.variables.measures_abbr')
-    return null === n || undefined === n ? undefined : `${word} ${n}`
+    return AObjet.select(ao => ao.isMark && ao.type == 'ntx' && ao.subtype == sub && String(ao.content || '').trim().toLowerCase() == ref).slice(0, 1)
   }
   static missingNotes = new Set()
 
   // @return +str+ dont les variables connues sont remplacées
   static replaceIn(str){
     if ( !str || !String(str).includes('{') ) return str
-    str = String(str).replace(NOTE_MEASURE_REG, (tout, ref) => this.textNoteMeasure(ref) ?? tout)
+    str = String(str).replace(MEASURE_REF_REG, (tout, ref) => this.measureRef(ref) ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {
       const value = this.valueOf(name)
       return undefined === value ? tout : value
@@ -200,7 +215,7 @@ export class Variables {
     // (de nouveau si elles manquent encore après avoir été trouvées), #465
     const shown = this._missingShown || new Set()
     const fresh = [...this.missingNotes].filter(r => !shown.has(r))
-    fresh.length && erreur(fresh.map(ref => t('errors.marks.text_note_missing', {ref})).join('<br>'))
+    fresh.length && erreur(fresh.map(ref => t('errors.marks.measure_ref_missing', {ref})).join('<br>'))
     this._missingShown = new Set(this.missingNotes)
     this.updateMenus()
   }

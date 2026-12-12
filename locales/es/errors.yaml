@@ -37,7 +37,7 @@ tools:
 marks:
   extract_bad_measures: "Compases no válidos: «%{spec}» (p. ej. 12, 12-13 o 1,3,5)."
   extract_type: "Un fragmento de partitura no puede cambiar de tipo, ni otra marca convertirse en fragmento."
-  text_note_missing: "Ninguna nota de texto «%{ref}» en la mesa (código «{mesure(%{ref})}»)."
+  measure_ref_missing: "Ninguna marca con la variable «%{ref}» ni nota de texto «%{ref}» (código «{mesure(%{ref})}»)."
   no_autocontent: "No se puede definir el contenido automático del tipo '%{type}'…"
   no_subtype: "El tipo '%{type}' no define su subtipo…"
   no_form_start: "Ninguna marca « %{name} » en la tabla."

@@ -1055,6 +1055,7 @@ variables_panel:
 variables:
   measures_abbr:    "小節"
   measure_word:     "小節"
+  measures_word:    "小節"
   and:              "と"
 
 # Commande vocale (cf. renderer/js/Voice.js)

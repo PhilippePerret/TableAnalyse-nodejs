@@ -1055,6 +1055,7 @@ variables_panel:
 variables:
   measures_abbr:    "小节"
   measure_word:     "小节"
+  measures_word:    "小节"
   and:              "和"
 
 # Commande vocale (cf. renderer/js/Voice.js)
