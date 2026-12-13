@@ -9,7 +9,7 @@ T.test('sections et colonnes', async () => {
     const sel = P().querySelector('#export_type') ; sel.value = 'pdf' ; sel.dispatchEvent(new Event('change'))
     const cols = [...P().querySelectorAll('div.export-col')]
     T.eq(cols.length, 2, 'deux colonnes')
-    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.textContent)), [['Document', 'Numéros de mesure'], ['Pages']], 'sections')
+    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.firstChild.textContent)), [['Document', 'Numéros de mesure'], ['Pages', 'Entête et pied de page']], 'sections (entête et pied de page, #476)')
     T.ok(cols[0].querySelector('#export_blanks') && cols[0].querySelector('#export_reduce'), 'réduire les blancs avec réduire la taille')
     T.ok(cols[1].querySelector('#export_margin') && cols[1].querySelector('#export_orientation'), 'marges et orientation : pages')
     T.ok(cols[0].querySelector('#export_raise_measures') && cols[0].querySelector('#export_measures_all'), 'numéros de mesure')

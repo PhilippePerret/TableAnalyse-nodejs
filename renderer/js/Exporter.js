@@ -38,6 +38,13 @@ import { emit } from './events.js'
 
 */
 const PX_PER_MM   = 96 / 25.4
+// Entêtes et pieds de page (#476) : police, taille (pt), couleur
+const HF_FONT     = 'Georgia, serif'
+const HF_PT       = 9
+const HF_COLOR    = '#333'
+// Marque de la nomenclature : « {nomenclature} », « {nomenclature
+// no-num} », « {nomenclature num} » (#449, #476)
+const NOMENCLATURE_RE = /\{nomenclature(?:\s+(no-num|num))?\}/i
 const PAD         = 10      // blanc (px) au-dessus et au-dessous du contenu
 const MAX_PDF_MM  = 5080    // taille maximale d'une page PDF (200 pouces)
 const EXCLUDED    = '.ui-resizable-handle, .lia-hit'
@@ -156,6 +163,33 @@ export function pageMargins(layout, index){
   return layout.double && index % 2 == 1 ? Object.assign({}, m, {left: m.right, right: m.left}) : m
 }
 /**
+ * Entêtes et pieds de page (#476) : portions [gauche, centre, droite] de
+ * l'entête et du pied de page, recto et verso (double page)
+ */
+export const HF_KEYS = ['header', 'header_verso', 'footer', 'footer_verso']
+export function headersFromPrefs(){
+  let data = {}
+  try { data = JSON.parse(pref('export_headers') || '{}') || {} } catch(err) { data = {} }
+  const res = Object.fromEntries(HF_KEYS.map(k => [k, [0, 1, 2].map(i => String((data[k] || [])[i] ?? ''))]))
+  return Object.assign(res, {
+      noNumBlank:    pref('export_no_num_blank') !== false
+    , noNumLiminary: pref('export_no_num_liminary') !== false
+    , noNumToc:      pref('export_no_num_toc') !== false
+  })
+}
+/**
+ * Texte d'une portion : marques {p} (page), {P} (nombre de pages), {m}
+ * {M} (première et dernière mesures de la page), {s} {S} (premier et
+ * dernier systèmes de la page) remplacées par +info+
+ */
+export function hfText(str, info){
+  return String(str || '').replace(/\{([pPmMsS])\}/g, (all, k) => {
+    const v = info[k]
+    return null === v || undefined === v ? '' : String(v)
+  })
+}
+
+/**
  * Réglages de l'export enregistrés (mode livre) : ceux que prendrait le
  * panneau d'export (page, marges, double page, blancs, numéros remontés,
  * thème), cf. Pagination
@@ -173,6 +207,7 @@ export function exportOptionsFromPrefs(){
     , document: pref('export_document') || 'screen'
     , theme: pref('export_theme')
     , reduction: Number(pref('export_systems_reduction')) || 100
+    , headers: headersFromPrefs()
   }
 }
 const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
@@ -388,6 +423,37 @@ class ExporterClass {
     const measuresField = DCreate('INPUT', {type: 'text', id: 'export_measures_range', style: 'width:80px;'})
     ;['focus', 'input'].forEach(ev => listen(measuresField, ev, () => DGet('#export_measures_some', panel).checked = true))
 
+    // Entêtes et pieds de page (#476) : trois portions (gauche, centre,
+    // droite) ; lignes « verso » accessibles en double page seulement ;
+    // pages non numérotées ; « ? » : manuel
+    const hf0 = headersFromPrefs()
+    const hfFields = Object.fromEntries(HF_KEYS.map(k => [k, [0, 1, 2].map(i => DCreate('INPUT', {type: 'text', class: `hf-field hf-${k}-${i}`, value: hf0[k][i]}))]))
+    const hfNames = ['left', 'center', 'right'].map(k => DCreate('SPAN', {class: 'multi-name', text: T(`hf_${k}`)}))
+    const hfRow = (k, label, names) => DCreate('DIV', {class: `row hf-row hf-row-${k}${names ? ' hf-named' : ''}`, inner: [DCreate('LABEL', {text: label}), DCreate('DIV', {class: 'fields', inner: hfFields[k].map((f, i) => names ? DCreate('SPAN', {class: 'multi-value', inner: [names[i], f]}) : f)})]})
+    const hfHelp = DCreate('BUTTON', {class: 'aide', text: '?', title: T('headers_help')})
+    listen(hfHelp, 'click', (e) => { e.stopPropagation() ; invoke('app:openManual', {anchor: 'headers-footers'}).catch(err => console.error(err)) })
+    const noNumBox = (key, checked) => { const b = DCreate('INPUT', {type: 'checkbox', id: `export_no_num_${key}`}) ; b.checked = checked ; return b }
+    const noNum = {blank: noNumBox('blank', hf0.noNumBlank), liminary: noNumBox('liminary', hf0.noNumLiminary), toc: noNumBox('toc', hf0.noNumToc)}
+    const hfRows = [
+        DCreate('DIV', {class: 'row export-section', inner: [DCreate('DIV', {class: 'export-section-title', inner: [DCreate('SPAN', {text: T('sec_headers')}), hfHelp]})]})
+      , hfRow('header', T('header'), hfNames)
+      , hfRow('header_verso', T('verso'))
+      , hfRow('footer', T('footer'))
+      , hfRow('footer_verso', T('verso'))
+      , ...['blank', 'liminary', 'toc'].map(k => DCreate('DIV', {class: 'row hf-check', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [noNum[k], DCreate('LABEL', {for: noNum[k].id, text: T(`no_num_${k}`)})]})]}))
+    ]
+    // (verso : double page seulement)
+    const setVerso = (on) => ['header_verso', 'footer_verso'].forEach(k => {
+      hfFields[k].forEach(f => f.disabled = !on)
+      hfRows.find(r => r.classList.contains(`hf-row-${k}`)).classList.toggle('disabled', !on)
+    })
+    setVerso(isDouble)
+    pageKinds.forEach(l => listen(l.querySelector('input'), 'change', () => setVerso(DGet('#export_page_double', panel).checked)))
+    const hfValues = () => Object.assign(
+        Object.fromEntries(HF_KEYS.map(k => [k, hfFields[k].map(f => f.value)]))
+      , {noNumBlank: noNum.blank.checked, noNumLiminary: noNum.liminary.checked, noNumToc: noNum.toc.checked}
+    )
+
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.cancel'), style: 'float:left;'})
     const btnExport = DCreate('BUTTON', {class: 'btn-default', text: T('export')})
     // Deux colonnes (#460) : document et numéros de mesure à gauche,
@@ -416,6 +482,7 @@ class ExporterClass {
       , row(T('size'), selFormat)
       , row(T('orientation'), selOrient, ...pageKinds)
       , row(T('margin'), margin.obj, unitSpan())
+      , ...hfRows
     ]})
     const rememberBox = DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})})
     const inner = [
@@ -476,6 +543,7 @@ class ExporterClass {
         , reduce:   reduceBox.checked && !reduceBox.disabled
         , theme:    selTheme.value
         , reduction: Number(pref('export_systems_reduction')) || 100
+        , headers:  hfValues()
       }
       if ( DGet('#export_measures_some', panel).checked ) {
         const range = parseMeasures(measuresField.value)
@@ -501,6 +569,10 @@ class ExporterClass {
           , export_page_orientation:  selOrient.value
           , export_page_margin:       (m => m.top == m.right && m.top == m.bottom && m.top == m.left ? m.top : [m.top, m.right, m.bottom, m.left].join(' '))(opts.margin)
           , export_double_page:       opts.double
+          , export_headers:           JSON.stringify(Object.fromEntries(HF_KEYS.map(k => [k, opts.headers[k]])))
+          , export_no_num_blank:      opts.headers.noNumBlank
+          , export_no_num_liminary:   opts.headers.noNumLiminary
+          , export_no_num_toc:        opts.headers.noNumToc
         })
       }
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
@@ -935,7 +1007,10 @@ export class Stage {
   addLegend(themeId = pref('export_theme')){
     // Marque « {nomenclature} » (casse indifférente) : place de la
     // nomenclature, jamais exportée elle-même (#449)
-    const marker = [...this.content.querySelectorAll('div.amark.txt')].find(e => /\{nomenclature\}/i.test(e.textContent))
+    // (« {nomenclature no-num} » / « {nomenclature num} » : page de la
+    // nomenclature non numérotée / numérotée, #476)
+    const marker = [...this.content.querySelectorAll('div.amark.txt')].find(e => NOMENCLATURE_RE.test(e.textContent))
+    this.legendNum = marker ? (marker.textContent.match(NOMENCLATURE_RE)[1] || '').toLowerCase() || null : null
     const used = Object.keys(TYPES_NOTES).map(subtype => this.content.querySelector(`div.amark.not.${subtype}`)).filter(Boolean)
     if ( !used.length ) { marker && (marker.style.display = 'none', this.items = this.measureItems()) ; return }
     const items = this.items
@@ -1094,15 +1169,55 @@ export class Stage {
       } else {
         fslices = [[form.top - PAD, form.bottom + PAD]]
       }
+      // (pages liminaires : avant la partition, #476)
+      fslices.forEach(sl => sl.kind = form.el.dataset.position == 'before' ? 'liminary' : 'form')
       form.el.dataset.position == 'before' ? slices.unshift(...fslices) : slices.push(...fslices)
     }
     // Nomenclature : première page, à elle seule
     const legend = !this.legendInline && this.items.find(i => i.el === this.legendEl)
-    legend && slices.unshift([legend.top - PAD, legend.bottom + PAD])
+    legend && slices.unshift(Object.assign([legend.top - PAD, legend.bottom + PAD], {kind: 'liminary'}))
     // Document pour imprimeur : page agrandie d'une bande où sont posées
     // les hirondelles (traits de coupe), cf. cropMarks
     const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
-    return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double}
+    return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double, headers: opts.headers || null}
+  }
+
+  /**
+   * Entête et pied de page de la page +index+ (#476) : {header, footer}
+   * ([gauche, centre, droite], marques remplacées), ou null (page non
+   * numérotée : ni entête ni pied de page). Pages comptées toutes,
+   * liminaires et blanches comprises.
+   */
+  headerFooter(layout, index){
+    const hf = layout.headers
+    if ( !hf ) return null
+    const slice = layout.slices[index]
+    const all = [...hf.header, ...hf.header_verso, ...hf.footer, ...hf.footer_verso]
+    if ( all.every(v => !String(v).trim()) ) return null
+    // Page non numérotée ?
+    const items = this.itemsIn(slice)
+    const legend = this.legendEl && items.some(i => i.el === this.legendEl)
+    let numbered = true
+    if ( slice.kind == 'liminary' && hf.noNumLiminary ) numbered = false
+    if ( !items.length && hf.noNumBlank ) numbered = false
+    if ( slice.kind == 'toc' && hf.noNumToc ) numbered = false
+    if ( legend && this.legendNum == 'no-num' ) numbered = false
+    if ( legend && this.legendNum == 'num' ) numbered = true
+    if ( !numbered ) return null
+    // Systèmes et mesures de la page
+    const systems = items.map(i => i.el.id.match(/^systeme-(\d+)$/)).filter(Boolean).map(m => Systeme.all.find(s => s.index == Number(m[1]))).filter(Boolean)
+    const first = systems[0], last = systems[systems.length - 1]
+    const pos = sys => sys ? Systeme.all.indexOf(sys) + 1 : null
+    const measureAt = (sys, end) => {
+      if ( !sys || !sys.obj ) return null
+      const r = sys.obj.getBoundingClientRect()
+      return Forme.measureNumberAt(sys, end ? Forme.systemEndX(sys) - 1 : r.left + 1)
+    }
+    const info = {p: index + 1, P: layout.slices.length, s: pos(first), S: pos(last), m: measureAt(first, false), M: measureAt(last, true)}
+    // Double page : pages paires (verso) ; lignes verso vides : celles du recto
+    const verso = layout.double && index % 2 == 1
+    const pick = k => verso && hf[`${k}_verso`].some(v => String(v).trim()) ? hf[`${k}_verso`] : hf[k]
+    return {header: pick('header').map(v => hfText(v, info)), footer: pick('footer').map(v => hfText(v, info))}
   }
 
   /**
@@ -1246,7 +1361,13 @@ export class Stage {
       const {scale, x0, contentW} = Object.assign({}, layout, slice.scale ? slice : {})
       const s = scale * PX_PER_MM // px de page par px de table
       const inner = this.itemsIn(slice).map(i => children[i.index].outerHTML).join('\n')
-      return `<div class="pdf-page" style="width:${width + 2 * crop}mm;height:${height + 2 * crop}mm;">${marks}
+      // Entête et pied de page (#476) : au milieu des marges haute et basse
+      const hf = this.headerFooter(layout, index)
+      const hfHtml = hf ? ['header', 'footer'].map(k => {
+        const y = k == 'header' ? `top:${crop + margin.top / 2}mm` : `top:${crop + height - margin.bottom / 2}mm`
+        return `<div class="sa-${k}" style="position:absolute;${y};left:${margin.left + crop}mm;width:${width - margin.left - margin.right}mm;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr 1fr;font-family:${HF_FONT};font-size:${HF_PT}pt;color:${HF_COLOR};white-space:pre;">${hf[k].map((v, i) => `<span style="text-align:${['left', 'center', 'right'][i]};">${escapeXml(v)}</span>`).join('')}</div>`
+      }).join('\n') : ''
+      return `<div class="pdf-page" style="width:${width + 2 * crop}mm;height:${height + 2 * crop}mm;">${marks}${hfHtml}
   <div style="position:absolute;overflow:hidden;left:${margin.left + crop}mm;top:${margin.top + crop}mm;width:${contentW * s}px;height:${(y1 - y0) * s}px;">
     <div style="position:absolute;left:0;top:0;transform:scale(${s});transform-origin:0 0;">
       <section id="content" class="${aspect}" style="position:absolute;margin:0 !important;left:${-x0}px;top:${-y0}px;width:${this.content.scrollWidth}px;height:${y1}px;">
@@ -1325,9 +1446,23 @@ ${inner}
 <g transform="translate(${num(margin.left + crop)} ${num(margin.top + crop)}) scale(${num(scale, 6)}) translate(${num(-x0)} ${num(-y0)})" clip-path="url(#page)">
 ${parts.join('\n')}
 </g>
+${this.svgHeaderFooter(layout, index)}
 ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
 </svg>
 `
+  }
+
+  // Entête et pied de page de la page +index+ en SVG (#476, mm)
+  svgHeaderFooter(layout, index){
+    const hf = this.headerFooter(layout, index)
+    if ( !hf ) return ''
+    const {crop = 0} = layout, margin = pageMargins(layout, index)
+    const xs = [margin.left, (layout.width + margin.left - margin.right) / 2, layout.width - margin.right].map(x => x + crop)
+    const anchors = ['start', 'middle', 'end']
+    return ['header', 'footer'].map(k => {
+      const y = crop + (k == 'header' ? margin.top / 2 : layout.height - margin.bottom / 2)
+      return hf[k].map((v, i) => v ? `<text class="sa-${k}" x="${num(xs[i])}" y="${num(y)}" text-anchor="${anchors[i]}" dominant-baseline="middle" font-family="${HF_FONT}" font-size="${num(HF_PT * 25.4 / 72)}" fill="${HF_COLOR}" xml:space="preserve">${escapeXml(v)}</text>` : '').join('')
+    }).join('\n')
   }
 
   /**

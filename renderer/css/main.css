@@ -396,6 +396,15 @@ div#export_panel div.export-remember { display: flex; align-items: center; justi
 div#export_panel div.export-remember[hidden] { display: none; }
 /* « Réduire les blancs » : hauteur maximale (préférence), non modifiable (#385) */
 div#export_panel span.export-blanks-max { color: #888; margin-left: 10px; }
+/* Entête et pied de page (#476) : trois portions par ligne, noms au-
+   dessus de la première ; lignes « verso » grisées hors double page */
+div#export_panel input.hf-field { width: 7em; }
+div#export_panel div.hf-row > div.fields { gap: 8px; align-items: flex-end; }
+div#export_panel div.hf-row.hf-named > label { align-self: end; line-height: 30px; }
+div#export_panel div.hf-row span.multi-value { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+div#export_panel div.hf-row span.multi-name { color: #777; font-size: .75em; line-height: 1.1; }
+div#export_panel div.hf-row.disabled > * { opacity: .4; }
+div#export_panel div.export-section-title button.aide { margin-left: 8px; }
 
 /* Confirmation de « Outils › Supprimer les blancs… » (#372) */
 div#remove_blanks_panel {

@@ -88,6 +88,13 @@ export const PreferencesAppData = {
   // Double page (#390) : marges gauche/droite = intérieure/extérieure,
   // inversées sur les pages paires
   , export_double_page      :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  // Entêtes et pieds de page (#476) : JSON {header, header_verso, footer,
+  // footer_verso} (trois portions : gauche, centre, droite) ; pages non
+  // numérotées
+  , export_headers          :{type:'inputtext'    ,typeV:'string'   ,default:''         ,hidden:true}
+  , export_no_num_blank     :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
+  , export_no_num_liminary  :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
+  , export_no_num_toc       :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
   // Réduction des systèmes (%) : système plus haut que la page (#474)
   , export_systems_reduction:{type:'inputtext'    ,typeV:'number'   ,default:100        ,hidden:true}
   // Textes longs (#390, #391, #396) : valeurs par défaut (section « Textes
@@ -257,7 +264,7 @@ export const ANALYSE_ONLY_PREFS = [
 ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
 // Réglages de l'export verrouillés par la case « Mémoriser ces réglages
 // dans l'analyse » du panneau d'export
-export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_double_page', 'export_systems_gap', 'export_systems_reduction']
+export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_double_page', 'export_systems_gap', 'export_systems_reduction', 'export_headers', 'export_no_num_blank', 'export_no_num_liminary', 'export_no_num_toc']
 
 // Ajout de l'identifiant aux données
 // et de ses textes (locales/<lang>/ui.yaml, prefs)
