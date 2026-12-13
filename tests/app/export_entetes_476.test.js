@@ -88,6 +88,15 @@ T.test('schéma : entête et pied seulement déplacés, dans leur marge (bord à
     const doc = P().querySelector('#export_document') ; doc.value = 'printer' ; doc.dispatchEvent(new Event('change'))
     off.value = '3' ; off.dispatchEvent(new Event('change'))
     T.eq(sch.header.offset, 3, 'imprimeur : limite KDP non contraignante')
+    // Bandes et textes à taille réelle ; texte en saisie : grossi
+    const s = sch.scale, band = P().querySelector('rect.pls-band')
+    T.ok(Math.abs(Number(band.getAttribute('height')) - 9 * 1.2 * 25.4 / 72 * s) < .05, 'bande : hauteur réelle')
+    const a = P().querySelector('input.pls-header-recto-0')
+    T.ok(Math.abs(parseFloat(a.style.fontSize) - 9 * 25.4 / 72 * s) < .05, 'texte : taille réelle')
+    a.dispatchEvent(new Event('focus'))
+    T.eq(parseFloat(a.style.fontSize), 13, 'en saisie : grossi (13 px)')
+    a.dispatchEvent(new Event('blur'))
+    T.ok(Math.abs(parseFloat(a.style.fontSize) - 9 * 25.4 / 72 * s) < .05, 'saisie finie : taille réelle')
     // Taille personnalisée depuis la table
     const w = P().querySelector('input.pls-val-width') ; w.value = '200' ; w.dispatchEvent(new Event('change'))
     T.eq(P().querySelector('#export_format').value, 'custom', 'largeur changée : taille personnalisée')

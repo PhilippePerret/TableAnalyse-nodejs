@@ -19,8 +19,8 @@
  *  - Largeur et hauteur modifiées dans la table : taille personnalisée
  *    (+onCustom+).
  *
- * Valeurs en mm. Le texte des bandes est affiché lisible (9 pt → 13 px),
- * la bande à sa hauteur.
+ * Valeurs en mm. Bandes et textes à leur taille réelle ; texte en cours
+ * de saisie : grossi (9 pt → 13 px), lisible.
  *
  *    const s = new PageLayoutSchema({width, height, double, unit, margins,
  *                header, footer, styles, kdp, pageCount, labels,
@@ -39,7 +39,7 @@ const PW_AREA = 840, PH_AREA = 620, PAD_T = 18, PAD_B = 18
 const W_TOTAL = PW_AREA, H_TOTAL = PAD_T + PH_AREA + PAD_B
 // Texte des bandes : lisible (9 pt → 13 px), bande à sa hauteur
 const PX_PER_PT = 13 / 9
-const MIN_CONTENT = 10, HANDLE = 8, GAP_LETTER = 5
+const MIN_CONTENT = 10, HANDLE = 8, GAP_LETTER = 5, HIT = 10
 export const UNIT_MM = {mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, pc: 25.4 / 6}
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 const ZONES = ['header', 'footer']
@@ -131,7 +131,9 @@ export class PageLayoutSchema {
         input.style.textAlign = ['left', 'center', 'right'][i]
         input.addEventListener('input', () => { this[zone][side][i] = input.value ; this.draw() ; this.changed() })
         input.addEventListener('pointerdown', e => this.onBandDown(e, zone, input))
-        input.addEventListener('focus', () => this.select({zone, side, i}))
+        // (texte en cours de saisie : grossi, lisible ; sinon taille réelle)
+        input.addEventListener('focus', () => { this.editing = input ; this.select({zone, side, i}) })
+        input.addEventListener('blur', () => { this.editing === input && (this.editing = null) ; this.draw() })
         this.inputs.push({input, page: p, zone, side, i})
         this.layer.appendChild(input)
       }))
@@ -201,10 +203,9 @@ export class PageLayoutSchema {
   /* --- Styles des portions --- */
 
   // Hauteur affichée (px) et réelle (mm) d'une bande : son plus grand texte
-  zonePx(zone){ return Math.max(...this.sides().flatMap(sd => this.styles[zone][sd].map(st => st.size * PX_PER_PT * 1.25))) }
   zoneMm(zone){ return Math.max(...this.sides().flatMap(sd => this.styles[zone][sd].map(st => lineHeightMm(st)))) }
-  // Hauteur (mm) occupée sur le schéma : bords qui se touchent = limite
-  bandMm(zone){ return Math.max(this.zoneMm(zone), this.zonePx(zone) / this.scale) }
+  // Hauteur (mm) de la bande : réelle (bords qui se touchent = limite)
+  bandMm(zone){ return this.zoneMm(zone) }
   updateHeights(){ ZONES.forEach(z => this[z].height = Math.round(this.zoneMm(z) * 100) / 100) }
 
   select(sel){ this.sel = sel ; this.draw() ; this.onSelect && this.onSelect(sel) }
@@ -261,7 +262,8 @@ export class PageLayoutSchema {
       ;[m.top, H - m.bottom].forEach(v => svg.appendChild(svgEl('line', {x1: ox, x2: ox + pw, y1: Y(v), y2: Y(v), class: 'pls-line'})))
       ;[left, W - right].forEach(v => svg.appendChild(svgEl('line', {x1: X(v), x2: X(v), y1: oy, y2: oy + ph, class: 'pls-line'})))
       // Entête et pied : bandes dans les marges, une par portion
-      const hp = this.zonePx('header'), fp = this.zonePx('footer')
+      // (à leur taille réelle)
+      const hp = this.zoneMm('header') * s, fp = this.zoneMm('footer') * s
       const bands = {header: [Y(h.offset), hp], footer: [Y(H - f.offset) - fp, fp]}
       Object.entries(bands).forEach(([zone, [y, bh]]) => [0, 1, 2].forEach(i => {
         svg.appendChild(svgEl('rect', {x: x0 + (x1 - x0) * i / 3, y, width: (x1 - x0) / 3, height: bh, class: `pls-band${this[zone][side][i] ? '' : ' empty'}`}))
@@ -277,8 +279,14 @@ export class PageLayoutSchema {
       this.inputs.filter(o => o.page == p).forEach(({input, zone, i}) => {
         const [zy, zh] = bands[zone], w = (x1 - x0) / 3
         const st = this.styles[zone][side][i]
-        Object.assign(input.style, {left: `${x0 + i * w}px`, top: `${zy}px`, width: `${w}px`, height: `${zh}px`, lineHeight: `${zh}px`
-          , fontFamily: st.font, fontSize: `${st.size * PX_PER_PT}px`, fontStyle: st.style.includes('italic') ? 'italic' : 'normal'
+        // Taille réelle (texte à l'échelle) ; en saisie : grossi (9 pt →
+        // 13 px), centré sur sa bande. Zone de saisie jamais plus basse
+        // que HIT (prise à la souris), centrée sur la bande.
+        const editing = this.editing === input
+        const fpx = editing ? st.size * PX_PER_PT : st.size * 25.4 / 72 * s
+        const ih = editing ? fpx * 1.25 : Math.max(zh, HIT)
+        Object.assign(input.style, {left: `${x0 + i * w}px`, top: `${zy + (zh - ih) / 2}px`, width: `${w}px`, height: `${ih}px`, lineHeight: `${ih}px`, zIndex: editing ? '3' : ''
+          , fontFamily: st.font, fontSize: `${fpx}px`, fontStyle: st.style.includes('italic') ? 'italic' : 'normal'
           , fontWeight: st.style.includes('bold') ? 'bold' : 'normal', textDecoration: st.style.includes('underline') ? 'underline' : 'none', color: st.color})
         input.classList.toggle('pls-sel', this.sel.zone == zone && this.sel.side == side && this.sel.i == i)
       })
