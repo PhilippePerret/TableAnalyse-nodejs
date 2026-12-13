@@ -393,6 +393,15 @@ panels:
     remember:         "In der Analyse speichern"
     export:           "Exportieren"
     bad_size:         "Ungültige Seitengröße oder ungültiger Rand."
+    fit:
+      title:           "System höher als die Seite"
+      text:            "Einige Systeme sind höher als die Seite. Die Notenzeilen müssen verkleinert und/oder die Seite vergrößert werden."
+      reduction:       "Verkleinerung der Systeme"
+      height:          "Seitenhöhe"
+      missing:         "Fehlt"
+      adjusted:        "Angepasst."
+      excess:          "Überschuss"
+      apply:           "Anwenden"
     fonts_notice:     "Die Schriften der Analyse (PhilNote…) müssen auf dem Computer installiert sein, der die SVG-Dateien öffnet."
   mark_editor:
     title:            "Markierung bearbeiten"

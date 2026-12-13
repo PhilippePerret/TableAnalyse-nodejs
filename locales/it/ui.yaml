@@ -393,6 +393,15 @@ panels:
     remember:         "Memorizza nell'analisi"
     export:           "Esporta"
     bad_size:         "Dimensione o margine delle pagine non validi."
+    fit:
+      title:           "Sistema più alto della pagina"
+      text:            "Alcuni sistemi superano l'altezza della pagina. Occorre ridurre i pentagrammi e/o ingrandire la pagina."
+      reduction:       "Riduzione dei sistemi"
+      height:          "Altezza pagina"
+      missing:         "Mancano"
+      adjusted:        "Adattato."
+      excess:          "Eccedenza"
+      apply:           "Applica"
     fonts_notice:     "I caratteri dell'analisi (PhilNote…) devono essere installati sul computer che aprirà i file SVG."
   mark_editor:
     title:            "Modifica del segno"

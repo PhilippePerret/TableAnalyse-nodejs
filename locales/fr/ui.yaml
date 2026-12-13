@@ -393,6 +393,15 @@ panels:
     remember:         "Mémoriser dans l'analyse"
     export:           "Exporter"
     bad_size:         "Taille ou marge des pages invalide."
+    fit:
+      title:           "Système plus haut que la page"
+      text:            "Certains systèmes dépassent la hauteur de la page. Il est nécessaire de réduire la taille des portées et/ou augmenter la taille de la page."
+      reduction:       "Réduction des systèmes"
+      height:          "Hauteur de page"
+      missing:         "Manque"
+      adjusted:        "Ajusté."
+      excess:          "Excédant"
+      apply:           "Appliquer"
     fonts_notice:     "Les polices de l'analyse (PhilNote…) doivent être installées sur l'ordinateur qui ouvrira les fichiers SVG."
   mark_editor:
     title:            "Édition de la marque"

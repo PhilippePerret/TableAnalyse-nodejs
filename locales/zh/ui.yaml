@@ -393,6 +393,15 @@ panels:
     remember:         "保存到分析中"
     export:           "导出"
     bad_size:         "页面尺寸或边距无效。"
+    fit:
+      title:           "系统高于页面"
+      text:            "部分系统超出页面高度。需要缩小谱表和/或增大页面。"
+      reduction:       "系统缩放"
+      height:          "页面高度"
+      missing:         "缺少"
+      adjusted:        "已适配。"
+      excess:          "多余"
+      apply:           "应用"
     fonts_notice:     "打开 SVG 文件的电脑必须安装分析所用的字体（PhilNote…）。"
   mark_editor:
     title:            "编辑标记"

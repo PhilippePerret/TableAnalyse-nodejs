@@ -351,6 +351,21 @@ div#export_custom_size {
   z-index: 4600;
   width: max-content;
 }
+/* Système plus haut que la page (#474, cf. Exporter.askFit) : réglages,
+   en regard (centre vertical), le manque (rouge), « Ajusté. » ou
+   l'excédant (vert) ; zone de largeur fixe : rien ne bouge */
+div#export_fit_panel {
+  position: fixed; top: 160px; left: 50%; transform: translateX(-50%);
+  z-index: 4600; width: max-content;
+}
+div#export_fit_panel > div:not(.panneau-head) { margin-top: .6em; }
+div#export_fit_panel p.fit-text { max-width: 30em; margin: 0 0 1.2em; }
+div#export_fit_panel div.fit-zone { display: flex; align-items: center; gap: 32px; margin-bottom: 40px; }
+div#export_fit_panel button:disabled { opacity: .4; }
+div#export_fit_panel div.fit-state { flex: none; white-space: nowrap; font-weight: 550; color: #c62828; }
+div#export_fit_panel div.fit-state.ok { color: #2e8b3e; }
+div#export_fit_panel span.fit-label { display: inline-block; }
+div#export_fit_panel span.range-stepper input.range-value.fit-height { width: 3.2em; }
 /* Libellés à droite dans leur colonne, champs alignés dans la suivante */
 div#export_panel div.rows,
 div#export_custom_size div.rows {

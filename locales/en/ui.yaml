@@ -393,6 +393,15 @@ panels:
     remember:         "Remember in the analysis"
     export:           "Export"
     bad_size:         "Invalid page size or margin."
+    fit:
+      title:           "System taller than the page"
+      text:            "Some systems are taller than the page. The staves must be reduced and/or the page enlarged."
+      reduction:       "System reduction"
+      height:          "Page height"
+      missing:         "Missing"
+      adjusted:        "Fitted."
+      excess:          "Excess"
+      apply:           "Apply"
     fonts_notice:     "The analysis fonts (PhilNote…) must be installed on the computer that opens the SVG files."
   mark_editor:
     title:            "Edit Mark"

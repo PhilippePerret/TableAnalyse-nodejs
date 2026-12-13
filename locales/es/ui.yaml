@@ -393,6 +393,15 @@ panels:
     remember:         "Memorizar en el análisis"
     export:           "Exportar"
     bad_size:         "Tamaño o margen de página no válido."
+    fit:
+      title:           "Sistema más alto que la página"
+      text:            "Algunos sistemas superan la altura de la página. Hay que reducir los pentagramas y/o agrandar la página."
+      reduction:       "Reducción de los sistemas"
+      height:          "Altura de página"
+      missing:         "Faltan"
+      adjusted:        "Ajustado."
+      excess:          "Sobran"
+      apply:           "Aplicar"
     fonts_notice:     "Las fuentes del análisis (PhilNote…) deben estar instaladas en el ordenador que abra los archivos SVG."
   mark_editor:
     title:            "Edición de la marca"

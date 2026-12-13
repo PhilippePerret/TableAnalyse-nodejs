@@ -1,7 +1,7 @@
 import { DCreate, DGet, listen } from './dom.js'
 import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
-import { MultiField } from './RangeField.js'
+import { MultiField, RangeField } from './RangeField.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
@@ -172,6 +172,7 @@ export function exportOptionsFromPrefs(){
     , raiseMeasures: pref('export_raise_measures') !== false
     , document: pref('export_document') || 'screen'
     , theme: pref('export_theme')
+    , reduction: Number(pref('export_systems_reduction')) || 100
   }
 }
 const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
@@ -474,6 +475,7 @@ class ExporterClass {
         , colors:   colorBox.checked && !colorBox.disabled
         , reduce:   reduceBox.checked && !reduceBox.disabled
         , theme:    selTheme.value
+        , reduction: Number(pref('export_systems_reduction')) || 100
       }
       if ( DGet('#export_measures_some', panel).checked ) {
         const range = parseMeasures(measuresField.value)
@@ -507,6 +509,94 @@ class ExporterClass {
       this.remember({export_blanks: blanksBox.checked, export_raise_measures: raiseBox.checked})
       close()
       this.export(format, opts)
+    })
+  }
+
+  /**
+   * Système plus haut que la page (#474) : réduction des systèmes (%) et
+   * hauteur de la page (cm), liées ; en regard, ce qui manque (rouge),
+   * « Ajusté. » ou l'excédant (vert). « Appliquer » : réglages modifiés
+   * dans +opts+ et enregistrés (taille personnalisée pour la hauteur).
+   * @return true (Appliquer) ou false (Annuler)
+   */
+  askFit(stage, opts){
+    const T = (k) => t(`ui.panels.export.fit.${k}`)
+    const cm = (mm) => decimal(Math.round(mm) / 10)
+    return new Promise(resolve => {
+      const red = new RangeField({min: 10, max: 100, step: 1, value: opts.reduction || 100, slider: false, onInput: () => update()})
+      const hgt = new RangeField({min: 5, max: 500, step: 0.1, value: Math.round(opts.height) / 10, slider: false, comma: true, onInput: () => update()})
+      hgt.value = Math.round(opts.height) / 10
+      hgt.field.classList.add('fit-height')
+      const row = (label, ...els) => DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: label}), DCreate('DIV', {class: 'fields', inner: els})]})
+      // (libellé de même largeur pour « Manque » et « Excédant » : les
+      // deux-points alignés ; zone de largeur fixe : rien ne bouge)
+      const stLabel = DCreate('SPAN', {class: 'fit-label'})
+      const stValue = DCreate('SPAN', {class: 'fit-value'})
+      const state = DCreate('DIV', {class: 'fit-state', inner: [stLabel, stValue]})
+      const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.cancel'), style: 'float:left;'})
+      const btnApply  = DCreate('BUTTON', {class: 'btn-default', text: T('apply')})
+      const panel = DCreate('DIV', {id: 'export_fit_panel', inner: [
+          DCreate('P', {class: 'fit-text', text: T('text')})
+        , DCreate('DIV', {class: 'fit-zone', inner: [
+              DCreate('DIV', {class: 'rows', inner: [
+                  row(T('reduction'), ...red.elements, DCreate('SPAN', {text: '%'}))
+                , row(T('height'), ...hgt.elements, DCreate('SPAN', {text: 'cm'}))
+              ]})
+            , state
+          ]})
+        , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnApply]})
+      ]})
+      document.body.appendChild(panel)
+      this.fitPanel = panel
+      // Largeurs fixes : la plus grande des valeurs possibles
+      const widest = (texts, el) => Math.max(...texts.map(tx => { el.textContent = tx ; return el.getBoundingClientRect().width }))
+      stLabel.style.width = `${Math.ceil(widest([T('missing'), T('excess')], stLabel))}px`
+      state.style.width = `${Math.ceil(stLabel.getBoundingClientRect().width + widest([` : ${cm(9999)} cm.`, T('adjusted')], stValue)) + 4}px`
+      const values = () => {
+        const r = red.value, h = hgt.value * 10
+        return r >= 10 && r <= 100 && h > 0 ? {reduction: r, height: h} : null
+      }
+      const update = () => {
+        const v = values()
+        const miss = v ? stage.missingHeightMm(Object.assign({}, opts, v)) : Infinity
+        const ok = miss <= 0
+        state.classList.toggle('ok', ok)
+        stLabel.style.display = miss <= 0 && miss > -1 ? 'none' : ''
+        btnApply.disabled = !ok
+        if ( miss > 0 ) {
+          stLabel.textContent = T('missing')
+          stValue.textContent = isFinite(miss) ? ` : ${decimal(Math.ceil(miss) / 10)} cm.` : ''
+        } else if ( miss > -1 ) {
+          stLabel.textContent = ''
+          stValue.textContent = T('adjusted')
+        } else {
+          stLabel.textContent = T('excess')
+          stValue.textContent = ` : ${decimal(Math.floor(-miss) / 10)} cm.`
+        }
+      }
+      listen(red.field, 'input', update)
+      listen(hgt.field, 'input', update)
+      update()
+      const done = (res) => { panel.remove() ; this.fitPanel = null ; resolve(res) }
+      addPanelHead(panel, {title: T('title'), onClose: () => done(false)})
+      listen(btnCancel, 'click', () => done(false))
+      listen(btnApply, 'click', () => {
+        const v = values()
+        if ( !v || stage.missingHeightMm(Object.assign({}, opts, v)) > 0 ) return
+        opts.reduction = v.reduction
+        this.remember({export_systems_reduction: v.reduction})
+        if ( Math.abs(v.height - opts.height) > 0.01 ) {
+          opts.height = v.height
+          // Taille personnalisée, gardée pour les exports suivants
+          this.remember({
+              export_page_format: 'custom'
+            , export_page_width:  opts.width
+            , export_page_height: v.height
+            , export_page_orientation: opts.width > v.height ? 'landscape' : 'portrait'
+          })
+        }
+        done(true)
+      })
     })
   }
 
@@ -593,6 +683,11 @@ class ExporterClass {
       opts.raiseMeasures !== false && stage.raiseMeasures()
       stage.respace(opts)
       stage.addLegend(opts.theme)
+      // Système plus haut que la page : réduction des systèmes et/ou
+      // hauteur de la page, choisies par l'analyste (#474)
+      if ( opts.mode == 'book' && stage.missingHeightMm(opts) > 0 && !await this.askFit(stage, opts) ) {
+        return message(t('messages.export_cancelled'))
+      }
       // Export en couleur (case cochée, #247), sinon en niveaux de gris
       stage.colors = !!opts.colors
       opts.colors || stage.toGray()
@@ -956,17 +1051,23 @@ export class Stage {
   layout(opts){
     const items = this.analyseItems
     if ( !items.length ) throw new Error(t('errors.nothing_to_export'))
-    const x0 = Math.min(...items.map(i => i.left))
+    let x0 = Math.min(...items.map(i => i.left))
     const x1 = Math.max(...items.map(i => i.right))
     const top    = Math.min(...items.map(i => i.top)) - PAD
     const bottom = Math.max(...items.map(i => i.bottom)) + PAD
-    const contentW = x1 - x0, contentH = bottom - top
+    let contentW = x1 - x0, contentH = bottom - top
     let {width, height} = opts
     const margin = marginsOf(opts.margin)
     const mh = margin.left + margin.right, mv = margin.top + margin.bottom
     let scale, slices
     if ( opts.mode == 'book' ) {
-      scale  = (width - mh) / contentW
+      scale  = this.bookScale(opts, contentW)
+      // Systèmes réduits (#474) : centrés dans la largeur utile
+      const fullW = (width - mh) / scale
+      if ( fullW > contentW + 0.01 ) {
+        x0 -= (fullW - contentW) / 2
+        contentW = fullW
+      }
       slices = this.paginate(top, bottom, (height - mv) / scale)
     } else {
       // Page unique : nomenclature, forme et analyse sur la même page,
@@ -1002,6 +1103,41 @@ export class Stage {
     // les hirondelles (traits de coupe), cf. cropMarks
     const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
     return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double}
+  }
+
+  /**
+   * Échelle (mm par px de la table) du mode livre : largeur des systèmes
+   * sur la largeur utile de la page, réduite de +opts.reduction+ (%, #474)
+   */
+  bookScale(opts, contentW){
+    if ( undefined === contentW ) {
+      const items = this.analyseItems
+      contentW = Math.max(...items.map(i => i.right)) - Math.min(...items.map(i => i.left))
+    }
+    return (opts.width - hMargins(opts.margin)) / contentW * ((Number(opts.reduction) || 100) / 100)
+  }
+
+  /**
+   * Hauteur (px de la table) du plus haut bloc d'éléments (système avec
+   * ses marques), jamais coupé entre deux pages (#474)
+   */
+  get tallestBlockPx(){
+    const merged = []
+    this.analyseItems.map(i => [i.top, i.bottom]).sort((a, b) => a[0] - b[0]).forEach(iv => {
+      const last = merged[merged.length - 1]
+      if ( last && iv[0] <= last[1] ) last[1] = Math.max(last[1], iv[1])
+      else merged.push(iv.slice())
+    })
+    return Math.max(0, ...merged.map(([a, b]) => b - a))
+  }
+
+  /**
+   * Hauteur (mm) qui manque à la page +opts+ (mode livre) pour le plus
+   * haut bloc ; négative : place en trop (#474)
+   */
+  missingHeightMm(opts){
+    if ( !this.analyseItems.length ) return -Infinity
+    return this.tallestBlockPx * this.bookScale(opts) - (opts.height - vMargins(opts.margin))
   }
 
   /**

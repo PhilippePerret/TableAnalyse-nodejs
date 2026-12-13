@@ -88,6 +88,8 @@ export const PreferencesAppData = {
   // Double page (#390) : marges gauche/droite = intérieure/extérieure,
   // inversées sur les pages paires
   , export_double_page      :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  // Réduction des systèmes (%) : système plus haut que la page (#474)
+  , export_systems_reduction:{type:'inputtext'    ,typeV:'number'   ,default:100        ,hidden:true}
   // Textes longs (#390, #391, #396) : valeurs par défaut (section « Textes
   // longs », cf. PreferencesPanel.buildLongTextRows ; règles CSS, cf.
   // longTextCss)
@@ -255,7 +257,7 @@ export const ANALYSE_ONLY_PREFS = [
 ANALYSE_ONLY_PREFS.forEach(k => PreferencesAppData[k].analyse = true)
 // Réglages de l'export verrouillés par la case « Mémoriser ces réglages
 // dans l'analyse » du panneau d'export
-export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_double_page', 'export_systems_gap']
+export const EXPORT_PAGE_PREFS = ['export_page_format', 'export_page_width', 'export_page_height', 'export_page_unit', 'export_page_orientation', 'export_page_margin', 'export_double_page', 'export_systems_gap', 'export_systems_reduction']
 
 // Ajout de l'identifiant aux données
 // et de ses textes (locales/<lang>/ui.yaml, prefs)

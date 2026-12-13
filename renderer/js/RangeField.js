@@ -19,12 +19,17 @@ import { t } from './i18n.js'
  * panneaux, #390). « < » et « > » collés au champ (span.range-stepper) ;
  * souris tenue sur l'un d'eux : la valeur défile (cf. holdRepeat).
  */
+// Valeur d'un champ, virgule décimale acceptée
+const parseNum = (s) => Number(String(s).replace(',', '.'))
 // Nombre de pas à partir duquel une valeur a un curseur
 export const SLIDER_MIN_STEPS = 50
 
 export class RangeField {
 
-  constructor({min, max, step = 1, value, onInput, slider}){
+  constructor({min, max, step = 1, value, onInput, slider, comma = false}){
+    // (+comma+ : valeur affichée avec le séparateur décimal de la langue,
+    // p.e. « 29,7 », #474)
+    this.comma = comma
     // Curseur seulement pour les grandes plages de valeurs (charte des
     // panneaux, #390), sauf choix explicite
     this.withSlider = undefined === slider ? (max - min) / step >= SLIDER_MIN_STEPS : slider
@@ -36,7 +41,7 @@ export class RangeField {
       onInput && onInput(Number(this.range.value))
     })
     listen(this.field, 'input', () => {
-      const v = Number(this.field.value)
+      const v = parseNum(this.field.value)
       if ( '' === this.field.value || isNaN(v) ) return
       this.range.value = String(v) ; repaintRange(this.range)
       onInput && onInput(v)
@@ -48,7 +53,7 @@ export class RangeField {
     const btn = (text, d) => {
       const b = DCreate('BUTTON', {type: 'button', class: 'range-step', text})
       holdRepeat(b, () => {
-        const cur = Number(this.field.value) || 0
+        const cur = parseNum(this.field.value) || 0
         let v = Math.round((Math.round(cur / step) * step + d * step) * 1000) / 1000
         if ( d < 0 && cur >= min ) v = Math.max(min, v)
         if ( d > 0 && cur <= max ) v = Math.min(max, v)
@@ -65,10 +70,10 @@ export class RangeField {
   get stepper(){ return this._stepper || (this._stepper = DCreate('SPAN', {class: 'range-stepper', inner: [this.minus, this.field, this.plus]})) }
   get elements(){ return this.withSlider ? [this.range, this.stepper] : [this.stepper] }
 
-  get value(){ return Number(this.field.value) }
+  get value(){ return parseNum(this.field.value) }
   set value(v){
     this.range.value = String(v)
-    this.field.value = String(v)
+    this.field.value = this.comma ? String(v).replace('.', t('ui.decimal_separator')) : String(v)
     repaintRange(this.range)
   }
 }

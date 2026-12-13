@@ -393,6 +393,15 @@ panels:
     remember:         "分析に保存"
     export:           "書き出す"
     bad_size:         "ページのサイズまたは余白が無効です。"
+    fit:
+      title:           "ページより高い段"
+      text:            "一部の段がページの高さを超えています。譜表を縮小するか、ページを大きくする必要があります。"
+      reduction:       "段の縮小"
+      height:          "ページの高さ"
+      missing:         "不足"
+      adjusted:        "調整済み。"
+      excess:          "余裕"
+      apply:           "適用"
     fonts_notice:     "SVG ファイルを開くコンピュータに、分析のフォント（PhilNote…）がインストールされている必要があります。"
   mark_editor:
     title:            "マークの編集"
