@@ -930,6 +930,8 @@ div#marks_list_panel.drawer > div.panneau-head { cursor: default; margin: 0 !imp
 /* Bande du panneau : « Types de marques affichés » + menu (#439) */
 div#marks_list_panel span.panneau-title { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 550; font-size: 15px; }
 div#marks_list_panel span.panneau-title label { font-weight: 550; }
+/* Plusieurs types affichés : leurs noms, coupés (#475) */
+div#marks_list_panel select.ml-filter-type { max-width: 260px; }
 div#marks_list_panel div.ml-body { flex: 1; min-height: 0; overflow-y: auto; margin: 0; }
 div#marks_list_panel tr.ml-sys td { cursor: pointer; }
 div#marks_list_panel table { border-collapse: collapse; font-size: 15px; width: 100%; }

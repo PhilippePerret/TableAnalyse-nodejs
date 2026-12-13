@@ -1524,10 +1524,12 @@ function registerIpc(){
 
   // Menu contextuel natif décrit par le renderer : +items+ = [{label,
   // value, enabled}] ou {type: 'separator'} ; retourne la valeur choisie
-  handle('menu:popup', ({items}) => {
+  handle('menu:popup', ({items, modifiers}) => {
     return new Promise(resolve => {
       const menu = Menu.buildFromTemplate(items.map(item => item.type == 'separator' ? item : {
-          label: item.label, enabled: item.enabled !== false, click: () => resolve(item.value)
+          label: item.label, enabled: item.enabled !== false
+          // (+modifiers+ : {value, shiftKey}, Maj tenue au choix, #475)
+        , click: (mi, win, event) => resolve(modifiers ? {value: item.value, shiftKey: !!(event && event.shiftKey)} : item.value)
           // Item coché (p.e. « Épinglée », réglette, #311)
         , ...(undefined === item.checked ? {} : {type: 'checkbox', checked: !!item.checked})
       }))

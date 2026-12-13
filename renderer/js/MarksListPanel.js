@@ -13,7 +13,7 @@
  *    celle-ci ;
  *  - Backspace / Delete : suppression de la sélection (comportement
  *    normal) ;
- *  - filtre par type ;
+ *  - filtre par type (menu natif ; Maj : types cumulés, #475) ;
  *  - pictos de chaque ligne : afficher, modifier, aspect, verrou,
  *    suppression.
  */
@@ -28,6 +28,7 @@ import { draggable } from './lib/interact.js'
 import { topInset, uiZoom } from './handies.js'
 import { setModified } from './Current.js'
 import { on } from './events.js'
+import { invoke } from './api.js'
 import { t } from './i18n.js'
 
 const T = (k, p) => t(`ui.marks_list.${k}`, p)
@@ -89,7 +90,7 @@ function typeName(type){
 class MarksListPanelClass {
 
   constructor(){
-    this.filter = ''
+    this.types = new Set() // types affichés (aucun : tous, #475)
     this.lastClicked = null // dernière marque sélectionnée (Maj + clic)
   }
 
@@ -103,8 +104,14 @@ class MarksListPanelClass {
         DCreate('OPTION', {value: '', text: T('all')})
       , ...Object.keys(AMARQUES_TYPES).map(k => DCreate('OPTION', {value: k, text: typeName(k)}))
     ]})
-    this.select.value = this.filter
-    listen(this.select, 'change', () => { this.filter = this.select.value ; this.build() })
+    // (plusieurs types : leurs noms, #475)
+    this.select.appendChild(this.multiOption = DCreate('OPTION', {value: '*'}))
+    this.multiOption.hidden = true
+    this.showTypes()
+    listen(this.select, 'change', () => this.chooseType(this.select.value == '*' ? null : this.select.value))
+    // Menu natif à la place de celui du SELECT : types cochés ; Maj
+    // tenue : type ajouté (ou retiré), sinon type seul (#475)
+    listen(this.select, 'mousedown', (e) => { e.preventDefault() ; this.popupTypes() })
     this.tbody = DCreate('TBODY')
     const table = DCreate('TABLE', {inner: [
         DCreate('THEAD', {inner: [DCreate('TR', {inner: [
@@ -116,12 +123,14 @@ class MarksListPanelClass {
       , this.tbody
     ]})
     // (ni pied de page ni bouton « Fermer » : toute la place pour la
-    // liste ; fermeture par le bouton rouge ou Escape, #439)
+    // liste, #439 ; ni bouton rouge ni Escape : fermeture par le menu et
+    // son raccourci seulement, #475)
     this.panel = DCreate('DIV', {id: 'marks_list_panel', class: 'drawer', inner: [
         DCreate('DIV', {class: 'ml-body', inner: [table]})
     ]})
     document.body.appendChild(this.panel)
     addPanelHead(this.panel, {title: '', onClose: this.close.bind(this), place: false, foot: false})
+    this.panel.querySelectorAll('div.panneau-head > span.panneau-close, div.panneau-head > span.panneau-spacer').forEach(el => el.remove())
     // Bande du panneau : menu des types affichés à la place du titre
     const title = this.panel.querySelector('div.panneau-head span.panneau-title')
     title.appendChild(DCreate('LABEL', {class: 'ml-filter-label', text: T('types_shown')}))
@@ -145,6 +154,46 @@ class MarksListPanelClass {
   // compris : le tiroir est lui-même zoomé, cf. main.css, #473)
   setTop(){ this.panel.style.setProperty('--drawer-top', `${topInset() / uiZoom()}px`) }
 
+  /**
+   * Menu des types (#475) : +shift+ (Maj tenue) : +type+ ajouté aux types
+   * affichés, ou retiré s'il y était ; sinon +type+ seul. +type+ vide :
+   * tous les types
+   */
+  chooseType(type, shift = false){
+    if ( null === type ) return this.showTypes()
+    if ( !type ) this.types.clear()
+    else if ( shift ) this.types.has(type) ? this.types.delete(type) : this.types.add(type)
+    else this.types = new Set([type])
+    this.showTypes()
+    this.panel && this.build()
+  }
+
+  // Items du menu natif des types (cochés : affichés)
+  get typeMenuItems(){
+    return [
+        {label: T('all'), value: '', checked: !this.types.size}
+      , {type: 'separator'}
+      , ...Object.keys(AMARQUES_TYPES).map(k => ({label: typeName(k), value: k, checked: this.types.has(k)}))
+    ]
+  }
+
+  popupTypes(){
+    return invoke('menu:popup', {items: this.typeMenuItems, modifiers: true})
+      .then(res => res && this.chooseType(res.value, res.shiftKey))
+      .catch(err => console.error(err))
+  }
+
+  // Menu : « Tous », le type affiché, ou les noms des types affichés
+  showTypes(){
+    if ( !this.select ) return
+    if ( this.types.size > 1 ) {
+      this.multiOption.textContent = [...this.types].map(typeName).join(', ')
+      this.select.value = '*'
+    } else {
+      this.select.value = [...this.types][0] || ''
+    }
+  }
+
   close(){
     this.panel && this.panel.remove()
     this.panel = null
@@ -160,7 +209,7 @@ class MarksListPanelClass {
    * mesure exclus
    */
   get marks(){
-    const marks = AObjet.select(ao => !!(ao.isMark && ao.obj && ao.system && !(ao.type == 'txt' && ao.subtype == 'mes') && (!this.filter || ao.type == this.filter)))
+    const marks = AObjet.select(ao => !!(ao.isMark && ao.obj && ao.system && !(ao.type == 'txt' && ao.subtype == 'mes') && (!this.types.size || this.types.has(ao.type))))
     const idx = m => Systeme.all.indexOf(m.system)
     return marks.sort((a, b) => idx(a) - idx(b) || a.left - b.left || a.top - b.top)
   }

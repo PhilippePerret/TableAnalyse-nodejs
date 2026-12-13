@@ -127,7 +127,7 @@ T.test('tiroir : menu des types dans la bande, ni titre, ni pied de page, table 
     T.ok(head.querySelector('select.ml-filter-type'), 'menu dans la bande')
     T.no(head.textContent.includes('Liste des marques'), 'pas de titre')
     T.no(P().querySelector('div.buttons, div.panneau-foot, button.btn-close'), 'ni pied de page ni « Fermer »')
-    T.ok(head.querySelector('span.panneau-close'), 'bouton rouge')
+    T.no(head.querySelector('span.panneau-close'), 'pas de bouton rouge (#475)')
     const r = P().getBoundingClientRect()
     T.ok(Math.abs(r.top - topInset()) <= 1, 'collé sous la bande du titre')
     const t = P().querySelector('table').getBoundingClientRect()
@@ -137,9 +137,10 @@ T.test('tiroir : menu des types dans la bande, ni titre, ni pied de page, table 
     await T.wait(50)
     const th = P().querySelector('th').getBoundingClientRect()
     T.ok(Math.abs(th.top - head.getBoundingClientRect().bottom) <= 2, 'entête collée sous la bande, même défilée')
-    // Escape (au relâchement) : fermé
+    // Escape (au relâchement) : toujours ouvert (#475)
     await T.invoke('test:realKey', {key: 'Escape'})
-    await T.until(() => !P(), 'fermé par Escape')
+    await T.wait(150)
+    T.ok(P(), 'Escape : toujours ouvert')
   } finally { MarksListPanel.close() }
 })
 
@@ -151,7 +152,7 @@ T.test('largeur fixe, même sans marque du type choisi (#438)', async () => {
     T.eq(P().querySelectorAll('tr.ml-row').length, 0, 'aucune pédale')
     T.eq(P().getBoundingClientRect().width, w, 'même largeur')
     T.eq(P().getBoundingClientRect().height, window.innerHeight - P().getBoundingClientRect().top, 'même hauteur')
-  } finally { MarksListPanel.select.value = '' ; MarksListPanel.select.dispatchEvent(new Event('change')) ; MarksListPanel.close() ; MarksListPanel.filter = '' }
+  } finally { MarksListPanel.chooseType('') ; MarksListPanel.close() }
 })
 
 T.test('extraits : « Mesure(s) … » ; notes : nom abrégé ; clic sur « Système n » : le système en haut (#438)', async () => {
