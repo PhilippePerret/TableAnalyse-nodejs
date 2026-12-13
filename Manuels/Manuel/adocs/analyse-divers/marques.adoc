@@ -6,6 +6,7 @@ Les __marques__ (ou __tags__) sont **tous les __signes__ et __textes__ que l'on 
 Voir <<tags-types, tous les types de marques>>.
 
 ****
+* <<tags-types, **Tous les types de marque**>>
 * <<tags-handing, Manipulation des marques>>
 ** <<tags-prefs>>
 ** <<tags-pose>>
@@ -17,14 +18,16 @@ Voir <<tags-types, tous les types de marques>>.
 ** <<tags-align>>
 ** <<tags-delete>>
 ** <<tags-lock>>
+* <<tags-list>>
 * <<tags-group, Regroupement de marques>>
-* <<tags-types, **Tous les types de marque**>>
 * <<tags-aspect, Aspect des marques (bords, tailles…)>>
 * <<tags-link, Lier deux marques>>
 * <<tags-overlap, Chevauchement des marques>>
 * <<tags-variable>>
 * <<tags-coordonates>>
 ****
+
+include::../marques/tous-les-types.adoc[]
 
 [[tags-handing]]
 === Manipulation des marques ===
@@ -445,6 +448,8 @@ Pour éviter le problème d'effacement involontaire d'une marque importante (cf.
 
 Pour verrouiller la marque, choisissez l'item de menu « Verrouiller » dans le <<tags-contextual, menu contextuel>>. Inversement, pour la déverrouiller, cliquez-droit dessus (ou Ctrl+clic sur MacOS) et choisissez l'item de menu « Déverrouiller ».
 
+include::../marques/liste.adoc[]
+
 [[tags-group]]
 ==== Groupe de marques ====
 
@@ -474,112 +479,6 @@ Pour ajouter une marque quelconque à un groupe :
 
 
 ---
-
-[[tags-types]]
-=== Les types de marques ===
-
-On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique sur la table d'analyse.
-
-image::images/marques/panneau-type-marque.png[Panneau du choix du type de marque, width=280]
-
-NOTE: Au début de l'utilisation de la table, on aura peut-être tendance à trop ouvrir ce panneau en voulant par exemple désélectionner une marque ou fermer un panneau justement. Si ce réflexe devient trop gênant, on peut régler dans les préférences, pour la création d'une marque, que ce soit un double-clic de sours qui crée cette marque, pas un clic simple.
-
-[cols="2,5,1,1", options="header"]
-|====
-| Type 
-| Description
-| Exemple
-| Raccourci
-
-| <<tags-accord, Accord>>
-| Nom et nature de l'accord, en général au-dessus du système.
-| Dm7 
-| `a`
-
-| <<tags-chiffrage, Harmonie >>
-| Chiffre romain indiquant la fonction de l'accord dans l'harmonie courante 
-| VI 
-| `h`
-
-
-| <<tags-modulation, Modulation>>
-| Marque indiquant une modulation dans la pièce.
-| ...
-| Maj + `m`
-
-| <<tags-emprunt, Emprunt>>
-| Marque indiquant un emprunt à une tonalité dans la pièce.
-| ...
-| `e`
-
-| <<tags-cadence, Cadence>>
-| Marque indiquant une cadence (parfaite, imparfaite, etc.).
-| image:images/marques/marque-cadence-faureenne.svg[]
-| `c`
-
-| <<tags-cadre, Cadre>>
-| Ajout d'un cadre autour d'une partie de la partition.
-| ...
-| `b` (bord)
-
-| <<tags-note, Type de note>>
-| Marque permettant d'indiquer la nature mélodique d'une note sur la partition.
-| AP 
-| `n`
-
-| <<tags-form, Forme>>
-| Marque permettant de définir la forme de la pièce
-| image:images/marques/marque-forme-fin-de-partie-borne.svg[]
-| `f`
-
-| <<tags-motifs, Motif>>
-| Marque mettant en exergue un motif, une dispositif, etc. en le nommant.
-| Motif GBc
-| `m`
-
-| <<tags-note-degree, Degré de note>>
-| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
-| 2
-| `d`
-
-| <<tags-segment, Segment>>
-| Pour dessiner un segment avec légende ou pas sur ou sous la portée.
-| ...
-| `s`
-
-| <<tags-image, Image>>
-| Pour insérer une image quelconque dans l'analyse de la partition.
-| ...
-| `i`
-
-| <<tags-text, Texte>>
-| Pour insérer un texte quelconque dans l'analyse de la partition.
-| ...
-| `t`
-
-| <<tags-pedal, Pédale>>
-| Pour indiquer l'usage d'une pédage, sous le système.
-| image:images/marques/marque-pedale.png[]
-| `p`
-
-| <<tags-circle, Cercle>>
-| Simple cercle pour mettre une note ou des notes en exergue.
-| ...
-| `r` (rotation)
-
-| <<tags-mep, Mise en page>>
-| Marques permettant de gérer la mise en page de l'analyse à l'export.
-| ...
-| Maj + `p` (page)
-
-| <<tags-extrait, Extrait partition>>
-| Pour extraire des mesures de la partition (en faire une image).
-| ...
-| Maj + `e`
-|====
-
-NOTE: Pour accélérer la pose des marques, on peut __bloquer__ un type (menu « Marques > Bloquer le type à … > ... ») et poser toutes les marques de ce type d'un coup. Par exemple, on peut poser toutes les marques d'accord d'un coup par ce biais, ce qui accélère considérablement l'analyse. Voir la description dans les <<best-practices, bonnes pratiques>>.
-
 include::../marques/accords.adoc[]
 include::../marques/harmonies.adoc[]
 include::../marques/modulations.adoc[]
@@ -592,6 +491,7 @@ include::../marques/motifs.adoc[]
 include::../marques/segment.adoc[]
 include::../marques/images.adoc[]
 include::../marques/textes.adoc[]
+include::../marques/note-text.adoc[]
 include::../marques/pedales.adoc[]
 include::../marques/cercles.adoc[]
 include::../marques/mise-en-page.adoc[]
@@ -720,11 +620,36 @@ Vous pouvez supprimer de la liste un item en cliquant sur la croix.
 
 Pour chaque marque, on peut définir une variable qui permettra d'y faire référence plus tard et obtenir des informations de cette marque, par exemple sa ou ses mesures, sa longueur, etc.
 
+[[tags-reference-mesure]]
+=== Référence aux mesures des marques dans les textes ===
+
+Une fonctionnalité très pratique, surtout si la partition doit « bouger » en cours de route, notamment au niveau des numéros de mesure, consiste à faire référence à une marque soit pour obtenir sa page, soit pour obtenir son système, soit pour obtenir sa mesure.
+
+Voilà les utilisations :
+
+[cols="1,4", options="header"]
+|===
+| « Code » dans texte | Rendu dans le texte
+| `{mesure(<variable>)}` | Écriture « mesure x » dans le texte de la marque définie par la variable `<variable>`.
+
+| `{mesures(<variable>)}` | Écriture « mesures x, y et z » dans le texte de toutes les marques dont la variable est définie à `<variable>`. Pour bien comprendre, voir ci-dessous <<tags-multi-variable>>.
+
+| `{page(<variable>)}` | Écriture « page x » dans le texte de la page où se trouve la marque définie par la variable `<variable>`. Note : dépendra de la définition de la sortie de l'analyse (cf. <<analyse-export>>)
+
+| `{systeme(<variable>)}` | Écriture « système x » dans le texte du sysème dans lequel se trouve la marque définie par la variable `<variable>`.
+
+|===
+
+NOTE: Pour les <<tags-note-text, marques de type note de texte>>, l'utilisation est simplifiée et ne passe pas par la variable (mais elle pourrait).
+
 [[tags-multi-variable]]
 ==== Variable à plusieurs marques ====
 
-Certaines variables peuvent être utilisées avec profit pour plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L'analyse pourra les entourer d'un <<tags-circle, cercle>> ou les mettre dans un <<tags-cadre, cadre>> et donner à ce cercle ou ce cadre la valeur de variable `sensible`. Il lui suffira ensuite d'écrire dans le texte quelque chose comme : « On trouve aux mesures {sensible-mesures} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »
+La même variable peut être utilisée avec profit pour qualifier plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L'analyse pourra les entourer d'un <<tags-circle, cercle>> ou les mettre dans un <<tags-cadre, cadre>> et donner à ce cercle ou ce cadre la valeur de variable `sensible`.
 
+NOTE: On peut rendre ce cercle ou ce cadre invisible pour ne pas le voir dans l'analyse de la partition. C'est encore plus magique !
+
+Il vous suffit ensuite d'écrire dans le texte quelque chose comme : « On trouve aux {mesures(sensible)} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »
 
 [[tags-coordonates]]
 === Coordonnées des marques ===

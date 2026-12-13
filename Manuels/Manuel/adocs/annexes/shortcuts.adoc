@@ -79,6 +79,11 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | 
 | 
 
+| `Cmd + Maj + m`
+| Liste de toutes les marques
+|
+|
+
 4+| **Édition**
 
 | `Cmd + c`

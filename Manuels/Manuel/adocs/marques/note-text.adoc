@@ -1,0 +1,18 @@
+[[tags-note-text]]
+==== Note de texte (annotations) ====
+
+Les « notes de texte » permettent d'utiliser des marques — soit des lettres, soit des chiffres entre crochets —, pour __annoter__ la partition.
+
+Ce sont des marques comme les autres, c'est-à-dire qu'on peut en utiliser la mesure en utilisant le code `{mesure(x)`} dans le code. À la différence des autres marques, qui ont besoin d'une variable pour être __référencées__ (au sens propre du terme), on peut faire simplement référence aux __notes de texte__ par leur lettre ou leur chiffre. 
+
+Par exemple, ici : 
+
+image::images/marques/note-texte-in-texte.png[width="50%"]
+
+Le numéro de la mesure (69 ici), dans le texte, est automatiquement ajusté en cas de changement, et la lettre (le « c » ici) est marqué dans un rond. En réalité, le code exact du texte est : 
+
+....
+La marque (c) ci-dessus concerne la {mesure(c)}.
+....
+ 
+ NOTE: Dans les préférences, on a réglé que `{mesure(c)}` devait utilisé le préfix « mesure » plutôt que « mes. » (valeur par défaut).

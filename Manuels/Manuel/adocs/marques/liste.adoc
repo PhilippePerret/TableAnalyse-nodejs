@@ -1,0 +1,49 @@
+[[tags-list]]
+=== Liste des marques de l'analyse ===
+
+Pour afficher la liste intégrale de toutes les marques de l'analyse courante : 
+
+* jouez le raccourci **`Cmd + Maj + m`** ou activez le menu **« Marques > Liste de marques »**.
+
+En plus de permettre des opérations sur un grand nombre de marques, cette liste permet aussi de résoudre des problèmes insolubles sur la table d'analyse, comme par exemple la sélection de marques sous d'autres marque. Il suffit, ici, de la sélectionner dans le listing.
+
+[cols="1,1"]
+|===
+| image:images/panneaux/liste-marques/menu-type-marques.png[]
+| On peut filtrer la liste des marques à l'aide du menu supérieur. +
+Quand on clique un type, il s'affiche dans la liste. +
+En tenant la touche `Maj` appuyé, on peut sélectionner plusieurs types et les afficher. +
+Avec la touche `Maj` apppuyée, recliquez un type sélectionné pour le désélectionner.
+|===
+
+Une ligne indique le système contentant la marque. Ensuite viennent les lignes des marques contenant des pictos pour les manipuler.
+
+[cols="1,4", width="70%"]
+|===
+2+| image:images/panneaux/liste-marques/_ligne-marque.png[]
+
+^| image:images/panneaux/liste-marques/value.png[]
+| **Valeur** de la marque, ici le nom du motif.
+
+^| image:images/panneaux/liste-marques/type.png[]
+| **Type** de la marque, ici un motif.
+
+^| image:images/panneaux/liste-marques/mesure.png[]
+| Indication de la mesure où se trouve la marque.
+
+^| image:images/panneaux/liste-marques/voir.png[]
+| En cliquant sur cet icône, on **sélectionne** la marque et on l'affiche.
+
+^| image:images/panneaux/liste-marques/edit.png[]
+| Picto pour éditer la marque, donc changer sa **valeur**.
+
+^| image:images/panneaux/liste-marques/aspect.png[]
+| Icône pour modifier l'**aspect** de la marque.
+
+^| image:images/panneaux/liste-marques/lock.png[]
+| Pour verrouiller ou déverrouiller la marque.
+
+^| image:images/panneaux/liste-marques/trash.png[]
+| Pour détruire la marque.
+
+|===

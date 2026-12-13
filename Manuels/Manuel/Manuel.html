@@ -478,12 +478,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#tags">Les Marques</a>
 <ul class="sectlevel2">
-<li><a href="#tags-handing">Manipulation des marques</a></li>
 <li><a href="#tags-types">Les types de marques</a></li>
+<li><a href="#tags-handing">Manipulation des marques</a></li>
+<li><a href="#tags-list">Liste des marques de l&#8217;analyse</a></li>
 <li><a href="#tags-aspect">Aspect des marques</a></li>
 <li><a href="#tags-link">Trait de liaison entre deux marques</a></li>
 <li><a href="#tags-overlap">Chevauchement des marques</a></li>
 <li><a href="#tags-variable">Variable représentant des marques</a></li>
+<li><a href="#tags-reference-mesure">Référence aux mesures des marques dans les textes</a></li>
 <li><a href="#tags-coordonates">Coordonnées des marques</a></li>
 </ul>
 </li>
@@ -1761,6 +1763,9 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 <div class="ulist">
 <ul>
 <li>
+<p><a href="#tags-types"><strong>Tous les types de marque</strong></a></p>
+</li>
+<li>
 <p><a href="#tags-handing">Manipulation des marques</a></p>
 <div class="ulist">
 <ul>
@@ -1798,10 +1803,10 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </div>
 </li>
 <li>
-<p><a href="#tags-group">Regroupement de marques</a></p>
+<p><a href="#tags-list">Liste des marques de l&#8217;analyse</a></p>
 </li>
 <li>
-<p><a href="#tags-types"><strong>Tous les types de marque</strong></a></p>
+<p><a href="#tags-group">Regroupement de marques</a></p>
 </li>
 <li>
 <p><a href="#tags-aspect">Aspect des marques (bords, tailles…)</a></p>
@@ -1820,6 +1825,145 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </li>
 </ul>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tags-types">Les types de marques</h3>
+<div class="paragraph">
+<p>On choisit le type de marque grâce à un panneau qui s&#8217;ouvre dès qu&#8217;on clique sur la table d&#8217;analyse.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 42.8571%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Panneau des types de marques</th>
+<th class="tableblock halign-left valign-top">Marque</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="18"><p class="tableblock"><span class="image"><img src="images/marques/panneau-type-marque.png" alt="Panneau du choix du type de marque" width="280"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-accord">Accord</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nom et nature de l&#8217;accord, en général au-dessus du système.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/accord.png" alt="accord" width="40"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chiffrage">Harmonie</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chiffre romain indiquant la fonction de l&#8217;accord dans l&#8217;harmonie courante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/chiffrage.png" alt="chiffrage" width="40"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-modulation">Modulation</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant une modulation dans la pièce.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/modulation.png" alt="modulation" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-emprunt">Emprunt</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant un emprunt à une tonalité dans la pièce.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/emprunt.png" alt="emprunt"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadence">Cadence</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant une cadence (parfaite, imparfaite, etc.).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/cadence-faureenne.png" alt="cadence faureenne"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note">Type de note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque d&#8217;indiquant la nature mélodique d&#8217;une note sur la partition.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/note-passage.png" alt="note passage" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-form">Forme</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque permettant de définir la forme de la pièce</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-forme-fin-de-partie-borne.svg" alt="marque forme fin de partie borne"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-motifs">Motif</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque mettant en exergue un motif, une dispositif, etc. en le nommant.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/motif.png" alt="motif" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-degree">Degré de note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/degre-note.png" alt="degre note"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-segment">Segment</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour dessiner un segment avec légende ou pas sur ou sous la portée.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/segment.png" alt="segment" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-image">Image</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour insérer une image quelconque dans l&#8217;analyse de la partition.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/image.png" alt="image" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-text">Texte</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour insérer un texte quelconque dans l&#8217;analyse de la partition.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/texte.png" alt="texte" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-text">Note de Texte</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour placer une lettre un numéro de note sur la partition.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/note-de-texte.png" alt="note de texte" width="80%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-pedal">Pédale</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour indiquer l&#8217;usage d&#8217;une pédage, sous le système.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-pedale.png" alt="marque pedale"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-circle">Cercle</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simple cercle pour mettre une note ou des notes en exergue. Note : dans l&#8217;exemple ci-contre, les flèches font partie de l&#8217;analyse (voir <a href="#tags-link">liaison de marque</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/cercle.png" alt="cercle"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marques permettant de gérer la mise en page de l&#8217;analyse à l&#8217;export.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/saut-de-page.png" alt="saut de page"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait de partition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour extraire des mesures de la partition (en faire une image).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/extrait.png" alt="extrait" width="100%"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadre">Cadre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ajout d&#8217;un cadre autour d&#8217;une partie de la partition.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/cadre.png" alt="cadre"></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Au début de l&#8217;utilisation de la table, on aura peut-être tendance à trop ouvrir involontairement ce panneau des types de marque en voulant par exemple désélectionner une marque ou fermer un panneau justement. Si ce réflexe devient trop gênant, on peut régler dans les <a href="#prefs">préférences</a> que c&#8217;est un double-clic sur la table qui ouvrira ce panneau plutôt qu&#8217;un simple click, comme c&#8217;est le cas par défaut.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu « Marques &gt; Bloquer le type à … &gt; &#8230;&#8203; ») et poser toutes les marques de ce type d&#8217;un coup. Par exemple, on peut poser toutes les marques d&#8217;accord d&#8217;un coup par ce biais, ce qui accélère considérablement l&#8217;analyse. Voir la description dans les <a href="#best-practices">bonnes pratiques</a>.
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect2">
@@ -2592,6 +2736,85 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <p>Pour verrouiller la marque, choisissez l&#8217;item de menu « Verrouiller » dans le <a href="#tags-contextual">menu contextuel</a>. Inversement, pour la déverrouiller, cliquez-droit dessus (ou Ctrl+clic sur MacOS) et choisissez l&#8217;item de menu « Déverrouiller ».</p>
 </div>
 </div>
+</div>
+<div class="sect2">
+<h3 id="tags-list">Liste des marques de l&#8217;analyse</h3>
+<div class="paragraph">
+<p>Pour afficher la liste intégrale de toutes les marques de l&#8217;analyse courante :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>jouez le raccourci <strong><code>Cmd + Maj + m</code></strong> ou activez le menu <strong>« Marques &gt; Liste de marques »</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>En plus de permettre des opérations sur un grand nombre de marques, cette liste permet aussi de résoudre des problèmes insolubles sur la table d&#8217;analyse, comme par exemple la sélection de marques sous d&#8217;autres marque. Il suffit, ici, de la sélectionner dans le listing.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/menu-type-marques.png" alt="menu type marques"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut filtrer la liste des marques à l&#8217;aide du menu supérieur.<br>
+Quand on clique un type, il s&#8217;affiche dans la liste.<br>
+En tenant la touche <code>Maj</code> appuyé, on peut sélectionner plusieurs types et les afficher.<br>
+Avec la touche <code>Maj</code> apppuyée, recliquez un type sélectionné pour le désélectionner.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Une ligne indique le système contentant la marque. Ensuite viennent les lignes des marques contenant des pictos pour les manipuler.</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 70%;">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top" colspan="2"><span class="image"><img src="images/panneaux/liste-marques/_ligne-marque.png" alt=" ligne marque"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/value.png" alt="value"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Valeur</strong> de la marque, ici le nom du motif.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/type.png" alt="type"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong> de la marque, ici un motif.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/mesure.png" alt="mesure"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indication de la mesure où se trouve la marque.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/voir.png" alt="voir"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En cliquant sur cet icône, on <strong>sélectionne</strong> la marque et on l&#8217;affiche.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/edit.png" alt="edit"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Picto pour éditer la marque, donc changer sa <strong>valeur</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/aspect.png" alt="aspect"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Icône pour modifier l'<strong>aspect</strong> de la marque.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/lock.png" alt="lock"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour verrouiller ou déverrouiller la marque.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/trash.png" alt="trash"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour détruire la marque.</p></td>
+</tr>
+</tbody>
+</table>
 <div class="sect3">
 <h4 id="tags-group">Groupe de marques</h4>
 <div class="paragraph">
@@ -2655,161 +2878,6 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 <hr>
 </div>
 </div>
-</div>
-<div class="sect2">
-<h3 id="tags-types">Les types de marques</h3>
-<div class="paragraph">
-<p>On choisit le type de marque grâce à un panneau qui s&#8217;ouvre dès qu&#8217;on clique sur la table d&#8217;analyse.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="images/marques/panneau-type-marque.png" alt="Panneau du choix du type de marque" width="280">
-</div>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-Au début de l&#8217;utilisation de la table, on aura peut-être tendance à trop ouvrir ce panneau en voulant par exemple désélectionner une marque ou fermer un panneau justement. Si ce réflexe devient trop gênant, on peut régler dans les préférences, pour la création d&#8217;une marque, que ce soit un double-clic de sours qui crée cette marque, pas un clic simple.
-</td>
-</tr>
-</table>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 22.2222%;">
-<col style="width: 55.5555%;">
-<col style="width: 11.1111%;">
-<col style="width: 11.1112%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Type</th>
-<th class="tableblock halign-left valign-top">Description</th>
-<th class="tableblock halign-left valign-top">Exemple</th>
-<th class="tableblock halign-left valign-top">Raccourci</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-accord">Accord</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Nom et nature de l&#8217;accord, en général au-dessus du système.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dm7</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-chiffrage">Harmonie </a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Chiffre romain indiquant la fonction de l&#8217;accord dans l&#8217;harmonie courante</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">VI</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>h</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-modulation">Modulation</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant une modulation dans la pièce.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>m</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-emprunt">Emprunt</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant un emprunt à une tonalité dans la pièce.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>e</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadence">Cadence</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant une cadence (parfaite, imparfaite, etc.).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-cadence-faureenne.svg" alt="marque cadence faureenne"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-cadre">Cadre</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ajout d&#8217;un cadre autour d&#8217;une partie de la partition.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code> (bord)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note">Type de note</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque permettant d&#8217;indiquer la nature mélodique d&#8217;une note sur la partition.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AP</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-form">Forme</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque permettant de définir la forme de la pièce</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-forme-fin-de-partie-borne.svg" alt="marque forme fin de partie borne"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-motifs">Motif</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque mettant en exergue un motif, une dispositif, etc. en le nommant.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Motif GBc</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>m</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-degree">Degré de note</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>d</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-segment">Segment</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour dessiner un segment avec légende ou pas sur ou sous la portée.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-image">Image</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour insérer une image quelconque dans l&#8217;analyse de la partition.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>i</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-text">Texte</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour insérer un texte quelconque dans l&#8217;analyse de la partition.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-pedal">Pédale</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour indiquer l&#8217;usage d&#8217;une pédage, sous le système.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-pedale.png" alt="marque pedale"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>p</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-circle">Cercle</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Simple cercle pour mettre une note ou des notes en exergue.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>r</code> (rotation)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marques permettant de gérer la mise en page de l&#8217;analyse à l&#8217;export.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>p</code> (page)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait partition</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour extraire des mesures de la partition (en faire une image).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>e</code></p></td>
-</tr>
-</tbody>
-</table>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu « Marques &gt; Bloquer le type à … &gt; &#8230;&#8203; ») et poser toutes les marques de ce type d&#8217;un coup. Par exemple, on peut poser toutes les marques d&#8217;accord d&#8217;un coup par ce biais, ce qui accélère considérablement l&#8217;analyse. Voir la description dans les <a href="#best-practices">bonnes pratiques</a>.
-</td>
-</tr>
-</table>
-</div>
 <div class="sect3">
 <h4 id="tags-accord">Marque de type Accord</h4>
 <div class="paragraph">
@@ -2850,11 +2918,14 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 <div class="ulist">
 <ul>
 <li>
-<p>choisissez l&#8217;item « Aligner sur l&#8217;harmonie » de son <a href="#tags-contextual">menu contextuel</a>.
-==== Marque d&#8217;Harmonie (chiffrage) ====</p>
+<p>choisissez l&#8217;item « Aligner sur l&#8217;harmonie » de son <a href="#tags-contextual">menu contextuel</a>.</p>
 </li>
 </ul>
 </div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="tags-chiffrage">Marque d&#8217;Harmonie (chiffrage)</h4>
 <div class="paragraph">
 <p>Comme pour l'<a href="#tags-accord">accord</a>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.</p>
 </div>
@@ -2917,7 +2988,6 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 </tr>
 </tbody>
 </table>
-</div>
 <div class="sect4">
 <h5 id="_aligner_une_harmonie_à_son_accord">aligner une harmonie à son accord</h5>
 <div class="paragraph">
@@ -2963,7 +3033,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-emprunt.png" alt="Marque d&#8217;emprunt" width="80"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/emprunt.png" alt="Marque d&#8217;emprunt" width="80"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">La marque d&#8217;emprunt permet d&#8217;indiquer un emprunt.</p>
 <p class="tableblock">La valeur doit être une <a href="#chord-writing">valeur d&#8217;accord conforme</a>.</p></td>
 </tr>
@@ -3012,7 +3082,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cadence plagale, donc enchainement I, IV, I, le plus souvent sur une pédale de tonique.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-cadence-faureenne.svg" alt="Marque de cadence fauréenne" width="216" height="50"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/cadence-faureenne.png" alt="Marque de cadence fauréenne" width="156" height="50"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cadence fauréenne — qu&#8217;on devrait plutôt appeler « demi-cadence » puisqu&#8217;elle s&#8217;achève sur le V —, donc l&#8217;enchainement, en mineur, I, IV7<strong> et V. Exemple en Do mineur : I IV7</strong> V = Do mineur, Fa 7e de dominante sur Do, Sol majeur.</p></td>
 </tr>
 </tbody>
@@ -3519,6 +3589,36 @@ Les segments verticaux ne se ferment pas.
 </div>
 </div>
 <div class="sect3">
+<h4 id="tags-note-text">Note de texte (annotations)</h4>
+<div class="paragraph">
+<p>Les « notes de texte » permettent d&#8217;utiliser des marques — soit des lettres, soit des chiffres entre crochets —, pour <em>annoter</em> la partition.</p>
+</div>
+<div class="paragraph">
+<p>Ce sont des marques comme les autres, c&#8217;est-à-dire qu&#8217;on peut en utiliser la mesure en utilisant le code <code>{mesure(x)</code>} dans le code. À la différence des autres marques, qui ont besoin d&#8217;une variable pour être <em>référencées</em> (au sens propre du terme), on peut faire simplement référence aux <em>notes de texte</em> par leur lettre ou leur chiffre.</p>
+</div>
+<div class="paragraph">
+<p>Par exemple, ici :</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/marques/note-texte-in-texte.png" alt="note texte in texte" width="50%">
+</div>
+</div>
+<div class="paragraph">
+<p>Le numéro de la mesure (69 ici), dans le texte, est automatiquement ajusté en cas de changement, et la lettre (le « c » ici) est marqué dans un rond. En réalité, le code exact du texte est :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>La marque (c) ci-dessus concerne la {mesure(c)}.</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>NOTE: Dans les préférences, on a réglé que `{mesure(c)}` devait utilisé le préfix « mesure » plutôt que « mes. » (valeur par défaut).</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
 <h4 id="tags-pedal">Marque de pédale</h4>
 <div class="paragraph">
 <p>Pour indiquer l&#8217;usage d&#8217;une pédage, sous le système. Elle correspond au degré de la note (chiffre arabe) dans la tonalité courante.</p>
@@ -3794,10 +3894,76 @@ Vous pouvez supprimer de la liste un item en cliquant sur la croix.</p></td>
 <div class="paragraph">
 <p>Pour chaque marque, on peut définir une variable qui permettra d&#8217;y faire référence plus tard et obtenir des informations de cette marque, par exemple sa ou ses mesures, sa longueur, etc.</p>
 </div>
+</div>
+<div class="sect2">
+<h3 id="tags-reference-mesure">Référence aux mesures des marques dans les textes</h3>
+<div class="paragraph">
+<p>Une fonctionnalité très pratique, surtout si la partition doit « bouger » en cours de route, notamment au niveau des numéros de mesure, consiste à faire référence à une marque soit pour obtenir sa page, soit pour obtenir son système, soit pour obtenir sa mesure.</p>
+</div>
+<div class="paragraph">
+<p>Voilà les utilisations :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">« Code » dans texte</th>
+<th class="tableblock halign-left valign-top">Rendu dans le texte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{mesure(&lt;variable&gt;)}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écriture « mesure x » dans le texte de la marque définie par la variable <code>&lt;variable&gt;</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{mesures(&lt;variable&gt;)}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écriture « mesures x, y et z » dans le texte de toutes les marques dont la variable est définie à <code>&lt;variable&gt;</code>. Pour bien comprendre, voir ci-dessous <a href="#tags-multi-variable">Variable à plusieurs marques</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{page(&lt;variable&gt;)}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écriture « page x » dans le texte de la page où se trouve la marque définie par la variable <code>&lt;variable&gt;</code>. Note : dépendra de la définition de la sortie de l&#8217;analyse (cf. <a href="#analyse-export">Exporter l&#8217;analyse</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{systeme(&lt;variable&gt;)}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écriture « système x » dans le texte du sysème dans lequel se trouve la marque définie par la variable <code>&lt;variable&gt;</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Pour les <a href="#tags-note-text">marques de type note de texte</a>, l&#8217;utilisation est simplifiée et ne passe pas par la variable (mais elle pourrait).
+</td>
+</tr>
+</table>
+</div>
 <div class="sect3">
 <h4 id="tags-multi-variable">Variable à plusieurs marques</h4>
 <div class="paragraph">
-<p>Certaines variables peuvent être utilisées avec profit pour plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L&#8217;analyse pourra les entourer d&#8217;un <a href="#tags-circle">cercle</a> ou les mettre dans un <a href="#tags-cadre">cadre</a> et donner à ce cercle ou ce cadre la valeur de variable <code>sensible</code>. Il lui suffira ensuite d&#8217;écrire dans le texte quelque chose comme : « On trouve aux mesures {sensible-mesures} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »</p>
+<p>La même variable peut être utilisée avec profit pour qualifier plusieurs marques. Imaginons par exemple que le texte veuille signaler toutes les sensibles utilisées dans une pièce. L&#8217;analyse pourra les entourer d&#8217;un <a href="#tags-circle">cercle</a> ou les mettre dans un <a href="#tags-cadre">cadre</a> et donner à ce cercle ou ce cadre la valeur de variable <code>sensible</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+On peut rendre ce cercle ou ce cadre invisible pour ne pas le voir dans l&#8217;analyse de la partition. C&#8217;est encore plus magique !
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Il vous suffit ensuite d&#8217;écrire dans le texte quelque chose comme : « On trouve aux {mesures(sensible)} toutes les sensibles jouées. » pour obtenir par exemple : « On trouve aux mesures 12, 14, 17 et 19 toutes les sensibles jouées. »</p>
 </div>
 </div>
 </div>
@@ -5460,6 +5626,12 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + e</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exporte l&#8217;analyse</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Liste de toutes les marques</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
