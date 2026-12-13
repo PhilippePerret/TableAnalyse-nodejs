@@ -58,10 +58,12 @@ T.test('panneau d’export : erreur de saisie dans le panneau', async () => {
   try {
     const zone = p.querySelector(':scope > div.panneau-msg')
     T.ok(zone && zone.textContent == '', 'zone vide réservée')
-    const margin = p.querySelector('#export_margin input.range-value')
-    T.ok(margin, 'champ de la marge')
+    // (plage de mesures invalide)
+    const range = p.querySelector('#export_measures_range')
+    T.ok(range, 'champ de la plage de mesures')
     const before = box(p)
-    margin.value = ''
+    p.querySelector('#export_measures_some').checked = true
+    range.value = 'abc'
     const ok = Array.from(p.querySelectorAll('button.btn-default')).find(b => b.offsetParent || b.getBoundingClientRect().width)
     ok.click()
     await T.wait(50)

@@ -21,22 +21,21 @@ const submit = async () => {
   } finally { Exporter.export = orig }
   return got
 }
-// Marges : quatre champs [haut, bas, gauche (intérieure), droite (extérieure)]
-const mfields = () => [...panel().querySelectorAll('#export_margin input.range-value')]
+// Marges : table des valeurs de l'onglet « Disposition » (#476) [haut,
+// bas, gauche (intérieure), droite (extérieure)]
+const mfields = () => ['top', 'bottom', 'left', 'right'].map(k => panel().querySelector(`input.pls-val-${k}`))
 const getM = () => mfields().map(f => f.value)
-const setM = vs => mfields().forEach((f, i) => { f.value = String(vs[i]) ; f.dispatchEvent(new Event('input')) })
+const setM = vs => mfields().forEach((f, i) => { f.value = String(vs[i]) ; f.dispatchEvent(new Event('change')) })
 const open = () => { closePanel() ; Exporter.ask() ; field('export_type').value = 'pdf' ; field('export_type').dispatchEvent(new Event('change')) }
 
-T.test('case « Mémoriser dans l’analyse » : tout en bas, à droite (#341, #460)', async () => {
+T.test('case « Mémoriser pour l’analyse courante » : tout en bas, à droite, sous les onglets (#341, #460, #476)', async () => {
   open()
   const rem = panel().querySelector('div.export-remember')
   T.ok(rem && rem.querySelector('#export_remember'), 'à part, sous les réglages')
+  T.eq(rem.querySelector('label').textContent, 'Mémoriser pour l’analyse courante'.replace('’', "'"), 'libellé')
   T.eq(rem.nextElementSibling && rem.nextElementSibling.classList.contains('buttons') || rem.nextElementSibling && rem.nextElementSibling.classList.contains('panneau-msg'), true, 'juste avant le pied de page')
   T.ok(panel().getBoundingClientRect().right - rem.querySelector('label').getBoundingClientRect().right < 60, 'à droite')
-  const r = field('export_remember').getBoundingClientRect()
-  for ( const id of ['export_orientation', 'export_margin', 'export_blanks'] ) {
-    T.ok(field(id).getBoundingClientRect().bottom < r.top, `sous « ${id} »`)
-  }
+  T.ok(panel().querySelector('div.tabs').getBoundingClientRect().bottom < field('export_remember').getBoundingClientRect().top, 'sous les onglets')
   closePanel()
 })
 
@@ -51,36 +50,39 @@ T.test('marges : une, deux ou quatre valeurs séparées par des espaces (#342)',
   T.eq(marginsOf('5 10 15 20'), {top: 5, right: 10, bottom: 15, left: 20}, 'objet')
 })
 
-T.test('panneau : marges transmises, contrôlées, mémorisées (#342)', async () => {
-  const saved = Preferences.get('export_page_margin')
+T.test('panneau : marges transmises, contrôlées, mémorisées (#342, table des valeurs #476)', async () => {
+  const saved = [Preferences.get('export_page_margin'), Preferences.get('export_document'), Preferences.get('export_headers')]
   try {
+    Exporter.remember({export_document: 'printer', export_headers: ''})
     open()
-    T.eq(getM(), ['10', '10', '10', '10'], 'valeurs actuelles (haut, bas, gauche, droite)')
+    T.eq(getM(), ['10,0', '10,0', '10,0', '10,0'], 'valeurs actuelles (haut, bas, gauche, droite)')
     setM([15, 15, 20, 20])
     let got = await submit()
     T.eq(got && got.opts.margin, {top: 15, right: 20, bottom: 15, left: 20}, 'quatre champs')
     open()
-    setM([5, 15, 20, 10])
+    setM([12, 15, 20, 10])
     field('export_remember').checked = true
     got = await submit()
-    T.eq(got && got.opts.margin, {top: 5, right: 10, bottom: 15, left: 20}, 'quatre valeurs')
-    T.eq(Preferences.get('export_page_margin'), '5 10 15 20', 'mémorisées')
+    T.eq(got && got.opts.margin, {top: 12, right: 10, bottom: 15, left: 20}, 'quatre valeurs')
+    T.eq(Preferences.get('export_page_margin'), '12 10 15 20', 'mémorisées')
     T.eq(pageUsefulWidthMm(), 210 - 30, 'largeur utile : page moins gauche et droite')
     open()
-    T.eq(getM(), ['5', '15', '20', '10'], 'retrouvées à l’ouverture')
+    T.eq(getM(), ['12,0', '15,0', '20,0', '10,0'], 'retrouvées à l’ouverture')
     // Unité changée : chaque valeur convertie
     field('export_unit').value = 'cm' ; field('export_unit').dispatchEvent(new Event('change'))
-    T.eq(getM(), ['0,5', '1,5', '2', '1'], 'converties en cm')
+    T.eq(getM(), ['1,20', '1,50', '2,00', '1,00'], 'converties en cm')
     field('export_unit').value = 'mm' ; field('export_unit').dispatchEvent(new Event('change'))
-    // Valeurs incorrectes : erreur, pas d'export
-    for ( const bad of [['', 1, 1, 1], ['x', 1, 1, 1], [150, 150, 0, 0], [0, 0, 110, 110]] ) {
+    // Valeurs incorrectes : refusées, valeur précédente gardée (contenu
+    // trop petit ; entête qui ne tient plus dans la marge, bord à bord)
+    for ( const [k, bad] of [['top', ''], ['top', 'x'], ['top', '280'], ['left', '200'], ['top', '2']] ) {
       open()
-      setM(bad)
-      T.eq(await submit(), null, `« ${bad.join(' ')} » refusé`)
+      const f = panel().querySelector(`input.pls-val-${k}`)
+      f.value = bad ; f.dispatchEvent(new Event('change'))
+      T.eq(getM(), ['12,0', '15,0', '20,0', '10,0'], `${k} « ${bad} » refusé`)
     }
     closePanel()
   } finally {
-    Preferences.saveData('export_page_margin', saved)
+    Exporter.remember({export_page_margin: saved[0], export_document: saved[1], export_headers: saved[2]})
     closePanel()
   }
 })
@@ -134,18 +136,18 @@ T.test('page unique : nomenclature juste au-dessus de l’analyse, même page, a
   }
 })
 
-T.test('page simple / double page : pictos sur « Orientation », noms des marges, pages paires inversées (#390)', async () => {
-  const saved = [Preferences.get('export_page_margin'), Preferences.get('export_double_page')]
+T.test('page simple / double page : pictos après l’orientation, noms des marges, pages paires inversées (#390, #476)', async () => {
+  const saved = [Preferences.get('export_page_margin'), Preferences.get('export_double_page'), Preferences.get('export_document')]
   try {
+    Exporter.remember({export_document: 'printer'})
     open()
-    const orient = field('export_orientation').closest('.row')
-    T.ok(orient.querySelector('#export_page_single') && orient.querySelector('#export_page_double'), 'pictos sur la ligne « Orientation »')
-    T.ok(orient.querySelectorAll('label.page-kind svg').length == 2, 'deux pictos')
-    const names = () => [...panel().querySelectorAll('#export_margin span.multi-name')].map(n => n.textContent)
-    T.eq(names(), ['haut', 'bas', 'gauche', 'droite'], 'page simple : gauche, droite')
-    T.eq(panel().querySelectorAll('#export_margin button.range-step').length, 2, 'un seul « < » et « > »')
+    const row = field('export_orientation').closest('.export-page-row')
+    T.ok(row && row.querySelector('#export_page_single') && row.querySelector('#export_page_double'), 'pictos sur la ligne du format et de l’orientation')
+    T.ok(row.querySelectorAll('label.page-kind svg').length == 2, 'deux pictos')
+    const names = () => ['left', 'right'].map(k => panel().querySelector(`tr.pls-row-${k} td.pls-name:not(.pls-group)`).textContent)
+    T.eq(names(), ['gauche', 'droite'], 'page simple : gauche, droite')
     const dbl = field('export_page_double') ; dbl.checked = true ; dbl.dispatchEvent(new Event('change'))
-    T.eq(names(), ['haut', 'bas', 'intérieure', 'extérieure'], 'double page : intérieure, extérieure')
+    T.eq(names(), ['intérieure', 'extérieure'], 'double page : intérieure, extérieure')
     setM([10, 10, 25, 5])
     const got = await submit()
     T.ok(got && got.opts.double, 'double page transmis')
@@ -157,7 +159,7 @@ T.test('page simple / double page : pictos sur « Orientation », noms des marge
     open()
     T.ok(field('export_page_double').checked, 'retrouvé à l’ouverture')
   } finally {
-    Preferences.saveData('export_page_margin', saved[0]) ; Preferences.saveData('export_double_page', saved[1])
+    Exporter.remember({export_page_margin: saved[0], export_double_page: saved[1], export_document: saved[2]})
     closePanel()
   }
 })

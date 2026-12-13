@@ -1,7 +1,9 @@
 import { DCreate, DGet, listen } from './dom.js'
 import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
-import { MultiField, RangeField } from './RangeField.js'
+import { RangeField } from './RangeField.js'
+import { Tabs } from './Tabs.js'
+import { PageLayoutSchema, lineHeightMm, DEFAULT_HF_STYLE } from './PageLayoutSchema.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
@@ -39,9 +41,11 @@ import { emit } from './events.js'
 */
 const PX_PER_MM   = 96 / 25.4
 // Entêtes et pieds de page (#476) : police, taille (pt), couleur
-const HF_FONT     = 'Georgia, serif'
-const HF_PT       = 9
-const HF_COLOR    = '#333'
+// Style d'une portion d'entête / de pied de page (#476) : CSS (PDF) et
+// attributs SVG
+const hfFont = st => `'${String(st.font).replace(/'/g, '')}', Georgia, serif`
+const hfCss = st => `font-family:${hfFont(st)};font-size:${st.size}pt;color:${st.color};font-style:${st.style.includes('italic') ? 'italic' : 'normal'};font-weight:${st.style.includes('bold') ? 'bold' : 'normal'};text-decoration:${st.style.includes('underline') ? 'underline' : 'none'};`
+const hfSvgAttrs = st => `font-family="${hfFont(st).replace(/'/g, '&apos;')}" font-size="${Math.round(st.size * 25.4 / 72 * 1000) / 1000}" fill="${st.color}"${st.style.includes('italic') ? ' font-style="italic"' : ''}${st.style.includes('bold') ? ' font-weight="bold"' : ''}${st.style.includes('underline') ? ' text-decoration="underline"' : ''}`
 // Marque de la nomenclature : « {nomenclature} », « {nomenclature
 // no-num} », « {nomenclature num} » (#449, #476)
 const NOMENCLATURE_RE = /\{nomenclature(?:\s+(no-num|num))?\}/i
@@ -164,17 +168,35 @@ export function pageMargins(layout, index){
 }
 /**
  * Entêtes et pieds de page (#476) : portions [gauche, centre, droite] de
- * l'entête et du pied de page, recto et verso (double page)
+ * l'entête et du pied de page, recto et verso (double page), style de
+ * chaque portion (police, taille en pt, style, couleur), distance de
+ * l'entête au haut de la page et du pied au bas de la page (mm, null :
+ * centrés dans leur marge), pages non numérotées
  */
 export const HF_KEYS = ['header', 'header_verso', 'footer', 'footer_verso']
 export function headersFromPrefs(){
   let data = {}
   try { data = JSON.parse(pref('export_headers') || '{}') || {} } catch(err) { data = {} }
   const res = Object.fromEntries(HF_KEYS.map(k => [k, [0, 1, 2].map(i => String((data[k] || [])[i] ?? ''))]))
+  const stOf = (st) => {
+    st = st && typeof st == 'object' ? st : {}
+    return {
+        font:  String(st.font || DEFAULT_HF_STYLE.font)
+      , size:  Number(st.size) > 0 ? Number(st.size) : DEFAULT_HF_STYLE.size
+      , style: Array.isArray(st.style) ? st.style.filter(v => ['italic', 'bold', 'underline'].includes(v)) : []
+      , color: /^#[0-9a-f]{6}$/i.test(String(st.color)) ? st.color : DEFAULT_HF_STYLE.color
+    }
+  }
+  const styles = Object.fromEntries(['header', 'footer'].map(z => [z, Object.fromEntries(['recto', 'verso'].map(sd => [sd, [0, 1, 2].map(i => stOf(((data.styles || {})[z] || {})[sd] && data.styles[z][sd][i]))]))]))
+  const offset = v => Number.isFinite(Number(v)) && null !== v && '' !== v && undefined !== v ? Number(v) : null
   return Object.assign(res, {
-      noNumBlank:    pref('export_no_num_blank') !== false
+      styles
+    , headerOffset: offset(data.header_offset)
+    , footerOffset: offset(data.footer_offset)
+    , noNumBlank:    pref('export_no_num_blank') !== false
     , noNumLiminary: pref('export_no_num_liminary') !== false
     , noNumToc:      pref('export_no_num_toc') !== false
+    , noNumNomenclature: data.no_num_nomenclature === true
   })
 }
 /**
@@ -203,13 +225,21 @@ export function exportOptionsFromPrefs(){
     , double: !!pref('export_double_page')
     , gap: Number(pref('export_systems_gap'))
     , blanks: pref('export_blanks') !== false
-    , raiseMeasures: pref('export_raise_measures') !== false
+    , measuresPosition: measuresPositionPref()
     , document: pref('export_document') || 'screen'
     , theme: pref('export_theme')
     , reduction: Number(pref('export_systems_reduction')) || 100
     , headers: headersFromPrefs()
   }
 }
+// Position des numéros de mesure à l'export (menu « Numéros »)
+export const MEASURES_POSITIONS = ['under_system', 'under_harmonies', 'over_system', 'over_chords', 'current', 'none']
+export function measuresPositionPref(){
+  const v = pref('export_measures_position')
+  return MEASURES_POSITIONS.includes(v) ? v : 'under_harmonies'
+}
+// (+opts+ d'avant le menu : raiseMeasures)
+export const measuresPositionOf = (opts) => opts.measuresPosition || (opts.raiseMeasures === false ? 'current' : 'under_harmonies')
 const hMargins = (v) => { const m = marginsOf(v) ; return m.left + m.right }
 const vMargins = (v) => { const m = marginsOf(v) ; return m.top + m.bottom }
 
@@ -296,21 +326,26 @@ class ExporterClass {
     if ( !Analyse.current ) return erreur(t('errors.no_analyse_to_export'))
     this.panel && this.panel.remove()
     const T = (k, v) => t(`ui.panels.export.${k}`, v)
-    // Unité de toutes les dimensions du panneau (taille, marge, distance)
-    const selUnit = DCreate('SELECT', {id: 'export_unit', inner: Object.keys(UNITS).map(u => DCreate('OPTION', {value: u, text: T(`units_long.${u}`)}))})
-    selUnit.value = UNITS[pref('export_page_unit')] ? pref('export_page_unit') : 'mm'
-    let unit = selUnit.value
-    const unitSpans = []
-    const unitSpan = () => { const span = DCreate('SPAN', {class: 'unit', text: T(`units.${unit}`)}) ; unitSpans.push(span) ; return span }
-    const num = (field) => Number(field.value.replace(',', '.'))
+    const row = (label, ...fields) => DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: label || ''}), DCreate('DIV', {class: 'fields', inner: fields})]})
+    const section = (text) => DCreate('DIV', {class: 'row export-section', inner: [DCreate('DIV', {class: 'export-section-title', text})]})
+    const check = (box, text, cls = '', extra = []) => DCreate('DIV', {class: `row ${cls}`, inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [box, DCreate('LABEL', {for: box.id, text}), ...extra]})]})
+
+    /* --- Onglet « Fichier » --- */
+
+    const selType = DCreate('SELECT', {id: 'export_type', inner: EXPORT_TYPES.map(type => DCreate('OPTION', {value: type, text: T(`types.${type}`)}))})
+    selType.value = EXPORT_TYPES.includes(pref('export_type')) ? pref('export_type') : 'pdf'
+    // Type de document : normal (type KDP) ou pour imprimeur (hirondelles)
+    const selDocument = DCreate('SELECT', {id: 'export_document', inner: EXPORT_DOCUMENTS.map(d => DCreate('OPTION', {value: d, text: T(`documents.${d}`)}))})
+    selDocument.value = EXPORT_DOCUMENTS.includes(pref('export_document')) ? pref('export_document') : 'normal'
+    // Thème de la sortie (nomenclature…, #255)
+    const selTheme = DCreate('SELECT', {id: 'export_theme', inner: EXPORT_THEMES.map(th => DCreate('OPTION', {value: th.id, text: t(`ui.export_themes.${th.id}`)}))})
+    selTheme.value = exportTheme(pref('export_theme')).id
+    // Page unique (écran) ou fixe (livre)
     const radio = (value, checked) => {
       const input = DCreate('INPUT', {type: 'radio', name: 'export_mode', id: `export_mode_${value}`, value})
       input.checked = checked
       return DCreate('DIV', {inner: [input, DCreate('LABEL', {for: input.id, text: ' ' + T(`mode_${value}`)})]})
     }
-    const selType = DCreate('SELECT', {id: 'export_type', inner: EXPORT_TYPES.map(type => DCreate('OPTION', {value: type, text: T(`types.${type}`)}))})
-    selType.value = EXPORT_TYPES.includes(pref('export_type')) ? pref('export_type') : 'pdf'
-    // Type de document : normal (type KDP) ou pour imprimeur (hirondelles)
     // Export en couleur (#247) : case accessible seulement quand des
     // éléments sont en couleur (cf. detectColors)
     const colorBox = DCreate('INPUT', {type: 'checkbox', id: 'export_color'})
@@ -319,18 +354,61 @@ class ExporterClass {
     // Ghostscript est présent (cf. main/pdfReduce.js)
     const reduceBox = DCreate('INPUT', {type: 'checkbox', id: 'export_reduce', disabled: 'disabled'})
     reduceBox.checked = !!pref('export_reduce')
-    // Thème de la sortie (nomenclature…, #255)
-    const selTheme = DCreate('SELECT', {id: 'export_theme', inner: EXPORT_THEMES.map(th => DCreate('OPTION', {value: th.id, text: t(`ui.export_themes.${th.id}`)}))})
-    selTheme.value = exportTheme(pref('export_theme')).id
-    const selDocument = DCreate('SELECT', {id: 'export_document', inner: EXPORT_DOCUMENTS.map(d => DCreate('OPTION', {value: d, text: T(`documents.${d}`)}))})
-    selDocument.value = EXPORT_DOCUMENTS.includes(pref('export_document')) ? pref('export_document') : 'normal'
-    // Ligne libellé | champ(s) ; sans libellé : champ dans la colonne des champs
-    const row = (label, ...fields) => DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: label || ''}), DCreate('DIV', {class: 'fields', inner: fields})]})
-    // Taille personnalisée courante (mm)
-    this.custom = {
-        width:  Number(pref('export_page_width'))
-      , height: Number(pref('export_page_height'))
+    // Réduire les blancs (#385) : case, et hauteur maximale (préférence
+    // export_systems_gap, en pt), non modifiable ici
+    const blanksBox = DCreate('INPUT', {type: 'checkbox', id: 'export_blanks'})
+    blanksBox.checked = false !== pref('export_blanks')
+    const blanksMax = DCreate('SPAN', {class: 'export-blanks-max'})
+    // Mesures exportées
+    const measuresRadio = (value, checked) => {
+      const input = DCreate('INPUT', {type: 'radio', name: 'export_measures', id: `export_measures_${value}`, value})
+      input.checked = checked
+      return [input, DCreate('LABEL', {for: input.id, text: ' ' + T(`measures_${value}`) + ' '})]
     }
+    const measuresField = DCreate('INPUT', {type: 'text', id: 'export_measures_range', style: 'width:80px;'})
+    ;['focus', 'input'].forEach(ev => listen(measuresField, ev, () => DGet('#export_measures_some', panel).checked = true))
+    // Numéros de mesure : position (cf. Stage#placeMeasures)
+    const selPosition = DCreate('SELECT', {id: 'export_measures_position', inner: MEASURES_POSITIONS.map(v => DCreate('OPTION', {value: v, text: T(`positions.${v}`)}))})
+    selPosition.value = measuresPositionPref()
+    // Numérotation des pages : pages numérotées (cases)
+    const hf0 = headersFromPrefs()
+    const numBox = (key, numbered) => {
+      const b = DCreate('INPUT', {type: 'checkbox', id: `export_num_${key}`})
+      b.checked = numbered
+      return DCreate('DIV', {class: 'num-choice', inner: [b, DCreate('LABEL', {for: b.id, text: T(`num_${key}`)})]})
+    }
+    const NUM_KEYS = {blank: 'noNumBlank', liminary: 'noNumLiminary', toc: 'noNumToc', nomenclature: 'noNumNomenclature'}
+    const numBoxes = Object.entries(NUM_KEYS).map(([k, flag]) => numBox(k, !hf0[flag]))
+    const colFile = DCreate('DIV', {class: 'rows export-col', inner: [
+        section(T('sec_file'))
+      , DCreate('DIV', {class: 'row export-type-row', inner: [DCreate('LABEL', {text: T('type')}), DCreate('DIV', {class: 'fields', inner: [selType]})]})
+      , row(T('document'), selDocument)
+      , row(T('theme'), selTheme)
+      , DCreate('DIV', {class: 'row pdf-only export-mode-row', inner: [DCreate('LABEL', {text: T('page')}), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
+      , section(T('sec_options'))
+      , check(colorBox, T('color'), 'export-color-row')
+      , check(reduceBox, T('reduce'), 'pdf-only export-reduce-row disabled')
+      , check(blanksBox, T('blanks'), 'export-blanks-row', [blanksMax])
+    ]})
+    const colNums = DCreate('DIV', {class: 'rows export-col', inner: [
+        section(T('sec_measures'))
+      , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
+            DCreate('DIV', {inner: measuresRadio('all', true)})
+          , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
+        ]})]})
+      , row(T('numbers'), selPosition)
+      , section(T('sec_numbering'))
+      , DCreate('DIV', {class: 'row export-num-row', inner: [DCreate('LABEL', {text: T('number_pages')}), DCreate('DIV', {class: 'fields column', inner: numBoxes})]})
+    ]})
+
+    /* --- Onglet « Disposition » --- */
+
+    // Unité des valeurs de la page
+    const selUnit = DCreate('SELECT', {id: 'export_unit', inner: Object.keys(UNITS).map(u => DCreate('OPTION', {value: u, text: T(`units.${u}`)}))})
+    selUnit.value = UNITS[pref('export_page_unit')] ? pref('export_page_unit') : 'mm'
+    let unit = selUnit.value
+    // Taille personnalisée courante (mm)
+    this.custom = {width: Number(pref('export_page_width')), height: Number(pref('export_page_height'))}
     const selFormat = DCreate('SELECT', {id: 'export_format'})
     const formatOptions = Object.entries(PAGE_FORMATS).map(([name, size]) => {
       const opt = DCreate('OPTION', {value: name})
@@ -351,20 +429,9 @@ class ExporterClass {
     }
     updateFormatLabels()
     selFormat.value = PAGE_FORMATS[pref('export_page_format')] || pref('export_page_format') == 'custom' ? pref('export_page_format') : 'A4'
-    let lastFormat = selFormat.value
-    listen(selFormat, 'change', () => {
-      if ( selFormat.value != 'custom' ) { lastFormat = selFormat.value ; return }
-      this.askCustomSize(
-          unit
-        , () => { updateFormatLabels() ; lastFormat = 'custom' }
-        , () => { selFormat.value = lastFormat }
-      )
-    })
     const selOrient = DCreate('SELECT', {id: 'export_orientation', inner: ['portrait', 'landscape'].map(o => DCreate('OPTION', {value: o, text: T(o)}))})
     selOrient.value = pref('export_page_orientation') || 'portrait'
-    // Page simple / double page (#390) : pictos sur la ligne
-    // « Orientation » ; double page : marges gauche/droite = intérieure/
-    // extérieure (inversées sur les pages paires)
+    // Page simple / double page (#390) : pictos
     const NS = 'http://www.w3.org/2000/svg'
     const pagePicto = rects => {
       const svg = document.createElementNS(NS, 'svg')
@@ -379,131 +446,204 @@ class ExporterClass {
     }
     const isDouble = !!pref('export_double_page')
     const pageKinds = [pageChoice('single', [[7, 12]], !isDouble), pageChoice('double', [[1, 12], [13, 12]], isDouble)]
-    // Marges (préférence en mm) : haut, bas, gauche/intérieure,
-    // droite/extérieure ; un seul « < » et « > » (charte)
-    const mm0 = marginsOf(pref('export_page_margin'))
-    const sideNames = dbl => ['top', 'bottom', dbl ? 'inner' : 'left', dbl ? 'outer' : 'right'].map(k => t(`ui.panels.border.side_${k}`))
-    const marginsIn = (m, u) => [m.top, m.bottom, m.left, m.right].map(v => decimal(Math.round(fromMm(v, u) * 1000) / 1000))
-    const margin = new MultiField({names: sideNames(isDouble), values: marginsIn(mm0, unit), min: 0, max: 1000, step: 1, width: '3em'})
-    margin.obj.id = 'export_margin'
-    pageKinds.forEach(l => listen(l.querySelector('input'), 'change', () => margin.names = sideNames(DGet('#export_page_double', panel).checked)))
-    // Marges saisies, en mm {top, right, bottom, left}, ou null
-    const marginsMm = () => {
-      const vs = margin.fields.map(f => Number(String(f.value).replace(',', '.')))
-      if ( vs.some(v => '' === String(v) || isNaN(v) || v < 0) || margin.fields.some(f => '' === f.value.trim()) ) return null
-      const [top, bottom, left, right] = vs.map(v => toMm(v, unit))
-      return {top, right, bottom, left}
+    const isDbl = () => DGet('#export_page_double', panel).checked
+    const pageSize = () => {
+      let [w, h] = selFormat.value == 'custom' ? [this.custom.width, this.custom.height] : PAGE_FORMATS[selFormat.value]
+      if ( (selOrient.value == 'landscape') != (w > h) ) [w, h] = [h, w]
+      return {width: w, height: h}
     }
-    // Réduire les blancs (#385) : case, et hauteur maximale (préférence
-    // export_systems_gap, en pt), non modifiable ici
-    const blanksBox = DCreate('INPUT', {type: 'checkbox', id: 'export_blanks'})
-    blanksBox.checked = false !== pref('export_blanks')
-    const blanksMax = DCreate('SPAN', {class: 'export-blanks-max'})
-    // Numéros de mesure remontés sous harmonies, cadences et pédales (#457)
-    const raiseBox = DCreate('INPUT', {type: 'checkbox', id: 'export_raise_measures'})
-    raiseBox.checked = false !== pref('export_raise_measures')
+    // Schéma de la page, table des valeurs, couverture (cf. PageLayoutSchema)
+    const mm0 = marginsOf(pref('export_page_margin'))
+    const L = (k) => T(`layout.${k}`)
+    const styles0 = hf0.styles
+    const lineH = z => Math.max(...['recto', 'verso'].flatMap(sd => styles0[z][sd].map(st => lineHeightMm(st))))
+    // (décalage non défini : entête et pied centrés dans leur marge)
+    const offset0 = (z, margin) => null === hf0[`${z}Offset`] ? Math.max(0, Math.round((margin - lineH(z)) / 2 * 10) / 10) : hf0[`${z}Offset`]
+    const schema = new PageLayoutSchema(Object.assign({
+        double: isDouble, unit
+      , margins: {top: mm0.top, bottom: mm0.bottom, left: mm0.left, right: mm0.right}
+      , header: {offset: offset0('header', mm0.top), recto: [...hf0.header], verso: [...hf0.header_verso]}
+      , footer: {offset: offset0('footer', mm0.bottom), recto: [...hf0.footer], verso: [...hf0.footer_verso]}
+      , styles: styles0
+      , kdp: selDocument.value == 'normal'
+      , labels: {
+            width: L('width'), height: L('height'), total: L('total'), inner_size: L('inner_size'), margin: L('margin')
+          , top: L('top'), bottom: L('bottom'), left: L('left'), right: L('right'), inner: L('inner'), outer: L('outer')
+          , header: L('header'), footer: L('footer'), cover: L('cover'), pages_count: L('pages_count'), dimensions: L('dimensions')
+          , refresh: L('refresh'), decimal: t('ui.decimal_separator'), unit: u => T(`units.${u}`)
+        }
+      , onCustom: (w, h) => {
+          // (taille personnalisée ; orientation d'après elle)
+          this.custom = {width: w, height: h}
+          selOrient.value = w > h ? 'landscape' : 'portrait'
+          selFormat.value = 'custom'
+          updateFormatLabels()
+        }
+      , onSelect: () => showStyle()
+      , onRefresh: () => countPages()
+    }, pageSize()))
+    schema.obj.id = 'export_schema'
+    // Nombre de pages de l'export (réglages courants du panneau)
+    const countPages = async () => {
+      schema.setPageCount(null)
+      const n = await this.countPages(currentOptions())
+      this.panel === panel && n && schema.setPageCount(n)
+    }
+    // Unité : en regard de « Page », au-dessus de la table
+    const unitRow = DCreate('DIV', {class: 'pls-unit-row', inner: [DCreate('SPAN', {class: 'pls-group-label', text: T('page')}), selUnit]})
+    schema.values.prepend(unitRow)
+    // Style des textes de la portion choisie (police, taille, style,
+    // couleur) ; « Comme… » : style d'une autre portion ; « Appliquer à
+    // tous » : à toutes les portions
+    const fFont = DCreate('SELECT', {class: 'font-menu pls-font'})
+    const fillFonts = (families) => {
+      const own = Fonts.analyse.map(f => f.family)
+      const all = ['Georgia', ...own, ...families].filter((f, i, a) => a.indexOf(f) == i)
+      const cur = fFont.value
+      fFont.innerHTML = ''
+      all.forEach(f => fFont.appendChild(DCreate('OPTION', {value: f, text: f})))
+      fFont.value = cur || 'Georgia'
+    }
+    fillFonts([])
+    Fonts.systemFamilies().then(fams => { if ( this.panel === panel ) { fillFonts(fams) ; showStyle() } })
+    const fSize = new RangeField({min: 5, max: 30, step: 1, value: 9, slider: false, onInput: () => applyStyle()})
+    fSize.field.classList.add('pls-size')
+    const fBoxes = ['italic', 'bold', 'underline'].map(k => {
+      const input = DCreate('INPUT', {type: 'checkbox', class: `pls-style-${k}`, value: k})
+      listen(input, 'change', () => applyStyle())
+      return {input, label: DCreate('LABEL', {class: `align-choice text-style text-style-${k}`, title: t(`ui.panels.border.style_${k}`), inner: [input, DCreate('SPAN', {class: `style-letter style-${k}`, text: t(`ui.panels.border.style_letter_${k}`)})]})}
+    })
+    const fPicker = DCreate('INPUT', {type: 'color', class: 'color-picker pls-color', value: '#333333'})
+    const fHex = DCreate('INPUT', {type: 'text', class: 'color-value pls-hex', value: '#333333'})
+    const fLike = DCreate('SELECT', {class: 'pls-like'})
+    const fAll = DCreate('BUTTON', {type: 'button', class: 'pls-apply-all', text: T('layout.apply_all')})
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+    const portionName = ({zone, side, i}) => { const l = LETTERS[(zone == 'header' ? 0 : 3) + i] ; return schema.double ? `${side == 'verso' ? 'G' : 'D'}${l}` : l }
+    const fillLike = () => {
+      fLike.innerHTML = ''
+      fLike.appendChild(DCreate('OPTION', {value: '', text: T('layout.like')}))
+      schema.allPortions().forEach((o, k) => fLike.appendChild(DCreate('OPTION', {value: String(k), text: portionName(o)})))
+    }
+    const formStyle = () => ({font: fFont.value, size: fSize.value || 9, style: fBoxes.filter(b => b.input.checked).map(b => b.input.value), color: fPicker.value})
+    const showStyle = () => {
+      const st = schema.styleOf(schema.sel)
+      if ( ![...fFont.options].some(o => o.value == st.font) ) fFont.appendChild(DCreate('OPTION', {value: st.font, text: st.font}))
+      fFont.value = st.font ; fSize.value = st.size
+      fBoxes.forEach(b => b.input.checked = st.style.includes(b.input.value))
+      fPicker.value = st.color ; fHex.value = st.color ; fLike.value = ''
+    }
+    const applyStyle = () => schema.setStyle([schema.sel], formStyle()) || showStyle()
+    listen(fFont, 'change', applyStyle)
+    listen(fPicker, 'input', () => { fHex.value = fPicker.value ; applyStyle() })
+    listen(fHex, 'input', () => { if ( /^#[0-9a-f]{6}$/i.test(fHex.value) ) { fPicker.value = fHex.value ; applyStyle() } })
+    listen(fLike, 'change', () => {
+      if ( '' === fLike.value ) return
+      const o = schema.allPortions()[Number(fLike.value)]
+      schema.setStyle([schema.sel], schema.styleOf(o))
+      showStyle()
+    })
+    listen(fAll, 'click', (e) => { e.stopPropagation() ; schema.setStyle(schema.allPortions(), formStyle()) || showStyle() })
+    const line = (...els) => DCreate('DIV', {class: 'pls-line-f', inner: els})
+    const styleBox = DCreate('DIV', {class: 'pls-style-wrap', inner: [
+        DCreate('DIV', {class: 'pls-group-label', text: T('layout.text_style')})
+      , DCreate('DIV', {class: 'pls-style', inner: [
+            line(fFont, ...fSize.elements, DCreate('SPAN', {class: 'unit', text: 'pt'}))
+          , line(...fBoxes.map(b => b.label), fPicker, fHex)
+          , line(fLike, fAll)
+        ]})
+    ]})
+    schema.side.appendChild(styleBox)
+    fillLike() ; showStyle()
+    const pageChanged = () => {
+      schema.setPage(Object.assign({double: isDbl()}, pageSize()))
+      schema.buildTable() ; schema.draw()
+      fillLike() ; showStyle()
+    }
+    listen(selFormat, 'change', () => {
+      // Taille personnalisée : la taille courante, à changer dans la table
+      if ( selFormat.value == 'custom' ) {
+        this.custom = {width: schema.width, height: schema.height}
+        updateFormatLabels()
+        pageChanged()
+        schema.cells.width.focus()
+        return
+      }
+      pageChanged()
+    })
+    listen(selOrient, 'change', pageChanged)
+    pageKinds.forEach(l => listen(l.querySelector('input'), 'change', pageChanged))
+    listen(selDocument, 'change', () => schema.setKdp(selDocument.value == 'normal'))
     const showBlanksMax = () => blanksMax.textContent = T('blanks_max', {value: `${decimal(fromMm(Number(pref('export_systems_gap')) * UNITS.pt, unit))} ${T(`units.${unit}`)}`})
     showBlanksMax()
     listen(selUnit, 'change', () => {
-      const old = unit
       unit = selUnit.value
       showBlanksMax()
-      const vs = margin.fields.map(f => Number(String(f.value).replace(',', '.')))
-      vs.every(v => !isNaN(v)) && (margin.values = vs.map(v => decimal(Math.round(fromMm(toMm(v, old), unit) * 1000) / 1000)))
-      unitSpans.forEach(span => span.textContent = T(`units.${unit}`))
       updateFormatLabels()
+      schema.setUnit(unit)
     })
+    const layoutPane = DCreate('DIV', {class: 'export-layout', inner: [
+        DCreate('DIV', {class: 'export-page-row', inner: [selFormat, selOrient, DCreate('SPAN', {class: 'page-kinds', inner: pageKinds})]})
+      , schema.obj
+    ]})
 
-    // Mesures exportées : toutes, ou « N-M », « N- », « -M »
-    const measuresRadio = (value, checked) => {
-      const input = DCreate('INPUT', {type: 'radio', name: 'export_measures', id: `export_measures_${value}`, value})
-      input.checked = checked
-      return [input, DCreate('LABEL', {for: input.id, text: ' ' + T(`measures_${value}`) + ' '})]
+    // Réglages de l'entête et du pied de page (cf. headersFromPrefs)
+    const hfValues = () => Object.assign({
+        header: [...schema.header.recto], header_verso: [...schema.header.verso]
+      , footer: [...schema.footer.recto], footer_verso: [...schema.footer.verso]
+      , styles: JSON.parse(JSON.stringify(schema.styles))
+      , headerOffset: schema.header.offset, footerOffset: schema.footer.offset
+    }, Object.fromEntries(Object.entries(NUM_KEYS).map(([k, flag]) => [flag, !DGet(`#export_num_${k}`, panel).checked])))
+    // Options de l'export d'après le panneau
+    const currentOptions = () => {
+      const format = selType.value
+      const {width, height} = pageSize()
+      const m = schema.margins
+      return {
+          mode:   format == 'svg' || DGet('#export_mode_book', panel).checked ? 'book' : 'page'
+        , width: schema.width || width, height: schema.height || height
+        , margin: {top: m.top, right: m.right, bottom: m.bottom, left: m.left}
+        , double: isDbl()
+        , gap:    Number(pref('export_systems_gap'))
+        , blanks: blanksBox.checked
+        , measuresPosition: selPosition.value
+        , document: selDocument.value
+        , colors:   colorBox.checked && !colorBox.disabled
+        , reduce:   reduceBox.checked && !reduceBox.disabled
+        , theme:    selTheme.value
+        , reduction: Number(pref('export_systems_reduction')) || 100
+        , headers:  hfValues()
+      }
     }
-    const measuresField = DCreate('INPUT', {type: 'text', id: 'export_measures_range', style: 'width:80px;'})
-    ;['focus', 'input'].forEach(ev => listen(measuresField, ev, () => DGet('#export_measures_some', panel).checked = true))
-
-    // Entêtes et pieds de page (#476) : trois portions (gauche, centre,
-    // droite) ; lignes « verso » accessibles en double page seulement ;
-    // pages non numérotées ; « ? » : manuel
-    const hf0 = headersFromPrefs()
-    const hfFields = Object.fromEntries(HF_KEYS.map(k => [k, [0, 1, 2].map(i => DCreate('INPUT', {type: 'text', class: `hf-field hf-${k}-${i}`, value: hf0[k][i]}))]))
-    const hfNames = ['left', 'center', 'right'].map(k => DCreate('SPAN', {class: 'multi-name', text: T(`hf_${k}`)}))
-    const hfRow = (k, label, names) => DCreate('DIV', {class: `row hf-row hf-row-${k}${names ? ' hf-named' : ''}`, inner: [DCreate('LABEL', {text: label}), DCreate('DIV', {class: 'fields', inner: hfFields[k].map((f, i) => names ? DCreate('SPAN', {class: 'multi-value', inner: [names[i], f]}) : f)})]})
-    const hfHelp = DCreate('BUTTON', {class: 'aide', text: '?', title: T('headers_help')})
-    listen(hfHelp, 'click', (e) => { e.stopPropagation() ; invoke('app:openManual', {anchor: 'headers-footers'}).catch(err => console.error(err)) })
-    const noNumBox = (key, checked) => { const b = DCreate('INPUT', {type: 'checkbox', id: `export_no_num_${key}`}) ; b.checked = checked ; return b }
-    const noNum = {blank: noNumBox('blank', hf0.noNumBlank), liminary: noNumBox('liminary', hf0.noNumLiminary), toc: noNumBox('toc', hf0.noNumToc)}
-    const hfRows = [
-        DCreate('DIV', {class: 'row export-section', inner: [DCreate('DIV', {class: 'export-section-title', inner: [DCreate('SPAN', {text: T('sec_headers')}), hfHelp]})]})
-      , hfRow('header', T('header'), hfNames)
-      , hfRow('header_verso', T('verso'))
-      , hfRow('footer', T('footer'))
-      , hfRow('footer_verso', T('verso'))
-      , ...['blank', 'liminary', 'toc'].map(k => DCreate('DIV', {class: 'row hf-check', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [noNum[k], DCreate('LABEL', {for: noNum[k].id, text: T(`no_num_${k}`)})]})]}))
-    ]
-    // (verso : double page seulement)
-    const setVerso = (on) => ['header_verso', 'footer_verso'].forEach(k => {
-      hfFields[k].forEach(f => f.disabled = !on)
-      hfRows.find(r => r.classList.contains(`hf-row-${k}`)).classList.toggle('disabled', !on)
-    })
-    setVerso(isDouble)
-    pageKinds.forEach(l => listen(l.querySelector('input'), 'change', () => setVerso(DGet('#export_page_double', panel).checked)))
-    const hfValues = () => Object.assign(
-        Object.fromEntries(HF_KEYS.map(k => [k, hfFields[k].map(f => f.value)]))
-      , {noNumBlank: noNum.blank.checked, noNumLiminary: noNum.liminary.checked, noNumToc: noNum.toc.checked}
-    )
 
     const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.cancel'), style: 'float:left;'})
     const btnExport = DCreate('BUTTON', {class: 'btn-default', text: T('export')})
-    // Deux colonnes (#460) : document et numéros de mesure à gauche,
-    // pages à droite ; « Mémoriser » à part, en bas
-    const section = (key) => DCreate('DIV', {class: 'row export-section', inner: [DCreate('DIV', {class: 'export-section-title', text: T(`sec_${key}`)})]})
-    const check = (box, text, cls = '', extra = []) => DCreate('DIV', {class: `row ${cls}`, inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields', inner: [box, DCreate('LABEL', {for: box.id, text}), ...extra]})]})
-    const colLeft = DCreate('DIV', {class: 'rows export-col', inner: [
-        section('document')
-      , DCreate('DIV', {class: 'row export-type-row', inner: [DCreate('LABEL', {text: T('type')}), DCreate('DIV', {class: 'fields', inner: [selType]})]})
-      , row(T('document'), selDocument)
-      , row(T('theme'), selTheme)
-      , check(colorBox, T('color'), 'export-color-row')
-      , check(reduceBox, T('reduce'), 'pdf-only export-reduce-row disabled')
-      , check(blanksBox, T('blanks'), 'export-blanks-row', [blanksMax])
-      , section('measures')
-      , DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: T('measures')}), DCreate('DIV', {class: 'fields column', inner: [
-            DCreate('DIV', {inner: measuresRadio('all', true)})
-          , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
-        ]})]})
-      , check(raiseBox, T('raise_measures'), 'export-raise-row')
-    ]})
-    const colRight = DCreate('DIV', {class: 'rows export-col', inner: [
-        section('pages')
-      , DCreate('DIV', {class: 'row pdf-only', inner: [DCreate('LABEL'), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
-      , row(T('unit'), selUnit)
-      , row(T('size'), selFormat)
-      , row(T('orientation'), selOrient, ...pageKinds)
-      , row(T('margin'), margin.obj, unitSpan())
-      , ...hfRows
-    ]})
+    const tabs = new Tabs([
+        {id: 'file', name: T('tab_file'), inner: [DCreate('DIV', {class: 'export-cols', inner: [colFile, colNums]})]}
+      , {id: 'layout', name: T('tab_layout'), inner: [layoutPane]}
+    ], {selected: 'file'})
     const rememberBox = DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})})
-    const inner = [
-        DCreate('DIV', {class: 'export-cols', inner: [colLeft, colRight]})
+    const panel = DCreate('DIV', {id: 'export_panel', inner: [
+        tabs.obj
       , DCreate('DIV', {class: 'export-remember', inner: [rememberBox, DCreate('LABEL', {for: 'export_remember', text: T('remember')})]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
-    ]
-    const panel = DCreate('DIV', {id: 'export_panel', inner})
+    ]})
     document.body.appendChild(panel)
     this.panel = panel
-    // Éléments selon le format ; page unique (PDF) : pas de taille de page
+    this.schema = schema
+    this.tabs = tabs
+    schema.draw()
+    // Éléments selon le format ; HTML : le format seul ; page unique (PDF) :
+    // pas de disposition
     const setMode = () => {
       const type = selType.value
-      // (HTML : le format seul)
-      panel.querySelectorAll('div.rows > div.row:not(.export-type-row)').forEach(e => e.hidden = type == 'html')
-      panel.querySelectorAll('div.export-col').forEach(c => c.hidden = type == 'html' && !c.querySelector('.export-type-row'))
+      colFile.querySelectorAll('div.row:not(.export-type-row)').forEach(e => e.hidden = type == 'html')
+      colNums.hidden = type == 'html'
       DGet('div.export-remember', panel).hidden = type == 'html'
       panel.querySelectorAll('.pdf-only').forEach(e => e.hidden = type != 'pdf')
       panel.querySelectorAll('.svg-only').forEach(e => e.hidden = type != 'svg')
       const book = type == 'svg' || DGet('#export_mode_book', panel).checked
-      selFormat.disabled = selOrient.disabled = !book
+      tabs.buttons.find(b => b.dataset.tab == 'layout').hidden = type == 'html' || !book
+      if ( (type == 'html' || !book) && tabs.selected == 'layout' ) tabs.select('file')
     }
     listen(selType, 'change', setMode)
     panel.querySelectorAll('input[name="export_mode"]').forEach(r => listen(r, 'change', setMode))
@@ -515,7 +655,8 @@ class ExporterClass {
       reduceBox.disabled = !can
       reduceBox.closest('.row').classList.toggle('disabled', !can)
     })
-    const close = () => { this.closeCustom() ; panel.remove() ; this.panel = null }
+    this.pagesCounting = countPages()
+    const close = () => { panel.remove() ; this.panel = null ; this.schema = null }
     addPanelHead(panel, {title: T('title'), onClose: close, messages: true})
     listen(panel, 'click', (e) => e.stopPropagation())
     listen(panel, 'dblclick', (e) => e.stopPropagation())
@@ -528,39 +669,24 @@ class ExporterClass {
         return Analyse.exportCurrentToHtml()
       }
       const name = selFormat.value
-      let [width, height] = name == 'custom' ? [this.custom.width, this.custom.height] : PAGE_FORMATS[name]
-      if ( (selOrient.value == 'landscape') != (width > height) ) [width, height] = [height, width]
-      const opts = {
-          mode:   format == 'svg' || DGet('#export_mode_book', panel).checked ? 'book' : 'page'
-        , width, height
-        , margin: marginsMm()
-        , double: DGet('#export_page_double', panel).checked
-        , gap:    Number(pref('export_systems_gap'))
-        , blanks: blanksBox.checked
-        , raiseMeasures: raiseBox.checked
-        , document: selDocument.value
-        , colors:   colorBox.checked && !colorBox.disabled
-        , reduce:   reduceBox.checked && !reduceBox.disabled
-        , theme:    selTheme.value
-        , reduction: Number(pref('export_systems_reduction')) || 100
-        , headers:  hfValues()
-      }
+      const opts = currentOptions()
+      const {width, height} = opts
       if ( DGet('#export_measures_some', panel).checked ) {
         const range = parseMeasures(measuresField.value)
         if ( !range ) return panelMessage(panel, T('bad_measures'), {error: true})
         opts.systems = systemsOfMeasures(range)
         if ( !opts.systems ) return panelMessage(panel, T('no_measures'), {error: true})
       }
-      if ( !opts.margin || (opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height)) ) {
+      if ( opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height) ) {
         return panelMessage(panel, T('bad_size'), {error: true})
       }
       // Réglages de la page : pour toutes les analyses, ou verrouillés
-      // pour celle-ci (case « Mémoriser ces réglages dans l'analyse »,
-      // #346)
+      // pour celle-ci (case « Mémoriser pour l'analyse courante », #346)
       {
         const lock = DGet('#export_remember', panel).checked
         EXPORT_PAGE_PREFS.forEach(k => Preferences.setLocked(k, lock))
         const [w, h] = name == 'custom' ? [this.custom.width, this.custom.height] : PAGE_FORMATS[name]
+        const hd = opts.headers
         this.remember({
             export_page_format:       name
           , export_page_width:        w
@@ -569,19 +695,40 @@ class ExporterClass {
           , export_page_orientation:  selOrient.value
           , export_page_margin:       (m => m.top == m.right && m.top == m.bottom && m.top == m.left ? m.top : [m.top, m.right, m.bottom, m.left].join(' '))(opts.margin)
           , export_double_page:       opts.double
-          , export_headers:           JSON.stringify(Object.fromEntries(HF_KEYS.map(k => [k, opts.headers[k]])))
-          , export_no_num_blank:      opts.headers.noNumBlank
-          , export_no_num_liminary:   opts.headers.noNumLiminary
-          , export_no_num_toc:        opts.headers.noNumToc
+          , export_headers:           JSON.stringify(Object.assign(Object.fromEntries(HF_KEYS.map(k => [k, hd[k]])), {styles: hd.styles, header_offset: hd.headerOffset, footer_offset: hd.footerOffset, no_num_nomenclature: hd.noNumNomenclature}))
+          , export_no_num_blank:      hd.noNumBlank
+          , export_no_num_liminary:   hd.noNumLiminary
+          , export_no_num_toc:        hd.noNumToc
         })
       }
       this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
       colorBox.disabled || this.remember({export_color: colorBox.checked})
       reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
-      this.remember({export_blanks: blanksBox.checked, export_raise_measures: raiseBox.checked})
+      this.remember({export_blanks: blanksBox.checked, export_measures_position: opts.measuresPosition})
       close()
       this.export(format, opts)
     })
+  }
+
+  /**
+   * Nombre de pages de l'export avec les options +opts+ (même découpage
+   * que l'export), ou null
+   */
+  async countPages(opts){
+    const stage = new Stage()
+    try {
+      await stage.build()
+      opts.systems && stage.keepSystems(opts.systems)
+      stage.placeMeasures(measuresPositionOf(opts))
+      stage.respace(opts)
+      stage.addLegend(opts.theme)
+      return stage.layout(opts).slices.length
+    } catch(err) {
+      console.error(err)
+      return null
+    } finally {
+      stage.remove()
+    }
   }
 
   /**
@@ -672,45 +819,6 @@ class ExporterClass {
     })
   }
 
-  /**
-   * Petit formulaire de la taille personnalisée (largeur et hauteur,
-   * dans l'unité +unit+ du panneau d'export). +onOk+ quand elle est
-   * définie, +onCancel+ sinon.
-   */
-  askCustomSize(unit, onOk, onCancel){
-    this.closeCustom()
-    const T = (k) => t(`ui.panels.export.${k}`)
-    const field = (id, mm) => DCreate('INPUT', {type: 'text', id, value: mm > 0 ? decimal(fromMm(mm, unit)) : '', style: 'width:70px;'})
-    const fWidth = field('custom_width', this.custom.width), fHeight = field('custom_height', this.custom.height)
-    const row = (label, field) => DCreate('DIV', {class: 'row', inner: [DCreate('LABEL', {text: label}), DCreate('DIV', {class: 'fields', inner: [field, DCreate('SPAN', {text: T(`units.${unit}`)})]})]})
-    const btnCancel = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.cancel'), style: 'float:left;'})
-    const btnOk = DCreate('BUTTON', {class: 'btn-default', text: t('ui.buttons.ok')})
-    const panel = DCreate('DIV', {id: 'export_custom_size', inner: [
-        DCreate('DIV', {class: 'rows', inner: [row(T('width'), fWidth), row(T('height'), fHeight)]})
-      , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
-    ]})
-    document.body.appendChild(panel)
-    this.customPanel = panel
-    const cancel = () => { this.closeCustom() ; onCancel() }
-    addPanelHead(panel, {title: T('custom_title'), onClose: cancel, messages: true})
-    listen(panel, 'click', (e) => e.stopPropagation())
-    listen(panel, 'dblclick', (e) => e.stopPropagation())
-    listen(btnCancel, 'click', cancel)
-    listen(btnOk, 'click', () => {
-      const w = Number(fWidth.value.replace(',', '.')), h = Number(fHeight.value.replace(',', '.'))
-      if ( !(w > 0 && h > 0) ) return panelMessage(panel, T('bad_size'), {error: true})
-      this.custom = {width: toMm(w, unit), height: toMm(h, unit)}
-      this.closeCustom()
-      onOk()
-    })
-    fWidth.focus()
-  }
-
-  closeCustom(){
-    this.customPanel && this.customPanel.remove()
-    this.customPanel = null
-  }
-
   // Case « Export en couleur » accessible (+on+) ou grisée, son libellé
   // compris
   setColorBox(panel, on){
@@ -752,7 +860,7 @@ class ExporterClass {
     try {
       await stage.build()
       opts.systems && stage.keepSystems(opts.systems)
-      opts.raiseMeasures !== false && stage.raiseMeasures()
+      stage.placeMeasures(measuresPositionOf(opts))
       stage.respace(opts)
       stage.addLegend(opts.theme)
       // Système plus haut que la page : réduction des systèmes et/ou
@@ -860,24 +968,83 @@ export class Stage {
    * textes, des extraits…
    */
   raiseMeasures(){
+    return this.placeMeasures('under_harmonies')
+  }
+
+  /**
+   * Numéros de mesure de chaque système placés selon +position+ (menu
+   * « Numéros ») :
+   *  - under_harmonies : remontés juste sous le système et ses harmonies,
+   *    cadences et pédales (#457) ;
+   *  - under_system : à la hauteur du haut de la plus haute des harmonies
+   *    et cadences ; toutes les marques du système dont le bord bas est
+   *    sous cette hauteur descendent de la place des numéros ;
+   *  - over_system : à la hauteur du bas de la plus basse des marques
+   *    d'accord (seulement d'accord) ; toutes les marques du système dont
+   *    le bord haut est au-dessus de cette hauteur montent de la place des
+   *    numéros ;
+   *  - over_chords : juste au-dessus du système, de ses accords et
+   *    modulations ;
+   *  - current : où ils sont sur la table ;
+   *  - none : retirés.
+   * (export seulement)
+   */
+  placeMeasures(position){
+    if ( !position || position == 'current' ) return
     const GAP = 8
+    const isNum = c => c.contains('measure-line') || (c.contains('amark') && c.contains('txt') && c.contains('mes'))
+    if ( position == 'none' ) {
+      this.items.forEach(item => isNum(item.el.classList) && item.el.remove())
+      this.items = this.measureItems()
+      return
+    }
     const bySys = new Map()
     this.items.forEach(item => {
       const i = systemIndexOf(item.el)
       if ( null === i ) return
-      bySys.has(i) || bySys.set(i, {base: [], nums: []})
+      bySys.has(i) || bySys.set(i, {sys: null, nums: [], others: []})
       const g = bySys.get(i), c = item.el.classList
-      if ( c.contains('systeme') || (c.contains('amark') && (c.contains('har') || c.contains('cad') || c.contains('ped'))) ) g.base.push(item)
-      else if ( c.contains('measure-line') || (c.contains('amark') && c.contains('txt') && c.contains('mes')) ) g.nums.push(item)
+      if ( c.contains('systeme') ) g.sys = item
+      else if ( isNum(c) ) g.nums.push(item)
+      else g.others.push(item)
     })
-    bySys.forEach(({base, nums}) => {
-      if ( !base.length || !nums.length ) return
-      const bottom = Math.max(...base.map(i => i.bottom))
-      const top = Math.min(...nums.map(i => i.top))
-      const delta = bottom + GAP - top
-      if ( delta >= 0 ) return
-      nums.forEach(i => { i.el.style.top = `${parseFloat(getComputedStyle(i.el).top) + delta}px` })
-    })
+    const moveBy = (item, dy) => { item.el.style.top = `${parseFloat(getComputedStyle(item.el).top) + dy}px` }
+    const has = (item, ...types) => item.el.classList.contains('amark') && types.some(tp => item.el.classList.contains(tp))
+    if ( position == 'over_chords' ) {
+      // (juste au-dessus du système, de ses accords et modulations)
+      bySys.forEach(({sys, nums, others}) => {
+        const base = [sys, ...others.filter(i => has(i, 'acc', 'mod'))].filter(Boolean)
+        if ( !base.length || !nums.length ) return
+        const top = Math.min(...base.map(i => i.top))
+        nums.forEach(i => moveBy(i, top - GAP - Math.max(...nums.map(n => n.bottom))))
+      })
+    } else if ( position == 'under_harmonies' ) {
+      bySys.forEach(({sys, nums, others}) => {
+        const base = [sys, ...others.filter(i => has(i, 'har', 'cad', 'ped'))].filter(Boolean)
+        if ( !base.length || !nums.length ) return
+        const bottom = Math.max(...base.map(i => i.bottom))
+        const delta = bottom + GAP - Math.min(...nums.map(i => i.top))
+        if ( delta >= 0 ) return
+        nums.forEach(i => moveBy(i, delta))
+      })
+    } else {
+      bySys.forEach(({sys, nums, others}) => {
+        if ( !sys || !nums.length ) return
+        const numTop = Math.min(...nums.map(i => i.top)), numBottom = Math.max(...nums.map(i => i.bottom))
+        const room = numBottom - numTop + GAP
+        if ( position == 'under_system' ) {
+          const harms = others.filter(i => has(i, 'har', 'cad') && i.top >= sys.top)
+          const H = harms.length ? Math.min(...harms.map(i => i.top)) : sys.bottom + GAP
+          others.forEach(i => i.bottom > H && moveBy(i, room))
+          nums.forEach(i => moveBy(i, H - numTop))
+        } else if ( position == 'over_system' ) {
+          const chords = others.filter(i => has(i, 'acc') && i.bottom <= sys.bottom)
+          const L = chords.length ? Math.max(...chords.map(i => i.bottom)) : sys.top - GAP
+          others.forEach(i => i.top < L && moveBy(i, -room))
+          nums.forEach(i => moveBy(i, L - numBottom))
+        }
+      })
+    }
     this.items = this.measureItems()
   }
 
@@ -1201,6 +1368,7 @@ export class Stage {
     if ( slice.kind == 'liminary' && hf.noNumLiminary ) numbered = false
     if ( !items.length && hf.noNumBlank ) numbered = false
     if ( slice.kind == 'toc' && hf.noNumToc ) numbered = false
+    if ( legend && hf.noNumNomenclature ) numbered = false
     if ( legend && this.legendNum == 'no-num' ) numbered = false
     if ( legend && this.legendNum == 'num' ) numbered = true
     if ( !numbered ) return null
@@ -1216,8 +1384,31 @@ export class Stage {
     const info = {p: index + 1, P: layout.slices.length, s: pos(first), S: pos(last), m: measureAt(first, false), M: measureAt(last, true)}
     // Double page : pages paires (verso) ; lignes verso vides : celles du recto
     const verso = layout.double && index % 2 == 1
-    const pick = k => verso && hf[`${k}_verso`].some(v => String(v).trim()) ? hf[`${k}_verso`] : hf[k]
-    return {header: pick('header').map(v => hfText(v, info)), footer: pick('footer').map(v => hfText(v, info))}
+    const useVerso = k => verso && hf[`${k}_verso`].some(v => String(v).trim())
+    const pick = k => useVerso(k) ? hf[`${k}_verso`] : hf[k]
+    const styles = hf.styles || {}
+    const stylesOf = k => ((styles[k] || {})[useVerso(k) ? 'verso' : 'recto'] || [0, 1, 2].map(() => DEFAULT_HF_STYLE))
+    return {
+        header: pick('header').map(v => hfText(v, info)), footer: pick('footer').map(v => hfText(v, info))
+      , styles: {header: stylesOf('header'), footer: stylesOf('footer')}
+    }
+  }
+
+  /**
+   * Place (mm, dans la page sans hirondelles) de l'entête ou du pied
+   * (+k+) de la page +index+ : {top, height} ; hauteur : une ligne de son
+   * plus grand texte (toutes les portions, recto et verso) ; décalage non
+   * défini : centré dans sa marge
+   */
+  hfBox(layout, index, k){
+    const hf = layout.headers, margin = pageMargins(layout, index)
+    const styles = (hf.styles || {})[k]
+    const all = styles ? [...styles.recto, ...(layout.double ? styles.verso : [])] : [DEFAULT_HF_STYLE]
+    const height = Math.max(...all.map(st => lineHeightMm(st)))
+    const room = k == 'header' ? margin.top : margin.bottom
+    const given = hf[`${k}Offset`]
+    const offset = null === given || undefined === given ? Math.max(0, (room - height) / 2) : given
+    return {top: k == 'header' ? offset : layout.height - offset - height, height}
   }
 
   /**
@@ -1363,9 +1554,10 @@ export class Stage {
       const inner = this.itemsIn(slice).map(i => children[i.index].outerHTML).join('\n')
       // Entête et pied de page (#476) : au milieu des marges haute et basse
       const hf = this.headerFooter(layout, index)
+      // (dans les marges, à leur décalage ; style de chaque portion)
       const hfHtml = hf ? ['header', 'footer'].map(k => {
-        const y = k == 'header' ? `top:${crop + margin.top / 2}mm` : `top:${crop + height - margin.bottom / 2}mm`
-        return `<div class="sa-${k}" style="position:absolute;${y};left:${margin.left + crop}mm;width:${width - margin.left - margin.right}mm;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr 1fr;font-family:${HF_FONT};font-size:${HF_PT}pt;color:${HF_COLOR};white-space:pre;">${hf[k].map((v, i) => `<span style="text-align:${['left', 'center', 'right'][i]};">${escapeXml(v)}</span>`).join('')}</div>`
+        const box = this.hfBox(layout, index, k)
+        return `<div class="sa-${k}" style="position:absolute;top:${crop + box.top}mm;height:${box.height}mm;left:${margin.left + crop}mm;width:${width - margin.left - margin.right}mm;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;white-space:pre;">${hf[k].map((v, i) => `<span style="text-align:${['left', 'center', 'right'][i]};line-height:${box.height}mm;${hfCss(hf.styles[k][i])}">${escapeXml(v)}</span>`).join('')}</div>`
       }).join('\n') : ''
       return `<div class="pdf-page" style="width:${width + 2 * crop}mm;height:${height + 2 * crop}mm;">${marks}${hfHtml}
   <div style="position:absolute;overflow:hidden;left:${margin.left + crop}mm;top:${margin.top + crop}mm;width:${contentW * s}px;height:${(y1 - y0) * s}px;">
@@ -1460,8 +1652,9 @@ ${crop ? cropMarksLines(layout.width, layout.height, crop) : ''}
     const xs = [margin.left, (layout.width + margin.left - margin.right) / 2, layout.width - margin.right].map(x => x + crop)
     const anchors = ['start', 'middle', 'end']
     return ['header', 'footer'].map(k => {
-      const y = crop + (k == 'header' ? margin.top / 2 : layout.height - margin.bottom / 2)
-      return hf[k].map((v, i) => v ? `<text class="sa-${k}" x="${num(xs[i])}" y="${num(y)}" text-anchor="${anchors[i]}" dominant-baseline="middle" font-family="${HF_FONT}" font-size="${num(HF_PT * 25.4 / 72)}" fill="${HF_COLOR}" xml:space="preserve">${escapeXml(v)}</text>` : '').join('')
+      const box = this.hfBox(layout, index, k)
+      const y = crop + box.top + box.height / 2
+      return hf[k].map((v, i) => v ? `<text class="sa-${k}" x="${num(xs[i])}" y="${num(y)}" text-anchor="${anchors[i]}" dominant-baseline="middle" ${hfSvgAttrs(hf.styles[k][i])} xml:space="preserve">${escapeXml(v)}</text>` : '').join('')
     }).join('\n')
   }
 

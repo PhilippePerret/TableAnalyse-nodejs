@@ -95,8 +95,8 @@ T.test('export : « Mémoriser ces réglages dans l’analyse » verrouille la p
     Exporter.ask()
     const p = document.querySelector('#export_panel')
     p.querySelector('#export_type').value = 'pdf' ; p.querySelector('#export_type').dispatchEvent(new Event('change'))
-    // (champs : haut, bas, gauche, droite)
-    p.querySelectorAll('#export_margin input.range-value').forEach((f, i) => f.value = String([margin].flat()[i] ?? margin))
+    // (table des valeurs, #476 : haut, bas, gauche, droite)
+    ;['top', 'bottom', 'left', 'right'].forEach((k, i) => { const f = p.querySelector(`input.pls-val-${k}`) ; f.value = String([margin].flat()[i] ?? margin) ; f.dispatchEvent(new Event('change')) })
     p.querySelector('#export_remember').checked = remember
     const orig = Exporter.export
     Exporter.export = () => {}
@@ -105,10 +105,10 @@ T.test('export : « Mémoriser ces réglages dans l’analyse » verrouille la p
   await submit(false, [12, 12, 12, 12])
   T.no(EXPORT_PAGE_PREFS.some(k => Preferences.isLocked(k)), 'décochée : non verrouillés')
   T.eq(String((await defaults()).export_page_margin), '12', 'marges : réglage de l’application')
-  await submit(true, [7, 7, 9, 9])
+  await submit(true, [14, 14, 16, 16])
   T.ok(EXPORT_PAGE_PREFS.every(k => Preferences.isLocked(k)), 'cochée : verrouillés pour l’analyse')
   T.eq(String((await defaults()).export_page_margin), '12', 'application inchangée')
-  T.eq(Preferences.get('export_page_margin'), '7 9 7 9', 'marges de l’analyse')
+  T.eq(Preferences.get('export_page_margin'), '14 16 14 16', 'marges de l’analyse')
   Exporter.ask()
   T.ok(document.querySelector('#export_panel #export_remember').checked, 'case cochée à la réouverture du panneau')
   document.querySelector('#export_panel button.btn-close').click()
@@ -124,7 +124,7 @@ T.test('réouverture : verrous et réglages de l’application retrouvés', asyn
   T.eq(Preferences.get('marque_accords_size'), 29, 'valeur de l’application')
   T.no(Preferences.isLocked('grid_horizontal_space'), 'déverrouillé : pas re-verrouillé')
   T.eq(Number(Preferences.get('grid_horizontal_space')), 50, 'valeur de l’application')
-  T.eq(Preferences.get('export_page_margin'), '7 9 7 9', 'marges de l’export (verrouillées)')
+  T.eq(Preferences.get('export_page_margin'), '14 16 14 16', 'marges de l’export (verrouillées)')
   T.ok(Preferences.isLocked('export_page_format'), 'page de l’export verrouillée')
 })
 

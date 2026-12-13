@@ -7,7 +7,7 @@ const { Stage, Exporter, exportOptionsFromPrefs, hfText } = await T.imp('Exporte
 const { Systeme } = await T.imp('Systeme')
 const { AObjet } = await T.imp('AObjet')
 
-const KEYS = ['export_headers', 'export_no_num_blank', 'export_no_num_liminary', 'export_no_num_toc', 'export_double_page', 'export_page_format', 'export_page_orientation', 'export_page_margin']
+const KEYS = ['export_headers', 'export_no_num_blank', 'export_no_num_liminary', 'export_no_num_toc', 'export_double_page', 'export_page_format', 'export_page_orientation', 'export_page_margin', 'export_page_width', 'export_page_height', 'export_document']
 const saved = Object.fromEntries(KEYS.map(k => [k, Preferences.get(k)]))
 const restore = () => Exporter.remember(saved)
 const P = () => document.querySelector('#export_panel')
@@ -19,35 +19,79 @@ T.test('marques des portions', async () => {
   T.eq(hfText('{x} fixe', {}), '{x} fixe', 'texte fixe gardé')
 })
 
-T.test('panneau : section sous « Pages », trois portions, verso en double page, cases, « ? »', async () => {
-  Exporter.remember({export_double_page: false, export_headers: JSON.stringify({footer: ['', 'p. {p}', '']}), export_no_num_blank: true, export_no_num_liminary: false, export_no_num_toc: true})
+T.test('panneau : portions dans le schéma (A–F, GA–DF), style par portion, « Numéroter », enregistrement', async () => {
+  Exporter.remember({export_double_page: false, export_document: 'printer', export_page_margin: 25, export_headers: JSON.stringify({footer: ['', 'p. {p}', '']}), export_no_num_blank: true, export_no_num_liminary: false, export_no_num_toc: true})
   Exporter.ask()
   try {
-    const titles = [...P().querySelectorAll('div.export-section-title')].map(e => e.textContent.replace('?', '').trim())
-    T.eq(titles.slice(-2), ['Pages', 'Entête et pied de page'], 'section sous « Pages »')
-    T.ok(P().querySelector('div.export-section-title button.aide'), '« ? »')
-    const labels = [...P().querySelectorAll('div.hf-row > label')].map(l => l.textContent)
-    T.eq(labels, ['Entête', 'verso', 'Pied de page', 'verso'], 'quatre lignes')
-    T.eq([...P().querySelectorAll('div.hf-row')].map(r => r.querySelectorAll('input.hf-field').length), [3, 3, 3, 3], 'trois portions')
-    T.eq([...P().querySelectorAll('div.hf-row-header span.multi-name')].map(e => e.textContent), ['gauche', 'centre', 'droite'], 'noms des portions')
-    T.eq(P().querySelector('input.hf-footer-1').value, 'p. {p}', 'valeur enregistrée')
-    const verso = () => [...P().querySelectorAll('div.hf-row-header_verso input, div.hf-row-footer_verso input')]
-    T.ok(verso().every(f => f.disabled), 'verso inaccessible en page simple')
+    const sch = Exporter.schema
+    T.eq([...P().querySelectorAll('text.pls-letter')].map(e => e.textContent), ['A', 'D', 'B', 'E', 'C', 'F'], 'lettres des portions (page simple)')
+    T.eq(P().querySelector('input.pls-footer-recto-1').value, 'p. {p}', 'texte enregistré dans sa bande')
+    T.ok(P().querySelectorAll('rect.pls-band.empty').length == 5, 'portions vides : sans présence')
+    // Double page : 12 portions, lettres G… et D…
     const dbl = P().querySelector('#export_page_double') ; dbl.checked = true ; dbl.dispatchEvent(new Event('change'))
-    T.ok(verso().every(f => !f.disabled), 'double page : verso accessible')
-    T.eq(['blank', 'liminary', 'toc'].map(k => P().querySelector(`#export_no_num_${k}`).checked), [true, false, true], 'cases')
-    T.eq([...P().querySelectorAll('div.hf-check label[for]')].map(l => l.textContent), ['Ne pas numéroter les pages blanches', 'Ne pas numéroter les pages liminaires', 'Ne pas numéroter la table des matières'], 'libellés des cases')
+    T.eq(P().querySelectorAll('input.pls-input').length, 12, 'double page : 12 portions')
+    T.eq([...P().querySelectorAll('text.pls-letter')].map(e => e.textContent).sort(), ['DA', 'DB', 'DC', 'DD', 'DE', 'DF', 'GA', 'GB', 'GC', 'GD', 'GE', 'GF'], 'lettres G… / D…')
+    T.eq([...P().querySelectorAll('select.pls-like option')].map(o => o.textContent).slice(0, 3), ['Comme…', 'GA', 'GB'], 'menu « Comme… »')
+    // Style de la portion choisie
+    const gb = P().querySelector('input.pls-header-verso-1')
+    gb.dispatchEvent(new Event('focus'))
+    T.eq(sch.sel, {zone: 'header', side: 'verso', i: 1}, 'portion choisie')
+    const size = P().querySelector('input.pls-size') ; size.value = '12' ; size.dispatchEvent(new Event('input'))
+    P().querySelector('input.pls-style-italic').click()
+    T.eq([sch.styles.header.verso[1].size, sch.styles.header.verso[1].style], [12, ['italic']], 'style de la portion')
+    T.eq(sch.styles.header.recto[1].size, 9, 'autres portions inchangées')
+    T.eq(gb.style.fontStyle, 'italic', 'schéma : texte en italique')
+    // « Comme… »
+    P().querySelector('input.pls-footer-recto-2').dispatchEvent(new Event('focus'))
+    const like = P().querySelector('select.pls-like')
+    like.value = [...like.options].find(o => o.textContent == 'GB').value ; like.dispatchEvent(new Event('change'))
+    T.eq(sch.styles.footer.recto[2].size, 12, '« Comme… » : style de GB')
+    // « Appliquer à tous »
+    P().querySelector('button.pls-apply-all').click()
+    T.ok(sch.allPortions().every(o => sch.styleOf(o).size == 12 && sch.styleOf(o).style.includes('italic')), '« Appliquer à tous »')
+    // Hauteur : une ligne du plus grand texte
+    T.ok(Math.abs(sch.header.height - 12 * 1.2 * 25.4 / 72) < .01, 'hauteur de l’entête : une ligne')
+    T.eq(['blank', 'liminary', 'toc', 'nomenclature'].map(k => P().querySelector(`#export_num_${k}`).checked), [false, true, false, true], '« Numéroter » (cases)')
     // Exporter : réglages enregistrés et passés à l'export
-    P().querySelector('input.hf-header-0').value = 'Analyse'
-    P().querySelector('input.hf-footer_verso-2').value = '{p}'
+    gb.value = 'Analyse' ; gb.dispatchEvent(new Event('input'))
+    P().querySelector('#export_num_toc').checked = true
     const exp = Exporter.export
     let got
     Exporter.export = (format, opts) => { got = opts }
-    try { [...P().querySelectorAll('button')].find(b => b.textContent == 'Exporter').click() } finally { Exporter.export = exp }
-    T.eq(got.headers.header[0], 'Analyse', 'export : entête')
-    T.eq(got.headers.footer_verso[2], '{p}', 'export : pied verso')
+    try { P().querySelector('button.btn-default').click() } finally { Exporter.export = exp }
+    T.eq(got.headers.header_verso[1], 'Analyse', 'export : entête verso')
+    T.eq(got.headers.styles.header.verso[1].size, 12, 'export : style')
+    T.eq(got.headers.noNumToc, false, 'export : table des matières numérotée')
     const o = exportOptionsFromPrefs().headers
-    T.eq([o.header[0], o.footer[1], o.footer_verso[2], o.noNumLiminary], ['Analyse', 'p. {p}', '{p}', false], 'enregistrés')
+    T.eq([o.header_verso[1], o.footer[1], o.styles.footer.recto[2].size, o.noNumToc, o.noNumNomenclature], ['Analyse', 'p. {p}', 12, false, false], 'enregistrés')
+    T.ok(typeof o.headerOffset == 'number', 'décalage de l’entête enregistré')
+  } finally { P() && P().remove() ; Exporter.panel = null ; restore() }
+})
+
+T.test('schéma : entête et pied seulement déplacés, dans leur marge (bord à bord) ; limites KDP', async () => {
+  Exporter.remember({export_double_page: false, export_document: 'normal', export_page_margin: 25, export_headers: JSON.stringify({header: ['A', '', ''], header_offset: 10})})
+  Exporter.ask()
+  try {
+    const sch = Exporter.schema
+    T.eq(P().querySelectorAll('div.pls-handle').length, 4, 'poignées : les quatre marges seulement')
+    T.ok(P().querySelector('rect.pls-kdp'), 'limites KDP dessinées')
+    // Entête déplacé dans la table : jamais au-delà de la marge
+    const off = P().querySelector('input.pls-val-header_offset')
+    off.value = '24' ; off.dispatchEvent(new Event('change'))
+    T.eq(sch.header.offset, 10, 'bord de l’entête au-delà de la marge : refusé')
+    const max = Math.floor((25 - sch.bandMm('header')) * 10) / 10
+    off.value = String(max).replace('.', ',') ; off.dispatchEvent(new Event('change'))
+    T.eq(sch.header.offset, max, 'bord à bord : accepté')
+    // KDP : rien au-delà de la limite (6,7 mm)
+    off.value = '3' ; off.dispatchEvent(new Event('change'))
+    T.eq(sch.header.offset, max, 'KDP : entête hors limite refusé')
+    const doc = P().querySelector('#export_document') ; doc.value = 'printer' ; doc.dispatchEvent(new Event('change'))
+    off.value = '3' ; off.dispatchEvent(new Event('change'))
+    T.eq(sch.header.offset, 3, 'imprimeur : limite KDP non contraignante')
+    // Taille personnalisée depuis la table
+    const w = P().querySelector('input.pls-val-width') ; w.value = '200' ; w.dispatchEvent(new Event('change'))
+    T.eq(P().querySelector('#export_format').value, 'custom', 'largeur changée : taille personnalisée')
+    T.eq(sch.width, 200, 'largeur')
   } finally { P() && P().remove() ; Exporter.panel = null ; restore() }
 })
 
@@ -120,4 +164,42 @@ T.test('{nomenclature no-num} / {nomenclature num}', async () => {
       } finally { stage.remove() }
     }
   } finally { AObjet.remove(n) ; AObjet.remove(mk) ; restore() }
+})
+
+T.test('rendu : style de chaque portion, entête et pied à leur décalage', async () => {
+  Exporter.remember({export_page_format: 'A4', export_page_orientation: 'portrait', export_page_margin: 20, export_double_page: false})
+  const st = (o) => Object.assign({font: 'Georgia', size: 9, style: [], color: '#333333'}, o)
+  const styles = {header: {recto: [st({size: 14, style: ['bold', 'italic'], color: '#aa0000'}), st(), st()], verso: [st(), st(), st()]}, footer: {recto: [st(), st({style: ['underline']}), st()], verso: [st(), st(), st()]}}
+  const opts = Object.assign(exportOptionsFromPrefs(), {headers: HF({header: ['Gauche', '', ''], footer: ['', 'p. {p}', ''], styles, headerOffset: 5, footerOffset: 7})})
+  const stage = new Stage() ; await stage.build() ; stage.respace(opts)
+  try {
+    const layout = stage.layout(opts)
+    const hb = stage.hfBox(layout, 0, 'header'), fb = stage.hfBox(layout, 0, 'footer')
+    T.eq(Math.round(hb.top * 100) / 100, 5, 'entête : à 5 mm du haut')
+    T.ok(Math.abs(hb.height - 14 * 1.2 * 25.4 / 72) < .01, 'entête : hauteur du plus grand texte')
+    T.ok(Math.abs(fb.top + fb.height - (297 - 7)) < .01, 'pied : à 7 mm du bas')
+    const pdf = (await stage.pdfData(layout)).code_html
+    T.ok(/font-size:14pt;color:#aa0000;font-style:italic;font-weight:bold;/.test(pdf), 'PDF : style de la portion')
+    T.includes(pdf, 'text-decoration:underline', 'PDF : souligné')
+    T.includes(pdf, 'top:5mm', 'PDF : décalage de l’entête')
+    const svg = (await stage.svgPages(layout))[0]
+    T.ok(/<text class="sa-header"[^>]*fill="#aa0000" font-style="italic" font-weight="bold"[^>]*>Gauche/.test(svg), 'SVG : style de la portion')
+  } finally { stage.remove() ; restore() }
+})
+
+T.test('page Nomenclature : numérotée ou non (case)', async () => {
+  const n = await T.mark({type: 'not', subtype: 'np', content: 'NP', top: Systeme.all[0].top + 20, left: 400})
+  Exporter.remember({export_page_format: 'A4', export_page_orientation: 'portrait', export_page_margin: 15, export_double_page: false})
+  try {
+    for ( const noNum of [true, false] ) {
+      const opts = Object.assign(exportOptionsFromPrefs(), {headers: HF({noNumNomenclature: noNum, noNumLiminary: false})})
+      const stage = new Stage() ; await stage.build() ; stage.respace(opts) ; stage.addLegend(opts.theme)
+      try {
+        const layout = stage.layout(opts)
+        const i = layout.slices.findIndex(sl => stage.itemsIn(sl).some(it => it.el === stage.legendEl))
+        T.ok(i >= 0, 'page de la nomenclature')
+        T.eq(!!stage.headerFooter(layout, i), !noNum, `case ${noNum ? 'décochée' : 'cochée'} : page ${noNum ? 'non ' : ''}numérotée`)
+      } finally { stage.remove() }
+    }
+  } finally { AObjet.remove(n) ; restore() }
 })

@@ -1019,3 +1019,80 @@ div#marks_list_panel span.ml-unlock.locked { color: #222; }
 /* Poubelle : rouge pâle, rouge vif au survol */
 div#marks_list_panel span.ml-delete { color: #e2a9a9; }
 div#marks_list_panel span.ml-delete:hover { color: #d9534f; }
+
+/* Panneau d'export à onglets (#476) : « Fichier » (deux colonnes,
+   réparties), « Disposition » (format, orientation, page simple/double,
+   puis schéma de la page, cf. PageLayoutSchema.js) */
+div#export_panel div.tabs { margin-top: 24px; }
+div#export_panel div.tab-pane div.export-cols { justify-content: space-evenly; }
+div#export_panel div.tab-pane div.export-cols div.rows { row-gap: 16px; column-gap: 26px; }
+div#export_panel div.tab-pane div.export-cols div.rows > div.row > label { font-weight: 400; color: #666; font-size: 16px; }
+/* (libellés en haut de leur partie) */
+div#export_panel div.tab-pane div.rows > div.row > label:has(+ div.fields.column) { align-self: start; line-height: 24px; }
+div#export_panel div.num-choice { display: inline-flex; align-items: center; }
+div#export_panel div.export-page-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+div#export_panel span.page-kinds { display: inline-flex; align-items: center; gap: 6px; }
+/* Boutons radio : comme les cases à cocher (20 px), ronds */
+.panneau-ui input[type="radio"] { appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 0 6px 0 0; border: 1.5px solid #9a9a9a; border-radius: 50%; background: white; position: relative; cursor: pointer; vertical-align: middle; }
+.panneau-ui input[type="radio"]:checked::after { content: ""; position: absolute; left: 4px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #222; }
+.panneau-ui input[type="radio"]:disabled { opacity: .45; cursor: default; }
+
+/* Schéma de la page d'export (cf. PageLayoutSchema.js, #476) */
+.pls { display: flex; gap: 28px; align-items: stretch; }
+.pls .pls-area { position: relative; flex: none; }
+.pls .pls-layer { position: absolute; inset: 0; pointer-events: none; }
+.pls .pls-layer > * { pointer-events: auto; }
+.pls svg.pls-svg { display: block; user-select: none; }
+.pls rect.pls-page { fill: #fff; stroke: #999; stroke-width: 1; }
+.pls rect.pls-band { fill: rgba(204, 72, 112, .14); }
+.pls rect.pls-band.empty { fill: rgba(204, 72, 112, .07); }
+.pls rect.pls-content { fill: rgba(0, 0, 0, .035); }
+.pls rect.pls-kdp { fill: none; stroke: #d33; stroke-width: 1; stroke-dasharray: 3 3; }
+.pls line.pls-line { stroke: #3a925e; stroke-width: 1; stroke-dasharray: 4 3; }
+.pls text.pls-letter { font-size: 12px; fill: #888; font-family: -apple-system, sans-serif; }
+.pls div.pls-handle { position: absolute; z-index: 2; }
+.pls div.pls-handle-h { cursor: ns-resize; }
+.pls div.pls-handle-v { cursor: ew-resize; }
+.pls div.pls-handle.active { background: rgba(58, 146, 94, .35); }
+.pls input.pls-input:not(#_) { position: absolute; z-index: 1; border-radius: 0; box-shadow: none; box-sizing: border-box; margin: 0; padding: 0 2px; border: none; background: transparent; outline: none; }
+.pls input.pls-input:not(#_):not(:focus) { cursor: ns-resize; }
+.pls input.pls-input.pls-sel:not(#_), .pls input.pls-input:not(#_):focus { background: rgba(150, 180, 250, .4); box-shadow: none; }
+/* Colonne de droite : table et couverture en haut de la page, style en bas */
+.pls div.pls-side { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.pls div.pls-values { display: flex; flex-direction: column; align-items: stretch; gap: 9px; width: max-content; }
+.pls div.pls-unit-row { display: flex; align-items: flex-end; justify-content: space-between; }
+div#export_panel .pls-group-label:not(#_) { color: #777; font-size: .75em; line-height: 1.1; font-weight: normal; }
+.pls table.pls-table { border-collapse: collapse; font-size: 14px; }
+.pls table.pls-table td { padding: 2px 8px; border: 1px solid #ddd; white-space: nowrap; }
+.pls table.pls-table tr:nth-child(even) td { background: #f4f4f4; }
+.pls table.pls-table td.pls-name { color: #555; }
+.pls table.pls-table td.pls-group { vertical-align: top; background: #fff !important; }
+.pls table.pls-table td.pls-value { padding: 1px 2px; border-right: none; }
+.pls table.pls-table td.pls-unit-cell { color: #666; border-left: none; padding-left: 0; }
+.pls table.pls-table input.pls-val:not(#_) { width: 4.2em; height: 24px; margin: 0; padding: 0 3px; box-sizing: border-box; font-size: 14px; text-align: right; border: 1px solid transparent; border-radius: 3px; background: transparent; box-shadow: none; font-variant-numeric: tabular-nums; }
+.pls table.pls-table input.pls-val:not(#_):hover { border-color: #ccc; }
+.pls table.pls-table input.pls-val:not(#_):focus { border-color: #3a925e; outline: none; background: #fff; }
+.pls table.pls-table span.pls-computed { display: inline-block; width: 4.2em; text-align: right; padding: 0 3px; box-sizing: border-box; color: #666; }
+.pls div.pls-book-wrap { margin-top: 5px; }
+div#export_panel .pls div.pls-book-wrap > .pls-group-label:not(#_) { margin: 0 0 9px; }
+.pls div.pls-book-row { position: relative; }
+.pls table.pls-book { width: 100%; }
+.pls table.pls-book td.pls-value { text-align: right; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.pls div.pls-book-row button.pls-refresh { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font-size: 16px; line-height: 1; padding: 3px 6px; cursor: pointer; }
+/* Style des textes de l'entête et du pied de page (composants de « Aspect ») */
+div#export_panel div.pls-style-wrap { display: flex; flex-direction: column; gap: 9px; }
+div#export_panel div.pls-style { padding: 16px; border: 1px solid #c8c8c8; border-radius: 6px; display: flex; flex-direction: column; gap: 14px; }
+div#export_panel div.pls-style div.pls-line-f { display: flex; align-items: center; gap: 14px; }
+div#export_panel select.pls-font { width: 11em; }
+div#export_panel select.pls-like { width: 10em; }
+div#export_panel label.align-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+div#export_panel span.style-letter { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; color: #444; min-width: 10px; }
+div#export_panel span.style-letter.style-italic { font-style: italic; }
+div#export_panel span.style-letter.style-bold { font-weight: bold; }
+div#export_panel span.style-letter.style-underline { text-decoration: underline; }
+div#export_panel input.color-value { width: 5.5em; }
+/* Couleur : carré (comme « Aspect »), collé au champ hexadécimal */
+div#export_panel input.color-picker { -webkit-appearance: none; appearance: none; width: 44px; height: 26px; padding: 2px; border: 1px solid #999; border-radius: 0; background: #eee; cursor: pointer; }
+div#export_panel input.color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+div#export_panel input.color-picker::-webkit-color-swatch { border: 1px solid #555; border-radius: 0; }
+div#export_panel input.pls-hex { margin-left: -8px; }

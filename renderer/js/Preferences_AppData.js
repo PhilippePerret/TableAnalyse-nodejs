@@ -89,11 +89,12 @@ export const PreferencesAppData = {
   // inversées sur les pages paires
   , export_double_page      :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   // Entêtes et pieds de page (#476) : JSON {header, header_verso, footer,
-  // footer_verso} (trois portions : gauche, centre, droite) ; pages non
+  // footer_verso (trois portions : gauche, centre, droite), styles,
+  // header_offset, footer_offset, no_num_nomenclature} ; pages non
   // numérotées
   , export_headers          :{type:'inputtext'    ,typeV:'string'   ,default:''         ,hidden:true}
   , export_no_num_blank     :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
-  , export_no_num_liminary  :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
+  , export_no_num_liminary  :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   , export_no_num_toc       :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
   // Réduction des systèmes (%) : système plus haut que la page (#474)
   , export_systems_reduction:{type:'inputtext'    ,typeV:'number'   ,default:100        ,hidden:true}
@@ -121,6 +122,7 @@ export const PreferencesAppData = {
   , export_reduce           :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   , export_blanks           :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true} // (#385)
   , export_raise_measures   :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true} // (#457)
+  , export_measures_position:{type:'inputtext'    ,typeV:'string'   ,default:'under_harmonies',hidden:true} // menu « Numéros » (#476, cf. Stage.placeMeasures)
   , export_theme            :{type:'inputtext'    ,typeV:'string'   ,default:'classique',hidden:true} // (#255, cf. export_themes)
   // Saisie rapide : marque de chaque touche du clavier {lettre: données} (#260)
   , quick_keys              :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}

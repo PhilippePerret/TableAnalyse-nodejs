@@ -28,14 +28,14 @@ export const Pagination = {
   , async compute(){
       if ( this.computing ) return this.computing
       this.computing = (async () => {
-        const { Stage, exportOptionsFromPrefs } = await import('./Exporter.js')
+        const { Stage, exportOptionsFromPrefs, measuresPositionOf } = await import('./Exporter.js')
         const opts = exportOptionsFromPrefs()
         const stage = new Stage()
         // (marques changées pendant le calcul : à refaire)
         this.stale = false
         try {
           await stage.build()
-          opts.raiseMeasures !== false && stage.raiseMeasures()
+          stage.placeMeasures(measuresPositionOf(opts))
           stage.respace(opts)
           stage.addLegend(opts.theme)
           this.pages = stage.pagesOfMarks(stage.layout(opts))
