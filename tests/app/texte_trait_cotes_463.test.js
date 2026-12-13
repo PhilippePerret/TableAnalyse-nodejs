@@ -14,7 +14,7 @@ T.test('texte long en colonnes, pleine largeur : épaisseur réglée sans côté
   try {
     T.eq(long.sides, {top: false, right: false, bottom: false, left: false}, 'aucun côté choisi')
     BorderEditor.open([long])
-    const row = [...document.querySelectorAll('#border_editor .rows > div.row')].find(r => r.querySelector('label') && r.querySelector('label').textContent == 'Traits')
+    const row = [...document.querySelectorAll('#border_editor .rows > div.row')].find(r => r.querySelector('label') && r.querySelector('label').textContent == 'Épaisseur')
     const w = row.querySelector('input.range-value')
     w.value = '2' ; w.dispatchEvent(new Event('input'))
     T.eq(drawn(long), [], 'épaisseur 2 : aucun filet (aperçu)')

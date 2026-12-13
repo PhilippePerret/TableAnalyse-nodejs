@@ -9,7 +9,7 @@ const { Stage } = await T.imp('Exporter')
 
 const LONG = 'Texte assez long pour passer tout seul à la ligne dans sa largeur fixée, avec encore quelques mots ici.'
 const labels = m => m.contextMenuItems.map(i => i.label).filter(Boolean)
-const rows = () => [...document.querySelectorAll('#border_editor .rows > .row:not(.buttons-row)')].map(r => r.querySelector('label').textContent)
+const rows = () => [...document.querySelectorAll('#border_editor .rows > .row:not(.buttons-row)')].map(r => { const l = r.querySelector(':scope > label') ; return l ? l.textContent : null })
 const alignRow = () => { const i = document.querySelector('#border_editor input[name="mark-align"]') ; return i && (i.closest('.row') || i.closest('.fields')) }
 const choices = () => alignRow() ? [...alignRow().querySelectorAll('input[type="radio"]')].map(i => i.value) : []
 const paint = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
@@ -66,7 +66,7 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
     }
     // Textes : panneau propre (#390), titre « Aspect »
     BorderEditor.open([ms.txt])
-    T.eq(rows(), ['', 'Style', '', 'Marges', '', 'Colonnes', 'Traits', '', 'Intensité'], 'texte : rangées du panneau des textes (#390)')
+    T.eq(rows(), ['', '', '', '', 'Pleine largeur', 'Colonnes', null, 'Type', 'Côtés', 'Épaisseur', 'Intensité', 'Rotation'], 'texte : rangées des onglets du panneau des textes')
     T.eq(document.querySelector('#border_editor .panneau-title, #border_editor span.panneau-title').textContent, 'Aspect', 'titre « Aspect »')
     T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.textContent.trim()), ['', '', '', ''], 'pictos seuls, sans mot (#390)')
     T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.title), ['gauche', 'centre', 'droite', 'justifié'], 'mots en infobulle')

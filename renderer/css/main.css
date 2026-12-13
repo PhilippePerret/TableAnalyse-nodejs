@@ -443,6 +443,46 @@ div#border_editor div.rows + div.rows { margin-top: 1.2em; }
    gris ; air au-dessus des réglages = place du message en bas */
 div#border_editor > div.panneau-head + div.rows { padding-top: 28px; }
 div#border_editor span.stroke-type { margin-right: 2px; }
+/* Onglets (cf. Tabs.js) : contenus dans la même case, taille du plus
+   grand ; rien ne bouge d'un onglet à l'autre */
+.panneau-ui div.tabs-panes { display: grid; }
+.panneau-ui div.tabs-panes > div.tab-pane { grid-area: 1 / 1; visibility: hidden; }
+.panneau-ui div.tabs-panes > div.tab-pane.selected { visibility: visible; }
+.panneau-ui div.tabs-bar { display: flex; }
+.panneau-ui div.tabs-bar > button.tab { font: inherit; font-size: 14px; cursor: pointer; margin: 0; }
+/* Onglets de classeur, contenu encadré sur fond blanc (charte des
+   panneaux) */
+.panneau-ui div.tabs div.tabs-bar { gap: 2px; padding-left: 12px; }
+.panneau-ui div.tabs button.tab { border: 1px solid #c8c8c8; border-bottom: none; background: #e9e9e9; color: #555; padding: 5px 16px; border-radius: 6px 6px 0 0; position: relative; top: 1px; }
+.panneau-ui div.tabs button.tab.selected { background: #fff; color: #000; }
+.panneau-ui div.tabs div.tabs-panes { border: 1px solid #c8c8c8; background: #fff; padding: 22px 32px; border-radius: 6px; }
+/* Réglages d'un onglet : lignes aérées, libellés légers, à distance de
+   leur réglage (« :not(#_) » : l'emporte sur les règles d'un panneau) */
+.panneau-ui div.tabs div.tab-pane > div.rows:not(#_) { row-gap: 16px; column-gap: 26px; }
+.panneau-ui div.tabs div.tab-pane > div.rows:not(#_) > div.row > label { font-weight: 400; color: #666; font-size: 16px; }
+/* Unités : plus petites que les libellés */
+.panneau-ui div.tabs div.tab-pane span.unit:not(#_) { font-size: 14px; color: #666; }
+/* Libellés fer à gauche (Disposition : alignés sur « marges ») */
+.panneau-ui div.tabs div.tab-pane.labels-left > div.rows:not(#_) > div.row > label { text-align: left; }
+/* Rangée à valeurs nommées (nom au-dessus du champ) : champs, unités et
+   libellé alignés en bas ; ligne « full » : toute la largeur */
+div#border_editor div.row.names-row > div.fields { align-items: flex-end; }
+div#border_editor div.row.names-row > label { align-self: end; line-height: 30px; }
+/* (unité à 6 px de son champ : écart de la rangée retiré) */
+div#border_editor div.row.names-row span.unit { line-height: 30px; margin-left: -8px; }
+div#border_editor div.row.names-row.full span.unit { margin-left: -2px; }
+div#border_editor div.row.full > div.fields { grid-column: 1 / -1; gap: 8px; }
+div#border_editor span.name-spacer { display: block; height: 30px; }
+div#border_editor div.names-row span.multi-value { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+div#border_editor div.names-row span.multi-name { color: #777; font-size: .75em; line-height: 1.1; }
+/* (« marges » : même aspect que les libellés) */
+div#border_editor div.names-row span.multi-name.as-label { color: #666; font-size: 16px; }
+div#border_editor.text-aspect > div.panneau-head + div.tabs { margin-top: 24px; }
+div#border_editor.text-aspect div.tabs + div.rows { margin-top: 1.2em; }
+/* (boutons communs : peu d'air jusqu'au pied de page) */
+/* (même air sous les boutons communs qu'au-dessus : 32 px, zone des
+   messages comprise) */
+div#border_editor.text-aspect > div.panneau-msg { margin-top: 0; margin-bottom: -8px; }
 div#border_editor div.sides-box {
   position: relative;
   flex: none;

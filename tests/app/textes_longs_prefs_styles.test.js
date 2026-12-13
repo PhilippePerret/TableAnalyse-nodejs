@@ -195,10 +195,11 @@ T.test('« Définir comme préférence » d’un texte long : tous ses réglages
   try {
     BorderEditor.open([long])
     const rows = [...document.querySelectorAll('#border_editor .rows > div.row')]
-    const colRow = rows.find(r => r.querySelector('label').textContent == 'Colonnes')
+    const colRow = rows.find(r => r.querySelector(':scope > label') && r.querySelector(':scope > label').textContent == 'Colonnes')
     const [c, g] = colRow.querySelectorAll('input.range-value')
     c.value = '3' ; c.dispatchEvent(new Event('input')) ; g.value = '15' ; g.dispatchEvent(new Event('input'))
-    const pads = [...rows.find(r => r.querySelector('label').textContent == 'Marges').querySelectorAll('input.range-value')]
+    // (onglet « Disposition » : marges sur toute la largeur)
+    const pads = [...document.querySelector('#border_editor div.row.full.names-row').querySelectorAll('span.multi-field input.range-value')]
     pads.forEach((f, i) => { f.value = String([5, 6, 7, 8][i]) ; f.dispatchEvent(new Event('input')) })
     await [...document.querySelectorAll('#border_editor button')].find(b => b.textContent == 'Définir comme préférence').click()
     await T.until(() => Number(Preferences.get('long_text_columns')) == 3, 'colonnes en préférence')

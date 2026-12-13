@@ -12,8 +12,8 @@ import { SIDES, AMark } from './AMark.js'
 import { Aspect } from './Aspect.js'
 import { alignPicto, LINE_TYPES } from './pictos.js'
 import { Fonts } from './Fonts.js'
+import { Tabs } from './Tabs.js'
 import { pref } from './Preferences.js'
-import { marginsOf } from './Exporter.js'
 import { toExportPt, fromExportPt, FONT_PT_MIN, FONT_PT_MAX } from './ExportSize.js'
 /**
  * BorderEditor
@@ -45,6 +45,10 @@ const textSubRows = (rows) => DCreate('DIV', {class: 'text-sub', inner: rows.fla
     DCreate('LABEL', {class: 'sub', text: label})
   , DCreate('DIV', {class: 'fields', inner})
 ])})
+
+// Valeur nommée : nom en petit au-dessus de son champ (comme les
+// valeurs d'un MultiField)
+const namedValue = (name, field) => DCreate('SPAN', {class: 'multi-value', inner: [DCreate('SPAN', {class: 'multi-name', text: name}), field]})
 
 // Style du texte (#469) : italique, gras, souligné, cumulables, sur
 // toutes les marques +marks+ (valeurs de départ : la première). Case et
@@ -427,10 +431,6 @@ class BorderEditorClass {
     }
     const full = cb(B('full_width'), m0.data.full_width, 'full-width')
     listen(full.input, 'change', () => each(m => m.previewTextLayout({full_width: full.input.checked})))
-    const mg = marginsOf(pref('export_page_margin'))
-    const dec = v => String(Math.round(v * 100) / 100).replace('.', t('ui.decimal_separator'))
-    // (double page : intérieure = gauche, extérieure = droite, cf. Exporter)
-    const marginsHint = span(B(pref('export_double_page') ? 'page_margins_double' : 'page_margins').replace('%{left}', dec(mg.left)).replace('%{right}', dec(mg.right)), 'hint')
     // Colonnes et gouttière (px)
     const columns = new RangeField({min: 1, max: 12, value: Number(m0.data.columns) || 1, slider: false, onInput: v => v >= 1 && each(m => m.previewTextLayout({columns: v}))})
     const gutter  = new RangeField({min: 0, max: 200, value: null != m0.data.gutter ? Number(m0.data.gutter) : 20, slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({gutter: v}))})
@@ -503,19 +503,35 @@ class BorderEditorClass {
       this.restoreAlign = null
       this.close()
     })
-    const panel = DCreate('DIV', {id: 'border_editor', class: 'text-aspect', inner: [
-        DCreate('DIV', {class: 'rows', inner: [
+    // Onglets (Texte, Disposition, Traits, Divers)
+    const rows = (...rs) => DCreate('DIV', {class: 'rows', inner: rs})
+    const tabs = new Tabs([
+        {id: 'text', name: B('text'), inner: [rows(
             editorField('', [font, ...size.elements, span('pt', 'unit')])
-          , editorField(B('style'), textStyle.elements)
+          , editorField('', textStyle.elements)
           , editorField('', radios)
-          , editorField(B('margins'), [padding.obj, span('px', 'unit')])
-          , editorField('', [full.label, marginsHint])
-          , editorField(B('columns'), [...columns.elements, span(B('gutter')), ...gutter.elements, span('px', 'unit')])
-          , editorField(B('strokes'), [line, ...width.elements, sidesBox.obj])
           , editorField('', [picker, colorVal, cbText.label, cbStroke.label])
-          , editorField(B('intensity'), [...intensity.elements, DCreate('LABEL', {class: 'inline-label', text: B('rotation')}), ...rotation.elements, span(B('degrees'), 'unit')])
-          , buttonsRow([...(btnStyles ? [btnStyles] : []), btnDefault, btnPrefs])
-        ]})
+        )]}
+      , {id: 'layout', name: B('layout'), cls: 'labels-left', inner: [rows(
+            editorField(B('full_width'), [full.input])
+          , (r => { r.classList.add('names-row') ; return r })(editorField(B('columns'), [...columns.elements, namedValue(B('gutter'), gutter.stepper), span('px', 'unit')]))
+          // (marges : toute la largeur, « marges » en petit au niveau des
+          // noms des valeurs)
+          , DCreate('DIV', {class: 'row full names-row', inner: [DCreate('DIV', {class: 'fields', inner: [(v => { v.firstChild.classList.add('as-label') ; return v })(namedValue(B('margins'), DCreate('SPAN', {class: 'name-spacer'}))), padding.obj, span('px', 'unit')]})]})
+        )]}
+      , {id: 'strokes', name: B('strokes'), inner: [rows(
+            editorField(B('stroke_line'), [line])
+          , editorField(B('sides'), [sidesBox.obj])
+          , editorField(B('stroke_width'), [...width.elements, span('px', 'unit')])
+        )]}
+      , {id: 'misc', name: B('misc'), inner: [rows(
+            editorField(B('intensity'), intensity.elements)
+          , editorField(B('rotation'), [...rotation.elements, span(B('degrees'), 'unit')])
+        )]}
+    ], {selected: BorderEditorClass.textTab, onChange: id => BorderEditorClass.textTab = id})
+    const panel = DCreate('DIV', {id: 'border_editor', class: 'text-aspect', inner: [
+        tabs.obj
+      , rows(buttonsRow([...(btnStyles ? [btnStyles] : []), btnDefault, btnPrefs]))
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnOk]})
     ]})
     document.body.appendChild(panel)

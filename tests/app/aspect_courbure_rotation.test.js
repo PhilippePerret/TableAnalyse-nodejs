@@ -7,8 +7,9 @@ const { BorderEditor } = await T.imp('BorderEditor')
 const { Stage } = await T.imp('Exporter')
 
 const rows = () => [...document.querySelectorAll('#border_editor .rows > div.row:not(.buttons-row)')]
-const labels = () => rows().map(r => r.querySelector('label').textContent).filter(Boolean)
-const row = name => rows().find(r => r.querySelector('label').textContent == name)
+const lab = r => { const l = r.querySelector(':scope > label') ; return l ? l.textContent : '' }
+const labels = () => rows().map(lab).filter(Boolean)
+const row = name => rows().find(r => lab(r) == name)
 // (textes, #390 : « Rotation » sur la ligne « Intensité »)
 const inlineField = name => { const l = [...document.querySelectorAll('#border_editor label.inline-label')].find(l => l.textContent == name) ; return l && l.nextElementSibling.querySelector('input.range-value') }
 const field = name => { const r = row(name) ; return r ? r.querySelector('input.range-value') : inlineField(name) }
