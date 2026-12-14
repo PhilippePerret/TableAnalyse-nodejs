@@ -2,8 +2,6 @@
 TODO
 DOCUMENTER : 
   * Poursuivre le détail du panneau Aspect pour un texte long
-  * La nouvelle CB "Réduire les blancs" du panneau export.
-  * La nouvelle CB "Réduire fichier" du panneau export (produit un pdf moins lourd)
   * Gestion d'un système trop grand (possibilité de jouer sur le zoom et la taille de la page)
 
 TUTORIEL : Utilisation des VARIABLES

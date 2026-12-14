@@ -1183,76 +1183,278 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <p>définissez les paramètres d&#8217;exportation (cf. ci-dessous),</p>
 </li>
 <li>
-<p>cliquez sur le bouton « Exporter ».</p>
+<p>cliquez sur le bouton « Exporter », le fichier se crée.</p>
 </li>
 </ul>
 </div>
+<div class="sect3">
+<h4 id="_paramètres_dexport">Paramètres d&#8217;export</h4>
+<div class="paragraph">
+<p>On peut définir très précisément les paramètres d&#8217;exportation à l&#8217;aide du panneau d&#8217;export composé de plusieurs onglets.</p>
+</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 50%;">
-<col style="width: 16.6666%;">
-<col style="width: 33.3334%;">
+<col style="width: 12.5%;">
+<col style="width: 25%;">
+<col style="width: 62.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>ONGLET FICHIER</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="19"></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Fichier exporté</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Format</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le format de sortie, pdf ou autre</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le type de document. Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="analyse-theme"></a><em>Thème</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le thème général. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Page</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour déterminer s&#8217;il faut produire un document avec page unique (consultation sur ordinateur) ou avec des pages fixes (pour une publication ou une impression).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Options</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Export en couleur</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-explicatif.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Réduire taille fichier</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Si cette case est cochée, l&#8217;application réduit la taille du fichier PDF produit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Réduire les blancs</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Si cette case est cochée, aucun « trou blanc » n&#8217;est laissé dans le document, même s&#8217;il existe sur la table d&#8217;analyse. La valeur maximale possible est définie dans les <a href="#prefs">préférences</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Mesures</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Pour régler tout ce qui concerne les mesures, principalement les numéros. On peut définir très précisément où les mesures devront apparaitre.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Mesures</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indication des mesures à exporter dans le document.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Numéros</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Position des numéros de mesure (ou suppression à l&#8217;export).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Numérotation des pages</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Pour déterminer avec précision les pages qui devront être numérotées ou pas. Si une page ou une catégorie de page est cochée, elle sera numérotée</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>pages blanches</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case si vous voulez que les pages blanches soient numérotées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>pages liminaires</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case si vous voulez que les premières pages, avant l&#8217;analyse, soient numérotées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>table des matières</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case si vous voulez numéroter la table des matières.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>page Nomenclature</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case si vous voulez numéroter la page contenant la nomenclature.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="export-onglet-disposition" class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 33.3333%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>ONGLET DISPOSITION</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="21"></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Un effort tout particuler a été effectué pour offrir un réglage souple, manuel et visuel de la page exportée. Il suffit de déplacer les lignes à la souris (en tenant la touche <code>Alt</code>/<code>Option</code> appuyée pour travailler au dizième) et de remplir les champs d&#8217;entête et de pied de page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Généralités</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><span class="image"><img src="images/panneaux/export/bande-sup.png" alt="bande sup"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">La bande supérieure permet de choisir le format de la page, l&#8217;orientation (portrait/paysage) ainsi que le fait que le document soit en simple ou double-page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Taille</em><br>
+<span class="image"><img src="images/panneaux/export/taille.png" alt="taille"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taille de la page. On peut choisir un taille standard ou une taille complètement personnalisée (pratique pour les systèmes d&#8217;orchestre par exemple)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Orientation</em> <span class="image"><img src="images/panneaux/export/orientation.png" alt="orientation"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir l&#8217;orientation « portrait » (droit) ou « paysage » (allongée) ainsi que la production de vis à vis (double page).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Imposition</em> <span class="image"><img src="images/panneaux/export/imposition.png" alt="imposition"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir d&#8217;imprimer en simple ou double page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Marges</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><span class="image"><img src="images/panneaux/export/schema.png" alt="schema"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On peut, grâce au <em>schéma</em> de page, définir précisément les marges, les pieds de page et les entêtes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>les marges</strong>, il suffit de déplacer les traits pointillés verts. En tenant la touche <code>Alt</code>/<code>Option</code> appuyée, on obtient un réglage plus fin.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Entêtes et pieds de page</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><span class="image"><img src="images/panneaux/export/header.png" alt="header"></span><br>
+<br>
+<span class="image"><img src="images/panneaux/export/footer.png" alt="footer"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les entêtes et pieds de page sont définis par des bandes roses qui contiennent chacune trois portions, une gauche, une droite et une centrale. Chaque portion peut recevoir un texte ou une des <a href="#variables-header-footer">variables de pied de page ou d&#8217;entête</a>.<br>
+Vous pouvez déplacer chaque bande rose pour l&#8217;ajuster en hauteur.<br>
+Les repères (A, B, C…) permettent de faire référence à chaque portion dans le <a href="#export-bloc-style-texte">bloc de style de texte</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Table des valeurs de page</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/export/table-valeurs.png" alt="table valeurs"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La table des valeurs indique précisément les valeurs des marges, position des pieds de page, etc. En bougeant les lignes du schéma de page, on modifie ces valeurs. Tenir la touche <code>ALT</code>/<code>Option</code> appuyée pour entrer des valeurs plus précises.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Valeurs de couverture</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><span class="image"><img src="images/panneaux/export/table-cover.png" alt="table cover"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La table des valeurs de couverture indique, pour l&#8217;analyse courante, le nombre de pages en fonction des dimensions données. Une fois les dimensions définies, cliquez sur le bouton <span class="image"><img src="images/panneaux/export/update.png" alt="update"></span> pour actualiser le nombre de pages et la dimension de la couverture.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cette petite table de rien du tout est en vérité très puissante puisqu&#8217;elle permet de régler les valeurs au mieux pour obtenir un nombre correcte de page. En donnant aussi, directement, les dimensions de la couverture, elle facilite la conception du livre imprimé.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="export-bloc-style-texte"></a><strong>Bloc de style de texte</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><span class="image"><img src="images/panneaux/export/bloc-style-textes.png" alt="bloc style textes"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ce bloc permet de définir très précisément l&#8217;aspect de chaque portion d&#8217;entête ou de pied de page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le menu <span class="image"><img src="images/panneaux/export/bouton-comme.png" alt="bouton comme"></span> permet d&#8217;appliquer les valeurs d&#8217;une autre portion à la portion courante tandis que le bouton <span class="image"><img src="images/panneaux/export/bouton-tous.png" alt="bouton tous"></span> permet d&#8217;appliquer à toutes les portions le réglage courant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="export-long-systems">Gestion des systèmes trop grands</h4>
+<div class="paragraph">
+<p>En cas de systèmes trop hauts — qui occupent plus que la surface utile sur une page —, une alerte est émise. Vous pouvez alors choisir de diminuer la taille du-dit système ou d&#8217;augmenter la taille de la page jusqu&#8217;à obtenir un résultat satisfaisant.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="headers-footers">Entête et pied de page</h4>
+<div class="paragraph">
+<p>Vous pouvez définir les entêtes et pieds de page dans la fenêtre Export de l&#8217;analyse, <a href="#export-onglet-disposition">onglet <em>Disposition</em></a> ci-dessus.</p>
+</div>
+<div class="paragraph">
+<p>Les entêtes et pieds de page se définissent à l&#8217;aide de 3 portions qui définissent le contenu à gauche, au centre et à droite. Il y en a six pour une page en recto-verso, et 12 au total, donc pour définir l&#8217;entête et le pied de page de la page gauche (fausse page) et de la page droite (belle page).</p>
+</div>
+<div class="sect4">
+<h5 id="_contenus_des_entête_et_pied_de_page">Contenus des entête et pied de page</h5>
+<table id="variables-header-footer" class="tableblock frame-all grid-all" style="width: 50%;">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Panneau</th>
-<th class="tableblock halign-left valign-top">Paramètre</th>
-<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Marque</th>
+<th class="tableblock halign-left valign-top">Signification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="5"><p class="tableblock"><span class="image"><img src="images/exportation/panneau-exportation.png" alt="Panneau d&#8217;exportation de l&#8217;analyse" width="600"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Format</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Format du fichier final, entre PDF et SVG pour le moment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{p}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numéro de page.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Type de document</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{P}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nombre total de pages.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="analyse-theme"></a>Thème</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Aspect général de l&#8217;analyse. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{m}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Première mesure de la page.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Export en couleur</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">S&#8217;explique de soi-même. Les couleurs sont réglées dans les <a href="#prefs">préférences</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{M}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dernière mesure de la page.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Format de page</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On peut exporter en page unique (style PDF continu) ou avec un format défini (A4, A5, etc.)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{s}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Premier système de la page.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mesures exportées</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut choisir de toutes les exporter ou seulement celles choisies, pour un extrait.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Unité utilisée</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Unité pour la définition de la taille qui suit.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Format du papier</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Auto-explicatif. Pour une taille personnalisée, c&#8217;est l&#8217;unité ci-dessus qui sera utilisée.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Orientation</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">En hauteur (A4 = 21 x 29,7) ou en paysage (A4 = 29,7 x 21)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marge</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Marge à utiliser autour de la partition. Valeur unique ou liste de valeurs, à partir de la marge haute. Si DEUX valeurs, c&#8217;est marge haute et basse, puis marge droite et gauche (<code>haute/basse droite/gauche</code>, séparateur = espace, rien d&#8217;autre), si QUATRE valeurs, c&#8217;est marge gauche, droite, basse et enfin gauche, dans le sens des aiguilles d&#8217;une montre (<code>haute gauche basse droite</code>), toujours dans l&#8217;unité choisie plus haut.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Espace blanc maximal</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">En exportant l&#8217;analyse, l&#8217;application supprimer tous les blancs qui dépassent la taille précisée, pour ne pas avoir de « trous » dans le document. Voir <a href="#delete-white-spaces">Suppression des blancs</a>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mémorisation des réglages</p></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut consigner ces réglages pour qu&#8217;ils soient affichés par défaut chaque fois qu&#8217;on doit exporter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{S}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dernier système de la page.</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect4">
+<h5 id="_aspect_des_entêtes_et_pied_de_page">Aspect des entêtes et pied de page</h5>
+<div class="paragraph">
+<p>Chaque portion d&#8217;entête et de pied de page peut posséder son propre style en matière de police, de taille, de style et de couleur.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Il vaut mieux quand même éviter les trop grandes disparités qui enlaidissent une page.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Pour le modifier, il suffit de se placer dedans (dans l&#8217;onglet <em>Disposition</em> du panneau <em>Export</em>) et de régler les valeurs du champ de style de texte.</p>
+</div>
+<div class="paragraph">
+<p>Le bouton "Comme…" permet de recopier d&#8217;un coup tous les paramètres de style sur une autre portion.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_limites_des_marges">Limites des marges</h5>
+<div class="paragraph">
+<p>Si vous choisissez le type « Normal (KDP) » une marge rouge définit la limite pour placer des éléments. Dans un autre type, cette marge peut fluctuer et l&#8217;on peut placer l&#8217;élément où l&#8217;on veut.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_numéros_de_mesure">Numéros de mesure</h4>
 <hr>
+</div>
 </div>
 <div class="sect2">
 <h3 id="animation">Animation de l&#8217;analyse</h3>
