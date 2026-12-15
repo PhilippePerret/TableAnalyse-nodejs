@@ -11,8 +11,9 @@ import { t } from './i18n.js'
  * (colophon, à la fin).
  */
 export const CREDIT_KEYS = ['publisher', 'publisher_address', 'publisher_email', 'publisher_site', 'logo', 'layout', 'first_publication', 'legal_deposit', 'isbn', 'copyright', 'printer']
-// Rubriques de la page copyright (les autres : page crédits)
-export const COPYRIGHT_KEYS = ['copyright', 'first_publication', 'legal_deposit', 'isbn', 'publisher', 'publisher_address', 'publisher_email', 'publisher_site']
+// Rubrique de la page copyright : le copyright seul (les autres : page
+// crédits)
+export const COPYRIGHT_KEYS = ['copyright']
 // Rubriques écrites sans leur nom (valeur seule)
 const VALUE_ONLY = ['copyright', 'publisher', 'publisher_address', 'publisher_email', 'publisher_site']
 

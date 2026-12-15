@@ -95,8 +95,8 @@ T.test('panneau « Crédits » : rubriques classiques, ajout, suppression, enreg
   } finally { CreditsPanel.close() }
   await Credits.load()
   T.eq(Credits.valueOf('publisher'), 'Éditions du Préau', 'relu')
-  T.eq(Credits.lines(true), ['Éditions du Préau', 'ISBN : 978-2-00-000000-0', '© 2026 M. D.'], 'lignes de la page copyright')
-  T.eq(Credits.lines(false), ['Mise en page : P. M.', 'Illustration de couverture : J. D.'], 'lignes de la page crédits')
+  T.eq(Credits.lines(true), ['© 2026 M. D.'], 'page copyright : le copyright seul')
+  T.eq(Credits.lines(false), ['Éditions du Préau', 'Mise en page : P. M.', 'ISBN : 978-2-00-000000-0', 'Illustration de couverture : J. D.'], 'lignes de la page crédits')
   T.eq(Credits.lines(null).length, 5, 'toutes les lignes')
 })
 
