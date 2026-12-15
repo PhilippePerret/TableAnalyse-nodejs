@@ -979,12 +979,11 @@ div#variables_panel div.vars-add-row { line-height: 0; }
 body[class] div#variables_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
 /* Panneau « Crédits » (pages liminaires de l'export) : comme « Variables »
  */
-div#credits_panel { position: fixed; top: 100px; left: calc(50% - 320px); z-index: 4500; width: 640px; }
+div#credits_panel { position: fixed; top: 100px; left: calc(50% - 450px); z-index: 4500; width: 900px; }
 div#credits_panel table.vars-table { border-collapse: collapse; width: 100%; margin-top: 20px; font-size: 15px; border-bottom: 1px solid #c8c8c8; }
 div#credits_panel table.vars-table th { text-align: left; font-weight: 550; font-size: 13px; color: #555; padding: 6px 10px; border-bottom: 1px solid #ccc; }
 div#credits_panel table.vars-table td { padding: 6px 10px; border-bottom: 1px solid #e6e6e6; background: #fff; }
 div#credits_panel table.vars-table tbody tr:nth-child(even) td { background: #fbfbfb; }
-div#credits_panel table.vars-table td.name { width: 42%; }
 div#credits_panel span.vars-name { display: flex; align-items: center; gap: 8px; }
 div#credits_panel input.cell,
 body[class] div#credits_panel input.cell { border: none; background: transparent; padding: 0; width: 100%; font: inherit; box-shadow: none; outline: none; }
@@ -995,8 +994,24 @@ div#credits_panel span.vars-del { color: #999; cursor: pointer; }
 div#credits_panel span.vars-del:hover { color: #cc4870; }
 div#credits_panel div.vars-add-row { line-height: 0; }
 /* « + » collé à la ligne du bas de la table, coins carrés (charte) */
-body[class] div#credits_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
+body[class] div#credits_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; line-height: 1.2; }
 div#credits_panel span.credits-logo { display: flex; align-items: center; gap: 14px; }
+/* Table bord à bord ; police agrandie, lignes de même hauteur ; filets
+   verticaux discrets entre les champs ; « In » et « × » dans la ligne */
+div#credits_panel table.credits-table { width: calc(100% + 64px); margin-left: -32px; margin-right: -32px; table-layout: fixed; font-size: 17px; }
+div#credits_panel table.credits-table th { font-size: 14px; }
+div#credits_panel table.credits-table td { height: 31px; padding: 0 10px; box-sizing: border-box; }
+div#credits_panel table.credits-table th.c-name { box-sizing: content-box; }
+div#credits_panel table.credits-table th.c-mail { width: 250px; }
+div#credits_panel table.credits-table th.c-in { width: 40px; padding: 0; text-align: center; }
+div#credits_panel table.credits-table td.c-in { padding: 0; text-align: center; }
+body[class] div#credits_panel table.credits-table td.c-in input.vin { margin: 0; vertical-align: middle; }
+div#credits_panel table.credits-table th.c-del { width: 28px; }
+div#credits_panel table.credits-table td:nth-child(n+2):nth-child(-n+4), div#credits_panel table.credits-table th:nth-child(n+2):nth-child(-n+4) { border-right: 1px solid #f0f0f0; }
+body[class] div#credits_panel table.credits-table input.cell { font-size: 17px; }
+div#credits_panel table.credits-table input.cell::placeholder { color: #b0b0b0; }
+div#credits_panel span.credits-probe { position: absolute; visibility: hidden; white-space: nowrap; font-size: 17px; }
+div#credits_panel div.vars-add-row { margin: 4px 0 0 -32px; }
 div#credits_panel span.credits-logo-name { color: #666; }
 div#text_styles_panel div.text-styles-intro { margin-top: 20px; font-size: 15px; }
 div#text_styles_panel div.text-styles-intro + textarea.text-styles-code { margin-top: 8px; }

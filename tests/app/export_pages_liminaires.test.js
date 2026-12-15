@@ -71,10 +71,26 @@ T.test('panneau « Crédits » : rubriques classiques, ajout, suppression, enreg
   await CreditsPanel.open()
   try {
     const names = () => [...C().querySelectorAll('tbody input.vname')].map(i => i.value)
-    T.eq(names(), ['Éditeur', 'Adresse éditeur', 'Courriel éditeur', 'Site éditeur', 'Logo édition', 'Mise en page', 'Première publication', 'Dépôt légal', 'ISBN', 'Copyright', 'Imprimeur'], 'rubriques classiques')
+    T.eq(names(), ['Éditeur', 'Adresse éditeur', 'Site éditeur', 'Logo édition', 'Mise en page', 'Première publication', 'Dépôt légal', 'ISBN', 'Copyright', 'Imprimeur'], 'rubriques classiques (sans « Courriel éditeur »)')
     T.ok(C().querySelector('tr[data-key="logo"] button.credits-logo-choose'), 'logo : bouton « Choisir… »')
-    T.eq(C().querySelectorAll('span.vars-del').length, 11, 'toutes supprimables')
+    T.eq(C().querySelectorAll('span.vars-del').length, 10, 'toutes supprimables')
+    // Colonnes : « In » tout à gauche (cochée), nom sans entête, Valeur,
+    // Courriel ; table bord à bord ; colonne des noms à la largeur de
+    // « Première publication »
+    T.eq([...C().querySelectorAll('thead th')].map(th => th.textContent), ['In', '', 'Valeur', 'Courriel', ''], 'entêtes')
+    T.ok([...C().querySelectorAll('tbody td:first-child input.vin')].every(b => b.checked), '« In » coché par défaut, en première colonne')
+    const tb = C().querySelector('table.credits-table').getBoundingClientRect(), pr = C().getBoundingClientRect()
+    T.ok(Math.abs(tb.left - pr.left) < 2 && Math.abs(tb.right - pr.right) < 2, 'table bord à bord')
+    const fp = C().querySelector('tr[data-key="first_publication"] input.vname')
+    T.ok(fp.scrollWidth <= fp.clientWidth + 1 && fp.clientWidth - fp.scrollWidth < 8, `« Première publication » : étalon de la colonne (${fp.clientWidth}/${fp.scrollWidth})`)
+    T.eq(C().querySelector('tr[data-key="publisher"] input.vvalue').placeholder, 'Éditions du Préau', 'exemple de valeur')
+    T.ok(/@/.test(C().querySelector('tr[data-key="layout"] input.vmail').placeholder), 'exemple de courriel')
+    T.no(C().querySelector('tr[data-key="logo"] input.vmail.cell'), 'logo : pas de courriel')
+    T.eq(parseFloat(getComputedStyle(C().querySelector('tbody input.vname')).fontSize), 17, 'police agrandie')
     // Valeurs
+    C().querySelector('tr[data-key="layout"] input.vmail').value = 'pm@exemple.fr'
+    // ISBN hors de la page crédits (« In » décochée)
+    C().querySelector('tr[data-key="isbn"] input.vin').checked = false
     const set = (key, v) => { C().querySelector(`tr[data-key="${key}"] input.vvalue`).value = v }
     set('publisher', 'Éditions du Préau') ; set('copyright', '© 2026 M. D.') ; set('isbn', '978-2-00-000000-0') ; set('layout', 'P. M.')
     // Rubrique classique renommée, puis supprimée
@@ -96,8 +112,9 @@ T.test('panneau « Crédits » : rubriques classiques, ajout, suppression, enreg
   await Credits.load()
   T.eq(Credits.valueOf('publisher'), 'Éditions du Préau', 'relu')
   T.eq(Credits.lines(true), ['© 2026 M. D.'], 'page copyright : le copyright seul')
-  T.eq(Credits.lines(false), ['Éditions du Préau', 'Mise en page : P. M.', 'ISBN : 978-2-00-000000-0', 'Illustration de couverture : J. D.'], 'lignes de la page crédits')
-  T.eq(Credits.lines(null).length, 5, 'toutes les lignes')
+  T.eq(Credits.lines(false), ['Éditions du Préau', 'Mise en page : P. M.', '(pm@exemple.fr)', 'Illustration de couverture : J. D.'], 'page crédits : courriel entre parenthèses dessous, ISBN (non « In ») absent')
+  T.eq(Credits.lines(null), ['Éditions du Préau', 'Mise en page : P. M.', '(pm@exemple.fr)', '© 2026 M. D.', 'Illustration de couverture : J. D.'], 'sans page copyright : copyright compris')
+  T.ok(/email: pm@exemple.fr/.test(await T.readFile('credits.yaml')) && /in: false/.test(await T.readFile('credits.yaml')), 'courriel et « In » enregistrés')
 })
 
 T.test('pages produites : ordre, double page, contenus, table des matières, thèmes', async () => {
