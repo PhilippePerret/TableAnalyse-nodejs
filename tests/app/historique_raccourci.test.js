@@ -13,7 +13,7 @@ T.test('menus : ⌘⇧H aide, ⌘⇧M liste des marques, historique sans raccour
   walk(tree, [])
   T.eq(hits.H.length, 1, `un seul élément avec ⌘⇧H (${hits.H.join(' ; ')})`)
   T.ok(hits.H[0] && /Manuel|manuel|Aide/.test(hits.H[0]), `⌘⇧H : aide (${hits.H[0]})`)
-  T.eq(hits.M, ['Marque > Liste des marques…'], 'un seul élément avec ⌘⇧M : liste des marques')
+  T.eq(hits.M, ['Marques > Liste des marques…'], 'un seul élément avec ⌘⇧M : liste des marques')
   const appMenu = tree[0].submenu || []
   const hide = appMenu.find(i => i.role == 'hide')
   hide && T.eq(hide.accelerator, 'Command+H', '« Masquer » : ⌘H')

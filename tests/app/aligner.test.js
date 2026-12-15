@@ -5,7 +5,7 @@ const { AObjet } = await T.imp('AObjet')
 const { Cancel } = await T.imp('CancelManager')
 
 const bottomOf = m => m.top + m.obj.offsetHeight
-const choose = label => T.invoke('test:appMenu', {path: ['Marque', 'Aligner', label], click: true})
+const choose = label => T.invoke('test:appMenu', {path: ['Marques', 'Aligner', label], click: true})
 
 const a = await T.mark({type: 'acc', content: 'C', top: 150, left: 300})
 const b = await T.mark({type: 'acc', content: 'G7', top: 190, left: 600})

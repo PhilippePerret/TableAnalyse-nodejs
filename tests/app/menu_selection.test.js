@@ -19,7 +19,7 @@ T.test('menu principal « Sélection » : libellés exacts', async () => {
     const it = await item(label)
     T.eq(it && it.label, label, label)
   }
-  T.eq(await T.invoke('test:appMenu', {path: ['Marque', 'Sélection']}).catch(() => 'absent'), 'absent', 'pas dans le menu « Marque »')
+  T.eq(await T.invoke('test:appMenu', {path: ['Marques', 'Sélection']}).catch(() => 'absent'), 'absent', 'pas dans le menu « Marques »')
 })
 
 T.test('« Sélectionner même type » : seulement avec une seule marque sélectionnée', async () => {
