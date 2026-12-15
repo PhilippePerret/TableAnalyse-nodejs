@@ -1160,7 +1160,7 @@ variables:
 voice_menu:
   activate:   "启用"
   deactivate: "停用"
-  mic:        "麦克风已打开"
+  mic:        "麦克风已打开 (m m)"
   help:       "帮助"
 voice:
   listening:  "正在聆听"

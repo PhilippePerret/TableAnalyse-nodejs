@@ -1161,7 +1161,7 @@ variables:
 voice_menu:
   activate:   "Enable"
   deactivate: "Disable"
-  mic:        "Microphone open"
+  mic:        "Microphone open (m m)"
   help:       "Help"
 voice:
   listening:  "Listening"

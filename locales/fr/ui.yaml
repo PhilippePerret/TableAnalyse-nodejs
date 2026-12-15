@@ -1162,7 +1162,7 @@ variables:
 voice_menu:
   activate:   "Activer"
   deactivate: "Désactiver"
-  mic:        "Micro ouvert"
+  mic:        "Micro ouvert (m m)"
   help:       "Aide"
 voice:
   listening:  "À l’écoute"

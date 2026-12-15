@@ -1160,7 +1160,7 @@ variables:
 voice_menu:
   activate:   "有効にする"
   deactivate: "無効にする"
-  mic:        "マイクオン"
+  mic:        "マイクオン (m m)"
   help:       "ヘルプ"
 voice:
   listening:  "聞き取り中"

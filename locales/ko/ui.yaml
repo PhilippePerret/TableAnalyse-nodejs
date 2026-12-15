@@ -1160,7 +1160,7 @@ variables:
 voice_menu:
   activate:   "사용"
   deactivate: "사용 안 함"
-  mic:        "마이크 켜짐"
+  mic:        "마이크 켜짐 (m m)"
   help:       "도움말"
 voice:
   listening:  "듣는 중"
