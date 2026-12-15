@@ -191,11 +191,6 @@ Pour la commande vocale, comme pour les accords, l'harmonie doit être spécifi�
 
 NOTE: Comme pour les accords, si un silence trop long (> 3 s) est placé entre les informations, l'harmonie sera incomplète voire fausse. Ou, pour le dire autrement : les différentes caractéristiques de l'harmonie doivent être énoncées avec moins de 3 secondes entre chaque caractéristique.
 
-[[comvoc-types-sans-valeur]]
-==== Liste des types sans valeur ====
-
-Ces types peuvent être posés sous la souris (ou à l'endroit spécifié) simplement en les nommant.
-
 [[comvoc-types-with-valeur]]
 ==== Liste des types avec valeur ====
 

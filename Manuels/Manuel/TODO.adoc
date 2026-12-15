@@ -57,22 +57,13 @@ TUTORIEL : Faire des images de code
   * par des extraits (type de marque)
   * par du code MUS (montrer comment charger le mode d'emploi)
 
-MANUEL
-  c. Décrire comment faire la table des matières
-    * bien dire qu'un titre n'est jamais implicite (pour donner le maximum de souplesse)
-
 MANUEL : MANQUES
  30. Note de texte : absente de l'annexe des types (types-marques.adoc) et de l'annexe des raccourcis (⇧ + l, sous-types lettre / numéro).
  31. Textes : sous-types Mini, Numéro de mesure, En marge (index) non décrits (textes.adoc).
  32. Types de note : liste et sens non décrits (type-note.adoc) ; annexe des sous-types « TODO À compléter » (4 cadences sur 7).
  35. Historique de l'analyse : TODO image + boutons (Supprimer, Montrer l'état, Revenir à cet état).
- 36. « Options > Historique des annulations » : non décrit.
- 37. Panneau de valeur de la marque : « Ce panneau ressemble en général à ça : » sans image.
- 38. Commande vocale : section « Liste des types sans valeur » vide.
  39. Menus non décrits : « Marque > Aligner le texte », « Marque > Bords », nom du sous-menu « Ajuster » (répartition), « Délier », « Aller au début / à la fin de la portion » (menu contextuel), « Recharger l'image » (marque image), « Marque > Corriger l'image du système ».
  40. Partage : groupes d'adresses, « Rejoindre… » (code), demander / passer / reprendre la main (⌘⇧s), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
  41. Préférences non décrites : Mise à jour automatique (« Vérifier la version »), Aide (format du manuel), Délai entre parties, Signe avant note, « Dans les textes » (mes. 12 / mesure 12), tailles des lettres cerclées et des numéros de note.
- 42. Raccourcis absents de l'annexe : ⌘⇧k (saisie rapide), ⌘⌥v (variables), ⌘⇧v (commande vocale).
- 43. Tutoriel (Manuels/Tutoriel_ScoreAnalyse.md) : toujours les commandes terminal Ruby.
 
 ////

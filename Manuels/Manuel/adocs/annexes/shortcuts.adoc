@@ -212,6 +212,16 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Table d'analyse
 | 
 
+| `⌘ ⇧ k`
+| Pour la saisie rapide des marques, à l'aide d'un bout de clavier.
+| Table d'analyse
+|
+
+| `⌘ + ⇧ + v`
+| Activation de la commande vocale.
+| Table d'analyse
+| 
+
 4+| **Panneau des types de marque**
 
 | `a`
@@ -815,5 +825,12 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Envoie le message
 | Partage : champ de discussion
 | ⇧ + Entrée : retour à la ligne.
+
+4+| **Divers**
+
+| `⌘ + ⌥ + v`
+| Définition des variables
+| Pour les textes.
+|
 
 |====

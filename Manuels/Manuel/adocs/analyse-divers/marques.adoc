@@ -233,8 +233,6 @@ Notez que pour __sortir__ momentanément du blocage — i.e. pour ajouter une m
 
 La plupart des marques nécessitent une valeur propre. C'est l'accord et sa nature, c'est le degré harmonique, c'est le nom du motif, etc. Seules quelques marques (le type de la note, certaines marques de <<tags-mep, mise en forme>>) ne la nécessite pas.
 
-Ce panneau ressemble en génénal à ça : 
-
 [[tags-suggestions]]
 ===== Valeurs suggérées =====
 

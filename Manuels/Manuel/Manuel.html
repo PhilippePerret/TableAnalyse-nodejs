@@ -548,6 +548,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#all-features">Aperçu de toutes les fonctionnalités</a></li>
 <li><a href="#best-practices">Meilleures pratiques</a></li>
+<li><a href="#cancelation">Annulations</a></li>
 </ul>
 </div>
 </div>
@@ -1545,7 +1546,21 @@ Il vaut mieux quand même éviter les trop grandes disparités qui enlaidissent 
 </div>
 <div class="sect2">
 <h3 id="analyse-tdm">Table des matières</h3>
-
+<div class="paragraph">
+<p>Pour produire le contenu de la table des matières, on doit placer des titres sur la table d&#8217;analyse. Il suffit pour cela de placer des marques de type « Texte » en réglant leur contenu à <code>= titre niveau 1 =</code> pour les titres de niveau 1 ou <code>== titre niveau 2 ==</code> pour les titres de niveau 2.</p>
+</div>
+<div class="sect3">
+<h4 id="_aucun_titre_par_défaut">Aucun titre par défaut</h4>
+<div class="paragraph">
+<p><strong><em>Table d’Analyse</em></strong> a ceci de particulier qu&#8217;il n&#8217;y a aucun titre par défaut. Si on veut un titre, il faut obligatoirement d&#8217;introduire sur la table elle-même. Que ce soit pour la table des matières elle-même ou toutes les autres pages.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_exporter_la_table_des_matières">Exporter la table des matières</h4>
+<div class="paragraph">
+<p>Pour que la table des matières soit exportée, il faut cocher la case « Table des matières » dans l&#8217;onglet « Fichier », section « Pages liminaires ».</p>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="analyse-historique">Historique de l&#8217;analyse</h3>
@@ -2686,9 +2701,6 @@ Notez que cette méthode a l&#8217;inconvénient d&#8217;être exclusive, c&#821
 <h4 id="tag-value-panel">Panneau d&#8217;entrée de la valeur de la marque</h4>
 <div class="paragraph">
 <p>La plupart des marques nécessitent une valeur propre. C&#8217;est l&#8217;accord et sa nature, c&#8217;est le degré harmonique, c&#8217;est le nom du motif, etc. Seules quelques marques (le type de la note, certaines marques de <a href="#tags-mep">mise en forme</a>) ne la nécessite pas.</p>
-</div>
-<div class="paragraph">
-<p>Ce panneau ressemble en génénal à ça :</p>
 </div>
 <div class="sect4">
 <h5 id="tags-suggestions">Valeurs suggérées</h5>
@@ -5430,12 +5442,6 @@ Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les 
 </div>
 </div>
 <div class="sect3">
-<h4 id="comvoc-types-sans-valeur">Liste des types sans valeur</h4>
-<div class="paragraph">
-<p>Ces types peuvent être posés sous la souris (ou à l&#8217;endroit spécifié) simplement en les nommant.</p>
-</div>
-</div>
-<div class="sect3">
 <h4 id="comvoc-types-with-valeur">Liste des types avec valeur</h4>
 <div class="paragraph">
 <p>Ces types peuvent être posés sous la souris (ou à l&#8217;endroit spécifié) en les nommant puis en donnant la valeur de leur contenu.</p>
@@ -6161,6 +6167,18 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + v</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Colle la marque copiée sous la souris</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ ⇧ k</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour la saisie rapide des marques, à l&#8217;aide d&#8217;un bout de clavier.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activation de la commande vocale.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -6898,6 +6916,15 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Envoie le message</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partage : champ de discussion</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + Entrée : retour à la ligne.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Divers</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⌥ + v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définition des variables</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour les textes.</p></td>
+<td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
 </table>
@@ -11503,6 +11530,24 @@ Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </div>
 <div class="paragraph">
 <p>Mettre la <a href="#reglette-method">réglette</a> en bas pour pouvoir la déplacer sur le système à chiffrer et disposer, juste sous la main, des marques fréquentes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="cancelation">Annulations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On peut annuler la plupart des opérations de façon classique avec le raccourci <code>⌘ + z</code> ou le menu « Édition &gt; Annuler ».</p>
+</div>
+<div class="paragraph">
+<p>On peut afficher l&#8217;historique de fabrication de l&#8217;analyse qui permet de supprimer des éléments ou de revenir à un état précédent. Pour l&#8217;afficher :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez le menu « Analyse &gt; Historique de l&#8217;analyse… ».</p>
+</li>
+</ul>
 </div>
 </div>
 </div>

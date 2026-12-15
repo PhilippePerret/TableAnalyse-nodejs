@@ -1,0 +1,8 @@
+[[cancelation]]
+== Annulations ==
+
+On peut annuler la plupart des opérations de façon classique avec le raccourci `⌘ + z` ou le menu « Édition > Annuler ».
+
+On peut afficher l'historique de fabrication de l'analyse qui permet de supprimer des éléments ou de revenir à un état précédent. Pour l'afficher : 
+
+* activez le menu « Analyse > Historique de l'analyse… ».
