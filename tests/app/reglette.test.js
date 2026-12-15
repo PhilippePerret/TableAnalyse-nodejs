@@ -37,9 +37,9 @@ for ( const [c, n] of [['G7', 3], ['Dm7', 2]] ) for ( let i = 0 ; i < n ; ++i ) 
 for ( const [c, n] of [['V/V', 3], ['II7', 2]] ) for ( let i = 0 ; i < n ; ++i ) made.push(await T.mark({type: 'har', content: c, top: 800, left: 200 + made.length * 60}))
 await T.wait(300)
 
-T.test('préférences : section « Réglette des accords et harmonies » (après « Marques »), libellés et choix exacts', async () => {
+T.test('préférences : section « Réglette des accords et harmonies » (après « Numéros de mesure », #493), libellés et choix exacts', async () => {
   const titles = [...panel().querySelectorAll('div.pref-group')].map(d => d.textContent)
-  T.eq(titles[titles.indexOf('Marques') + 1], 'Réglette des accords et harmonies', 'section')
+  T.eq(titles[titles.indexOf('Numéros de mesure') + 1], 'Réglette des accords et harmonies', 'section')
   const group = [...panel().querySelectorAll('div.pref-group')].find(d => d.textContent == 'Réglette des accords et harmonies')
   const labels = []
   for ( let e = group.nextElementSibling ; e && !e.classList.contains('pref-group') ; e = e.nextElementSibling ) {

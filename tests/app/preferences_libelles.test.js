@@ -25,9 +25,10 @@ T.test('« Ajuster en hauteur » en premier dans la section de l’alignement', 
 
 T.test('section « Taille des marques »', async () => {
   T.ok(groups().some(e => e.textContent == 'Taille des marques'), 'titre de la section')
-  // Section « Marques » juste après (#309)
-  const titles = groups().map(e => e.textContent)
-  T.eq(titles[titles.indexOf('Taille des marques') + 1], 'Marques', 'section « Marques » ensuite')
+})
+
+T.test('ordre des sections (#493)', async () => {
+  T.eq(groups().map(e => e.textContent), ['Général', 'Marques', 'Notation des accords', 'Grille et alignement', 'Commande vocale', 'Numéros de mesure', 'Réglette des accords et harmonies', 'Systèmes', 'Taille des marques', 'Forme', 'Textes longs', 'Mise en page', 'Traits', 'Couleurs', 'Fenêtre à l’ouverture', 'Animation'], 'sections')
 })
 
 T.test('« Création d’une nouvelle marque » en tête de la section « Marques » (#352)', async () => {

@@ -370,8 +370,9 @@ T.test('préférence « Micro de commande vocale » : « ouvert à l’activatio
   T.eq(row && row.querySelector('label.cb-label').textContent, 'ouvert à l’activation', 'libellé de la case')
   const groups = Array.from(document.querySelectorAll('#preferences-panel div.pref-group, #preferences-panel div.type-valeur'))
   const heads = groups.filter(e => e.classList.contains('pref-group'))
-  T.eq(heads[1] && heads[1].textContent.trim(), 'Commande vocale', 'section « Commande vocale » sous « Général »')
-  const start = groups.indexOf(heads[1]), end = groups.indexOf(heads[2])
+  const iv = heads.findIndex(h => h.textContent.trim() == 'Commande vocale')
+  T.eq(heads[iv - 1] && heads[iv - 1].textContent.trim(), 'Grille et alignement', 'section « Commande vocale » sous « Grille et alignement » (#493)')
+  const start = groups.indexOf(heads[iv]), end = groups.indexOf(heads[iv + 1])
   T.ok(groups.indexOf(row) > start && groups.indexOf(row) < end, 'micro dans « Commande vocale »')
   Preferences.set('voice_mic_open', false)
   T.no(Voice.micAtActivation(), 'décochée : micro fermé à l’activation')
@@ -393,7 +394,8 @@ T.test('préférence « Délai max entre parties de commande » : 1 s par défau
   T.eq((await T.imp('Preferences_AppData')).PreferencesAppData.voice_delay.step, 0.1, 'au dixième')
   const groups = Array.from(document.querySelectorAll('#preferences-panel div.pref-group, #preferences-panel div.type-valeur'))
   const heads = groups.filter(e => e.classList.contains('pref-group'))
-  T.ok(groups.indexOf(row) > groups.indexOf(heads[1]) && groups.indexOf(row) < groups.indexOf(heads[2]), 'section « Commande vocale »')
+  const iv = heads.findIndex(h => h.textContent.trim() == 'Commande vocale')
+  T.ok(groups.indexOf(row) > groups.indexOf(heads[iv]) && groups.indexOf(row) < groups.indexOf(heads[iv + 1]), 'section « Commande vocale »')
   // Branchement : « accord » attend la suite le temps du délai, puis la
   // marque est créée
   const before = new Set(AObjet.items.map(m => m.id))

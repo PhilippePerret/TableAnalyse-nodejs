@@ -77,14 +77,14 @@ const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglet
 const LONG_TEXT_KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color'].map(k => `long_text_${k}`)
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
-  , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
-  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
-  , {id: 'systems',  keys: ['lock_systems', 'systeme_width', 'top_first_system', 'distance_systemes', 'max_table_blank', 'export_systems_gap']}
-  , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure', 'measure_in_texts']}
-  , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
-  , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
   , {id: 'mark_values', keys: ['mark_creation_click', 'harmony_values', 'marks_suggestions']}
+  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
+  , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
+  , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
+  , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure', 'measure_in_texts']}
   , {id: 'reglette', keys: REGLETTE_KEYS}
+  , {id: 'systems',  keys: ['lock_systems', 'systeme_width', 'top_first_system', 'distance_systemes', 'max_table_blank', 'export_systems_gap']}
+  , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
   , {id: 'form',     keys: ['form_height_1', 'form_height_2', 'form_height_3', 'form_position']}
   , {id: 'long_texts', keys: LONG_TEXT_KEYS}
   , {id: 'layout',   keys: [1, 2, 3].flatMap(n => ['font', 'size', 'before', 'after'].map(k => `layout_title_${n}_${k}`))}

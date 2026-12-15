@@ -19,9 +19,9 @@ const editor = type => {
   return ed.editorOfAMarkContent
 }
 
-T.test('préférences : section « Marques » après « Taille des marques », valeur par défaut', async () => {
+T.test('préférences : section « Marques » après « Général », valeur par défaut', async () => {
   const titles = [...panel().querySelectorAll('div.pref-group')].map(d => d.textContent)
-  const i = titles.indexOf('Taille des marques')
+  const i = titles.indexOf('Général')
   T.eq(titles[i + 1], 'Marques', 'section suivante')
   const lab = panel().querySelector('label[for="pref-harmony_values"]')
   T.eq(lab && lab.textContent, 'Harmonies par défaut', 'libellé')
