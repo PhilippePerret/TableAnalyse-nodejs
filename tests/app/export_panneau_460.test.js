@@ -12,7 +12,7 @@ T.test('onglets, sections et colonnes', async () => {
     T.eq([...P().querySelectorAll('div.tabs-bar button.tab')].map(b => b.textContent), ['Fichier', 'Disposition'], 'deux onglets')
     const cols = [...P().querySelectorAll('div.tab-pane[data-tab="file"] div.export-col')]
     T.eq(cols.length, 2, 'deux colonnes')
-    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.firstChild.textContent)), [['Fichier exporté', 'Options'], ['Mesures', 'Pages liminaires', 'Numérotation des pages']], 'sections')
+    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.firstChild.textContent)), [['Fichier exporté', 'Options', 'Numérotation des pages'], ['Mesures', 'Pages liminaires']], 'sections')
     T.ok(cols[0].querySelector('#export_blanks') && cols[0].querySelector('#export_reduce') && cols[0].querySelector('#export_color'), 'options : trois cases')
     T.ok(cols[1].querySelector('#export_measures_position') && cols[1].querySelector('#export_measures_all'), 'mesures')
     T.eq(P().querySelector('label[for="export_reduce"]').textContent, 'Réduire taille fichier', 'libellé')

@@ -28,7 +28,7 @@ T.test('panneau d’export : section « Pages liminaires »', async () => {
   Exporter.ask()
   try {
     const cols = [...P().querySelectorAll('div.tab-pane[data-tab="file"] div.export-col')]
-    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.firstChild.textContent)), [['Fichier exporté', 'Options'], ['Mesures', 'Pages liminaires', 'Numérotation des pages']], 'sections')
+    T.eq(cols.map(c => [...c.querySelectorAll('.export-section-title')].map(t => t.firstChild.textContent)), [['Fichier exporté', 'Options', 'Numérotation des pages'], ['Mesures', 'Pages liminaires']], 'sections (numérotation sous « Options », #485)')
     T.no(cols[0].querySelector('#export_theme'), 'thème hors de « Fichier exporté »')
     const sec = P().querySelector('div.export-liminary-section')
     T.ok(sec.querySelector('.export-section-title #export_credits'), '« Crédits… » dans le titre de la section')

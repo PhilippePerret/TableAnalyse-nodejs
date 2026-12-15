@@ -426,6 +426,9 @@ class ExporterClass {
       , check(colorBox, T('color'), 'export-color-row')
       , check(reduceBox, T('reduce'), 'pdf-only export-reduce-row disabled')
       , check(blanksBox, T('blanks'), 'export-blanks-row', [blanksMax])
+      // (sous « Options », #485)
+      , section(T('sec_numbering'))
+      , DCreate('DIV', {class: 'row export-num-row', inner: [DCreate('LABEL', {text: T('number_pages')}), DCreate('DIV', {class: 'fields column', inner: numBoxes})]})
     ]})
     const colNums = DCreate('DIV', {class: 'rows export-col', inner: [
         section(T('sec_measures'))
@@ -437,8 +440,6 @@ class ExporterClass {
       , DCreate('DIV', {class: 'row export-section export-liminary-section', inner: [DCreate('DIV', {class: 'export-section-title', inner: [DCreate('SPAN', {text: T('sec_liminary')}), btnCredits]})]})
       , row(T('theme'), selTheme)
       , DCreate('DIV', {class: 'row export-limin-row', inner: [DCreate('LABEL', {text: T('liminary_pages')}), DCreate('DIV', {class: 'fields column', inner: liminChoices})]})
-      , section(T('sec_numbering'))
-      , DCreate('DIV', {class: 'row export-num-row', inner: [DCreate('LABEL', {text: T('number_pages')}), DCreate('DIV', {class: 'fields column', inner: numBoxes})]})
     ]})
 
     /* --- Onglet « Disposition » --- */
