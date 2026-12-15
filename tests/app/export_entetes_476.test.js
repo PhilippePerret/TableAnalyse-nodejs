@@ -19,6 +19,20 @@ T.test('marques des portions', async () => {
   T.eq(hfText('{x} fixe', {}), '{x} fixe', 'texte fixe gardé')
 })
 
+T.test('{T} {C} {A} : titre, compositeur, analyste (#482)', async () => {
+  const { Current } = await T.imp('Current')
+  T.eq(hfText('{T} — {C} — {A}', {T: 'Sonate', C: 'Mozart', A: 'M. D.'}), 'Sonate — Mozart — M. D.', 'remplacées')
+  Object.assign(Current.analyse.infos, {piece_title: 'Sonate K. 545', composer: 'Mozart', analyst: 'Marie Durand'})
+  Exporter.remember({export_page_format: 'A4', export_page_orientation: 'portrait', export_page_margin: 15, export_double_page: false})
+  const opts = Object.assign(exportOptionsFromPrefs(), {headers: HF({header: ['{T}', '{C}', '{A}']}), liminary: null})
+  const stage = new Stage() ; await stage.build() ; stage.respace(opts)
+  try {
+    const layout = stage.layout(opts)
+    T.eq(stage.headerFooter(layout, 0).header, ['Sonate K. 545', 'Mozart', 'Marie Durand'], 'entête de la page')
+    T.includes((await stage.pdfData(layout)).code_html, 'Marie Durand', 'PDF')
+  } finally { stage.remove() ; restore() }
+})
+
 T.test('panneau : portions dans le schéma (A–F, GA–DF), style par portion, « Numéroter », enregistrement', async () => {
   Exporter.remember({export_double_page: false, export_document: 'printer', export_page_margin: 25, export_headers: JSON.stringify({footer: ['', 'p. {p}', '']}), export_no_num_blank: true, export_no_num_liminary: false, export_no_num_toc: true})
   Exporter.ask()

@@ -205,7 +205,8 @@ export function headersFromPrefs(){
 /**
  * Texte d'une portion : marques {p} (page), {P} (nombre de pages), {m}
  * {M} (première et dernière mesures de la page), {s} {S} (premier et
- * dernier systèmes de la page) remplacées par +info+
+ * dernier systèmes de la page), {T} {C} {A} (titre de la pièce,
+ * compositeur, analyste, #482) remplacées par +info+
  */
 export function hfText(str, info){
   return String(str || '').replace(/\{([pPmMsS])\}/g, (all, k) => {
@@ -1588,7 +1589,8 @@ export class Stage {
       const r = sys.obj.getBoundingClientRect()
       return Forme.measureNumberAt(sys, end ? Forme.systemEndX(sys) - 1 : r.left + 1)
     }
-    const info = {p: index + 1, P: layout.slices.length, s: pos(first), S: pos(last), m: measureAt(first, false), M: measureAt(last, true)}
+    const infos = (Analyse.current && Analyse.current.infos) || {}
+    const info = {p: index + 1, P: layout.slices.length, s: pos(first), S: pos(last), m: measureAt(first, false), M: measureAt(last, true), T: infos.piece_title || null, C: infos.composer || null, A: infos.analyst || null}
     // Double page : pages paires (verso) ; lignes verso vides : celles du recto
     const verso = layout.double && index % 2 == 1
     const useVerso = k => verso && hf[`${k}_verso`].some(v => String(v).trim())
