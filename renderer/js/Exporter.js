@@ -22,6 +22,7 @@ import { FormeBuilder } from './FormeBuilder.js'
 import { Pagination } from './Pagination.js'
 import { emit } from './events.js'
 import { CreditsPanel } from './CreditsPanel.js'
+import { INCLUDE_REG } from './Variables.js'
 import { Credits } from './Credits.js'
 /**
 
@@ -1568,6 +1569,15 @@ export class Stage {
     if ( legend && hf.noNumNomenclature ) numbered = false
     if ( legend && this.legendNum == 'no-num' ) numbered = false
     if ( legend && this.legendNum == 'num' ) numbered = true
+    // Texte incluant un fichier (#477) : « {include(…) no-num} » : page non
+    // numérotée ; « {include(…) num} » : numérotée
+    const incl = items.map(i => {
+      const m = i.el.id.match(/^amark-(\d+)$/)
+      const ao = m && AObjet.get(Number(m[1]))
+      return ao ? [...String(ao.content || '').matchAll(INCLUDE_REG)].map(x => (x[2] || '').toLowerCase()) : []
+    }).flat()
+    if ( incl.includes('no-num') ) numbered = false
+    if ( incl.includes('num') ) numbered = true
     if ( !numbered ) return null
     // Systèmes et mesures de la page
     const systems = items.map(i => i.el.id.match(/^systeme-(\d+)$/)).filter(Boolean).map(m => Systeme.all.find(s => s.index == Number(m[1]))).filter(Boolean)

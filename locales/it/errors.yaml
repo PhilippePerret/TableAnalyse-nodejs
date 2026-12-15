@@ -79,3 +79,5 @@ voice:
   no_microphone: "Accesso al microfono negato: consentirlo nelle impostazioni di sistema (Privacy > Microfono)."
   silent_microphone: "Il microfono non trasmette alcun suono (disattivato, scollegato o bloccato dal sistema)."
   crashed: "Il riconoscimento vocale si è interrotto inaspettatamente."
+# Fichier inclus dans un texte (#477)
+include_missing: "File da includere introvabile: «%{path}» (percorso relativo alla cartella dell'analisi, mai assoluto)."

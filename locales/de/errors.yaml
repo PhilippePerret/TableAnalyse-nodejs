@@ -79,3 +79,5 @@ voice:
   no_microphone: "Mikrofonzugriff verweigert: in den Systemeinstellungen erlauben (Datenschutz > Mikrofon)."
   silent_microphone: "Das Mikrofon überträgt keinen Ton (stummgeschaltet, nicht angeschlossen oder vom System blockiert)."
   crashed: "Die Spracherkennung wurde unerwartet beendet."
+# Fichier inclus dans un texte (#477)
+include_missing: "Einzubindende Datei nicht gefunden: „%{path}“ (Pfad relativ zum Analyseordner, nie absolut)."

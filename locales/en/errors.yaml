@@ -79,3 +79,5 @@ voice:
   no_microphone: "Microphone access denied: allow it in the system settings (Privacy > Microphone)."
   silent_microphone: "The microphone transmits no sound (muted, unplugged or blocked by the system)."
   crashed: "Speech recognition stopped unexpectedly."
+# Fichier inclus dans un texte (#477)
+include_missing: "File to include not found: “%{path}” (path relative to the analysis folder, never absolute)."

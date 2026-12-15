@@ -79,3 +79,5 @@ voice:
   no_microphone: "Accès au micro refusé : l’autoriser dans les réglages du système (Confidentialité > Micro)."
   silent_microphone: "Le micro ne transmet aucun son (micro coupé, débranché ou bloqué par le système)."
   crashed: "La reconnaissance vocale s’est arrêtée inopinément."
+# Fichier inclus dans un texte (#477)
+include_missing: "Fichier à inclure introuvable : « %{path} » (chemin relatif au dossier de l'analyse, jamais absolu)."

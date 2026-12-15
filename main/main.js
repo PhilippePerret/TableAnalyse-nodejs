@@ -973,6 +973,14 @@ function registerIpc(){
     handle('test:realClipboard', () => clipboard.readText())
     // Fichier de l'application (+from+) copié dans le dossier de l'analyse
     // (+to+), p.e. une police dans « fonts »
+    // Fichier écrit dans le dossier de l'analyse (+rel+ : relatif, « ../ »
+    // permis), #477
+    handle('test:writeAnalyseFile', ({rel, text}) => {
+      const dest = path.resolve(requireCurrent().path, rel)
+      fs.mkdirSync(path.dirname(dest), {recursive: true})
+      fs.writeFileSync(dest, String(text))
+      return dest
+    })
     handle('test:copyToAnalyse', ({from, to}) => {
       const dest = path.join(requireCurrent().path, to)
       fs.mkdirSync(path.dirname(dest), {recursive: true})
@@ -1094,6 +1102,17 @@ function registerIpc(){
     fs.copyFileSync(res.filePaths[0], path.join(dir, name))
     written()
     return {rel: `credits/${name}`, original: path.basename(res.filePaths[0])}
+  })
+
+  // Fichier inclus dans un texte (#477) : chemin relatif au dossier de
+  // l'analyse (« ../ » permis), jamais absolu. Contenu, ou null
+  handle('analyse:readInclude', ({rel}) => {
+    if ( !current ) return null
+    rel = String(rel || '').trim()
+    if ( !rel || path.isAbsolute(rel) || /^~|^[a-z]:/i.test(rel) ) return null
+    const f = path.resolve(current.path, rel)
+    if ( !fs.existsSync(f) || !fs.statSync(f).isFile() ) return null
+    return fs.readFileSync(f, 'utf8').replace(/\r\n?/g, '\n')
   })
 
   // Feuille de styles des textes longs de l'analyse (#397) : styles.css

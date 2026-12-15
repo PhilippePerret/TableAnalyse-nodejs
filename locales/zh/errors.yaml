@@ -79,3 +79,5 @@ voice:
   no_microphone: "麦克风访问被拒绝：请在系统设置中允许（隐私 > 麦克风）。"
   silent_microphone: "麦克风没有传输任何声音（已静音、未连接或被系统阻止）。"
   crashed: "语音识别意外停止。"
+# Fichier inclus dans un texte (#477)
+include_missing: "找不到要包含的文件：“%{path}”（相对于分析文件夹的路径，不能是绝对路径）。"

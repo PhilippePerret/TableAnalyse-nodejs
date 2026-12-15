@@ -37,6 +37,11 @@ const hasVariable = ao => ao.isMark && !!ao.data.variable
 const MEASURE_SUFFIX = /^(.+)-(start|end|length|count)$/
 
 const VARIABLE_REG = /\{([\p{L}\p{N}_\-]+)\}/gu
+// Fichier inclus (#477) : {include(<chemin relatif>)}, {include(<chemin>)
+// no-num} (pages de l'export qui le contiennent non numérotées), {include(
+// <chemin>) num} (numérotées). Chemin relatif au dossier de l'analyse (il
+// peut en sortir : « ../ »), jamais absolu. Texte au format des textes.
+export const INCLUDE_REG = /\{\s*include\(\s*([^)]+?)\s*\)(?:\s+(no-num|num))?\s*\}/gi
 // Mesure(s), système(s), page(s) d'une marque : {mesure(<ref>)},
 // {mesures(<ref>)}, {systeme(<ref>)}, {page(<ref>)}… +ref+ : variable
 // d'une ou plusieurs marques (#401), sinon note de texte (« a » : lettre
@@ -240,9 +245,38 @@ export class Variables {
   }
   static missingNotes = new Set()
 
+  // Fichiers inclus (#477) : chemin => contenu (null : introuvable ou
+  // refusé), relus à chaque actualisation (cf. refresh)
+  static includes = new Map()
+  static async loadInclude(rel){
+    if ( this.loadingIncludes.has(rel) ) return
+    this.loadingIncludes.add(rel)
+    let content = null
+    try { content = await invoke('analyse:readInclude', {rel}) } catch(err) { content = null }
+    // (lignes : comme dans le texte des marques)
+    null !== content && (content = String(content).replace(/\n/g, '__RET__'))
+    this.loadingIncludes.delete(rel)
+    const before = this.includes.get(rel)
+    this.includes.set(rel, content)
+    if ( null === content && !this.includeErrors.has(rel) ) {
+      this.includeErrors.add(rel)
+      erreur(t('errors.include_missing', {path: rel}))
+    }
+    if ( null !== content ) this.includeErrors.delete(rel)
+    before !== content && this.refreshMarks()
+  }
+  static loadingIncludes = new Set()
+  static includeErrors = new Set()
+
   // @return +str+ dont les variables connues sont remplacées
   static replaceIn(str){
     if ( !str || !String(str).includes('{') ) return str
+    str = String(str).replace(INCLUDE_REG, (tout, rel) => {
+      const key = rel.trim()
+      if ( !this.includes.has(key) ) { this.loadInclude(key) ; return tout }
+      const content = this.includes.get(key)
+      return null === content ? tout : content
+    })
     str = String(str).replace(REF_REG, (tout, w, ref) => ({measure: () => this.measureRef(ref), system: () => this.systemRef(ref), page: () => this.pageRef(ref)})[REF_KIND(w)]() ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {
       const value = this.valueOf(name)
@@ -256,11 +290,9 @@ export class Variables {
    */
   static refresh(){
     this.missingNotes = new Set()
-    AObjet.each(ao => {
-      if ( ao.isMark && ao.contentSpan && String(ao.content || '').includes('{') ) {
-        ao.contentSpan.innerHTML = ao.formated_content
-      }
-    })
+    // (fichiers inclus relus : modifiés hors de l'application, #477)
+    ;[...this.includes.keys()].forEach(rel => this.loadInclude(rel))
+    this.refreshMarks()
     // Notes de texte introuvables ({mesure(x)}) : signalées une fois
     // (de nouveau si elles manquent encore après avoir été trouvées), #465
     const shown = this._missingShown || new Set()
@@ -271,6 +303,15 @@ export class Variables {
     // Pages de l'export demandées par un texte : calculées, puis textes
     // réécrits
     if ( Pagination.stale && Pagination.needed ) Pagination.compute().then(() => Pagination.stale || this.refresh())
+  }
+
+  // Marques dont le texte contient une variable : réaffichées
+  static refreshMarks(){
+    AObjet.each(ao => {
+      if ( ao.isMark && ao.contentSpan && String(ao.content || '').includes('{') ) {
+        ao.contentSpan.innerHTML = ao.formated_content
+      }
+    })
   }
 
   /**

@@ -79,3 +79,5 @@ voice:
   no_microphone: "マイクへのアクセスが拒否されました：システム設定で許可してください（プライバシー > マイク）。"
   silent_microphone: "マイクから音声が届いていません（ミュート、未接続、またはシステムによるブロック）。"
   crashed: "音声認識が予期せず停止しました。"
+# Fichier inclus dans un texte (#477)
+include_missing: "挿入するファイルが見つかりません：「%{path}」（分析フォルダーからの相対パス、絶対パスは不可）。"

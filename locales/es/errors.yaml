@@ -79,3 +79,5 @@ voice:
   no_microphone: "Acceso al micrófono denegado: permitirlo en los ajustes del sistema (Privacidad > Micrófono)."
   silent_microphone: "El micrófono no transmite ningún sonido (silenciado, desconectado o bloqueado por el sistema)."
   crashed: "El reconocimiento de voz se detuvo inesperadamente."
+# Fichier inclus dans un texte (#477)
+include_missing: "Archivo para incluir no encontrado: «%{path}» (ruta relativa a la carpeta del análisis, nunca absoluta)."

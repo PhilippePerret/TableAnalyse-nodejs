@@ -79,3 +79,5 @@ voice:
   no_microphone: "마이크 접근이 거부되었습니다: 시스템 설정에서 허용하세요(개인정보 보호 > 마이크)."
   silent_microphone: "마이크에서 소리가 전달되지 않습니다(음소거, 연결 해제 또는 시스템 차단)."
   crashed: "음성 인식이 예기치 않게 중지되었습니다."
+# Fichier inclus dans un texte (#477)
+include_missing: "포함할 파일을 찾을 수 없습니다: “%{path}” (분석 폴더 기준 상대 경로, 절대 경로 불가)."
