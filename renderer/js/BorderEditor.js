@@ -439,7 +439,8 @@ class BorderEditorClass {
     const line = DCreate('SELECT', {inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
     line.value = st.line
     listen(line, 'change', () => each(m => m.previewBorder({line: line.value})))
-    const width = new RangeField({min: 0, max: 20, value: st.width, slider: false, onInput: v => v >= 0 && each(m => m.previewBorder({width: v}))})
+    // (curseurs dans les onglets « Traits » et « Divers », #490)
+    const width = new RangeField({min: 0, max: 20, value: st.width, slider: true, onInput: v => v >= 0 && each(m => m.previewBorder({width: v}))})
     const sidesBox = this.buildSidesBox(marks)
     // Couleur : texte et/ou bords
     const textColor0 = m0.data.text_color, strokeColor0 = m0.data.border && m0.data.border.color
@@ -458,8 +459,8 @@ class BorderEditorClass {
     listen(colorVal, 'input', () => { const h = (colorVal.value.trim().match(/^#[0-9a-f]{6}$/i) || [])[0] ; if ( h ) { picker.value = h.toLowerCase() ; colorTouched = true ; applyColor() } })
     ;[cbText, cbStroke].forEach(c => listen(c.input, 'change', () => { colorTouched = true ; applyColor() }))
     // Intensité (texte et bords) et rotation
-    const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, slider: false, onInput: v => v >= 0 && v <= 100 && each(m => { m.previewTextIntensity(v) ; m.previewBorder({intensity: v}) })})
-    const rotation  = new RangeField({min: -90, max: 90, value: m0.rotation, slider: false, onInput: v => v >= -90 && v <= 90 && each(m => m.previewRotation(v))})
+    const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, onInput: v => v >= 0 && v <= 100 && each(m => { m.previewTextIntensity(v) ; m.previewBorder({intensity: v}) })})
+    const rotation  = new RangeField({min: -90, max: 90, value: m0.rotation, onInput: v => v >= -90 && v <= 90 && each(m => m.previewRotation(v))})
     // Style du texte (#469)
     const textStyle = textStyleChoice(marks)
     // Valeurs par défaut

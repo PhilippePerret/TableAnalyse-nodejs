@@ -38,7 +38,7 @@ const paint = () => new Promise(r => requestAnimationFrame(() => requestAnimatio
 const center = el => { const r = el.getBoundingClientRect() ; return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)} }
 const opts = {mode: 'book', width: 210, height: 297, margin: 10, gap: 20}
 
-T.test('rangées du panneau, sans curseur, charte (#390)', async () => {
+T.test('rangées du panneau, curseurs seulement dans « Traits » et « Divers », charte (#390, #490)', async () => {
   const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'TexteAspect', top: 400, left: 300})
   try {
     AObjet.deselectAll()
@@ -53,7 +53,12 @@ T.test('rangées du panneau, sans curseur, charte (#390)', async () => {
     T.ok(rows()[0].querySelector('select.font-menu'), 'police')
     T.eq(rows()[0].querySelector('.fields').lastElementChild.textContent, 'pt', 'taille en points')
     T.eq(Number(sizeField().value), toExportPt(txt.textSize), 'taille de départ (pt d’export)')
-    T.no(P().querySelector('input[type="range"]'), 'aucun curseur')
+    // Curseurs : seulement dans « Traits » (épaisseur) et « Divers »
+    // (intensité, rotation), #490
+    const pane = id => P().querySelector(`div.tab-pane[data-tab="${id}"]`)
+    T.no(pane('text').querySelector('input[type="range"]') || pane('layout').querySelector('input[type="range"]'), 'aucun curseur dans « Texte » et « Disposition »')
+    T.eq(pane('strokes').querySelectorAll('input[type="range"]').length, 1, '« Traits » : curseur de l’épaisseur')
+    T.eq(pane('misc').querySelectorAll('input[type="range"]').length, 2, '« Divers » : curseurs de l’intensité et de la rotation')
     T.eq([...rows()[2].querySelectorAll('input[name="mark-align"]')].map(i => i.value), ['left', 'center', 'right', 'justify'], 'alignement : 4 choix')
     T.eq(rows()[2].textContent.trim(), '', 'alignement : pictos seuls')
     const color = [...rows()[3].querySelector('.fields').children].map(e => e.className)
