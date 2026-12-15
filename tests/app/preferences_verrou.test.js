@@ -90,28 +90,24 @@ T.test('cadenas coché : valeur de l’analyse seulement ; décoché : celle de 
   T.ok(/^window_width:/m.test(yaml) && /^last_scroll:/m.test(yaml), 'fenêtre et défilement : dans l’analyse')
 })
 
-T.test('export : « Mémoriser ces réglages dans l’analyse » verrouille la page ; décochée : réglage de l’application', async () => {
-  const submit = async (remember, margin) => {
+T.test('export : réglages toujours enregistrés pour l’analyse courante (#489)', async () => {
+  const submit = async (margin) => {
     Exporter.ask()
     const p = document.querySelector('#export_panel')
     p.querySelector('#export_type').value = 'pdf' ; p.querySelector('#export_type').dispatchEvent(new Event('change'))
+    T.no(p.querySelector('#export_remember'), 'pas de case « Mémoriser »')
     // (table des valeurs, #476 : haut, bas, gauche, droite)
     ;['top', 'bottom', 'left', 'right'].forEach((k, i) => { const f = p.querySelector(`input.pls-val-${k}`) ; f.value = String([margin].flat()[i] ?? margin) ; f.dispatchEvent(new Event('change')) })
-    p.querySelector('#export_remember').checked = remember
     const orig = Exporter.export
     Exporter.export = () => {}
     try { p.querySelector('button.btn-default').click() ; await T.wait(50) } finally { Exporter.export = orig }
   }
-  await submit(false, [12, 12, 12, 12])
-  T.no(EXPORT_PAGE_PREFS.some(k => Preferences.isLocked(k)), 'décochée : non verrouillés')
-  T.eq(String((await defaults()).export_page_margin), '12', 'marges : réglage de l’application')
-  await submit(true, [14, 14, 16, 16])
-  T.ok(EXPORT_PAGE_PREFS.every(k => Preferences.isLocked(k)), 'cochée : verrouillés pour l’analyse')
-  T.eq(String((await defaults()).export_page_margin), '12', 'application inchangée')
+  const app0 = String((await defaults()).export_page_margin)
+  await submit([14, 14, 16, 16])
+  T.ok(EXPORT_PAGE_PREFS.every(k => Preferences.isLocked(k)), 'réglages de la page : pour l’analyse')
+  T.ok(['export_type', 'export_theme', 'export_limin_toc', 'export_blanks'].every(k => Preferences.isLocked(k)), 'autres réglages de l’export : pour l’analyse')
+  T.eq(String((await defaults()).export_page_margin), app0, 'application inchangée')
   T.eq(Preferences.get('export_page_margin'), '14 16 14 16', 'marges de l’analyse')
-  Exporter.ask()
-  T.ok(document.querySelector('#export_panel #export_remember').checked, 'case cochée à la réouverture du panneau')
-  document.querySelector('#export_panel button.btn-close').click()
   await AnalyseSaver.save()
 })
 

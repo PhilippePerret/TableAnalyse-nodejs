@@ -28,14 +28,9 @@ const getM = () => mfields().map(f => f.value)
 const setM = vs => mfields().forEach((f, i) => { f.value = String(vs[i]) ; f.dispatchEvent(new Event('change')) })
 const open = () => { closePanel() ; Exporter.ask() ; field('export_type').value = 'pdf' ; field('export_type').dispatchEvent(new Event('change')) }
 
-T.test('case « Mémoriser pour l’analyse courante » : tout en bas, à droite, sous les onglets (#341, #460, #476)', async () => {
+T.test('plus de case « Mémoriser pour l’analyse courante » (#489)', async () => {
   open()
-  const rem = panel().querySelector('div.export-remember')
-  T.ok(rem && rem.querySelector('#export_remember'), 'à part, sous les réglages')
-  T.eq(rem.querySelector('label').textContent, 'Mémoriser pour l’analyse courante'.replace('’', "'"), 'libellé')
-  T.eq(rem.nextElementSibling && rem.nextElementSibling.classList.contains('buttons') || rem.nextElementSibling && rem.nextElementSibling.classList.contains('panneau-msg'), true, 'juste avant le pied de page')
-  T.ok(panel().getBoundingClientRect().right - rem.querySelector('label').getBoundingClientRect().right < 60, 'à droite')
-  T.ok(panel().querySelector('div.tabs').getBoundingClientRect().bottom < field('export_remember').getBoundingClientRect().top, 'sous les onglets')
+  T.no(panel().querySelector('#export_remember, div.export-remember'), 'case supprimée')
   closePanel()
 })
 
@@ -61,7 +56,6 @@ T.test('panneau : marges transmises, contrôlées, mémorisées (#342, table des
     T.eq(got && got.opts.margin, {top: 15, right: 20, bottom: 15, left: 20}, 'quatre champs')
     open()
     setM([12, 15, 20, 10])
-    field('export_remember').checked = true
     got = await submit()
     T.eq(got && got.opts.margin, {top: 12, right: 10, bottom: 15, left: 20}, 'quatre valeurs')
     T.eq(Preferences.get('export_page_margin'), '12 10 15 20', 'mémorisées')

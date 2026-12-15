@@ -382,7 +382,6 @@ panels:
     sec_measures:     "Measures"
     header:           "Header"
     footer:           "Footer"
-    remember:         "Remember for the current analysis"
     tab_file:         "File"
     tab_layout:       "Layout"
     sec_file:         "Exported file"

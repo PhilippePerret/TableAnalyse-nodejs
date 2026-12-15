@@ -382,7 +382,6 @@ panels:
     sec_measures:     "마디"
     header:           "머리글"
     footer:           "바닥글"
-    remember:         "현재 분석에 저장"
     tab_file:         "파일"
     tab_layout:       "레이아웃"
     sec_file:         "내보낼 파일"

@@ -382,7 +382,6 @@ panels:
     sec_measures:     "Mesures"
     header:           "Entête"
     footer:           "Pied de page"
-    remember:         "Mémoriser pour l'analyse courante"
     tab_file:         "Fichier"
     tab_layout:       "Disposition"
     sec_file:         "Fichier exporté"

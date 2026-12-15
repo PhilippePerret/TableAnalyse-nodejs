@@ -382,7 +382,6 @@ panels:
     sec_measures:     "Misure"
     header:           "Intestazione"
     footer:           "Piè di pagina"
-    remember:         "Memorizza per l'analisi corrente"
     tab_file:         "File"
     tab_layout:       "Impaginazione"
     sec_file:         "File esportato"

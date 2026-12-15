@@ -382,7 +382,6 @@ panels:
     sec_measures:     "小节"
     header:           "页眉"
     footer:           "页脚"
-    remember:         "为当前分析保存"
     tab_file:         "文件"
     tab_layout:       "版面"
     sec_file:         "导出文件"

@@ -392,8 +392,6 @@ div#export_panel div.export-col { align-content: start; }
 div#export_panel div.export-col[hidden] { display: none; }
 div#export_panel div.export-section-title { grid-column: 1 / -1; font-weight: 600; color: #cc4870; padding-bottom: 6px; border-bottom: 1px solid #d6d6d6; margin-top: .7em; }
 div#export_panel div.export-col > div.export-section:first-child div.export-section-title { margin-top: 0; }
-div#export_panel div.export-remember { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 28px !important; }
-div#export_panel div.export-remember[hidden] { display: none; }
 /* « Réduire les blancs » : hauteur maximale (préférence), non modifiable (#385) */
 div#export_panel span.export-blanks-max { color: #888; margin-left: 10px; }
 /* Entête et pied de page (#476) : trois portions par ligne, noms au-

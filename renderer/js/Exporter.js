@@ -663,10 +663,8 @@ class ExporterClass {
         {id: 'file', name: T('tab_file'), inner: [DCreate('DIV', {class: 'export-cols', inner: [colFile, colNums]})]}
       , {id: 'layout', name: T('tab_layout'), inner: [layoutPane]}
     ], {selected: 'file'})
-    const rememberBox = DCreate('INPUT', {type: 'checkbox', id: 'export_remember', ...(Preferences.isLocked('export_page_format') ? {checked: 'checked'} : {})})
     const panel = DCreate('DIV', {id: 'export_panel', inner: [
         tabs.obj
-      , DCreate('DIV', {class: 'export-remember', inner: [rememberBox, DCreate('LABEL', {for: 'export_remember', text: T('remember')})]})
       , DCreate('DIV', {class: 'buttons', inner: [btnCancel, btnExport]})
     ]})
     document.body.appendChild(panel)
@@ -680,7 +678,6 @@ class ExporterClass {
       const type = selType.value
       colFile.querySelectorAll('div.row:not(.export-type-row)').forEach(e => e.hidden = type == 'html')
       colNums.hidden = type == 'html'
-      DGet('div.export-remember', panel).hidden = type == 'html'
       panel.querySelectorAll('.pdf-only').forEach(e => e.hidden = type != 'pdf')
       panel.querySelectorAll('.svg-only').forEach(e => e.hidden = type != 'svg')
       const book = type == 'svg' || DGet('#export_mode_book', panel).checked
@@ -705,8 +702,12 @@ class ExporterClass {
     listen(btnCancel, 'click', close)
     listen(btnExport, 'click', () => {
       const format = selType.value
+      // Réglages de l'export : toujours enregistrés pour l'analyse
+      // courante (#489)
+      const remember = (values) => { Object.keys(values).forEach(k => Preferences.setLocked(k, true)) ; this.remember(values) }
+      EXPORT_PAGE_PREFS.forEach(k => Preferences.setLocked(k, true))
       if ( format == 'html' ) {
-        this.remember({export_type: format})
+        remember({export_type: format})
         close()
         return Analyse.exportCurrentToHtml()
       }
@@ -722,14 +723,10 @@ class ExporterClass {
       if ( opts.mode == 'book' && !(width > 0 && height > 0 && hMargins(opts.margin) < width && vMargins(opts.margin) < height) ) {
         return panelMessage(panel, T('bad_size'), {error: true})
       }
-      // Réglages de la page : pour toutes les analyses, ou verrouillés
-      // pour celle-ci (case « Mémoriser pour l'analyse courante », #346)
       {
-        const lock = DGet('#export_remember', panel).checked
-        EXPORT_PAGE_PREFS.forEach(k => Preferences.setLocked(k, lock))
         const [w, h] = name == 'custom' ? [this.custom.width, this.custom.height] : PAGE_FORMATS[name]
         const hd = opts.headers
-        this.remember({
+        remember({
             export_page_format:       name
           , export_page_width:        w
           , export_page_height:       h
@@ -743,11 +740,11 @@ class ExporterClass {
           , export_no_num_toc:        hd.noNumToc
         })
       }
-      this.remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
-      colorBox.disabled || this.remember({export_color: colorBox.checked})
-      reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
-      this.remember({export_blanks: blanksBox.checked, export_measures_position: opts.measuresPosition})
-      this.remember(Object.assign(Object.fromEntries(LIMINARY_KEYS.map(k => [`export_limin_${k}`, opts.liminary[k]])), {export_toc_position: opts.liminary.tocPosition}))
+      remember({export_type: format, export_document: opts.document, export_theme: opts.theme})
+      colorBox.disabled || remember({export_color: colorBox.checked})
+      reduceBox.disabled || remember({export_reduce: reduceBox.checked})
+      remember({export_blanks: blanksBox.checked, export_measures_position: opts.measuresPosition})
+      remember(Object.assign(Object.fromEntries(LIMINARY_KEYS.map(k => [`export_limin_${k}`, opts.liminary[k]])), {export_toc_position: opts.liminary.tocPosition}))
       close()
       this.export(format, opts)
     })

@@ -382,7 +382,6 @@ panels:
     sec_measures:     "Takte"
     header:           "Kopfzeile"
     footer:           "Fußzeile"
-    remember:         "Für die aktuelle Analyse speichern"
     tab_file:         "Datei"
     tab_layout:       "Layout"
     sec_file:         "Exportierte Datei"

@@ -382,7 +382,6 @@ panels:
     sec_measures:     "小節"
     header:           "ヘッダー"
     footer:           "フッター"
-    remember:         "現在の分析に保存"
     tab_file:         "ファイル"
     tab_layout:       "レイアウト"
     sec_file:         "書き出すファイル"

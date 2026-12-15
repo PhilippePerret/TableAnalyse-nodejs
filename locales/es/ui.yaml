@@ -382,7 +382,6 @@ panels:
     sec_measures:     "Compases"
     header:           "Encabezado"
     footer:           "Pie de página"
-    remember:         "Memorizar para el análisis actual"
     tab_file:         "Archivo"
     tab_layout:       "Disposición"
     sec_file:         "Archivo exportado"
