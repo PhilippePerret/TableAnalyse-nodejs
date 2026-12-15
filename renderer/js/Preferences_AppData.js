@@ -124,6 +124,14 @@ export const PreferencesAppData = {
   , export_raise_measures   :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true} // (#457)
   , export_measures_position:{type:'inputtext'    ,typeV:'string'   ,default:'under_harmonies',hidden:true} // menu « Numéros » (#476, cf. Stage.placeMeasures)
   , export_theme            :{type:'inputtext'    ,typeV:'string'   ,default:'classique',hidden:true} // (#255, cf. export_themes)
+  // Pages liminaires de l'export (cf. Exporter liminaryFromPrefs)
+  , export_limin_title      :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  , export_limin_half       :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  , export_limin_copyright  :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  , export_limin_nomenclature:{type:'checkbox'    ,typeV:'boolean'  ,default:true       ,hidden:true}
+  , export_limin_toc        :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
+  , export_toc_position     :{type:'inputtext'    ,typeV:'string'   ,default:'start'    ,hidden:true}
+  , export_limin_credits    :{type:'checkbox'     ,typeV:'boolean'  ,default:false      ,hidden:true}
   // Saisie rapide : marque de chaque touche du clavier {lettre: données} (#260)
   , quick_keys              :{type:'inputtext'    ,typeV:'object'   ,default:null       ,hidden:true}
   // Marques épinglées de la réglette, dans leur ordre (#311) : {acc: [{content, data}], har: […]}

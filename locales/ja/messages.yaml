@@ -46,6 +46,7 @@ aspect_saved: "外観「%{name}」を保存しました。"
 border_to_prefs: "太さと濃さを環境設定にしました。"
 variable_copied_short: "%{text} をクリップボードにコピーしました。"
 variables_saved: "変数を保存しました。"
+credits_saved: "クレジットを保存しました。"
 
 # Commande vocale
 voice:

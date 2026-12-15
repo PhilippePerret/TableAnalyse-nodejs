@@ -5,6 +5,7 @@ export default {
     id: 'tableau'
   , layout: 'table'
   , header: true
+  , liminary: {title: 'b', credits: 'left'}
   , styles: {
         legend:      {fontFamily: 'Helvetica, Arial, sans-serif', color: '#000', width: '1400px'}
       , title1:      {fontSize: '40px', fontWeight: '600', fontVariant: 'small-caps', textAlign: 'left', letterSpacing: '0.04em', marginBottom: '24px'}

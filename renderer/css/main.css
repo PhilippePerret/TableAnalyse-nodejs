@@ -977,6 +977,27 @@ div#variables_panel span.vars-del:hover { color: #cc4870; }
 div#variables_panel div.vars-add-row { line-height: 0; }
 /* « + » collé à la ligne du bas de la table, coins carrés (charte) */
 body[class] div#variables_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
+/* Panneau « Crédits » (pages liminaires de l'export) : comme « Variables »
+ */
+div#credits_panel { position: fixed; top: 100px; left: calc(50% - 320px); z-index: 4500; width: 640px; }
+div#credits_panel table.vars-table { border-collapse: collapse; width: 100%; margin-top: 20px; font-size: 15px; border-bottom: 1px solid #c8c8c8; }
+div#credits_panel table.vars-table th { text-align: left; font-weight: 550; font-size: 13px; color: #555; padding: 6px 10px; border-bottom: 1px solid #ccc; }
+div#credits_panel table.vars-table td { padding: 6px 10px; border-bottom: 1px solid #e6e6e6; background: #fff; }
+div#credits_panel table.vars-table tbody tr:nth-child(even) td { background: #fbfbfb; }
+div#credits_panel table.vars-table td.name { width: 42%; }
+div#credits_panel span.vars-name { display: flex; align-items: center; gap: 8px; }
+div#credits_panel input.cell,
+body[class] div#credits_panel input.cell { border: none; background: transparent; padding: 0; width: 100%; font: inherit; box-shadow: none; outline: none; }
+div#credits_panel span.vars-copy { color: #999; cursor: pointer; display: inline-flex; }
+div#credits_panel span.vars-copy:hover { color: #444; }
+div#credits_panel td.del { width: 20px; text-align: center; }
+div#credits_panel span.vars-del { color: #999; cursor: pointer; }
+div#credits_panel span.vars-del:hover { color: #cc4870; }
+div#credits_panel div.vars-add-row { line-height: 0; }
+/* « + » collé à la ligne du bas de la table, coins carrés (charte) */
+body[class] div#credits_panel button.vars-add { margin: 0; font-size: 18px; padding: 2px 14px; border-radius: 0; border-top: none; line-height: 1.2; }
+div#credits_panel span.credits-logo { display: flex; align-items: center; gap: 14px; }
+div#credits_panel span.credits-logo-name { color: #666; }
 div#text_styles_panel div.text-styles-intro { margin-top: 20px; font-size: 15px; }
 div#text_styles_panel div.text-styles-intro + textarea.text-styles-code { margin-top: 8px; }
 
@@ -1030,6 +1051,12 @@ div#export_panel div.tab-pane div.export-cols div.rows > div.row > label { font-
 /* (libellés en haut de leur partie) */
 div#export_panel div.tab-pane div.rows > div.row > label:has(+ div.fields.column) { align-self: start; line-height: 24px; }
 div#export_panel div.num-choice { display: inline-flex; align-items: center; }
+/* Pages liminaires : « Crédits… » à droite du titre de la section ;
+   position de la table des matières sous sa case (grisée sans elle) */
+div#export_panel div.export-liminary-section div.export-section-title { display: flex; align-items: center; justify-content: space-between; }
+div#export_panel div.export-liminary-section button#export_credits { font-weight: normal; color: #222; }
+div#export_panel div.export-toc-position { gap: 14px; margin-left: 26px; color: #444; }
+div#export_panel div.export-toc-position.disabled { color: #aaa; }
 div#export_panel div.export-page-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 div#export_panel span.page-kinds { display: inline-flex; align-items: center; gap: 6px; }
 /* Boutons radio : comme les cases à cocher (20 px), ronds */

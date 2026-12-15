@@ -10,6 +10,7 @@ import { Preferences } from './Preferences.js'
 import { Analyse, setWindowTitle } from './Analyse.js'
 import { UI } from './UI.js'
 import { Variables } from './Variables.js'
+import { Credits } from './Credits.js'
 import { Systeme } from './Systeme.js'
 import { Groups } from './Groups.js'
 
@@ -63,6 +64,8 @@ static display(analyse){
   TextStyles.load()
   // Variables personnalisées (#399)
   Variables.loadCustom()
+  // Crédits (pages liminaires de l'export)
+  Credits.load()
   // Anciens groupes de marques (cf. Groups.js)
   Groups.migrate()
   Systeme.placeMeasureNumbers() // si les images sont déjà chargées

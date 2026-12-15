@@ -3,6 +3,7 @@
 export default {
     id: 'cadre'
   , layout: 'columns'
+  , liminary: {title: 'b', credits: 'center'}
   , styles: {
         legend:      {fontFamily: 'Helvetica, Arial, sans-serif', color: '#000', border: '5px solid #222', borderRadius: '20px', width: 'max-content', minWidth: '1200px'}
       , title1:      {fontSize: '38px', fontWeight: 'bold', padding: '20px 40px', borderBottom: '3px solid #222', letterSpacing: '0.03em'}

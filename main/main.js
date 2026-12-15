@@ -620,6 +620,7 @@ function buildMenu(){
         , {label: t('ui.menu.save'),            accelerator: 'CmdOrCtrl+S', click: () => sendMenuCommand('save')}
         , {type: 'separator'}
         , {label: t('ui.menu.infos'),           accelerator: 'CmdOrCtrl+Shift+I', click: () => sendMenuCommand('infosAnalyse')}
+        , {label: t('ui.menu.credits'),         click: byClick(() => sendMenuCommand('credits'))}
         , {label: t('ui.menu.history'),         click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
@@ -1061,6 +1062,38 @@ function registerIpc(){
     list.length ? writeYAML(f, list) : (fs.existsSync(f) && fs.rmSync(f))
     written()
     return true
+  })
+
+  // Crédits de l'analyse (pages titre, copyright, crédits de l'export) :
+  // credits.yaml, liste de {key, name, value} ; logo copié dans le
+  // dossier de l'analyse (credits/logo.<ext>)
+  handle('analyse:getCredits', () => {
+    if ( !current ) return null
+    const f = path.join(current.path, 'credits.yaml')
+    return fs.existsSync(f) ? (loadYAML(f, null) || null) : null
+  })
+  handle('analyse:saveCredits', ({credits}) => {
+    const f = path.join(requireCurrent().path, 'credits.yaml')
+    writeYAML(f, (credits || []).filter(c => c && (c.name || c.value)))
+    written()
+    return true
+  })
+  handle('analyse:chooseLogo', async () => {
+    const analyse = requireCurrent()
+    const res = await dialog.showOpenDialog(mainWindow, {
+        title:       t('ui.dialogs.choose_logo')
+      , defaultPath: analyse.path
+      , properties:  ['openFile']
+      , filters:     [{name: t('ui.dialogs.image_filter'), extensions: ['png', 'jpg', 'jpeg', 'svg', 'gif', 'webp']}]
+    })
+    if ( res.canceled || !res.filePaths.length ) return null
+    const dir = path.join(analyse.path, 'credits')
+    fs.mkdirSync(dir, {recursive: true})
+    fs.readdirSync(dir).filter(n => n.startsWith('logo.')).forEach(n => fs.rmSync(path.join(dir, n)))
+    const name = `logo${path.extname(res.filePaths[0]).toLowerCase()}`
+    fs.copyFileSync(res.filePaths[0], path.join(dir, name))
+    written()
+    return {rel: `credits/${name}`, original: path.basename(res.filePaths[0])}
   })
 
   // Feuille de styles des textes longs de l'analyse (#397) : styles.css

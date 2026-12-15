@@ -46,6 +46,7 @@ aspect_saved: "Aspect « %{name} » mémorisé."
 border_to_prefs: "Épaisseur et intensité définies comme préférences."
 variable_copied_short: "%{text} dans le presse-papier."
 variables_saved: "Variables enregistrées."
+credits_saved: "Crédits enregistrés."
 
 # Commande vocale
 voice:

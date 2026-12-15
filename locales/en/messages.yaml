@@ -46,6 +46,7 @@ aspect_saved: "Aspect “%{name}” saved."
 border_to_prefs: "Width and intensity set as preferences."
 variable_copied_short: "%{text} copied to the clipboard."
 variables_saved: "Variables saved."
+credits_saved: "Credits saved."
 
 # Commande vocale
 voice:

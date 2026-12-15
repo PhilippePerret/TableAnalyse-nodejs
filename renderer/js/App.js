@@ -1,5 +1,6 @@
 import { message, erreur } from './lib/Message.js'
 import { VariablesPanel } from './VariablesPanel.js'
+import { CreditsPanel } from './CreditsPanel.js'
 import { invoke, onMain } from './api.js'
 import { Analyse } from './Analyse.js'
 import { AnalyseSaver } from './AnalyseSaver.js'
@@ -120,6 +121,7 @@ class AppClass {
       case 'infosAnalyse':  return Analyse.panneau_infos.toggle()
       case 'history':       return History.show()
       case 'variables':     return Analyse.current && VariablesPanel.toggle()
+      case 'credits':       return Analyse.current && CreditsPanel.toggle()
       case 'export':        return Exporter.ask()
       case 'toolsPanel':    return Tools.toggle()
       case 'quickScore':    return QuickScore.toggle()

@@ -46,6 +46,7 @@ aspect_saved: "外观“%{name}”已保存。"
 border_to_prefs: "粗细和强度已设为偏好设置。"
 variable_copied_short: "%{text} 已复制到剪贴板。"
 variables_saved: "变量已保存。"
+credits_saved: "版权信息已保存。"
 
 # Commande vocale
 voice:

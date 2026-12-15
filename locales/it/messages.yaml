@@ -46,6 +46,7 @@ aspect_saved: "Aspetto « %{name} » memorizzato."
 border_to_prefs: "Spessore e intensità definiti come preferenze."
 variable_copied_short: "%{text} negli appunti."
 variables_saved: "Variabili salvate."
+credits_saved: "Crediti salvati."
 
 # Commande vocale
 voice:

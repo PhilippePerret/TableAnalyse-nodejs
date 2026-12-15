@@ -3,6 +3,7 @@
 export default {
     id: 'classique'
   , layout: 'columns'
+  , liminary: {title: 'a', credits: 'center'}
   , styles: {
         legend:      {fontFamily: "Georgia, 'Times New Roman', serif", color: '#000', textAlign: 'center', width: 'max-content', minWidth: '1200px'}
       , title1:      {fontSize: '56px', fontStyle: 'italic', marginBottom: '16px'}

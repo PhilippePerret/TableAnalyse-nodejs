@@ -3,6 +3,7 @@ export default {
     id: 'filets'
   , layout: 'table'
   , header: false
+  , liminary: {title: 'a', credits: 'center'}
   , styles: {
         legend:      {fontFamily: "Georgia, 'Times New Roman', serif", color: '#000', width: '1400px'}
       , title1:      {fontSize: '46px', fontWeight: 'bold', marginBottom: '26px'}

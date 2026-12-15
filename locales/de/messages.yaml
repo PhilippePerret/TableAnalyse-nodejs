@@ -46,6 +46,7 @@ aspect_saved: "Aussehen „%{name}“ gespeichert."
 border_to_prefs: "Stärke und Intensität als Einstellungen festgelegt."
 variable_copied_short: "%{text} in der Zwischenablage."
 variables_saved: "Variablen gespeichert."
+credits_saved: "Impressum gespeichert."
 
 # Commande vocale
 voice:

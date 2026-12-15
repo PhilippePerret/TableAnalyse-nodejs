@@ -46,6 +46,7 @@ aspect_saved: "모양 “%{name}”을(를) 저장했습니다."
 border_to_prefs: "두께와 강도를 환경설정으로 지정했습니다."
 variable_copied_short: "%{text} 클립보드에 복사됨."
 variables_saved: "변수를 저장했습니다."
+credits_saved: "크레딧을 저장했습니다."
 
 # Commande vocale
 voice:

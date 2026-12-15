@@ -3,6 +3,7 @@
 export default {
     id: 'sobre'
   , layout: 'columns'
+  , liminary: {title: 'b', credits: 'left'}
   , styles: {
         legend:      {fontFamily: 'Helvetica, Arial, sans-serif', color: '#000', borderTop: '4px solid #222', paddingTop: '36px', width: 'max-content', minWidth: '1200px'}
       , title1:      {fontSize: '34px', fontWeight: '600', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#444', marginBottom: '40px'}

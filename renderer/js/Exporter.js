@@ -4,7 +4,7 @@ import { Fonts } from './Fonts.js'
 import { RangeField } from './RangeField.js'
 import { Tabs } from './Tabs.js'
 import { PageLayoutSchema, lineHeightMm, DEFAULT_HF_STYLE } from './PageLayoutSchema.js'
-import { invoke } from './api.js'
+import { invoke, analyseUrl } from './api.js'
 import { t } from './i18n.js'
 import { message, erreur } from './lib/Message.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
@@ -21,6 +21,8 @@ import { Liaison } from './Liaison.js'
 import { FormeBuilder } from './FormeBuilder.js'
 import { Pagination } from './Pagination.js'
 import { emit } from './events.js'
+import { CreditsPanel } from './CreditsPanel.js'
+import { Credits } from './Credits.js'
 /**
 
   Exporter
@@ -230,7 +232,18 @@ export function exportOptionsFromPrefs(){
     , theme: pref('export_theme')
     , reduction: Number(pref('export_systems_reduction')) || 100
     , headers: headersFromPrefs()
+    , liminary: liminaryFromPrefs()
   }
+}
+// Pages liminaires de l'export : page titre, faux-titre, copyright,
+// nomenclature, table des matières (au début ou à la fin), page crédits
+// (colophon, à la fin)
+export const LIMINARY_KEYS = ['title', 'half', 'copyright', 'nomenclature', 'toc', 'credits']
+export const TOC_POSITIONS = ['start', 'end']
+export function liminaryFromPrefs(){
+  const res = Object.fromEntries(LIMINARY_KEYS.map(k => [k, k == 'nomenclature' ? pref(`export_limin_${k}`) !== false : pref(`export_limin_${k}`) === true]))
+  res.tocPosition = TOC_POSITIONS.includes(pref('export_toc_position')) ? pref('export_toc_position') : 'start'
+  return res
 }
 // Position des numéros de mesure à l'export (menu « Numéros »)
 export const MEASURES_POSITIONS = ['under_system', 'under_harmonies', 'over_system', 'over_chords', 'current', 'none']
@@ -379,11 +392,33 @@ class ExporterClass {
     }
     const NUM_KEYS = {blank: 'noNumBlank', liminary: 'noNumLiminary', toc: 'noNumToc', nomenclature: 'noNumNomenclature'}
     const numBoxes = Object.entries(NUM_KEYS).map(([k, flag]) => numBox(k, !hf0[flag]))
+    // Pages liminaires : thème, pages produites (cases), position de la
+    // table des matières, bouton « Crédits… » (titre de la section)
+    const lim0 = liminaryFromPrefs()
+    const liminBoxes = {}
+    const liminBox = (key) => {
+      const b = DCreate('INPUT', {type: 'checkbox', id: `export_limin_${key}`})
+      b.checked = !!lim0[key]
+      liminBoxes[key] = b
+      return DCreate('DIV', {class: 'num-choice', inner: [b, DCreate('LABEL', {for: b.id, text: T(`limin_${key}`)})]})
+    }
+    const selTocPos = DCreate('SELECT', {id: 'export_toc_position', inner: TOC_POSITIONS.map(v => DCreate('OPTION', {value: v, text: T(`toc_${v}`)}))})
+    selTocPos.value = lim0.tocPosition
+    const tocPosLine = DCreate('DIV', {class: 'num-choice export-toc-position', inner: [DCreate('SPAN', {text: T('toc_position')}), selTocPos]})
+    const btnCredits = DCreate('BUTTON', {type: 'button', id: 'export_credits', text: T('credits_button')})
+    listen(btnCredits, 'click', (e) => { e.stopPropagation() ; CreditsPanel.open() })
+    const liminChoices = [liminBox('title'), liminBox('half'), liminBox('copyright'), liminBox('nomenclature'), liminBox('toc'), tocPosLine, liminBox('credits')]
+    const updateLiminary = () => {
+      selTocPos.disabled = !liminBoxes.toc.checked
+      tocPosLine.classList.toggle('disabled', selTocPos.disabled)
+      btnCredits.disabled = !['title', 'copyright', 'credits'].some(k => liminBoxes[k].checked)
+    }
+    Object.values(liminBoxes).forEach(b => listen(b, 'change', updateLiminary))
+    updateLiminary()
     const colFile = DCreate('DIV', {class: 'rows export-col', inner: [
         section(T('sec_file'))
       , DCreate('DIV', {class: 'row export-type-row', inner: [DCreate('LABEL', {text: T('type')}), DCreate('DIV', {class: 'fields', inner: [selType]})]})
       , row(T('document'), selDocument)
-      , row(T('theme'), selTheme)
       , DCreate('DIV', {class: 'row pdf-only export-mode-row', inner: [DCreate('LABEL', {text: T('page')}), DCreate('DIV', {class: 'fields column', inner: [radio('page', false), radio('book', true)]})]})
       , section(T('sec_options'))
       , check(colorBox, T('color'), 'export-color-row')
@@ -397,6 +432,9 @@ class ExporterClass {
           , DCreate('DIV', {inner: [...measuresRadio('some', false), measuresField]})
         ]})]})
       , row(T('numbers'), selPosition)
+      , DCreate('DIV', {class: 'row export-section export-liminary-section', inner: [DCreate('DIV', {class: 'export-section-title', inner: [DCreate('SPAN', {text: T('sec_liminary')}), btnCredits]})]})
+      , row(T('theme'), selTheme)
+      , DCreate('DIV', {class: 'row export-limin-row', inner: [DCreate('LABEL', {text: T('liminary_pages')}), DCreate('DIV', {class: 'fields column', inner: liminChoices})]})
       , section(T('sec_numbering'))
       , DCreate('DIV', {class: 'row export-num-row', inner: [DCreate('LABEL', {text: T('number_pages')}), DCreate('DIV', {class: 'fields column', inner: numBoxes})]})
     ]})
@@ -612,6 +650,7 @@ class ExporterClass {
         , theme:    selTheme.value
         , reduction: Number(pref('export_systems_reduction')) || 100
         , headers:  hfValues()
+        , liminary: Object.assign(Object.fromEntries(Object.entries(liminBoxes).map(([k, b]) => [k, b.checked])), {tocPosition: selTocPos.value})
       }
     }
 
@@ -705,6 +744,7 @@ class ExporterClass {
       colorBox.disabled || this.remember({export_color: colorBox.checked})
       reduceBox.disabled || this.remember({export_reduce: reduceBox.checked})
       this.remember({export_blanks: blanksBox.checked, export_measures_position: opts.measuresPosition})
+      this.remember(Object.assign(Object.fromEntries(LIMINARY_KEYS.map(k => [`export_limin_${k}`, opts.liminary[k]])), {export_toc_position: opts.liminary.tocPosition}))
       close()
       this.export(format, opts)
     })
@@ -1291,6 +1331,11 @@ export class Stage {
   }
 
   layout(opts){
+    // Nomenclature décochée (pages liminaires) : jamais sur sa propre page
+    if ( opts.liminary && opts.liminary.nomenclature === false && this.legendEl && !this.legendInline ) {
+      this.legendEl.remove() ; this.legendEl = null
+      this.items = this.measureItems()
+    }
     const items = this.analyseItems
     if ( !items.length ) throw new Error(t('errors.nothing_to_export'))
     let x0 = Math.min(...items.map(i => i.left))
@@ -1343,10 +1388,162 @@ export class Stage {
     // Nomenclature : première page, à elle seule
     const legend = !this.legendInline && this.items.find(i => i.el === this.legendEl)
     legend && slices.unshift(Object.assign([legend.top - PAD, legend.bottom + PAD], {kind: 'liminary'}))
+    // Pages liminaires (page titre, faux-titre, copyright, table des
+    // matières, page crédits)
+    opts.liminary && this.addLiminaryPages(slices, opts, {width, height, margin})
     // Document pour imprimeur : page agrandie d'une bande où sont posées
     // les hirondelles (traits de coupe), cf. cropMarks
     const crop = opts.document == 'printer' ? CROP_ZONE_MM : 0
     return {width, height, margin, scale, x0, contentW, slices, crop, double: !!opts.double, headers: opts.headers || null}
+  }
+
+  /**
+   * Pages liminaires (mode livre) ajoutées aux pages +slices+ : faux-titre,
+   * copyright (en regard de la page titre, ou du faux-titre sans page
+   * titre), page titre, table des matières (au début, après la page titre,
+   * ou à la fin), page crédits (colophon, dernière page). Double page :
+   * faux-titre, page titre et table des matières au recto, copyright au
+   * verso (page blanche ajoutée si besoin). Chaque page : un bloc de la
+   * taille de la page utile, à sa propre échelle (1 px = 1 px CSS), posé
+   * au-dessus de la table. Aspect : thème de la sortie (cf. export_themes).
+   */
+  addLiminaryPages(slices, opts, {width, height, margin}){
+    const lim = opts.liminary
+    if ( !LIMINARY_KEYS.some(k => k != 'nomenclature' && lim[k]) ) return
+    const theme = exportTheme(opts.theme)
+    const variant = Object.assign({title: 'a', credits: 'center'}, theme.liminary || {})
+    const font = (theme.styles.legend || {}).fontFamily || 'Georgia, serif'
+    const W = (width - margin.left - margin.right) * PX_PER_MM
+    const H = (height - margin.top - margin.bottom) * PX_PER_MM
+    const infos = (Analyse.current && Analyse.current.infos) || {}
+    const piece = String(infos.piece_title || infos.analyse_title || '').trim()
+    const analyst = String(infos.analyst || '').trim()
+    const T = (k, v) => t(`ui.panels.export.${k}`, v)
+    const left0 = this.items.length ? Math.min(...this.items.map(i => i.left)) : 0
+    let cursor = (this.items.length ? Math.min(...this.items.map(i => i.top)) : 0) - 2000
+    const el = (tag, style, attrs = {}) => {
+      const e = DCreate(tag, attrs)
+      style && Object.assign(e.style, style)
+      return e
+    }
+    const txt = (text, style) => el('DIV', Object.assign({textAlign: 'center', whiteSpace: 'pre-wrap'}, style), {text})
+    const rule = () => el('DIV', {width: '40mm', borderTop: '0.6pt solid #222', margin: '5mm auto'})
+    // Bloc d'une page (contenu posé à +top+ %, ou en bas)
+    const newPage = (kind) => {
+      const page = el('DIV', {position: 'absolute', left: `${left0}px`, width: `${W}px`, height: `${H}px`, fontFamily: font, color: '#000', overflow: 'hidden'}, {class: `sa-liminary sa-liminary-${kind}`})
+      return page
+    }
+    const at = (page, top, ...children) => page.appendChild(el('DIV', {position: 'absolute', left: '0', right: '0', top: `${top}%`}, {inner: children}))
+    const atBottom = (page, ...children) => page.appendChild(el('DIV', {position: 'absolute', left: '0', right: '0', bottom: '0'}, {inner: children}))
+    const logo = () => {
+      const rel = Credits.valueOf('logo')
+      if ( !rel ) return null
+      const img = el('IMG', {display: 'block', margin: '0 auto', maxWidth: '30mm', maxHeight: '18mm'}, {src: analyseUrl(rel)})
+      return img
+    }
+    const creditsBlock = (lines) => el('DIV', {fontSize: '8.5pt', lineHeight: '1.6', textAlign: variant.credits == 'left' ? 'left' : 'center'}, {inner: lines.map(l => el('DIV', null, {text: l}))})
+    const builders = {
+        half: () => {
+          const p = newPage('half')
+          at(p, 22, txt(T('analysis_of', {title: piece}), {fontSize: '18pt', fontStyle: 'italic'}), txt(analyst, {fontSize: '12pt', marginTop: '6mm'}))
+          return [p]
+        }
+      , title: () => {
+          const p = newPage('title')
+          const publisher = Credits.valueOf('publisher')
+          const lg = logo()
+          if ( variant.title == 'b' ) {
+            at(p, 24, txt(T('analysis_of', {title: piece}), {fontSize: '26pt', fontStyle: 'italic'}), txt(analyst, {fontSize: '14pt', marginTop: '14mm'}))
+            atBottom(p, ...[lg, publisher ? txt(publisher.toUpperCase(), {fontSize: '9pt', letterSpacing: '0.15em', marginTop: '4mm'}) : null].filter(Boolean))
+          } else {
+            publisher && at(p, 4, txt(publisher.toUpperCase(), {fontSize: '9pt', letterSpacing: '0.15em'}))
+            at(p, 30, txt(T('analysis_of_alone'), {fontSize: '13pt', fontStyle: 'italic'}), rule(), txt(piece, {fontSize: '26pt', fontStyle: 'italic'}), rule(), txt(analyst, {fontSize: '14pt'}))
+            lg && atBottom(p, lg)
+          }
+          return [p]
+        }
+      , copyright: () => {
+          const p = newPage('copyright')
+          atBottom(p, creditsBlock(Credits.lines(true)))
+          return [p]
+        }
+      , credits: () => {
+          const p = newPage('credits')
+          atBottom(p, creditsBlock(Credits.lines(lim.copyright ? false : null)))
+          return [p]
+        }
+      , toc: () => {
+          // Titres de l'analyse (marques de titre), dans l'ordre de la page
+          const titles = this.items.map(i => {
+            const m = i.el.id.match(/^amark-(\d+)$/)
+            const ao = m && AObjet.get(Number(m[1]))
+            return ao && ao.type == 'lay' && ao.subtype == 'tit' ? {item: i, text: String(ao.content || '').trim(), level: Number(ao.data.level) || 1} : null
+          }).filter(e => e && e.text).sort((a, b) => a.item.top - b.item.top)
+          const pages = []
+          let page = null, box = null
+          const start = (first) => {
+            page = newPage('toc')
+            box = el('DIV', {position: 'absolute', left: '0', right: '0', top: '0'})
+            first && box.appendChild(txt(T('toc_title'), {fontSize: '18pt', marginBottom: '10mm'}))
+            page.appendChild(box)
+            this.content.appendChild(page)
+            pages.push(page)
+          }
+          start(true)
+          this.tocNumbers = []
+          titles.forEach(e => {
+            const num = el('SPAN', {flexShrink: '0'}, {text: '000'})
+            const line = el('DIV', {display: 'flex', alignItems: 'baseline', gap: '2mm', fontSize: e.level == 1 ? '12pt' : '11pt', margin: `${e.level == 1 ? 3 : 1.5}mm 0 0 ${(e.level - 1) * 8}mm`}, {inner: [
+                el('SPAN', null, {text: e.text})
+              , el('SPAN', {flex: '1', borderBottom: '1px dotted #888', transform: 'translateY(-0.3em)'})
+              , num
+            ]})
+            box.appendChild(line)
+            if ( box.getBoundingClientRect().height > H ) { line.remove() ; start(false) ; box.appendChild(line) }
+            this.tocNumbers.push({item: e.item, span: num})
+          })
+          pages.forEach(p => p.remove())
+          return pages
+        }
+    }
+    const blank = () => {
+      cursor -= 100
+      return Object.assign([cursor, cursor + 1], {kind: 'liminary'})
+    }
+    const place = (pages, kind) => pages.map(p => {
+      cursor -= H + 200
+      p.style.top = `${cursor}px`
+      this.content.appendChild(p)
+      return {el: p, kind}
+    })
+    // Pages, avec leur côté imposé (double page)
+    const front = []
+    const push = (key, side) => lim[key] && front.push({pages: place(builders[key](), key == 'toc' ? 'toc' : 'liminary'), side})
+    if ( lim.title ) { push('half', 'recto') ; push('copyright', 'verso') ; push('title', 'recto') }
+    else { push('copyright', 'verso') ; push('half', 'recto') }
+    lim.toc && lim.tocPosition != 'end' && push('toc', 'recto')
+    const back = []
+    lim.toc && lim.tocPosition == 'end' && back.push({pages: place(builders.toc(), 'toc')})
+    lim.credits && back.push({pages: place(builders.credits(), 'liminary')})
+    this.items = this.measureItems()
+    const sliceOf = ({el, kind}) => {
+      const it = this.items.find(i => i.el === el)
+      const top = parseFloat(el.style.top)
+      return Object.assign([top, top + H], {kind, scale: 1 / PX_PER_MM, x0: it ? it.left : left0, contentW: W})
+    }
+    const head = []
+    front.forEach(({pages, side}) => {
+      if ( opts.double && side && (head.length % 2 == 0) != (side == 'recto') ) head.push(blank())
+      pages.forEach(p => head.push(sliceOf(p)))
+    })
+    slices.unshift(...head)
+    back.forEach(({pages}) => pages.forEach(p => slices.push(sliceOf(p))))
+    // Numéros de page de la table des matières (pages comptées toutes)
+    ;(this.tocNumbers || []).forEach(({item, span}) => {
+      const y = (item.top + item.bottom) / 2
+      const i = slices.findIndex(sl => !sl.scale && y >= sl[0] && y < sl[1])
+      span.textContent = i >= 0 ? String(i + 1) : ''
+    })
   }
 
   /**
