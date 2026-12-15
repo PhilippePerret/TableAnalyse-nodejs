@@ -5,7 +5,7 @@ Grâce à un historique complet de l'analyse, vous pouvez voir la progression de
 
 Pour ouvrir l'histoire de l'application : 
 
-* activez le menu « Analyse > Historique de l'analyse… » ou jouez le raccourci-clavier `Cmd + h` (`Ctrl` sous Windows)
+* activez le menu « Analyse > Historique de l'analyse… » ou jouez le raccourci-clavier `⌘ + h` (`Ctrl` sous Windows)
 * cliquez ensuite sur les lignes pour agir sur l'historique à l'aide des boutons.
 
 // TODO image de la fenêtre avec les boutons + description

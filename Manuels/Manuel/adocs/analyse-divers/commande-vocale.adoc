@@ -3,8 +3,6 @@
 
 Depuis la version 1.7, l'application **__Table d’Analayse__** supporte la commanda vocale **en version expérimentale**.
 
-NOTE: Cette fonctionnalité étant en __version expérimentale__, de nombreux bugs (non destructifs) peuvent survenir. Ne pas hésiter à recharger l'application en cas de problème ou de blocage (`Cmd + r` — `Ctrl` sous Windows).
-
 === Activer/Désactiver la commande vocale ===
 
 * Jouez le menu « Options > Commande vocale > Activer »
@@ -43,7 +41,7 @@ Pour démuter ou muter l'application :
 
 Ou :
 
-* jouez le menu « Options > Commande vocale > Ouvrir le micro m m » ou « Fermer le micro m m ».
+* jouez le menu « Options > Commande vocale > Micro ouvert m m ».
 
 Cela modifie le picto de commande vocale de la bande de titre, indiquant si l'application écoute ou n'écoute pas.
 
@@ -142,7 +140,7 @@ Pour la commande vocale, comme pour les harmonies, les accords doivent être sp�
 * suit optionnellement « sur pédale » pour indiquer que l'accord est joué sur une pédale,
 * suit optionnellement « entre parenthèses » pour mettre l'accord entre des parenthèses.
 
-NOTE: Si un silence trop long (> 3 s) est placé entre les informations, l'accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l'accord doivent être énoncées avec moins de 3 secondes entre chacune d'elle.
+NOTE: Si un silence trop long (> 1 s) est placé entre les informations, l'accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l'accord doivent être énoncées avec moins de 3 secondes entre chacune d'elle.
 
 [[comvoc-accord-natures]]
 ===== Natures des accords =====

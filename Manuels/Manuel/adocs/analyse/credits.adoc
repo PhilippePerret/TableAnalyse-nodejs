@@ -1,0 +1,15 @@
+[[analyse-credits]]
+=== Crédits ===
+
+La définition des __crédits__ de l'analyse permet de produire un manuscrit complet pour un livre imprimé.
+
+On peut ouvrir le panneau des crédits :
+
+* par le menu « Analyse > Crédits… »,
+* par le panneau « Export » (`⌘ + e` — Ctrl sous Windows), bouton « Crédits… ».
+
+On trouve dans ce panneau les crédits classiques et on peut ajouter tout ceux qu'on veut. 
+
+NOTE: À partir du moment où un crédit est ajouté, et qu'il a une valeur, il se retrouvera dans la page des crédits s'il est demandé de l'exporter.
+
+NOTE: Les crédits sans valeur ne sont pas gravés dans la page des crédits.

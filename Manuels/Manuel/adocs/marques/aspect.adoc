@@ -1,0 +1,130 @@
+[[tags-aspect]]
+=== Aspect des marques ===
+
+L'aspect de nombreuses marques peut se définir très précisément.
+
+* Il peut se définir de façon générale dans les <<prefs, préférences>> de l'application et s'appliqueront à toute nouvelle création de marque.
+* Il peut se définir avec le <<analyse-theme, choix du __thème__ de l'analyse>>.
+* Il peut se définir de façon individuelle pour toutes les marques qui possèdent un item « Aspect… » dans leur <<tags-contextual, menu contextuel>>.
+
+Le menu « Aspect… » ouvre ce panneau :
+
+[[tags-panel-aspect]]
+==== Panneau « Aspect… » à onglets ====
+
+Ce panneau, commun à presque toutes les marques, permet de régler très précisément l'aspect des marques. On peut le trouver en version simple ou avec des onglets.
+
+[cols="3,1,2"]
+|===
+.5+| image:images/panneaux/aspect/_boite-onglet-texte.png[]
+| image:images/panneaux/aspect/text-font.png[] +
+image:images/panneaux/aspect/text-size.png[]
+| Pour choisir la police et la taille du texte.
+
+| image:images/panneaux/aspect/text-style.png[]
+| Pour ajouter du gras, de l'italique ou du souligné. Notez qu'on peut aussi utiliser ponctuellement des <<long-texts-mef, marques de style simples>>.
+
+| image:images/panneaux/aspect/text-align.png[]
+| Alignement du texte dans son conteneur.
+
+| image:images/panneaux/aspect/couleur-hexa.png[]
+| Choix de la couleur, pour le texte et/ou le bord, les traits. Elle peut être définie manuellement ou par une valeur hexadécimale.
+
+| image:images/panneaux/aspect/couleur-cible.png[]
+| Cible de la couleur, pour le texte et/ou pour les traits, les bords.
+
+
+.3+| image:images/panneaux/aspect/_boite-onglet-disposition.png[]
+|  image:images/panneaux/aspect/pleine-page.png[]
+| Propre aux textes — et particulièrement les <<long-texts, textes longs>> — pour dire que le champ doit couvrir toute la largeur de la page (correspond à la largeur des systèmes).
+
+| image:images/panneaux/aspect/colonnes.png[]
+| Définition du nombre de colonnes et des gouttières (espaces entre les colonnes) — Pour les longs textes aussi.
+
+| image:images/panneaux/aspect/marges-1.png[] +
+image:images/panneaux/aspect/marges-2.png[]
+| Définition des marges. On parle ici des marges à l'intérieur du conteneur de l'objet (entre les bords et le texte par exemple). Pour régler une valeur, placez le curseur dans le champ et modifier avec les boutons autour.
+
+.4+| image:images/panneaux/aspect/_boite-onglet-traits.png[]
+| image:images/panneaux/aspect/type-trait.png[]
+|Le type du trait, entre continu, pointillé ou transparent. Note : Un trait transparent est particulièrement utile quand on veut cibler un élément de la partition (par exemple une note) sans pourtant la mettre en exergue.
+
+| image:images/panneaux/aspect/traits-cotes.png[]
+| Définir les traits qui doivent être marqués.
+
+| image:images/panneaux/aspect/epaisseur-1.png[] +
+ image:images/panneaux/aspect/epaisseur-2.png[]
+| Réglage de l'épaisseur du trait.
+
+| image:images/panneaux/aspect/intensite-1.png[] + 
+image:images/panneaux/aspect/intensite-2.png[]
+| Réglage de l'intensité du trait, de 0 à 100.
+
+.4+| image:images/panneaux/aspect/_boite-onglet-divers.png[]
+| image:images/panneaux/aspect/intensite-1.png[] + 
+image:images/panneaux/aspect/intensite-2.png[]
+| Intensité générale le marque (trait et texte).
+
+| image:images/panneaux/aspect/rotation-1.png[] + 
+image:images/panneaux/aspect/rotation-2.png[]
+| Rotation générale de la marque.
+
+| image:images/panneaux/aspect/par-defaut.png[]
+| Pour appliquer à **tous les réglages** les valeurs par défaut. Note : Attention, il s'agit de toutes les valeurs, même celles des autres onglets.
+
+| image:images/panneaux/aspect/set-as-prefs.png[]
+| Pour enregistrer les valeurs actuelles comme valeurs par défaut. Note : Comme pour le bouton précédent, attention, il s'agit de toutes les valeurs, même celles des autres onglets qu'on ne voit pas.
+
+|===
+
+==== Panneau « Aspect » compact ====
+
+[cols="3,1,2"]
+|====
+.12+| image:images/panneaux/aspect/_boite.png[]
+| | **Boite « Aspect… »**
+
+| image:images/panneaux/aspect/epaisseur.png[]
+| **Épaisseur du trait** (autour du <<tags-motifs, motif>>, du <<tags-circle, cercle>>, du bord du <<tags-cadre, cadre>>, etc.)
+
+| image:images/panneaux/aspect/intensite.png[]
+| **Intensité du trait**, de complètement blanc à noir intense.
+
+| image:images/panneaux/aspect/type-trait.png[]
+| **Type de trait**, qui peut être __continu__ ou en __pointillés__.
+
+| image:images/panneaux/aspect/traits.png[]
+| Définit les **traits visibles** ou masqués. Cliquez sur un trait pour le faire apparaitre ou disparaitre.
+
+| image:images/panneaux/aspect/courbure.png[]
+| Définit la **courbure** du trait plus ou moins marquée.
+
+| image:images/panneaux/aspect/rotation.png[]
+| Définit la **rotation** de la marque sur la table.
+
+| image:images/panneaux/aspect/taille-texte.png[]
+| **Taille du texte**, si la marque en contient un (<<tags-motifs, motif>>, <<tags-segment, segment>>, etc.).
+
+| image:images/panneaux/aspect/alignement.png[]
+image:images/panneaux/aspect/alignement-2.png[]
+| **Alignement du texte**, si la marque contient du texte (<<tags-motifs, motif>>, <<tags-segment, segment>>, etc.).
+
+| image:images/panneaux/aspect/position.png[]
+image:images/panneaux/aspect/position-2.png[]
+| **Position du texte**, si la marque contient un texte pouvant se déplacer au-dessus ou en dessous du conteneur (comme pour les <<tags-motifs, motif>>).
+
+| image:images/panneaux/aspect/par-defaut.png[]
+| Bouton permettant de remettre toutes les valeurs par défaut dans le panneau. Ces valeurs sont celles définies dans les <<prefs, préférences>>.
+
+| image:images/panneaux/aspect/set-as-prefs.png[]
+| Bouton permettant de définir les valeurs actuelles comme valeurs par défaut.
+
+|====
+
+
+
+===== Aspect dans les préférences =====
+
+On peut régler l'aspect des motifs de façon générale grâce à ses <<pref-motif, préférences>> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l'item « Aspect… »).
+
+// TODO: Développer en expliquant chaque paramètre

@@ -1,11 +1,11 @@
 [[analyse-export]]
 === Exporter l'analyse ===
 
-Vous avez la possibilité d'**exporter** votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l'export ne se fait qu'au format `PDF` ou `SVG`.
+Vous avez la possibilité d'**exporter** votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l'export ne se fait qu'au format `HTML`, `PDF` ou `SVG`.
 
 Pour procéder à l'export :
 
-* activez le menu « Analyse > Exporter… » ou jouez le raccourci-clavier `Cmd + e` (Ctrl sous Windows)
+* activez le menu « Analyse > Exporter… » ou jouez le raccourci-clavier `⌘ + e` (Ctrl sous Windows)
 * définissez les paramètres d'exportation (cf. ci-dessous),
 * cliquez sur le bouton « Exporter », le fichier se crée.
 
@@ -16,9 +16,9 @@ On peut définir très précisément les paramètres d'exportation à l'aide du 
 [cols="1,2,5"]
 |====
 3+| **ONGLET FICHIER**
-.19+|
+.23+|
 2+| **Fichier exporté**
-| __Format__  | Le format de sortie, pdf ou autre
+| __Format__  | Le format de sortie, html, pdf ou svg.
 | __Type__    | Le type de document. Pour savoir si le document aura des hirondelles (type « imprimeur) ou non.
 | [[analyse-theme]]__Thème__   | Le thème général. Concerne surtout la « force » des marques, plus ou moins visibles ou claires.
 | __Page__    | Pour déterminer s'il faut produire un document avec page unique (consultation sur ordinateur) ou avec des pages fixes (pour une publication ou une impression).
@@ -26,16 +26,27 @@ On peut définir très précisément les paramètres d'exportation à l'aide du 
 | __Export en couleur__ | Auto-explicatif.
 | __Réduire taille fichier__ | Si cette case est cochée, l'application réduit la taille du fichier PDF produit.
 | __Réduire les blancs__ | Si cette case est cochée, aucun « trou blanc » n'est laissé dans le document, même s'il existe sur la table d'analyse. La valeur maximale possible est définie dans les <<prefs, préférences>>.
+
 2+| **Mesures**
 2+| __Pour régler tout ce qui concerne les mesures, principalement les numéros. On peut définir très précisément où les mesures devront apparaitre.__
-| __Mesures__   | Indication des mesures à exporter dans le document.
+| __Mesures__   | Indication des mesures à exporter dans le document. Pour indiquer une plage de mesures, utiliser la syntaxe classique avec un « moins » entre les deux chiffres. Par exemple `12-24`. Une absence de chiffre est interprétée comme « depuis le début » (`-X`) ou « jusqu'à la fin » (`X-`). Attention : ce sont les systèmes entiers qui sont exportés, donc si d'autres mesures, en dehors du rang, s'y trouvent, elles seront également exportées. 
 | __Numéros__   | Position des numéros de mesure (ou suppression à l'export).
+
 2+| **Numérotation des pages**
 2+| __Pour déterminer avec précision les pages qui devront être numérotées ou pas. Si une page ou une catégorie de page est cochée, elle sera numérotée__
 | __pages blanches__ | Cochez cette case si vous voulez que les pages blanches soient numérotées.
 | __pages liminaires__ | Cochez cette case si vous voulez que les premières pages, avant l'analyse, soient numérotées. 
 | __table des matières__ | Cochez cette case si vous voulez numéroter la table des matières.
 | __page Nomenclature__ | Cochez cette case si vous voulez numéroter la page contenant la nomenclature.
+
+2+| **Pages liminaires**
+2+| __Détermine, en cas de production d'un livre notamment, les pages qui doivent être fabriquées avec les informations données.__
+| __Page titre__ | La page de titre, avec l'éditeur, le titre, l'auteur et le logo
+| __Faux titre__ | La page de faux titre, avec le titre et l'auteur
+| __Copyright__ | Une page gauche, en regard de la page de titre, contenant juste le coypright (à définir dans les <<analyse-credits, crédits>>).
+| __Nomenclature__ | La page définissant la nomenclature
+| __Table des matières__ | La table des matières, en indiquant sa position, en fin ou en début de livre. Pour la définir, voir <<analyse-tdm, table des matières>>.
+
 |====
 
 [[export-onglet-disposition]]
@@ -43,7 +54,7 @@ On peut définir très précisément les paramètres d'exportation à l'aide du 
 |====
 3+| **ONGLET DISPOSITION**
 .21+|
-2+| Un effort tout particuler a été effectué pour offrir un réglage souple, manuel et visuel de la page exportée. Il suffit de déplacer les lignes à la souris (en tenant la touche `Alt`/`Option` appuyée pour travailler au dizième) et de remplir les champs d'entête et de pied de page.
+2+| Un effort tout particuler a été effectué pour offrir un réglage souple, manuel et visuel de la page exportée. Il suffit de déplacer les lignes à la souris (en tenant la touche `⌥`/`Option` appuyée pour travailler au dizième) et de remplir les champs d'entête et de pied de page.
 2+| **Généralités**
 2+| image:images/panneaux/export/bande-sup.png[]
 2+| La bande supérieure permet de choisir le format de la page, l'orientation (portrait/paysage) ainsi que le fait que le document soit en simple ou double-page.
@@ -58,7 +69,7 @@ image:images/panneaux/export/taille.png[]
 2+| **Marges**
 .2+| image:images/panneaux/export/schema.png[]
 | On peut, grâce au __schéma__ de page, définir précisément les marges, les pieds de page et les entêtes.
-| Pour **les marges**, il suffit de déplacer les traits pointillés verts. En tenant la touche `Alt`/`Option` appuyée, on obtient un réglage plus fin.
+| Pour **les marges**, il suffit de déplacer les traits pointillés verts. En tenant la touche `⌥`/`Option` appuyée, on obtient un réglage plus fin.
 
 2+| **Entêtes et pieds de page**
 2+| image:images/panneaux/export/header.png[] + 
@@ -81,9 +92,14 @@ Les repères (A, B, C…) permettent de faire référence à chaque portion dans
 .2+| image:images/panneaux/export/bloc-style-textes.png[]
 | Ce bloc permet de définir très précisément l'aspect de chaque portion d'entête ou de pied de page.
 | Le menu image:images/panneaux/export/bouton-comme.png[] permet d'appliquer les valeurs d'une autre portion à la portion courante tandis que le bouton image:images/panneaux/export/bouton-tous.png[] permet d'appliquer à toutes les portions le réglage courant.
-
  
 |====
+
+==== Page de nomenclature ====
+
+Si la nomenclature est demandée, on peut forcer son emplacement en indiquant `{nomenclature}` à l'endroit où elle doit apparaitre.
+
+Pour ne pas numéroter cette nomenclature, on ajoutera `no-num` en bout de balise : `{nomenclature no-num}` ou au contraire on forcera sa numérotation avec `num`.
 
 [[export-long-systems]]
 ==== Gestion des systèmes trop grands ====
@@ -109,6 +125,9 @@ Les entêtes et pieds de page se définissent à l'aide de 3 portions qui défin
 | `{M}` | Dernière mesure de la page.
 | `{s}` | Premier système de la page.
 | `{S}` | Dernier système de la page.
+| `{T}` | Titre de la pièce.
+| `{C}` | Compositeur de la pièce.
+| `{A}` | Analyste de la pièce.
 |===
 
 ===== Aspect des entêtes et pied de page =====
@@ -125,6 +144,3 @@ Le bouton "Comme…" permet de recopier d'un coup tous les paramètres de style 
 ===== Limites des marges =====
 
 Si vous choisissez le type « Normal (KDP) » une marge rouge définit la limite pour placer des éléments. Dans un autre type, cette marge peut fluctuer et l'on peut placer l'élément où l'on veut.
-
-
-==== Numéros de mesure ====

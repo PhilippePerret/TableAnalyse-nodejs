@@ -16,7 +16,7 @@ Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit ou 
 | Dominante de dominante          | `V/V` ou `VII/V`
 | Dominante de deuxième degré     | `V/II` ou `VII/II`
 | Accord de sixte augmentée       | `VI6+`
-| Accord pivot                    | `<IV–IV>` (le trait n'est pas un tiret ou un moins, il s'obtient par Alt-Maj-tiret)
+| Accord pivot                    | `<IV–IV>` (le trait n'est pas un tiret ou un moins, il s'obtient par ⌥-⇧-tiret)
 | Accord de tonique en quarte et sixte | `I46`
 | Accord de tonique __dominantisé__ | `I7` — marque particulière du système d'harmonisation de Philippe Perret pour indiquer un phénomène classique : la dominantisation provisoire de la tonique pour appeler la sous-dominante sans pourtant moduler.
 |====

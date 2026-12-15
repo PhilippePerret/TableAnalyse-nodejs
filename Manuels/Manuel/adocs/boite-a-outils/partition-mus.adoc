@@ -1,5 +1,5 @@
 [[partition-rapide]]
-=== Partition rapide (Mus) ===
+== Partition rapide (Mus) ==
 
 L'outil **__Partition rapide__** permet de construire une image __ex nihilo__ dans le langage simple Mus (prononcer « Mus ») mis au point par le concepteur de la **__Table d’Analyse__**.
 
@@ -8,10 +8,10 @@ Par exemple, le code suivant :
 ....
 -> intro-bee-s01
 --tune Ab
-c4 | f aes c f | aes4.( 3{g16 f e} f4)
+c4 | f a- c f | a-4.( 3{g16 f e} f4)
 ....
  
-NOTE: En Mus (comme en Lilypond), on marque les dièses avec `is` et les bémols avec `es`.
+NOTE: En Mus (contrairement en Lilypond), on marque les dièses avec `+` et les bémols avec `-`.
 
 … permet de construire l'image :
  
@@ -26,9 +26,9 @@ Le code peut paraitre complexe, mais il ne l'est qu'en apparence et se limite au
 | `--tune Ab` | Indication de l'armure. Ici les bémols se mettent en `b` et les dièses en `d`.
 | `c4` | Un Do en noire.
 | `\|` | Permet de définir que la note précédente est une anacrouse.
-| `f aes c f` | Les quatre notes Fa, La bémol, Do, Fa. Notez que le second Fa est naturellement à l'octave.
+| `f a- c f` | Les quatre notes Fa, La bémol, Do, Fa. Notez que le second Fa est naturellement à l'octave.
 | `\|` | Nouvelle barre, juste visuelle, non interprétée.
-| `aes4.(` | Note La bémol (`aes`) d'une durée de noire pointée (`4.`) avec un début de ligne de liaison (`(`)
+| `a-4.(` | Note La bémol (`a-`) d'une durée de noire pointée (`4.`) avec un début de ligne de liaison (`(`)
 | `3{g16 f e}` | Un triolet (`3{...}`) de double-croches (`16`) des notes Sol, Fa et Mi.
 | `f4)` | … qui s'achève sur une Fa en noire (`4`) et la fin de la liaison (`)`).
 |====

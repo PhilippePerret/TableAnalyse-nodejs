@@ -19,7 +19,7 @@ NOTE: Vous pouvez télécharger rapidement une partition depuis la pages des htt
 
 === Création de l'analyse ===
 
-Ensuite, **créez l'analyse** en choisissant le menu « Analyse > Nouvelle analyse… » ou en jouant le raccourci traditionnel Cmd+n (Ctrl+n sous Windows).
+Ensuite, **créez l'analyse** en choisissant le menu « Analyse > Nouvelle analyse… » ou en jouant le raccourci traditionnel ⌘+n (Ctrl+n sous Windows).
 
 L'application vous demande alors de **choisir le dossier** dans lequel vous voulez placer cette analyse (son dossier). Choisissez une emplacement judicieux, dans `Documents` ou dans `Musique/Analyses` par exemple.
 

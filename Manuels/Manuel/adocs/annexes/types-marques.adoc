@@ -24,7 +24,7 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | <<tags-modulation, Modulation>>
 | Accord simple
 | Très au-dessus de la portée
-| Maj + `m`
+| ⇧ + `m`
 
 | <<tags-emprunt, Emprunt>>
 | Accord simple
@@ -78,7 +78,7 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 
 | <<tags-note-degree, Degré de note>>
 | Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
-| 2
+| Dans la portée
 | `d`
 
 | <<tags-segment, Segment>>
@@ -109,12 +109,12 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | <<tags-mep, Mise en page>>
 | Marques de mise en page
 | Suivant le type
-| Maj + `p` (page)
+| ⇧ + `p` (page)
 
 | <<tags-extrait, Extrait partition>>
 | Extrait de mesures
 | Au-dessus
-| Maj + `e`
+| ⇧ + `e`
 |====
 
 

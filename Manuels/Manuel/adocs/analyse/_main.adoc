@@ -9,12 +9,19 @@ include::save.adoc[]
 
 include::open.adoc[]
 
+include::reload.adoc[]
+
 include::deplacement.adoc[]
 
 include::move-and-view.adoc[]
 
+include::credits.adoc[]
+ 
+include::export.adoc[]
+
+include::table-des-matieres.adoc[]
+
 include::historique.adoc[]
 
-include::export.adoc[]
 
 include::animation.adoc[]

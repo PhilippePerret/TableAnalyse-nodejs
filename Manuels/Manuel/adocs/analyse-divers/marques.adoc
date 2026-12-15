@@ -44,14 +44,14 @@ Deux réglages sont très importants par rapport à la pose des marques :
 
 Déteminez si vous voulez que la marque se crée au simple clic ou au double-clic. Même si la question peut sembler étrange sans avoir essayé l'application, vous la comprendrez à l'usage. Pour régler ça :
 
-* ouvrez les préférences en activant le menu « Analyse > Préférences… » ou en jouant le raccourcis-clavier `Cmd + ,` (Ctrl sous Windows),
+* ouvrez les préférences en activant le menu « Analyse > Préférences… » ou en jouant le raccourcis-clavier `⌘ + ,` (Ctrl sous Windows),
 * choisissez la valeur de menu sur la ligne « Création d'une nouvelle marque » de la section « Marques », entre « simple clic » ou « double clic ».
 
 ===== Notation des notes (entrée et sortie) =====
 
 Déterminez ensuite le mode d'entrée et d'affichage des notes, en choisissant batave (par lettre de A à G) ou italien (par note de Do à Si) :
 
-* ouvrez les préférences avec le menu « Analyse > Préférences » ou le raccourci clavier Cmd+, (Ctrl+, sous Windows)
+* ouvrez les préférences avec le menu « Analyse > Préférences » ou le raccourci clavier ⌘+, (Ctrl+, sous Windows)
 * dans la section « Notation des accords », cherchez la ligne « Entrée des notes » et choisissez votre mode d'entrée préféré,
 * réglez la valeur dans le menu suivant,
 * enregistrez les préférences en cliquant le bouton « Enregistrer ».
@@ -83,7 +83,7 @@ Il existe en tout, aujourd'hui, HUIT méthodes de pose des marques, dont six mé
 | Une marque identique doit exister.
 ^| ---
 | On doit bloquer le type voulu (« Marques > Bloquer le type à… > ... »).
-| Une marque identique doit exister, on la copie (Cmd/Ctrl + c).
+| Une marque identique doit exister, on la copie (⌘/Ctrl + c).
 | On doit glisser les marques sur les touches voulues et activer le menu « Marques > Saisie > Rapide ».
 
 8+^| **Utilisation**
@@ -120,10 +120,10 @@ Il existe en tout, aujourd'hui, HUIT méthodes de pose des marques, dont six mé
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 | On dit la valeur à donner à la marque.
 | Glisser la marque de la réglette à la position sur la table
-| On Alt-click sur la marque voulue et on la déplace à l'endroit voulu.
+| On ⌥-click sur la marque voulue et on la déplace à l'endroit voulu.
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
-| On colle la marque avec Cmd/Ctrl + v
+| On colle la marque avec ⌘/Ctrl + v
 | Définir explicitement la valeur (ou choisir une valeur mémorisée).
 
 | Cliquer sur le bouton « OK »
@@ -185,7 +185,7 @@ Pour désépingler la marque, choisissez l'item « Ne plus épingler » (ou si
 [[duplique-method]]
 ===== Méthode __par duplication__ =====
 
-La méthode incontestablement la plus rapide consiste à faire une duplication d'une marque existante : tenez la touche Alt/Option appuyée, cliquez sur la marque voulue et glissez-la à l'endroit voulu. 
+La méthode incontestablement la plus rapide consiste à faire une duplication d'une marque existante : tenez la touche ⌥/Option appuyée, cliquez sur la marque voulue et glissez-la à l'endroit voulu. 
 
 NOTE: La seule condition incontournable pour l'utiliser est que la marque doit déjà exister.
 
@@ -202,9 +202,9 @@ NOTE: Notez que même si <<prefs, les préférences>> définissent que c'est le 
 ===== Méthode __par copier-coller =====
 
 * Sélectionnez la marque à recopier,
-* mettez-la dans le presse-papier à l'aide de Cmd-c (Ctrl-c sous Windows) ou en activant le menu le menu « Édition > Copier > La marque »,
+* mettez-la dans le presse-papier à l'aide de ⌘-c (Ctrl-c sous Windows) ou en activant le menu le menu « Édition > Copier > La marque »,
 * placez la souris à l'endroit voulu (__**sans cliquer**__),
-* collez la marque à l'aide de Cmd-v (Ctrl-v sous Windows) ou en activant le menu « Édition > Coller > La marque ».
+* collez la marque à l'aide de ⌘-v (Ctrl-v sous Windows) ou en activant le menu « Édition > Coller > La marque ».
 * ajustez sa position à la souris ou avec les flèches.
 
 [[prepared-touchs-method]]
@@ -226,7 +226,7 @@ Pour retirer une marque d'une touche, il suffit de choisir l'item « Vider la t
 
 l'autre méthode un peu moins rapide que la précédente et plus contraignante consiste à **bloquer un type** grâce au menu « Marques > Bloquer le type à > …… » qui signifie que le click (ou le double-click) créeront toujours une marque du type bloqué. Si on bloque le type à « Accord », on créera toujours des accords en cliquant ou double-cliquant sur la table d'analyse.
 
-Notez que pour __sortir__ momentanément du blocage — i.e. pour ajouter une marque d'un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche Alt/Option appuyée.
+Notez que pour __sortir__ momentanément du blocage — i.e. pour ajouter une marque d'un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche ⌥/Option appuyée.
 
 [[tag-value-panel]]
 ==== Panneau d'entrée de la valeur de la marque ====
@@ -272,8 +272,8 @@ On peut sélectionner **plusieurs marques** en utilisant une des méthodes décr
 | Cliquez au-dessus et à gauche de la 1^re^ marque à sélectionner puis, la souris appuyée, glissez jusqu'à un point au-dessous et à droite de la dernière marque, puis relâcher la souris. 
 Notez que cette méthode ne sélectionne pas les <<tags-lock, marques verrouillées>>.
 
-| **Touche MAJ**
-| Désélectionnez toutes les marques, pressez la touche MAJ et cliquez sur toutes les marques à sélectionner.
+| **Touche ⇧**
+| Désélectionnez toutes les marques, pressez la touche ⇧ et cliquez sur toutes les marques à sélectionner.
 
 | **« Sélection > Sélectionner les marques… »**
 | Un panneau permet de sélectionner toutes les marques voulues, suivant leur type et leur contenu. +
@@ -304,7 +304,7 @@ Pour **désélectionner** la ou les marques, on peut jouer la touche Esc[ape] ou
 
 Pour déplacer la marque, il faut tout d'abord la <<tags-select, sélectionner>>. Ensuite, on peut utiliser les flèches de direction haut, bas, gauche ou droite. On peut également utiliser la souris.
 
-Avec la souris, la touche Maj appuyée permet de garder le même axe en fonction du déplacement. L'axe vertical si le déplacement est vertical, l'axe horizontal si le déplacement est horizontal.
+Avec la souris, la touche ⇧ appuyée permet de garder le même axe en fonction du déplacement. L'axe vertical si le déplacement est vertical, l'axe horizontal si le déplacement est horizontal.
 
 [[tags-contextual]]
 ==== Menu contextuel de la marque ====
@@ -393,7 +393,7 @@ NOTE: Dans le tableau ci-dessous, « les marques » désigne **toutes les marq
 
 Pour **annuler l'alignement** :
 
-* choisissez le menu « Marque > Aligner > Annuler l'alignement ».
+* choisissez le menu « Marques > Aligner > Annuler l'alignement ».
 
 ===== __Répartir__ des marques quelconques =====
 
@@ -439,7 +439,7 @@ Pour supprimer la marque, vous la <<tags-select, sélectionnez>> et vous utilise
 
 On peut annuler la suppression comme dans toute application : 
 
-* activez le menu « Édition > Annuler » ou en jouant le raccourci-clavier `Cmd + z` (`Ctrl` sous  Windows).
+* activez le menu « Édition > Annuler » ou en jouant le raccourci-clavier `⌘ + z` (`Ctrl` sous  Windows).
 
 [[tags-lock]]
 ==== Verrouillage de la marque ====
@@ -460,14 +460,14 @@ On peut grouper des marques pour les traiter ensemble (les supprimer, les dépla
 Pour grouper des marques quelconques : 
 
 * <<tags-select, sélectionnez les marques>>,
-* activez le menu « Marques > Grouper », ou jouer le raccourci Cmd+g (Ctrl+g sous Windows) ou utilisez le menu contextuel.
+* activez le menu « Marques > Grouper », ou jouer le raccourci ⌘+g (Ctrl+g sous Windows) ou utilisez le menu contextuel.
 * les marques sont groupées.
 
 NOTE: Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut la déverrouiller avant.
 
 ===== Dégrouper des marques =====
 
-Pour les dégrouper, utiliser le menu « Marques > Dégrouper » ou le raccourci Cmd+Maj+g (Ctrl+Maj+g sous Windows)
+Pour les dégrouper, utiliser le menu « Marques > Dégrouper » ou le raccourci ⌘+⇧+g (Ctrl+⇧+g sous Windows)
 
 ===== Ajout d'une marque à un groupe =====
 
@@ -475,7 +475,7 @@ Pour ajouter une marque quelconque à un groupe :
 
 * sélectionnez le groupe,
 * sélectionnez la marque **en tenant la touche Majuscule appuyée**,
-* choisissez le menu « Marques > Ajouter au groupe » ou le raccourci Cmd+g (Ctrl+g).
+* choisissez le menu « Marques > Ajouter au groupe » ou le raccourci ⌘+g (Ctrl+g).
 
 
 ---
@@ -496,61 +496,8 @@ include::../marques/pedales.adoc[]
 include::../marques/cercles.adoc[]
 include::../marques/mise-en-page.adoc[]
 include::../marques/extraits-partition.adoc[]
-
+include::../marques/aspect.adoc[]
 ---
-
-[[tags-aspect]]
-=== Aspect des marques ===
-
-L'aspect de nombreuses marques peut se définir très précisément.
-
-* Il peut se définir de façon générale dans les <<prefs, préférences>> de l'application et s'appliqueront à toute nouvelle création de marque.
-* Il peut se définir avec le <<analyse-theme, choix du __thème__ de l'analyse>>.
-* Il peut se définir de façon individuelle pour toutes les marques qui possèdent un item « Aspect… » dans leur <<tags-contextual, menu contextuel>>.
-
-Le menu « Aspect… » ouvre cette fenêtre :
-
-[cols="3,1,2"]
-|====
-.12+| image:images/panneaux/aspect/_boite.png[]
-| | **Boite « Aspect… »**
-
-| image:images/panneaux/aspect/epaisseur.png[]
-| **Épaisseur du trait** (autour du <<tags-motifs, motif>>, du <<tags-circle, cercle>>, du bord du <<tags-cadre, cadre>>, etc.)
-
-| image:images/panneaux/aspect/intensite.png[]
-| **Intensité du trait**, de complètement blanc à noir intense.
-
-| image:images/panneaux/aspect/type-trait.png[]
-| **Type de trait**, qui peut être __continu__ ou en __pointillés__.
-
-| image:images/panneaux/aspect/traits.png[]
-| Définit les **traits visibles** ou masqués. Cliquez sur un trait pour le faire apparaitre ou disparaitre.
-
-| image:images/panneaux/aspect/courbure.png[]
-| Définit la **courbure** du trait plus ou moins marquée.
-
-| image:images/panneaux/aspect/rotation.png[]
-| Définit la **rotation** de la marque sur la table.
-
-| image:images/panneaux/aspect/taille-texte.png[]
-| **Taille du texte**, si la marque en contient un (<<tags-motifs, motif>>, <tags-segment, segment>>, etc.).
-
-| image:images/panneaux/aspect/alignement.png[]
-image:images/panneaux/aspect/alignement-2.png[]
-| **Alignement du texte**, si la marque contient du texte (<<tags-motifs, motif>>, <<tags-segment, segment>>, etc.).
-
-| image:images/panneaux/aspect/position.png[]
-image:images/panneaux/aspect/position-2.png[]
-| **Position du texte**, si la marque contient un texte pouvant se déplacer au-dessus ou en dessous du conteneur (comme pour les <<tags-motifs, motif>>).
-
-| image:images/panneaux/aspect/par-defaut.png[]
-| Bouton permettant de remettre toutes les valeurs par défaut dans le panneau. Ces valeurs sont celles définies dans les <<prefs, préférences>>.
-
-| image:images/panneaux/aspect/set-as-prefs.png[]
-| Bouton permettant de définir les valeurs actuelles comme valeurs par défaut.
-
-|====
 
 [[tags-link]]
 === Trait de liaison entre deux marques ===

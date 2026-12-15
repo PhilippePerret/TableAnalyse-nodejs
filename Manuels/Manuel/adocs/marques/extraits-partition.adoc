@@ -1,8 +1,15 @@
 [[tags-extrait]]
 ==== Extrait de partition ====
 
-// TODO
-- définition de l'extrait : "x" pour mesure unique, "x-y" pour mesures continues, "x,y,z" pour mesures discontinues, ou un mélange de tout ça 
-- assemblage des parties (à la souris, avec les flèches)
-- pose d'un masque blanc sur scories
-- suppression d'un élément (l'entête de système, etc.)
+L'extrait de partition est très puissant dans **__Table d’Analyse__** pour en tirer des extraits.
+
+* demandez le type marque « Extrait de partition »
+* définissez les mesures à extraire (qu'elles soient sur le même système ou pas), qu'elles soient continues ou discontinues (`x-y,z`),
+* retouchez l'image pour l'affiner (en déplaçant les blocs de l'image à la souris),
+* masquez les éléments à ne pas voir (en cliquant sur « Masque blanc »),
+* produisez l'extrait,
+* dimensionnez-le comme voulu.
+
+===== Et si je n'y arrive toujours pas ? =====
+
+S'il est vraiment impossible de tirer un extrait de votre partition, il vous reste la possible de l'écrire en code MUS pour <<partition-rapide, le produire vous-même>>.

@@ -12,7 +12,7 @@ Si c'est une des **dix dernières analyses** que vous avez ouverte récemment :
 
 Sinon, retrouvez-la sur votre ordinateur :
 
-* choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique `Cmd + o` (`Ctrl + o` sous Windows)
+* choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique `⌘ + o` (`Ctrl + o` sous Windows)
 * choisissez le dossier de l'analyse que vous voulez ouvrir.
 
 ==== Ouvrir le dossier de l'analyse dans le finder ====
@@ -26,4 +26,4 @@ Pour ouvrir le dossier de l'analyse sur votre bureau :
 
 On peut fermer une analyse :
 
-* activez le menu « Analyse > Fermer l'analyse » ou le raccourci-clavier traditionnel `Cmd + w` (`ctrl` sous Windows).
+* activez le menu « Analyse > Fermer l'analyse » ou le raccourci-clavier traditionnel `⌘ + w` (`ctrl` sous Windows).

@@ -3,7 +3,7 @@
 
 Pour afficher la liste intégrale de toutes les marques de l'analyse courante : 
 
-* jouez le raccourci **`Cmd + Maj + m`** ou activez le menu **« Marques > Liste de marques »**.
+* jouez le raccourci **`⌘ + ⇧ + m`** ou activez le menu **« Marques > Liste de marques… »**.
 
 En plus de permettre des opérations sur un grand nombre de marques, cette liste permet aussi de résoudre des problèmes insolubles sur la table d'analyse, comme par exemple la sélection de marques sous d'autres marque. Il suffit, ici, de la sélectionner dans le listing.
 
@@ -12,8 +12,8 @@ En plus de permettre des opérations sur un grand nombre de marques, cette liste
 | image:images/panneaux/liste-marques/menu-type-marques.png[]
 | On peut filtrer la liste des marques à l'aide du menu supérieur. +
 Quand on clique un type, il s'affiche dans la liste. +
-En tenant la touche `Maj` appuyé, on peut sélectionner plusieurs types et les afficher. +
-Avec la touche `Maj` apppuyée, recliquez un type sélectionné pour le désélectionner.
+En tenant la touche `⇧` appuyé, on peut sélectionner plusieurs types et les afficher. +
+Avec la touche `⇧` apppuyée, recliquez un type sélectionné pour le désélectionner.
 |===
 
 Une ligne indique le système contentant la marque. Ensuite viennent les lignes des marques contenant des pictos pour les manipuler.

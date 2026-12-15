@@ -54,10 +54,10 @@ pose de marques | type de la marque | Description
 | <<tags-link, Liaisons>> | Pour créer un trait ou des flèches de liaison entre les marques.
 
 2+| <<analyse-export, Export>> 
-| Outil pour exporter l'analyse, dans deux formats pour le moment, PDF et SVG.
+| Outil pour exporter l'analyse, dans trois formats pour le moment, `HTML`, `PDF` et `SVG`.
 
 2+| <<move-to-measure, Rejoindre une mesure>>
-| Déplacement rapide à une mesure précise (`Alt + g`)
+| Déplacement rapide à une mesure précise (`⌥ + g`)
 
 2+| <<split-window, Division de la fenêtre>>
 | Fonctionnalité capitale pour l'analyse : la possitilité de __spliter__ (diviser) la fenêtre afin de voir en même temps deux parties différentes de la pièce.
@@ -66,7 +66,7 @@ pose de marques | type de la marque | Description
 | Possibilité de zoomer dans les deux fenêtres d'édition et de visualisation.
 
 2+| <<analyse-export, Exportation de l'analyse>>
-| L'analyse achevée peut être exportée au format PDF ou SVG.
+| L'analyse achevée peut être exportée au format `HTML`, `PDF` ou `SVG`.
 
 2+| <<animation, Animation de l'analyse>>
 | On peut animer l'analyse en faisant apparaitre les marques progressivement, au rythme des mesures, par exemple au cours d'une présentation publique de l'œuvre.

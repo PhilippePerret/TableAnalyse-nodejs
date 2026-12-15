@@ -8,7 +8,7 @@ La forme est principalement définie par des sections (appelées « portions �
 NOTE: C'est la raison pour laquelle il est intéressant d'ajouter au début de la partition une marque de modulation (qui ici sera une marque de tonalité) avec la tonalité du morceau.
 
 [[form-definition]]
-== Définition de la forme ==
+=== Définition de la forme ===
 
 La forme se définit à l'aide de portion (parties, sections et segments) en ajoutant des « marque de forme ». Pour ajouter une marque de forme :
 

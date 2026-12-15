@@ -462,10 +462,13 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#save-analyse">Sauver l&#8217;analyse</a></li>
 <li><a href="#open-analyse">Ouvrir une analyse</a></li>
 <li><a href="#close-analyse">Fermer l&#8217;analyse courante</a></li>
+<li><a href="#reload-analyse">Recharger l&#8217;analyse</a></li>
 <li><a href="#move-analyse">Déplacer/renommer l&#8217;analyse</a></li>
 <li><a href="#analyse-move-view">Se déplacer et voir l&#8217;analyse</a></li>
-<li><a href="#analyse-historique">Historique de l&#8217;analyse</a></li>
+<li><a href="#analyse-credits">Crédits</a></li>
 <li><a href="#analyse-export">Exporter l&#8217;analyse</a></li>
+<li><a href="#analyse-tdm">Table des matières</a></li>
+<li><a href="#analyse-historique">Historique de l&#8217;analyse</a></li>
 <li><a href="#animation">Animation de l&#8217;analyse</a></li>
 </ul>
 </li>
@@ -504,9 +507,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#long-texts-variables">Utilisation des variables</a></li>
 </ul>
 </li>
-<li><a href="#form">Forme de la pièce</a></li>
-<li><a href="#form-definition">Définition de la forme</a>
+<li><a href="#form">Forme de la pièce</a>
 <ul class="sectlevel2">
+<li><a href="#form-definition">Définition de la forme</a></li>
 <li><a href="#_aspect_borne_ou_cadre">Aspect Borne ou Cadre</a></li>
 <li><a href="#form-building">Construction de la forme</a></li>
 </ul>
@@ -526,11 +529,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_suivre_une_analyse">Suivre une analyse</a></li>
 </ul>
 </li>
-<li><a href="#toolbox">La Boite à outils</a>
-<ul class="sectlevel2">
+<li><a href="#toolbox">La Boite à outils</a></li>
 <li><a href="#partition-rapide">Partition rapide (Mus)</a></li>
-</ul>
-</li>
 <li><a href="#annexes">Annexes</a>
 <ul class="sectlevel2">
 <li><a href="#tags-types-infos">Informations sur les types de marques</a></li>
@@ -602,7 +602,7 @@ Vous pouvez télécharger rapidement une partition depuis la pages des <a href="
 <div class="sect2">
 <h3 id="_création_de_lanalyse">Création de l&#8217;analyse</h3>
 <div class="paragraph">
-<p>Ensuite, <strong>créez l&#8217;analyse</strong> en choisissant le menu « Analyse &gt; Nouvelle analyse… » ou en jouant le raccourci traditionnel Cmd+n (Ctrl+n sous Windows).</p>
+<p>Ensuite, <strong>créez l&#8217;analyse</strong> en choisissant le menu « Analyse &gt; Nouvelle analyse… » ou en jouant le raccourci traditionnel ⌘+n (Ctrl+n sous Windows).</p>
 </div>
 <div class="paragraph">
 <p>L&#8217;application vous demande alors de <strong>choisir le dossier</strong> dans lequel vous voulez placer cette analyse (son dossier). Choisissez une emplacement judicieux, dans <code>Documents</code> ou dans <code>Musique/Analyses</code> par exemple.</p>
@@ -700,7 +700,7 @@ Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de dist
 <h2 id="help">Aide</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Vous pouvez ouvrir le manuel à l&#8217;aide du raccourci <code>Cmd + Maj + m</code> (<code>Control + Maj + m</code> sous Windows) ou en activant le menu « Analyse &gt; Aide &gt; Manuel ».</p>
+<p>Vous pouvez ouvrir le manuel à l&#8217;aide du raccourci <code>⌘ + ⇧ + h</code> (<code>Control + ⇧ + h</code> sous Windows — « h » comme « help », aide en anglais) ou en activant le menu « Analyse &gt; Aide &gt; Manuel ».</p>
 </div>
 <div class="paragraph">
 <p>Le manuel à ouvrir — HTML, PDF ou ePub — peut être défini dans les <a href="#prefs">préférences</a>.</p>
@@ -825,7 +825,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>Activez le menu « Analyse &gt; Information » ou jouez le raccourci <code>Cmd + Maj + i</code> (<code>Ctrl + Maj + i</code> sous Windows),</p>
+<p>Activez le menu « Analyse &gt; Information » ou jouez le raccourci <code>⌘ + ⇧ + i</code> (<code>Ctrl + ⇧ + i</code> sous Windows),</p>
 </li>
 <li>
 <p>définissez les données suivantes :</p>
@@ -893,7 +893,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>Activez le menu « Analyse &gt; Enregistrer » ou pressez le raccourci-clavier traditionnel <code>Cmd + s</code> (Ctrl pour Windows).</p>
+<p>Activez le menu « Analyse &gt; Enregistrer » ou pressez le raccourci-clavier traditionnel <code>⌘ + s</code> (Ctrl pour Windows).</p>
 </li>
 </ul>
 </div>
@@ -928,7 +928,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>choisissez le menu « Analyse &gt; Ouvrir analyse… » ou activez le raccourci classique <code>Cmd + o</code> (<code>Ctrl + o</code> sous Windows)</p>
+<p>choisissez le menu « Analyse &gt; Ouvrir analyse… » ou activez le raccourci classique <code>⌘ + o</code> (<code>Ctrl + o</code> sous Windows)</p>
 </li>
 <li>
 <p>choisissez le dossier de l&#8217;analyse que vous voulez ouvrir.</p>
@@ -957,9 +957,28 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Analyse &gt; Fermer l&#8217;analyse » ou le raccourci-clavier traditionnel <code>Cmd + w</code> (<code>ctrl</code> sous Windows).</p>
+<p>activez le menu « Analyse &gt; Fermer l&#8217;analyse » ou le raccourci-clavier traditionnel <code>⌘ + w</code> (<code>ctrl</code> sous Windows).</p>
 </li>
 </ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="reload-analyse">Recharger l&#8217;analyse</h3>
+<div class="paragraph">
+<p>Parfois, cette application complexe peut se bloquer, ou une fonctionnalité ne plus être opérationnelle. Dans ce cas, le mieux est de la recharger.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Assurez-vous que l&#8217;analyse est <a href="#save-analyse">bien sauvée</a> pour ne rien perdre,</p>
+</li>
+<li>
+<p>activez le menu « Analyse &gt; Recharger l&#8217;analyse » ou le raccourci-clavier <code>⌘ + r</code> (<code>Ctrl</code> sous Windows).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Tout devrait rentrer dans l&#8217;ordre. Dans le cas contraire, n&#8217;hésitez pas à <a href="#bug-issue">signaler un bogue</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1004,10 +1023,10 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>utiliser le raccourci-clavier <code>Cmd + ↑/↓</code> (<code>Ctrl</code> sur Windows),</p>
+<p>utiliser le raccourci-clavier <code>⌘ + ↑/↓</code> (<code>Ctrl</code> sur Windows),</p>
 </li>
 <li>
-<p>ajouter la touche <code>Maj</code> pour augmenter l&#8217;intensité du scroll.</p>
+<p>ajouter la touche <code>⇧</code> pour augmenter l&#8217;intensité du scroll.</p>
 </li>
 </ul>
 </div>
@@ -1020,7 +1039,7 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="ulist">
 <ul>
 <li>
-<p>Jouez le raccourci <code>Cmd + Maj + :</code> ou activez le menu « Options &gt; Scinder la fenêtre… »,</p>
+<p>Jouez le raccourci <code>⌘ + ⇧ + :</code> ou activez le menu « Options &gt; Scinder la fenêtre… »,</p>
 </li>
 <li>
 <p>indiquez le numéro de la mesure à afficher dans l&#8217;écran du haut,</p>
@@ -1073,7 +1092,7 @@ Le menu « Scinder la fenêtre… » se trouve aussi <strong>dans le menu prin
 <div class="title">Note</div>
 </td>
 <td class="content">
-Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible (Cmd + « + » ou « - » — avec Control sous Windows).
+Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible (⌘ + « + » ou « - » — avec Control sous Windows).
 </td>
 </tr>
 </table>
@@ -1084,7 +1103,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="ulist">
 <ul>
 <li>
-<p>jouez <code>Alt/Option + g</code> (« g » comme « go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
+<p>jouez <code>⌥/Option + g</code> (« g » comme « go ») ou activez le menu « Forme &gt; Aller à la mesure… »,</p>
 </li>
 <li>
 <p>tapez le numéro de mesure à rejoindre,</p>
@@ -1125,7 +1144,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="ulist">
 <ul>
 <li>
-<p>utilisez les raccourcis <code>Cmd + "+"</code> ou <code>Cmd + "-"</code> (avec la touche <code>Control</code> sous Windows).</p>
+<p>utilisez les raccourcis <code>⌘ + "+"</code> ou <code>⌘ + "-"</code> (avec la touche <code>Control</code> sous Windows).</p>
 </li>
 </ul>
 </div>
@@ -1148,28 +1167,55 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </div>
 </div>
 <div class="sect2">
-<h3 id="analyse-historique">Historique de l&#8217;analyse</h3>
+<h3 id="analyse-credits">Crédits</h3>
 <div class="paragraph">
-<p>Grâce à un historique complet de l&#8217;analyse, vous pouvez voir la progression de travail, supprimer des étapes, voir un état passé ou revenir à cet état passé.</p>
+<p>La définition des <em>crédits</em> de l&#8217;analyse permet de produire un manuscrit complet pour un livre imprimé.</p>
 </div>
 <div class="paragraph">
-<p>Pour ouvrir l&#8217;histoire de l&#8217;application :</p>
+<p>On peut ouvrir le panneau des crédits :</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Analyse &gt; Historique de l&#8217;analyse… » ou jouez le raccourci-clavier <code>Cmd + h</code> (<code>Ctrl</code> sous Windows)</p>
+<p>par le menu « Analyse &gt; Crédits… »,</p>
 </li>
 <li>
-<p>cliquez ensuite sur les lignes pour agir sur l&#8217;historique à l&#8217;aide des boutons.</p>
+<p>par le panneau « Export » (<code>⌘ + e</code> — Ctrl sous Windows), bouton « Crédits… ».</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>On trouve dans ce panneau les crédits classiques et on peut ajouter tout ceux qu&#8217;on veut.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+À partir du moment où un crédit est ajouté, et qu&#8217;il a une valeur, il se retrouvera dans la page des crédits s&#8217;il est demandé de l&#8217;exporter.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Les crédits sans valeur ne sont pas gravés dans la page des crédits.
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect2">
 <h3 id="analyse-export">Exporter l&#8217;analyse</h3>
 <div class="paragraph">
-<p>Vous avez la possibilité d'<strong>exporter</strong> votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l&#8217;export ne se fait qu&#8217;au format <code>PDF</code> ou <code>SVG</code>.</p>
+<p>Vous avez la possibilité d'<strong>exporter</strong> votre analyse, par exemple pour la partager ou la diffuser. Pour le moment, l&#8217;export ne se fait qu&#8217;au format <code>HTML</code>, <code>PDF</code> ou <code>SVG</code>.</p>
 </div>
 <div class="paragraph">
 <p>Pour procéder à l&#8217;export :</p>
@@ -1177,7 +1223,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Analyse &gt; Exporter… » ou jouez le raccourci-clavier <code>Cmd + e</code> (Ctrl sous Windows)</p>
+<p>activez le menu « Analyse &gt; Exporter… » ou jouez le raccourci-clavier <code>⌘ + e</code> (Ctrl sous Windows)</p>
 </li>
 <li>
 <p>définissez les paramètres d&#8217;exportation (cf. ci-dessous),</p>
@@ -1203,12 +1249,12 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>ONGLET FICHIER</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="19"></td>
+<td class="tableblock halign-left valign-top" rowspan="23"></td>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Fichier exporté</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Format</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Le format de sortie, pdf ou autre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le format de sortie, html, pdf ou svg.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Type</em></p></td>
@@ -1245,7 +1291,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Mesures</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Indication des mesures à exporter dans le document.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indication des mesures à exporter dans le document. Pour indiquer une plage de mesures, utiliser la syntaxe classique avec un « moins » entre les deux chiffres. Par exemple <code>12-24</code>. Une absence de chiffre est interprétée comme « depuis le début » (<code>-X</code>) ou « jusqu&#8217;à la fin » (<code>X-</code>). Attention : ce sont les systèmes entiers qui sont exportés, donc si d&#8217;autres mesures, en dehors du rang, s&#8217;y trouvent, elles seront également exportées.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Numéros</em></p></td>
@@ -1273,6 +1319,30 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>page Nomenclature</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case si vous voulez numéroter la page contenant la nomenclature.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Pages liminaires</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Détermine, en cas de production d&#8217;un livre notamment, les pages qui doivent être fabriquées avec les informations données.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Page titre</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La page de titre, avec l&#8217;éditeur, le titre, l&#8217;auteur et le logo</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Faux titre</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La page de faux titre, avec le titre et l&#8217;auteur</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Copyright</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une page gauche, en regard de la page de titre, contenant juste le coypright (à définir dans les <a href="#analyse-credits">crédits</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Nomenclature</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La page définissant la nomenclature</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Table des matières</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La table des matières, en indiquant sa position, en fin ou en début de livre. Pour la définir, voir <a href="#analyse-tdm">table des matières</a>.</p></td>
+</tr>
 </tbody>
 </table>
 <table id="export-onglet-disposition" class="tableblock frame-all grid-all stretch">
@@ -1287,7 +1357,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" rowspan="21"></td>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Un effort tout particuler a été effectué pour offrir un réglage souple, manuel et visuel de la page exportée. Il suffit de déplacer les lignes à la souris (en tenant la touche <code>Alt</code>/<code>Option</code> appuyée pour travailler au dizième) et de remplir les champs d&#8217;entête et de pied de page.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Un effort tout particuler a été effectué pour offrir un réglage souple, manuel et visuel de la page exportée. Il suffit de déplacer les lignes à la souris (en tenant la touche <code>⌥</code>/<code>Option</code> appuyée pour travailler au dizième) et de remplir les champs d&#8217;entête et de pied de page.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Généralités</strong></p></td>
@@ -1319,7 +1389,7 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <td class="tableblock halign-left valign-top"><p class="tableblock">On peut, grâce au <em>schéma</em> de page, définir précisément les marges, les pieds de page et les entêtes.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>les marges</strong>, il suffit de déplacer les traits pointillés verts. En tenant la touche <code>Alt</code>/<code>Option</code> appuyée, on obtient un réglage plus fin.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>les marges</strong>, il suffit de déplacer les traits pointillés verts. En tenant la touche <code>⌥</code>/<code>Option</code> appuyée, on obtient un réglage plus fin.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Entêtes et pieds de page</strong></p></td>
@@ -1364,6 +1434,15 @@ Les repères (A, B, C…) permettent de faire référence à chaque portion dans
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect3">
+<h4 id="_page_de_nomenclature">Page de nomenclature</h4>
+<div class="paragraph">
+<p>Si la nomenclature est demandée, on peut forcer son emplacement en indiquant <code>{nomenclature}</code> à l&#8217;endroit où elle doit apparaitre.</p>
+</div>
+<div class="paragraph">
+<p>Pour ne pas numéroter cette nomenclature, on ajoutera <code>no-num</code> en bout de balise : <code>{nomenclature no-num}</code> ou au contraire on forcera sa numérotation avec <code>num</code>.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="export-long-systems">Gestion des systèmes trop grands</h4>
@@ -1417,6 +1496,18 @@ Les repères (A, B, C…) permettent de faire référence à chaque portion dans
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>{S}</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dernier système de la page.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{T}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Titre de la pièce.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{C}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compositeur de la pièce.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{A}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analyste de la pièce.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1451,10 +1542,30 @@ Il vaut mieux quand même éviter les trop grandes disparités qui enlaidissent 
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_numéros_de_mesure">Numéros de mesure</h4>
-<hr>
 </div>
+<div class="sect2">
+<h3 id="analyse-tdm">Table des matières</h3>
+
+</div>
+<div class="sect2">
+<h3 id="analyse-historique">Historique de l&#8217;analyse</h3>
+<div class="paragraph">
+<p>Grâce à un historique complet de l&#8217;analyse, vous pouvez voir la progression de travail, supprimer des étapes, voir un état passé ou revenir à cet état passé.</p>
+</div>
+<div class="paragraph">
+<p>Pour ouvrir l&#8217;histoire de l&#8217;application :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez le menu « Analyse &gt; Historique de l&#8217;analyse… » ou jouez le raccourci-clavier <code>⌘ + h</code> (<code>Ctrl</code> sous Windows)</p>
+</li>
+<li>
+<p>cliquez ensuite sur les lignes pour agir sur l&#8217;historique à l&#8217;aide des boutons.</p>
+</li>
+</ul>
+</div>
+<hr>
 </div>
 <div class="sect2">
 <h3 id="animation">Animation de l&#8217;analyse</h3>
@@ -1595,7 +1706,7 @@ Pour vérifier rapidement la bonne numérotation des mesures, allez en bout de p
 <div class="ulist">
 <ul>
 <li>
-<p>glissez le numéro précédent ou suivant en tenant la touche Alt (Option) pressée, pour faire une <em>duplication</em> de la mesure (ajouter la touche MAJ au cours du déplacement pour un alignement parfait),</p>
+<p>glissez le numéro précédent ou suivant en tenant la touche ⌥ (Option) pressée, pour faire une <em>duplication</em> de la mesure (ajouter la touche ⇧ au cours du déplacement pour un alignement parfait),</p>
 </li>
 <li>
 <p>activez le menu « Outils &gt; Renuméroter les mesures » pour actualiser tous les nombres.</p>
@@ -1684,14 +1795,7 @@ La distance est automatiquement mémorisée.
 </ul>
 </div>
 <div class="paragraph">
-<p>On les déverrouille avec le même menu renommé :</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>« Options &gt; Déverrouiller les numéros de mesure »</p>
-</li>
-</ul>
+<p>On les déverrouille en décochant le même menu.</p>
 </div>
 </div>
 </div>
@@ -1828,7 +1932,7 @@ La distance est automatiquement mémorisée.
 <div class="ulist">
 <ul>
 <li>
-<p>Ouvrez le panneau des préférences (menu « Analyse &gt; Préfences… », ou Cmd+,),</p>
+<p>Ouvrez le panneau des préférences (menu « Analyse &gt; Préfences… », ou ⌘+,),</p>
 </li>
 <li>
 <p>réglez les préférences décrites ci-dessous,</p>
@@ -1917,12 +2021,12 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que le système et ses éléments</strong>, sans bouger aucun autre élément en dessous</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche Alt (Options) en déplaçant le système.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que le système</strong> (sans ses marques), sans bouger aucun autre élément en dessous</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche ⌥ (Options) en déplaçant le système.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que le système</strong> (donc seulement les portées), sans bouger aucune des autres marques.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche <code>ALT</code> (<code>OPTION</code>) et la touche <code>MAJ</code> appuyées.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour <strong>ne déplacer que les systèmes</strong> (tous à partir de celui bougé), sans bouger aucune des autres marques.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tenez la touche <code>ALT</code> (<code>OPTION</code>) et la touche <code>⇧</code> appuyées.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2193,7 +2297,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 <div class="ulist">
 <ul>
 <li>
-<p>ouvrez les préférences en activant le menu « Analyse &gt; Préférences… » ou en jouant le raccourcis-clavier <code>Cmd + ,</code> (Ctrl sous Windows),</p>
+<p>ouvrez les préférences en activant le menu « Analyse &gt; Préférences… » ou en jouant le raccourcis-clavier <code>⌘ + ,</code> (Ctrl sous Windows),</p>
 </li>
 <li>
 <p>choisissez la valeur de menu sur la ligne « Création d&#8217;une nouvelle marque » de la section « Marques », entre « simple clic » ou « double clic ».</p>
@@ -2209,7 +2313,7 @@ Pour accélérer la pose des marques, on peut <em>bloquer</em> un type (menu «�
 <div class="ulist">
 <ul>
 <li>
-<p>ouvrez les préférences avec le menu « Analyse &gt; Préférences » ou le raccourci clavier Cmd+, (Ctrl+, sous Windows)</p>
+<p>ouvrez les préférences avec le menu « Analyse &gt; Préférences » ou le raccourci clavier ⌘, (Ctrl, sous Windows)</p>
 </li>
 <li>
 <p>dans la section « Notation des accords », cherchez la ligne « Entrée des notes » et choisissez votre mode d&#8217;entrée préféré,</p>
@@ -2295,7 +2399,7 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <td class="tableblock halign-left valign-top"><p class="tableblock">Une marque identique doit exister.</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On doit bloquer le type voulu (« Marques &gt; Bloquer le type à… &gt; &#8230;&#8203; »).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Une marque identique doit exister, on la copie (Cmd/Ctrl + c).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une marque identique doit exister, on la copie (⌘/Ctrl + c).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On doit glisser les marques sur les touches voulues et activer le menu « Marques &gt; Saisie &gt; Rapide ».</p></td>
 </tr>
 <tr>
@@ -2338,10 +2442,10 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On dit la valeur à donner à la marque.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Glisser la marque de la réglette à la position sur la table</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On Alt-click sur la marque voulue et on la déplace à l&#8217;endroit voulu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On ⌥-click sur la marque voulue et on la déplace à l&#8217;endroit voulu.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">On colle la marque avec Cmd/Ctrl + v</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On colle la marque avec ⌘/Ctrl + v</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définir explicitement la valeur (ou choisir une valeur mémorisée).</p></td>
 </tr>
 <tr>
@@ -2464,7 +2568,7 @@ Le choix entre le clic et le double-clic se fait dans les <a href="#prefs">préf
 <div class="sect4">
 <h5 id="duplique-method">Méthode <em>par duplication</em></h5>
 <div class="paragraph">
-<p>La méthode incontestablement la plus rapide consiste à faire une duplication d&#8217;une marque existante : tenez la touche Alt/Option appuyée, cliquez sur la marque voulue et glissez-la à l&#8217;endroit voulu.</p>
+<p>La méthode incontestablement la plus rapide consiste à faire une duplication d&#8217;une marque existante : tenez la touche ⌥/Option appuyée, cliquez sur la marque voulue et glissez-la à l&#8217;endroit voulu.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -2517,13 +2621,13 @@ Notez que même si <a href="#prefs">les préférences</a> définissent que c&#82
 <p>Sélectionnez la marque à recopier,</p>
 </li>
 <li>
-<p>mettez-la dans le presse-papier à l&#8217;aide de Cmd-c (Ctrl-c sous Windows) ou en activant le menu le menu « Édition &gt; Copier &gt; La marque »,</p>
+<p>mettez-la dans le presse-papier à l&#8217;aide de ⌘-c (Ctrl-c sous Windows) ou en activant le menu le menu « Édition &gt; Copier &gt; La marque »,</p>
 </li>
 <li>
 <p>placez la souris à l&#8217;endroit voulu (<em><strong>sans cliquer</strong></em>),</p>
 </li>
 <li>
-<p>collez la marque à l&#8217;aide de Cmd-v (Ctrl-v sous Windows) ou en activant le menu « Édition &gt; Coller &gt; La marque ».</p>
+<p>collez la marque à l&#8217;aide de ⌘-v (Ctrl-v sous Windows) ou en activant le menu « Édition &gt; Coller &gt; La marque ».</p>
 </li>
 <li>
 <p>ajustez sa position à la souris ou avec les flèches.</p>
@@ -2574,7 +2678,7 @@ Notez que cette méthode a l&#8217;inconvénient d&#8217;être exclusive, c&#821
 <p>l&#8217;autre méthode un peu moins rapide que la précédente et plus contraignante consiste à <strong>bloquer un type</strong> grâce au menu « Marques &gt; Bloquer le type à &gt; …… » qui signifie que le click (ou le double-click) créeront toujours une marque du type bloqué. Si on bloque le type à « Accord », on créera toujours des accords en cliquant ou double-cliquant sur la table d&#8217;analyse.</p>
 </div>
 <div class="paragraph">
-<p>Notez que pour <em>sortir</em> momentanément du blocage — i.e. pour ajouter une marque d&#8217;un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche Alt/Option appuyée.</p>
+<p>Notez que pour <em>sortir</em> momentanément du blocage — i.e. pour ajouter une marque d&#8217;un autre type — il suffit de cliquer ou double-cliquer en maintenant la touche ⌥/Option appuyée.</p>
 </div>
 </div>
 </div>
@@ -2642,8 +2746,8 @@ Dans ce mode, aucune valeur ne vous est suggérée.</p></td>
 Notez que cette méthode ne sélectionne pas les <a href="#tags-lock">marques verrouillées</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Touche MAJ</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Désélectionnez toutes les marques, pressez la touche MAJ et cliquez sur toutes les marques à sélectionner.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Touche ⇧</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Désélectionnez toutes les marques, pressez la touche ⇧ et cliquez sur toutes les marques à sélectionner.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>« Sélection &gt; Sélectionner les marques… »</strong></p></td>
@@ -2684,7 +2788,7 @@ Pour les <em>expressions régulières</em> voir un site consacré à ce sujet qu
 <p>Pour déplacer la marque, il faut tout d&#8217;abord la <a href="#tags-select">sélectionner</a>. Ensuite, on peut utiliser les flèches de direction haut, bas, gauche ou droite. On peut également utiliser la souris.</p>
 </div>
 <div class="paragraph">
-<p>Avec la souris, la touche Maj appuyée permet de garder le même axe en fonction du déplacement. L&#8217;axe vertical si le déplacement est vertical, l&#8217;axe horizontal si le déplacement est horizontal.</p>
+<p>Avec la souris, la touche ⇧ appuyée permet de garder le même axe en fonction du déplacement. L&#8217;axe vertical si le déplacement est vertical, l&#8217;axe horizontal si le déplacement est horizontal.</p>
 </div>
 </div>
 <div class="sect3">
@@ -2836,7 +2940,7 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <div class="ulist">
 <ul>
 <li>
-<p>choisissez le menu « Marque &gt; Aligner &gt; Annuler l&#8217;alignement ».</p>
+<p>choisissez le menu « Marques &gt; Aligner &gt; Annuler l&#8217;alignement ».</p>
 </li>
 </ul>
 </div>
@@ -2923,7 +3027,7 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Édition &gt; Annuler » ou en jouant le raccourci-clavier <code>Cmd + z</code> (<code>Ctrl</code> sous  Windows).</p>
+<p>activez le menu « Édition &gt; Annuler » ou en jouant le raccourci-clavier <code>⌘ + z</code> (<code>Ctrl</code> sous  Windows).</p>
 </li>
 </ul>
 </div>
@@ -2947,7 +3051,7 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <div class="ulist">
 <ul>
 <li>
-<p>jouez le raccourci <strong><code>Cmd + Maj + m</code></strong> ou activez le menu <strong>« Marques &gt; Liste de marques »</strong>.</p>
+<p>jouez le raccourci <strong><code>⌘ + ⇧ + m</code></strong> ou activez le menu <strong>« Marques &gt; Liste de marques… »</strong>.</p>
 </li>
 </ul>
 </div>
@@ -2964,8 +3068,8 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/liste-marques/menu-type-marques.png" alt="menu type marques"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On peut filtrer la liste des marques à l&#8217;aide du menu supérieur.<br>
 Quand on clique un type, il s&#8217;affiche dans la liste.<br>
-En tenant la touche <code>Maj</code> appuyé, on peut sélectionner plusieurs types et les afficher.<br>
-Avec la touche <code>Maj</code> apppuyée, recliquez un type sélectionné pour le désélectionner.</p></td>
+En tenant la touche <code>⇧</code> appuyé, on peut sélectionner plusieurs types et les afficher.<br>
+Avec la touche <code>⇧</code> apppuyée, recliquez un type sélectionné pour le désélectionner.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3033,7 +3137,7 @@ Avec la touche <code>Maj</code> apppuyée, recliquez un type sélectionné pour 
 <p><a href="#tags-select">sélectionnez les marques</a>,</p>
 </li>
 <li>
-<p>activez le menu « Marques &gt; Grouper », ou jouer le raccourci Cmd+g (Ctrl+g sous Windows) ou utilisez le menu contextuel.</p>
+<p>activez le menu « Marques &gt; Grouper », ou jouer le raccourci ⌘+g (Ctrl+g sous Windows) ou utilisez le menu contextuel.</p>
 </li>
 <li>
 <p>les marques sont groupées.</p>
@@ -3056,7 +3160,7 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 <div class="sect4">
 <h5 id="_dégrouper_des_marques">Dégrouper des marques</h5>
 <div class="paragraph">
-<p>Pour les dégrouper, utiliser le menu « Marques &gt; Dégrouper » ou le raccourci Cmd+Maj+g (Ctrl+Maj+g sous Windows)</p>
+<p>Pour les dégrouper, utiliser le menu « Marques &gt; Dégrouper » ou le raccourci ⌘⇧+g (Ctrl⇧+g sous Windows)</p>
 </div>
 </div>
 <div class="sect4">
@@ -3073,7 +3177,7 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 <p>sélectionnez la marque <strong>en tenant la touche Majuscule appuyée</strong>,</p>
 </li>
 <li>
-<p>choisissez le menu « Marques &gt; Ajouter au groupe » ou le raccourci Cmd+g (Ctrl+g).</p>
+<p>choisissez le menu « Marques &gt; Ajouter au groupe » ou le raccourci ⌘+g (Ctrl+g).</p>
 </li>
 </ul>
 </div>
@@ -3178,7 +3282,7 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> Accord pivot</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;IV–IV&gt;</code> (le trait n&#8217;est pas un tiret ou un moins, il s&#8217;obtient par Alt-Maj-tiret)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;IV–IV&gt;</code> (le trait n&#8217;est pas un tiret ou un moins, il s&#8217;obtient par ⌥-⇧-tiret)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accord de tonique en quarte et sixte</p></td>
@@ -3322,7 +3426,7 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 </tbody>
 </table>
 <div class="paragraph">
-<p>En choisissant "Trait/bord…" dans le menu contextuel (ctrl-clic sur marque ou clic-droit), vous pouvez définir l&#8217;aspect du cadre.</p>
+<p>En choisissant "Aspect…" dans le menu contextuel (ctrl-clic sur marque ou clic-droit), vous pouvez <a href="#tags-aspect">définir l&#8217;aspect du cadre</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3530,68 +3634,25 @@ Les <em>débuts</em> de portion seront alignés au <em>début</em> de la mesure 
 <div class="sect3">
 <h4 id="tags-note-degree">Marque de degré de note</h4>
 <div class="paragraph">
-<p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord (à bien préciser).</p>
+<p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Pour comprendre la valeur indiquée, il est important d&#8217;indiquer si le degré concerne l&#8217;accord ou la gamme courante. Par exemple, un Ré dans une tonalité de Do aura le degré 2, mais dans l&#8217;accord de Ré mineur aura le degré 1 et dans l&#8217;accord de Sol un degré 5.
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect3">
 <h4 id="tags-motifs">Motifs</h4>
 <div class="paragraph">
-<p>Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 37.5%;">
-<col style="width: 12.5%;">
-<col style="width: 50%;">
-</colgroup>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Panneau</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Paramètre</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Description</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" rowspan="9"><p class="tableblock"><span class="image"><img src="images/marques/panneau-aspect-motif.png" alt="Panneau Aspect d’un motif" width="500"></span></p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Épaisseur</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Épaisseur à donner au trait.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Intensité</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur (nuance de gris) à donner au trait.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Type de trait</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir entre un trait plein et des pointillés.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Texte</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Taille de police pour le motif</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement du nom du motif au-dessus ou en dessous de son cadre.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Position</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Position du nom du motif par rapport au cadre, on peut le mettre au-dessus (valeur par défaut) ou en dessous.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Le bouton « Valeur par défaut » permet de remettre dans tous les champs les valeurs par défaut.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Le bouton « Définir comme préférence » permet de définir le réglage les réglages par défaut à partir des paramètres du panneau. Attention, si vous cliquez sur ce bouton, toutes les prochaines marques « Motif » créées auront par défaut ces paramètres.</p></td>
-</tr>
-</tbody>
-</table>
-<div class="sect4">
-<h5 id="_aspect_du_motifs">Aspect du motifs</h5>
-<div class="paragraph">
-<p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#pref-motif">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
-</div>
+<p>Marque mettant en exergue une partie de la partition, dans un cadre, avec un nom précis. On peut définir précisément son aspect, à tous les niveaux, en activant son menu contextuel <a href="#tags-panel-aspect">« Aspect… »</a>.</p>
 </div>
 <div class="sect4">
 <h5 id="_référence_au_motif_dans_les_textes">Référence au motif dans les textes</h5>
@@ -3706,10 +3767,10 @@ Les segments verticaux ne se ferment pas.
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Outils &gt; Boite à outils » ou jouez Cmd + Maj + o (Ctrl sous Windows),</p>
+<p>activez le menu « Outils &gt; Boite à outils » ou jouez <code>⌘ + ⇧ + p</code> (Ctrl sous Windows),</p>
 </li>
 <li>
-<p>tapez le code Mus dans le champ adéquat (vous pouvez consulter le <a href="../Mus/Manuel_code_MUS.pdf" target="_blank" rel="noopener">Mode d&#8217;emploi du langage Mus</a>),</p>
+<p>tapez le code Mus dans le champ adéquat (vous pouvez consulter le <a href="#code-mus">mode d&#8217;emploi du langage Mus</a>),</p>
 </li>
 <li>
 <p>cliquez sur le bouton « Contruire ».</p>
@@ -3825,6 +3886,9 @@ Les segments verticaux ne se ferment pas.
 <div class="paragraph">
 <p>Pour indiquer l&#8217;usage d&#8217;une pédage, sous le système. Elle correspond au degré de la note (chiffre arabe) dans la tonalité courante.</p>
 </div>
+<div class="paragraph">
+<p>Il suffit d&#8217;entrer le degré de la note pédale (« 1 » pour une pédale <em>de tonique</em>, « 5 » pour une pédale de <em>dominante</em>, etc).</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="tags-circle">Cercle</h4>
@@ -3839,7 +3903,7 @@ Les segments verticaux ne se ferment pas.
 </ul>
 </div>
 <div class="paragraph">
-<p>Pour définir la taille du cercle, bouger ses bords. La touche MAJ permet d&#8217;augmenter la taille en conservant la forme (le cercle, par défaut, ou l&#8217;ovale si la dimension horizontale a été modifiéee).</p>
+<p>Pour définir la taille du cercle, bouger ses bords. La touche ⇧ permet d&#8217;augmenter la taille en conservant la forme (le cercle, par défaut, ou l&#8217;ovale si la dimension horizontale a été modifiéee).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -3857,11 +3921,11 @@ Les segments verticaux ne se ferment pas.
 <td class="tableblock halign-left valign-top"><p class="tableblock">Conserve la forme (le cercle par exemple) en agrandissant homothétiquement</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maitient le centre du cercle (ou de l&#8217;ovale) en place</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj+Alt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧+⌥</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accomplit les deux en même temps</p></td>
 </tr>
 </tbody>
@@ -3895,23 +3959,37 @@ Les segments verticaux ne se ferment pas.
 </div>
 <div class="sect3">
 <h4 id="tags-extrait">Extrait de partition</h4>
+<div class="paragraph">
+<p>L&#8217;extrait de partition est très puissant dans <strong><em>Table d’Analyse</em></strong> pour en tirer des extraits.</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p>définition de l&#8217;extrait : "x" pour mesure unique, "x-y" pour mesures continues, "x,y,z" pour mesures discontinues, ou un mélange de tout ça</p>
+<p>demandez le type marque « Extrait de partition »</p>
 </li>
 <li>
-<p>assemblage des parties (à la souris, avec les flèches)</p>
+<p>définissez les mesures à extraire (qu&#8217;elles soient sur le même système ou pas), qu&#8217;elles soient continues ou discontinues (<code>x-y,z</code>),</p>
 </li>
 <li>
-<p>pose d&#8217;un masque blanc sur scories</p>
+<p>retouchez l&#8217;image pour l&#8217;affiner (en déplaçant les blocs de l&#8217;image à la souris),</p>
 </li>
 <li>
-<p>suppression d&#8217;un élément (l&#8217;entête de système, etc.)</p>
+<p>masquez les éléments à ne pas voir (en cliquant sur « Masque blanc »),</p>
+</li>
+<li>
+<p>produisez l&#8217;extrait,</p>
+</li>
+<li>
+<p>dimensionnez-le comme voulu.</p>
 </li>
 </ul>
 </div>
-<hr>
+<div class="sect4">
+<h5 id="_et_si_je_ny_arrive_toujours_pas">Et si je n&#8217;y arrive toujours pas ?</h5>
+<div class="paragraph">
+<p>S&#8217;il est vraiment impossible de tirer un extrait de votre partition, il vous reste la possible de l&#8217;écrire en code MUS pour <a href="#partition-rapide">le produire vous-même</a>.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -3933,8 +4011,99 @@ Les segments verticaux ne se ferment pas.
 </ul>
 </div>
 <div class="paragraph">
-<p>Le menu « Aspect… » ouvre cette fenêtre :</p>
+<p>Le menu « Aspect… » ouvre ce panneau :</p>
 </div>
+<div class="sect3">
+<h4 id="tags-panel-aspect">Panneau « Aspect… » à onglets</h4>
+<div class="paragraph">
+<p>Ce panneau, commun à presque toutes les marques, permet de régler très précisément l&#8217;aspect des marques. On peut le trouver en version simple ou avec des onglets.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="5"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/_boite-onglet-texte.png" alt=" boite onglet texte"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/text-font.png" alt="text font"></span><br>
+<span class="image"><img src="images/panneaux/aspect/text-size.png" alt="text size"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour choisir la police et la taille du texte.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/text-style.png" alt="text style"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ajouter du gras, de l&#8217;italique ou du souligné. Notez qu&#8217;on peut aussi utiliser ponctuellement des <a href="#long-texts-mef">marques de style simples</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/text-align.png" alt="text align"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement du texte dans son conteneur.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/couleur-hexa.png" alt="couleur hexa"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choix de la couleur, pour le texte et/ou le bord, les traits. Elle peut être définie manuellement ou par une valeur hexadécimale.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/couleur-cible.png" alt="couleur cible"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cible de la couleur, pour le texte et/ou pour les traits, les bords.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/_boite-onglet-disposition.png" alt=" boite onglet disposition"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/pleine-page.png" alt="pleine page"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Propre aux textes — et particulièrement les <a href="#long-texts">textes longs</a> — pour dire que le champ doit couvrir toute la largeur de la page (correspond à la largeur des systèmes).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/colonnes.png" alt="colonnes"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définition du nombre de colonnes et des gouttières (espaces entre les colonnes) — Pour les longs textes aussi.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/marges-1.png" alt="marges 1"></span><br>
+<span class="image"><img src="images/panneaux/aspect/marges-2.png" alt="marges 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définition des marges. On parle ici des marges à l&#8217;intérieur du conteneur de l&#8217;objet (entre les bords et le texte par exemple). Pour régler une valeur, placez le curseur dans le champ et modifier avec les boutons autour.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/_boite-onglet-traits.png" alt=" boite onglet traits"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/type-trait.png" alt="type trait"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le type du trait, entre continu, pointillé ou transparent. Note : Un trait transparent est particulièrement utile quand on veut cibler un élément de la partition (par exemple une note) sans pourtant la mettre en exergue.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/traits-cotes.png" alt="traits cotes"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définir les traits qui doivent être marqués.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/epaisseur-1.png" alt="epaisseur 1"></span><br>
+ <span class="image"><img src="images/panneaux/aspect/epaisseur-2.png" alt="epaisseur 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Réglage de l&#8217;épaisseur du trait.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/intensite-1.png" alt="intensite 1"></span><br>
+<span class="image"><img src="images/panneaux/aspect/intensite-2.png" alt="intensite 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Réglage de l&#8217;intensité du trait, de 0 à 100.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/_boite-onglet-divers.png" alt=" boite onglet divers"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/intensite-1.png" alt="intensite 1"></span><br>
+<span class="image"><img src="images/panneaux/aspect/intensite-2.png" alt="intensite 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intensité générale le marque (trait et texte).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/rotation-1.png" alt="rotation 1"></span><br>
+<span class="image"><img src="images/panneaux/aspect/rotation-2.png" alt="rotation 2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rotation générale de la marque.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/par-defaut.png" alt="par defaut"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour appliquer à <strong>tous les réglages</strong> les valeurs par défaut. Note : Attention, il s&#8217;agit de toutes les valeurs, même celles des autres onglets.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/set-as-prefs.png" alt="set as prefs"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour enregistrer les valeurs actuelles comme valeurs par défaut. Note : Comme pour le bouton précédent, attention, il s&#8217;agit de toutes les valeurs, même celles des autres onglets qu&#8217;on ne voit pas.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_panneau_aspect_compact">Panneau « Aspect » compact</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 50%;">
@@ -3973,7 +4142,7 @@ Les segments verticaux ne se ferment pas.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/taille-texte.png" alt="taille texte"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Taille du texte</strong>, si la marque en contient un (<a href="#tags-motifs">motif</a>, &lt;tags-segment, segment&gt;&gt;, etc.).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Taille du texte</strong>, si la marque en contient un (<a href="#tags-motifs">motif</a>, <a href="#tags-segment">segment</a>, etc.).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/aspect/alignement.png" alt="alignement"></span>
@@ -3995,6 +4164,14 @@ Les segments verticaux ne se ferment pas.
 </tr>
 </tbody>
 </table>
+<div class="sect4">
+<h5 id="_aspect_dans_les_préférences">Aspect dans les préférences</h5>
+<div class="paragraph">
+<p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#pref-motif">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
+</div>
+<hr>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="tags-link">Trait de liaison entre deux marques</h3>
@@ -4488,23 +4665,19 @@ L&#8217;écriture en <strong>notation américaine</strong> (3<sup>e</sup> valeur
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mesure de fin de la portion, du motif, etc. (note : sans unité, seulement le numéro).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-mesures</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mesures(&lt;variable)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Intervale de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <a href="#tags-multi-variable">variable multi-marque</a>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;variable&gt;-measures</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Idem (version anglaise).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>VARIABLES PERSONNALISÉES</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Les variables personnalisées sont définies explicitement dans le panneau « Analyse &gt; Variables… » ou « Outils &gt; Variables… » et marque leur valeur dans un texte quand elles sont entourées de crochets.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Les variables personnalisées sont définies explicitement dans le panneau « Analyse &gt; Variables… » ou « Outils &gt; Variables… » et marque leur valeur dans un texte quand elles sont entourées d&#8217;accolades (<code>{variable}</code>).</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
+<p>Obtenez le code de toutes les variables de l&#8217;analyse courante grâce au menu « Outils &gt; Variables &gt; … ». Les variables formatées sont alors mises dans le presse-papier et un simple ⌘+v (Ctrl+v sous Windows) permet de les coller où l&#8217;on veut.</p>
 </div>
 <div class="sect3">
 <h4 id="long-texts-variables-usages">Usages originaux des variables</h4>
@@ -4631,11 +4804,8 @@ C&#8217;est la raison pour laquelle il est intéressant d&#8217;ajouter au débu
 </tr>
 </table>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="form-definition">Définition de la forme</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="form-definition">Définition de la forme</h3>
 <div class="paragraph">
 <p>La forme se définit à l&#8217;aide de portion (parties, sections et segments) en ajoutant des « marque de forme ». Pour ajouter une marque de forme :</p>
 </div>
@@ -4675,6 +4845,7 @@ Par défaut, pour le style « borne », la marque est fermée (elle est pensé
 </div>
 <div class="paragraph">
 <p>Vous pouvez régler la hauteur par défaut de chaque type de marque dans les <a href="#prefs">préférences</a>.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_aspect_borne_ou_cadre">Aspect Borne ou Cadre</h3>
@@ -4745,18 +4916,6 @@ Notez qu&#8217;une fois que la forme a été placée, elle gardera toujours la m
 <div class="sectionbody">
 <div class="paragraph">
 <p>Depuis la version 1.7, l&#8217;application <strong><em>Table d’Analayse</em></strong> supporte la commanda vocale <strong>en version expérimentale</strong>.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-Cette fonctionnalité étant en <em>version expérimentale</em>, de nombreux bugs (non destructifs) peuvent survenir. Ne pas hésiter à recharger l&#8217;application en cas de problème ou de blocage (<code>Cmd + r</code> — <code>Ctrl</code> sous Windows).
-</td>
-</tr>
-</table>
 </div>
 <div class="sect2">
 <h3 id="_activerdésactiver_la_commande_vocale">Activer/Désactiver la commande vocale</h3>
@@ -4847,7 +5006,7 @@ Cette fonctionnalité étant en <em>version expérimentale</em>, de nombreux bug
 <div class="ulist">
 <ul>
 <li>
-<p>jouez le menu « Options &gt; Commande vocale &gt; Ouvrir le micro m m » ou « Fermer le micro m m ».</p>
+<p>jouez le menu « Options &gt; Commande vocale &gt; Micro ouvert m m ».</p>
 </li>
 </ul>
 </div>
@@ -5100,7 +5259,7 @@ Le <strong>début</strong> de la mesure commence exactement au bord gauche de la
 <div class="title">Note</div>
 </td>
 <td class="content">
-Si un silence trop long (&gt; 3 s) est placé entre les informations, l&#8217;accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l&#8217;accord doivent être énoncées avec moins de 3 secondes entre chacune d&#8217;elle.
+Si un silence trop long (&gt; 1 s) est placé entre les informations, l&#8217;accord sera incomplet. Ou, pour le dire autrement : les différentes caractéristiques de l&#8217;accord doivent être énoncées avec moins de 3 secondes entre chacune d&#8217;elle.
 </td>
 </tr>
 </table>
@@ -5401,13 +5560,26 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </table>
 </div>
 <div class="paragraph">
-<p>À la fin de l&#8217;analyse, mettez fin au partage par le menu « Outils &gt; Partage &gt; Arrêter le partage. »</p>
+<p>À la fin de l&#8217;analyse, mettez fin au partage par le menu « Outils &gt; Partage &gt; Arrêter ».</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_suivre_une_analyse">Suivre une analyse</h3>
 <div class="paragraph">
-<p>Vous pouvez aussi être spectateur d&#8217;une analyse si un ou une <em>analyste</em> vous a invité(e) à suivre son analyse. Répondez alors au mail qui vous a été envoyé la première fois ou démarrez votre <em><strong>Table d’analyse</strong></em> pour recevoir l&#8217;invitation directement dans l&#8217;application.</p>
+<p>Vous pouvez aussi être spectateur d&#8217;une analyse si un ou une <em>analyste</em> vous a invité(e) à suivre son analyse :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>relevez le mail qui vous a été envoyé,</p>
+</li>
+<li>
+<p>activez le menu « Outils &gt; Partage &gt; Rejoindre… »,</p>
+</li>
+<li>
+<p>entrez le code reçu par mail.</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -5416,13 +5588,13 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 <h2 id="toolbox">La Boite à outils</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>La boite à outils propose des outils utiles pour l&#8217;analyse d&#8217;une partition musicale.</p>
+<p>Voir dans le menu « Outils » les nombreux outils très pratiques que propose l&#8217;application.</p>
 </div>
-<div class="paragraph">
-<p>On l&#8217;ouvre avec le menu « Outils &gt; Boite à outils » ou avec le raccouric Cmd + Maj + o (ou Ctrl + Maj + o).</p>
 </div>
-<div class="sect2">
-<h3 id="partition-rapide">Partition rapide (Mus)</h3>
+</div>
+<div class="sect1">
+<h2 id="partition-rapide">Partition rapide (Mus)</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>L&#8217;outil <strong><em>Partition rapide</em></strong> permet de construire une image <em>ex nihilo</em> dans le langage simple Mus (prononcer « Mus ») mis au point par le concepteur de la <strong><em>Table d’Analyse</em></strong>.</p>
 </div>
@@ -5433,7 +5605,7 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 <div class="content">
 <pre>-&gt; intro-bee-s01
 --tune Ab
-c4 | f aes c f | aes4.( 3{g16 f e} f4)</pre>
+c4 | f a- c f | a-4.( 3{g16 f e} f4)</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -5443,7 +5615,7 @@ c4 | f aes c f | aes4.( 3{g16 f e} f4)</pre>
 <div class="title">Note</div>
 </td>
 <td class="content">
-En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les bémols avec <code>es</code>.
+En Mus (contrairement en Lilypond), on marque les dièses avec <code>+</code> et les bémols avec <code>-</code>.
 </td>
 </tr>
 </table>
@@ -5488,7 +5660,7 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <td class="tableblock halign-left valign-top"><p class="tableblock">Permet de définir que la note précédente est une anacrouse.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f aes c f</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f a- c f</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Les quatre notes Fa, La bémol, Do, Fa. Notez que le second Fa est naturellement à l&#8217;octave.</p></td>
 </tr>
 <tr>
@@ -5496,8 +5668,8 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nouvelle barre, juste visuelle, non interprétée.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>aes4.(</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Note La bémol (<code>aes</code>) d&#8217;une durée de noire pointée (<code>4.</code>) avec un début de ligne de liaison (<code>(</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a-4.(</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note La bémol (<code>a-</code>) d&#8217;une durée de noire pointée (<code>4.</code>) avec un début de ligne de liaison (<code>(</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>3{g16 f e}</code></p></td>
@@ -5511,7 +5683,6 @@ En Mus (comme en Lilypond), on marque les dièses avec <code>is</code> et les b�
 </table>
 <div class="paragraph">
 <p><a href="#code-mus">Code de l’écriture MUS</a>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -5564,7 +5735,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-modulation">Modulation</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accord simple</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Très au-dessus de la portée</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + <code>m</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-emprunt">Emprunt</a></p></td>
@@ -5629,7 +5800,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-degree">Degré de note</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l&#8217;accord.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans la portée</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>d</code></p></td>
 </tr>
 <tr>
@@ -5666,13 +5837,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marques de mise en page</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Suivant le type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>p</code> (page)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + <code>p</code> (page)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-extrait">Extrait partition</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Extrait de mesures</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Au-dessus</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + <code>e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + <code>e</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -5729,7 +5900,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <h2 id="shortcuts">Raccourcis-clavier</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Sous Windows et Linux, remplacez <code>Cmd</code> par <code>Ctrl</code>. <code>Alt</code> correspond à la touche <code>Option</code> sur macOS.</p>
+<p>Sous Windows et Linux, remplacez <code>⌘</code> par <code>Ctrl</code>. <code>⌥</code> correspond à la touche <code>Option</code> sur macOS.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -5751,31 +5922,31 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Application</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + ,</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ,</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre les préférences</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + h</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre le manuel</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Format (HTML, PDF, ePub) choisi dans les préférences.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + h</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Masque l&#8217;application</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">macOS</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Alt + h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⌥ + h</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Masque les autres applications</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">macOS</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + q</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + q</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Quitte l&#8217;application</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">macOS et Linux</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Windows : menu « Analyse &gt; Quitter ».</p></td>
@@ -5784,55 +5955,55 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Analyse</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + n</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Crée une nouvelle analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + o</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + o</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre une analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + r</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + r</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Recharge l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Par exemple après un problème ou un blocage.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + w</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + w</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ferme l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + s</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enregistre l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Inutile si l&#8217;enregistrement automatique est activé.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + i</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + i</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Informations de l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + h</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Historique de l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + e</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exporte l&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + m</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Liste de toutes les marques</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -5841,37 +6012,37 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Édition</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + c</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Copie la ou les marques</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque(s) sélectionnée(s)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dans un champ de saisie : copie du texte.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + x</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + x</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Coupe la ou les marques</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque(s) sélectionnée(s)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dans un champ de saisie : coupe du texte.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + v</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Colle la ou les marques sous la souris</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dans un champ de saisie : collage du texte.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + z</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + z</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Annule la dernière opération</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Voir aussi « Options &gt; Historique des annulations ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + z</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + z</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Rétablit la dernière opération annulée</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Voir aussi « Options &gt; Rétablir : … ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sélectionne tout (texte)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Champ de saisie</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -5880,49 +6051,49 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Fenêtre et navigation</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + ↓ / Cmd + ↑</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ↓ / ⌘ + ↑</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fait défiler la table d&#8217;une hauteur de fenêtre vers le bas / le haut</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Avec Maj : trois hauteurs de fenêtre.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Avec ⇧ : trois hauteurs de fenêtre.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Alt + g</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌥ + g</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Va à la mesure spécifiée</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">« g » comme « go ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + :</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + :</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Scinde la fenêtre (ou refermer la division)</p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Clavier français. Autres claviers : Cmd + /.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clavier français. Autres claviers : ⌘ + /.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + +</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + +</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Augmente le zoom</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analyse ouverte</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cmd + = fonctionne aussi.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌘ + = fonctionne aussi.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + -</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + -</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Diminue le zoom</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analyse ouverte</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + m</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Place la fenêtre dans le Dock (Windows et Linux : la réduire)</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ctrl + Cmd + f</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ctrl + ⌘ + f</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Active / quitte le mode plein écran</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">macOS</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Windows et Linux : F11.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Alt + F4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌥ + F4</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ferme la fenêtre</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Windows et Linux</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -5937,25 +6108,19 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Outils</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + o</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre / ferme la boite à outils</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre / ferme la partition rapide</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lance l&#8217;animation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analyse ouverte</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + s</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Demande la main</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partage (en suivant une analyse)</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -5976,13 +6141,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Toujours un SIMPLE clic, même si la préférence demande le double-clic. Relâcher la lettre ensuite.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + lettre tenue + clic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + lettre tenue + clic</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Crée une marque du type de la lettre majuscule (« M » modulation, « P » mise en page, « E » extrait)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + clic (ou double-clic)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + clic (ou double-clic)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Crée une marque d&#8217;un autre type (panneau des types)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Type de marque bloqué (« Marques &gt; Bloquer le type à… »)</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -5994,7 +6159,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Remplace la création par lettre tenue.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + v</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Colle la marque copiée sous la souris</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table d&#8217;analyse</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6015,7 +6180,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + m</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Modulation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Panneau des types</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6093,13 +6258,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mise en page</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Panneau des types</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre la mise en page (voir ci-dessous).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + e</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Extrait de partition</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Panneau des types</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6180,7 +6345,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Passage chromatique</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Types de note</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6192,7 +6357,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Appoggiature chromatique</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Types de note</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6204,7 +6369,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + g</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + g</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Double appoggiature chromatique</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Types de note</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6228,13 +6393,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + b</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + b</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Broderie chromatique</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Types de note</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + d</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + d</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Double-broderie chromatique</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Types de note</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6297,31 +6462,31 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Partie (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Partie (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + s</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Section (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + c</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Section (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + g</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + g</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Segment</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6462,7 +6627,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Entrée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + Entrée</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Valide (OK)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Panneau de valeur d&#8217;un texte long</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Entrée seule : retour à la ligne.</p></td>
@@ -6476,7 +6641,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1 à 9, puis a à z</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Choisit la valeur portant ce chiffre ou cette lettre</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Liste active des valeurs déjà utilisées (« Marques &gt; Suggestions &gt; Panneau latéral »)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Liste active des valeurs déjà utilisées (<a href="#pref-tag-suggestion">préférence « Suggestions »</a> réglée sur « Panneau latéral »)</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -6495,19 +6660,19 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Alt + flèches</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌥ + flèches</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Déplace de 1 pixel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque(s) sélectionnée(s)</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + flèches</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + flèches</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Déplace de 40 pixels</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque(s) sélectionnée(s)</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Alt + Maj + flèches</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌥ + ⇧ + flèches</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Déplace de 10 pixels</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque(s) sélectionnée(s)</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6543,13 +6708,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + g</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + g</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Groupe les marques sélectionnées</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marques sélectionnées</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Maj + g</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + ⇧ + g</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dégroupe</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Groupe sélectionné</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6564,7 +6729,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque de forme (borne) : déplier / replier son nom.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + clic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + clic</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ajoute à la sélection / retire de la sélection</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6582,31 +6747,31 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Clic droit sous Windows et Linux.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + glisser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + glisser</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Déplace sur un seul axe</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + glisser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + glisser</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Duplique (déplace une copie)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque ou groupe</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + tirer un bord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + tirer un bord</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Redimensionne en gardant les proportions</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cercle</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + tirer un bord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + tirer un bord</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Redimensionne en gardant le centre</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cercle</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + Maj + tirer un bord</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + ⇧ + tirer un bord</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Proportion et centre gardés</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cercle</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6621,10 +6786,10 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + glisser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + glisser</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pose la marque et l&#8217;édite aussitôt</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Marque de la réglette</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt au départ ou au lâcher.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ au départ ou au lâcher.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Systèmes</strong></p></td>
@@ -6648,13 +6813,13 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + clic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + clic</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fixe le système seul (sans ses marques, sans ce qui suit)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Système déverrouillé en mouvement</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt + Maj + clic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⌥ + ⇧ + clic</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fixe le système et déplace d&#8217;autant les systèmes suivants (sans les marques)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Système déverrouillé en mouvement</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6684,7 +6849,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maj + flèches</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + flèches</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Déplace de 10 pixels</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Morceau ou masque choisi</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6723,7 +6888,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cmd + Entrée</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⌘ + Entrée</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Construit</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partition rapide</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6732,7 +6897,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Entrée</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Envoie le message</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partage : champ de discussion</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maj + Entrée : retour à la ligne.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">⇧ + Entrée : retour à la ligne.</p></td>
 </tr>
 </tbody>
 </table>
@@ -6745,7 +6910,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <p>Les « préférences » de l&#8217;application permettent de régler un grand nombre de paramètres de l&#8217;application pour lui affecter des valeurs par défaut, depuis le comportement de la souris jusqu&#8217;à la notation de l&#8217;analyse (italienne ou batave) en passant par tous les aspects par défaut des <a href="#tags">marques</a> ou des <a href="#systems">systèmes</a>.</p>
 </div>
 <div class="paragraph">
-<p>Vous ouvrez le panneau des préférences en jouant Cmd+virgule sur MacOS (Ctrl+, sous Windows et Linux) ou en choissant le menu « Analyse &gt; Préférences… ».</p>
+<p>Vous ouvrez le panneau des préférences en jouant ⌘virgule sur MacOS (Ctrl, sous Windows et Linux) ou en choissant le menu « Analyse &gt; Préférences… ».</p>
 </div>
 <div class="paragraph">
 <p>Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes peuvent exister entre votre version et celle de ce manuel).</p>
@@ -6756,7 +6921,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <div class="sect2">
 <h3 id="prefs-analyse-ou-appli">Préférences d&#8217;application ou d&#8217;analyse</h3>
 <div class="paragraph">
-<p>Dans les préférences de l&#8217;application (<code>Cmd + ,</code> — ou <code>Ctrl</code> sous Windows), il faut faire une différence entre les <strong>préférences de l&#8217;application</strong> et les <strong>préférences de l&#8217;analyse</strong>.</p>
+<p>Dans les préférences de l&#8217;application (<code>⌘ + ,</code> — ou <code>Ctrl</code> sous Windows), il faut faire une différence entre les <strong>préférences de l&#8217;application</strong> et les <strong>préférences de l&#8217;analyse</strong>.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -6916,7 +7081,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-tag-suggestion"></a><em>Suggestions</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Les trois modes pour suggérer les valeurs : par menu, par bouton/raccourci ou pas de suggestions du tout.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les trois modes pour suggérer les valeurs : par menu, par panneau latéral ou pas de suggestions du tout (choisissez chaque mode pour en voir le résultat et choisir celui qui vous convient).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-reglette"></a><strong>Réglette des accords et harmonies</strong></p></td>
@@ -6947,7 +7112,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Itérations minimales</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu&#8217;on puisse la trouver dans la réglette. Par exemple, si la valeur est 4 (valeur par défaut), une marque devra être répétée au moins 4 fois, à l&#8217;identique, pour apparaitre sur la réglette. Astuce : le mieux est d&#8217;augmenter ce chiffre à mesure que l&#8217;analyse se développe pour garder un nombre raisonnable de marques.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu&#8217;on puisse la trouver dans la réglette.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-forme"></a><strong>Forme</strong></p></td>
@@ -11271,11 +11436,11 @@ Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Export</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Outil pour exporter l&#8217;analyse, dans deux formats pour le moment, PDF et SVG.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Outil pour exporter l&#8217;analyse, dans trois formats pour le moment, <code>HTML</code>, <code>PDF</code> et <code>SVG</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#move-to-measure">Rejoindre une mesure</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Déplacement rapide à une mesure précise (<code>Alt + g</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Déplacement rapide à une mesure précise (<code>⌥ + g</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#split-window">Division de la fenêtre</a></p></td>
@@ -11287,7 +11452,7 @@ Voyez la <a href="#code-mus-arpege-to-chord">version simplifiée</a>.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#analyse-export">Exportation de l&#8217;analyse</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">L&#8217;analyse achevée peut être exportée au format PDF ou SVG.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L&#8217;analyse achevée peut être exportée au format <code>HTML</code>, <code>PDF</code> ou <code>SVG</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#animation">Animation de l&#8217;analyse</a></p></td>

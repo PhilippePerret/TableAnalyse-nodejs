@@ -107,15 +107,13 @@ La rédaction et la tenue à jour des textes peuvent être grandement facilités
 | `<variable>-count`    | Le nombre d'itérations pour les <<tags-multi-variable, variable multi-marque>>.
 | `<variable>-start`    | Mesure de départ de la portion, du motif, etc. (note : sans unité, seulement le numéro).
 | `<variable>-end`      | Mesure de fin de la portion, du motif, etc. (note : sans unité, seulement le numéro).
-| `<variable>-mesures`  | Intervale de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <<tags-multi-variable, variable multi-marque>>.
-| `<variable>-measures` | Idem (version anglaise).
-
+| `mesures(<variable)`  | Intervale de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <<tags-multi-variable, variable multi-marque>>.
 
 2+| **VARIABLES PERSONNALISÉES**
-2+| Les variables personnalisées sont définies explicitement dans le panneau « Analyse > Variables… » ou « Outils > Variables… » et marque leur valeur dans un texte quand elles sont entourées de crochets.
+2+| Les variables personnalisées sont définies explicitement dans le panneau « Analyse > Variables… » ou « Outils > Variables… » et marque leur valeur dans un texte quand elles sont entourées d'accolades (`{variable}`).
 |====
 
-Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple Cmd+v (Ctrl+v sous Windows) permet de les coller où l'on veut.
+Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple ⌘+v (Ctrl+v sous Windows) permet de les coller où l'on veut.
 
 [[long-texts-variables-usages]]
 ==== Usages originaux des variables ====

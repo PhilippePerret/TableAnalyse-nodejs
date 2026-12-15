@@ -1,7 +1,7 @@
 [[shortcuts]]
 == Raccourcis-clavier ==
 
-Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche `Option` sur macOS.
+Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche `Option` sur macOS.
 
 [cols="1,2,2,2", options="header"]
 |====
@@ -12,148 +12,148 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 
 4+| **Application**
 
-| `Cmd + ,`
+| `⌘ + ,`
 | Ouvre les préférences
 | 
 | 
 
-| `Cmd + Maj + m`
+| `⌘ + ⇧ + h`
 | Ouvre le manuel
 | 
 | Format (HTML, PDF, ePub) choisi dans les préférences.
 
-| `Cmd + h`
+| `⌘ + h`
 | Masque l'application
 | macOS
 | 
 
-| `Cmd + Alt + h`
+| `⌘ + ⌥ + h`
 | Masque les autres applications
 | macOS
 | 
 
-| `Cmd + q`
+| `⌘ + q`
 | Quitte l'application
 | macOS et Linux
 | Windows : menu « Analyse > Quitter ».
 
 4+| **Analyse**
 
-| `Cmd + n`
+| `⌘ + n`
 | Crée une nouvelle analyse
 | 
 | 
 
-| `Cmd + o`
+| `⌘ + o`
 | Ouvre une analyse
 | 
 | 
 
-| `Cmd + r`
+| `⌘ + r`
 | Recharge l'analyse
 | 
 | Par exemple après un problème ou un blocage.
 
-| `Cmd + w`
+| `⌘ + w`
 | Ferme l'analyse
 | 
 | 
 
-| `Cmd + s`
+| `⌘ + s`
 | Enregistre l'analyse
 | 
 | Inutile si l'enregistrement automatique est activé.
 
-| `Cmd + Maj + i`
+| `⌘ + ⇧ + i`
 | Informations de l'analyse
 | 
 | 
 
-| `Cmd + Maj + h`
+| `⌘ + ⇧ + h`
 | Historique de l'analyse
 | 
 | 
 
-| `Cmd + e`
+| `⌘ + e`
 | Exporte l'analyse
 | 
 | 
 
-| `Cmd + Maj + m`
+| `⌘ + ⇧ + m`
 | Liste de toutes les marques
 |
 |
 
 4+| **Édition**
 
-| `Cmd + c`
+| `⌘ + c`
 | Copie la ou les marques
 | Marque(s) sélectionnée(s)
 | Dans un champ de saisie : copie du texte.
 
-| `Cmd + x`
+| `⌘ + x`
 | Coupe la ou les marques
 | Marque(s) sélectionnée(s)
 | Dans un champ de saisie : coupe du texte.
 
-| `Cmd + v`
+| `⌘ + v`
 | Colle la ou les marques sous la souris
 | Table d'analyse
 | Dans un champ de saisie : collage du texte.
 
-| `Cmd + z`
+| `⌘ + z`
 | Annule la dernière opération
 | 
 | Voir aussi « Options > Historique des annulations ».
 
-| `Cmd + Maj + z`
+| `⌘ + ⇧ + z`
 | Rétablit la dernière opération annulée
 | 
 | Voir aussi « Options > Rétablir : … ».
 
-| `Cmd + a`
+| `⌘ + a`
 | Sélectionne tout (texte)
 | Champ de saisie
 | 
 
 4+| **Fenêtre et navigation**
 
-| `Cmd + ↓ / Cmd + ↑`
+| `⌘ + ↓ / ⌘ + ↑`
 | Fait défiler la table d'une hauteur de fenêtre vers le bas / le haut
 | Table d'analyse
-| Avec Maj : trois hauteurs de fenêtre.
+| Avec ⇧ : trois hauteurs de fenêtre.
 
-| `Alt + g`
+| `⌥ + g`
 | Va à la mesure spécifiée
 | 
 | « g » comme « go ».
 
-| `Cmd + Maj + :`
+| `⌘ + ⇧ + :`
 | Scinde la fenêtre (ou refermer la division)
 | 
-| Clavier français. Autres claviers : Cmd + /.
+| Clavier français. Autres claviers : ⌘ + /.
 
-| `Cmd + +`
+| `⌘ + +`
 | Augmente le zoom
 | Analyse ouverte
-| Cmd + = fonctionne aussi.
+| ⌘ + = fonctionne aussi.
 
-| `Cmd + -`
+| `⌘ + -`
 | Diminue le zoom
 | Analyse ouverte
 | 
 
-| `Cmd + m`
+| `⌘ + m`
 | Place la fenêtre dans le Dock (Windows et Linux : la réduire)
 | 
 | 
 
-| `Ctrl + Cmd + f`
+| `Ctrl + ⌘ + f`
 | Active / quitte le mode plein écran
 | macOS
 | Windows et Linux : F11.
 
-| `Alt + F4`
+| `⌥ + F4`
 | Ferme la fenêtre
 | Windows et Linux
 | 
@@ -165,22 +165,17 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 
 4+| **Outils**
 
-| `Cmd + Maj + o`
-| Ouvre / ferme la boite à outils
-| 
-| 
-
-| `Cmd + Maj + p`
+| `⌘ + ⇧ + p`
 | Ouvre / ferme la partition rapide
 | 
 | 
 
-| `Cmd + Maj + a`
+| `⌘ + ⇧ + a`
 | Lance l'animation
 | Analyse ouverte
 | 
 
-| `Cmd + Maj + s`
+| `⌘ + ⇧ + s`
 | Demande la main
 | Partage (en suivant une analyse)
 | 
@@ -197,12 +192,12 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Table d'analyse
 | Toujours un SIMPLE clic, même si la préférence demande le double-clic. Relâcher la lettre ensuite.
 
-| Maj + lettre tenue + clic
+| ⇧ + lettre tenue + clic
 | Crée une marque du type de la lettre majuscule (« M » modulation, « P » mise en page, « E » extrait)
 | Table d'analyse
 | 
 
-| Alt + clic (ou double-clic)
+| ⌥ + clic (ou double-clic)
 | Crée une marque d'un autre type (panneau des types)
 | Type de marque bloqué (« Marques > Bloquer le type à… »)
 | 
@@ -212,7 +207,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Saisie rapide (« Marques > Saisie > Rapide (clavier) »)
 | Remplace la création par lettre tenue.
 
-| `Cmd + v`
+| `⌘ + v`
 | Colle la marque copiée sous la souris
 | Table d'analyse
 | 
@@ -229,7 +224,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Panneau des types
 | 
 
-| `Maj + m`
+| `⇧ + m`
 | Modulation
 | Panneau des types
 | 
@@ -294,12 +289,12 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Panneau des types
 | 
 
-| `Maj + p`
+| `⇧ + p`
 | Mise en page
 | Panneau des types
 | Ouvre la mise en page (voir ci-dessous).
 
-| `Maj + e`
+| `⇧ + e`
 | Extrait de partition
 | Panneau des types
 | 
@@ -365,7 +360,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Types de note
 | 
 
-| `Maj + p`
+| `⇧ + p`
 | Passage chromatique
 | Types de note
 | 
@@ -375,7 +370,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Types de note
 | 
 
-| `Maj + a`
+| `⇧ + a`
 | Appoggiature chromatique
 | Types de note
 | 
@@ -385,7 +380,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Types de note
 | 
 
-| `Maj + g`
+| `⇧ + g`
 | Double appoggiature chromatique
 | Types de note
 | 
@@ -405,12 +400,12 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Types de note
 | 
 
-| `Maj + b`
+| `⇧ + b`
 | Broderie chromatique
 | Types de note
 | 
 
-| `Maj + d`
+| `⇧ + d`
 | Double-broderie chromatique
 | Types de note
 | 
@@ -462,27 +457,27 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Forme
 | 
 
-| `Maj + p`
+| `⇧ + p`
 | Fin de Partie (borne)
 | Forme
 | 
 
-| `Maj + a`
+| `⇧ + a`
 | Fin de Partie (cadre)
 | Forme
 | 
 
-| `Maj + s`
+| `⇧ + s`
 | Fin de Section (borne)
 | Forme
 | 
 
-| `Maj + c`
+| `⇧ + c`
 | Fin de Section (cadre)
 | Forme
 | 
 
-| `Maj + g`
+| `⇧ + g`
 | Fin de Segment
 | Forme
 | 
@@ -597,7 +592,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Panneau de valeur
 | 
 
-| `Cmd + Entrée`
+| `⌘ + Entrée`
 | Valide (OK)
 | Panneau de valeur d'un texte long
 | Entrée seule : retour à la ligne.
@@ -609,7 +604,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 
 | 1 à 9, puis a à z
 | Choisit la valeur portant ce chiffre ou cette lettre
-| Liste active des valeurs déjà utilisées (« Marques > Suggestions > Panneau latéral »)
+| Liste active des valeurs déjà utilisées (<<pref-tag-suggestion, préférence « Suggestions »>> réglée sur « Panneau latéral »)
 | 
 
 | 1 à 9
@@ -624,17 +619,17 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Marque(s) sélectionnée(s)
 | 
 
-| `Alt + flèches`
+| `⌥ + flèches`
 | Déplace de 1 pixel
 | Marque(s) sélectionnée(s)
 | 
 
-| `Maj + flèches`
+| `⇧ + flèches`
 | Déplace de 40 pixels
 | Marque(s) sélectionnée(s)
 | 
 
-| `Alt + Maj + flèches`
+| `⌥ + ⇧ + flèches`
 | Déplace de 10 pixels
 | Marque(s) sélectionnée(s)
 | 
@@ -664,12 +659,12 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Table d'analyse
 | 
 
-| `Cmd + g`
+| `⌘ + g`
 | Groupe les marques sélectionnées
 | Marques sélectionnées
 | 
 
-| `Cmd + Maj + g`
+| `⌘ + ⇧ + g`
 | Dégroupe
 | Groupe sélectionné
 | 
@@ -681,7 +676,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Marque
 | Marque de forme (borne) : déplier / replier son nom.
 
-| Maj + clic
+| ⇧ + clic
 | Ajoute à la sélection / retire de la sélection
 | Marque
 | 
@@ -696,27 +691,27 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Marque
 | Clic droit sous Windows et Linux.
 
-| Maj + glisser
+| ⇧ + glisser
 | Déplace sur un seul axe
 | Marque
 | 
 
-| Alt + glisser
+| ⌥ + glisser
 | Duplique (déplace une copie)
 | Marque ou groupe
 | 
 
-| Maj + tirer un bord
+| ⇧ + tirer un bord
 | Redimensionne en gardant les proportions
 | Cercle
 | 
 
-| Alt + tirer un bord
+| ⌥ + tirer un bord
 | Redimensionne en gardant le centre
 | Cercle
 | 
 
-| Alt + Maj + tirer un bord
+| ⌥ + ⇧ + tirer un bord
 | Proportion et centre gardés
 | Cercle
 | 
@@ -728,10 +723,10 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Marque de la réglette
 | 
 
-| Alt + glisser
+| ⌥ + glisser
 | Pose la marque et l'édite aussitôt
 | Marque de la réglette
-| Alt au départ ou au lâcher.
+| ⌥ au départ ou au lâcher.
 
 4+| **Systèmes**
 
@@ -750,12 +745,12 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Système déverrouillé en mouvement
 | 
 
-| Alt + clic
+| ⌥ + clic
 | Fixe le système seul (sans ses marques, sans ce qui suit)
 | Système déverrouillé en mouvement
 | 
 
-| Alt + Maj + clic
+| ⌥ + ⇧ + clic
 | Fixe le système et déplace d'autant les systèmes suivants (sans les marques)
 | Système déverrouillé en mouvement
 | 
@@ -779,7 +774,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Morceau ou masque choisi
 | 
 
-| `Maj + flèches`
+| `⇧ + flèches`
 | Déplace de 10 pixels
 | Morceau ou masque choisi
 | 
@@ -811,7 +806,7 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | Panneau ouvert
 | 
 
-| `Cmd + Entrée`
+| `⌘ + Entrée`
 | Construit
 | Partition rapide
 | 
@@ -819,6 +814,6 @@ Sous Windows et Linux, remplacez `Cmd` par `Ctrl`. `Alt` correspond à la touche
 | `Entrée`
 | Envoie le message
 | Partage : champ de discussion
-| Maj + Entrée : retour à la ligne.
+| ⇧ + Entrée : retour à la ligne.
 
 |====

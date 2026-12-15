@@ -11,8 +11,12 @@ Une fois invités, ces personnes deviennent des spectateurs de votre analyse.
 
 NOTE: Pour être en contact plus __serré__ avec vos spectateurs, utilisez un moyen de communication comme WhatsApp, Discord, ou autre Google Meet.
 
-À la fin de l'analyse, mettez fin au partage par le menu « Outils > Partage > Arrêter le partage. »
+À la fin de l'analyse, mettez fin au partage par le menu « Outils > Partage > Arrêter ».
 
 === Suivre une analyse ===
 
-Vous pouvez aussi être spectateur d'une analyse si un ou une __analyste__ vous a invité(e) à suivre son analyse. Répondez alors au mail qui vous a été envoyé la première fois ou démarrez votre __**Table d’analyse**__ pour recevoir l'invitation directement dans l'application.
+Vous pouvez aussi être spectateur d'une analyse si un ou une __analyste__ vous a invité(e) à suivre son analyse :
+
+* relevez le mail qui vous a été envoyé,
+* activez le menu « Outils > Partage > Rejoindre… »,
+* entrez le code reçu par mail.

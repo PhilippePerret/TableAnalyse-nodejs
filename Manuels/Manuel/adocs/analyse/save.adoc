@@ -11,6 +11,6 @@
 
 Pour sauver l'analyse : 
 
-* Activez le menu « Analyse > Enregistrer » ou pressez le raccourci-clavier traditionnel `Cmd + s` (Ctrl pour Windows).
+* Activez le menu « Analyse > Enregistrer » ou pressez le raccourci-clavier traditionnel `⌘ + s` (Ctrl pour Windows).
 
 Mais pour être tranquille en cours d'analyse, le mieux est de régler la sauvegarde automatique dans les <<prefs, préférences>>.

@@ -1,6 +1,4 @@
 [[toolbox]]
 == La Boite à outils ==
 
-La boite à outils propose des outils utiles pour l'analyse d'une partition musicale.
-
-On l'ouvre avec le menu « Outils > Boite à outils » ou avec le raccouric Cmd + Maj + o (ou Ctrl + Maj + o).
+Voir dans le menu « Outils » les nombreux outils très pratiques que propose l'application.
