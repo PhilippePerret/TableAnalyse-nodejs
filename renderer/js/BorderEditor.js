@@ -441,6 +441,8 @@ class BorderEditorClass {
     listen(line, 'change', () => each(m => m.previewBorder({line: line.value})))
     // (curseurs dans les onglets « Traits » et « Divers », #490)
     const width = new RangeField({min: 0, max: 20, value: st.width, slider: true, onInput: v => v >= 0 && each(m => m.previewBorder({width: v}))})
+    // Intensité des traits (#491)
+    const strokeIntensity = new RangeField({min: 0, max: 100, value: st.intensity, onInput: v => v >= 0 && v <= 100 && each(m => m.previewBorder({intensity: v}))})
     const sidesBox = this.buildSidesBox(marks)
     // Couleur : texte et/ou bords
     const textColor0 = m0.data.text_color, strokeColor0 = m0.data.border && m0.data.border.color
@@ -458,8 +460,8 @@ class BorderEditorClass {
     listen(picker, 'input', () => { colorVal.value = picker.value ; colorTouched = true ; applyColor() })
     listen(colorVal, 'input', () => { const h = (colorVal.value.trim().match(/^#[0-9a-f]{6}$/i) || [])[0] ; if ( h ) { picker.value = h.toLowerCase() ; colorTouched = true ; applyColor() } })
     ;[cbText, cbStroke].forEach(c => listen(c.input, 'change', () => { colorTouched = true ; applyColor() }))
-    // Intensité (texte et bords) et rotation
-    const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, onInput: v => v >= 0 && v <= 100 && each(m => { m.previewTextIntensity(v) ; m.previewBorder({intensity: v}) })})
+    // Intensité du texte (traits : onglet « Traits », #491) et rotation
+    const intensity = new RangeField({min: 0, max: 100, value: m0.textIntensity, onInput: v => v >= 0 && v <= 100 && each(m => m.previewTextIntensity(v))})
     const rotation  = new RangeField({min: -90, max: 90, value: m0.rotation, onInput: v => v >= -90 && v <= 90 && each(m => m.previewRotation(v))})
     // Style du texte (#469)
     const textStyle = textStyleChoice(marks)
@@ -485,7 +487,7 @@ class BorderEditorClass {
       picker.value = colorVal.value = '#000000'
       cbText.input.checked = cbStroke.input.checked = true
       colorTouched = false
-      intensity.value = m0.textIntensity ; rotation.value = 0
+      intensity.value = m0.textIntensity ; strokeIntensity.value = m0.border.intensity ; rotation.value = 0
     })
     Fonts.systemFamilies().then(fams => this._families = fams)
     const btnPrefs = toPrefsButton(() => this.textToPrefs(fromExportPt(size.value), {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value}))
@@ -524,6 +526,7 @@ class BorderEditorClass {
             editorField(B('stroke_line'), [line])
           , editorField(B('sides'), [sidesBox.obj])
           , editorField(B('stroke_width'), [...width.elements, span('px', 'unit')])
+          , editorField(B('intensity'), strokeIntensity.elements)
         )]}
       , {id: 'misc', name: B('misc'), inner: [rows(
             editorField(B('intensity'), intensity.elements)

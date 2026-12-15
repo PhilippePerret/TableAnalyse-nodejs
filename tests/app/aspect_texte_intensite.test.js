@@ -8,7 +8,7 @@ const { Stage } = await T.imp('Exporter')
 const { toExportPt, fromExportPt } = await T.imp('ExportSize')
 
 // (#390 : taille en points sur la première ligne, sans libellé)
-const rowOf = label => label == 'Texte' ? document.querySelector('#border_editor .rows > .row') : [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.querySelector('label') && r.querySelector('label').textContent == label)
+const rowOf = label => label == 'Texte' ? document.querySelector('#border_editor .rows > .row') : [...document.querySelectorAll('#border_editor .rows > *')].findLast(r => r.querySelector('label') && r.querySelector('label').textContent == label)
 const setRange = (label, v) => { const f = rowOf(label).querySelector('input.range-value') ; f.value = String(v) ; f.dispatchEvent(new Event('input')) }
 const fieldValue = label => Number(rowOf(label).querySelector('input.range-value').value)
 const fontPx = m => Math.round(parseFloat(getComputedStyle(m.contentSpan).fontSize))

@@ -66,7 +66,7 @@ T.test('« Aspect » et alignement : seulement pour les textes alignables (#348)
     }
     // Textes : panneau propre (#390), titre « Aspect »
     BorderEditor.open([ms.txt])
-    T.eq(rows(), ['', '', '', '', 'Pleine largeur', 'Colonnes', null, 'Type', 'Côtés', 'Épaisseur', 'Intensité', 'Rotation'], 'texte : rangées des onglets du panneau des textes')
+    T.eq(rows(), ['', '', '', '', 'Pleine largeur', 'Colonnes', null, 'Type', 'Côtés', 'Épaisseur', 'Intensité', 'Intensité', 'Rotation'], 'texte : rangées des onglets du panneau des textes')
     T.eq(document.querySelector('#border_editor .panneau-title, #border_editor span.panneau-title').textContent, 'Aspect', 'titre « Aspect »')
     T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.textContent.trim()), ['', '', '', ''], 'pictos seuls, sans mot (#390)')
     T.eq([...alignRow().querySelectorAll('label.align-choice')].map(l => l.title), ['gauche', 'centre', 'droite', 'justifié'], 'mots en infobulle')

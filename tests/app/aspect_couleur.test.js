@@ -130,7 +130,7 @@ T.test('cadre sur le contenu : couleur du texte seule, bord inchangé (#366)', a
 T.test('intensité : éclaircit la couleur des traits et du texte (#366)', async () => {
   const mot = await T.mark({type: 'mot', content: 'MotifPale', top: 400, left: 300})
   const txt = await T.mark({type: 'txt', content: 'TextePale', top: 700, left: 300})
-  const setRange = v => { const f = [...document.querySelectorAll('#border_editor .rows > *')].find(r => r.textContent.includes('Intensité')).querySelector('input.range-value') ; f.value = String(v) ; f.dispatchEvent(new Event('input')) }
+  const setRange = v => { const f = [...document.querySelectorAll('#border_editor .rows > *')].findLast(r => r.textContent.includes('Intensité')).querySelector('input.range-value') ; f.value = String(v) ; f.dispatchEvent(new Event('input')) }
   try {
     AObjet.deselectAll()
     BorderEditor.open([mot])
