@@ -45,7 +45,8 @@ class LiaisonEditorClass {
       , color: DCreate('INPUT', {type: 'color', value: st.color})
       , start: select('start', ARROW_TYPES, arrows)
       , end:   select('end', ARROW_TYPES, arrows)
-      , gap:   new RangeField({min: 0, max: 30, value: gapOf(st), onInput: v => liaison.previewStyle({gap: v})})
+      // (curseur toujours présent, #492)
+      , gap:   new RangeField({min: 0, max: 30, value: gapOf(st), slider: true, onInput: v => liaison.previewStyle({gap: v})})
     }
     const F = this.fields
     listen(F.color, 'input', () => liaison.previewStyle({color: F.color.value}))
