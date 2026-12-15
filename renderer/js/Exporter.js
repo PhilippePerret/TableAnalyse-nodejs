@@ -209,7 +209,7 @@ export function headersFromPrefs(){
  * compositeur, analyste, #482) remplacées par +info+
  */
 export function hfText(str, info){
-  return String(str || '').replace(/\{([pPmMsS])\}/g, (all, k) => {
+  return String(str || '').replace(/\{([pPmMsSTCA])\}/g, (all, k) => {
     const v = info[k]
     return null === v || undefined === v ? '' : String(v)
   })
