@@ -157,17 +157,15 @@ T.test('boite à outils : ⌘ + Maj + O, plus Maj + O (#257)', async () => {
 })
 
 T.test('manuel : ⌘ + Maj + h (format des préférences), plus Maj + h ; demander la main : ⌘ + Maj + s (#258, #333, #428)', async () => {
-  const { Manuel } = await T.imp('Manuel')
   const { Preferences } = await T.imp('Preferences')
-  const orig = Manuel.toggle
-  let n = 0
-  Manuel.toggle = function(){ n++ }
   const opened = async () => (await T.invoke('test:openedUrls')).slice()
   try {
+    const n0 = (await opened()).length
     kev('keydown', 'H', {code: 'KeyH', shiftKey: true}, document.body)
     kev('keypress', 'H', {code: 'KeyH', shiftKey: true}, document.body)
     kev('keyup', 'H', {code: 'KeyH', shiftKey: true}, document.body)
-    T.eq(n, 0, 'Maj + H : rien')
+    await T.wait(100)
+    T.eq((await opened()).length, n0, 'Maj + H : rien')
     // Préférence (section « Général ») : HTML par défaut
     const sel = document.querySelector('#pref-help_format')
     T.ok(sel, 'menu des préférences')
@@ -203,9 +201,7 @@ T.test('manuel : ⌘ + Maj + h (format des préférences), plus Maj + h ; demand
       kev('keyup', 's', {code: 'KeyS', metaKey: true}, document.body)
       T.eq(saved, 1, '⌘ + s : enregistrement')
     } finally { AnalyseSaver.save = origSave }
-    T.eq(n, 0, 'manuel interne jamais basculé')
   } finally {
-    Manuel.toggle = orig
     cancelPendingShortcut()
   }
 })

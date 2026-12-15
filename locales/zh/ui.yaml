@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "撤销调整"
 
 selection_menu:
-  group:            "组合所选元素"
-  ungroup:          "取消组合所选元素"
   select_all:       "选择标记…"
   same_type:        "选择相同类型"
   goto_first:       "转到第一个选择"
@@ -313,11 +311,6 @@ panels:
     build:            "生成"
   prefs:
     title:            "偏好设置"
-  manual:
-    title:            "用户手册"
-    shortcuts:        "键盘快捷键"
-    manual_button:    "手册"
-    shortcuts_list:   "快捷键列表"
   history:
     title:            "撤销历史"
     item:             "更改：%{name}"
@@ -835,7 +828,7 @@ marks:
   layout:
     pag: "分页"
     del: "间隔"
-    del_message: "前后内容之间的高度（例如 10 mm、1 cm、20 pt）"
+    del_message: "前后内容之间的高度（例如 1 cm、1.5 cm、20 pt）"
     tit: "标题"
     tit_default: "标题"
     tit_message: "标题文字"

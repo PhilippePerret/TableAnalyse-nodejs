@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "調整を取り消す"
 
 selection_menu:
-  group:            "選択した要素をグループ化"
-  ungroup:          "選択した要素のグループを解除"
   select_all:       "マークを選択…"
   same_type:        "同じ種類を選択"
   goto_first:       "最初の選択へ移動"
@@ -313,11 +311,6 @@ panels:
     build:            "作成"
   prefs:
     title:            "環境設定"
-  manual:
-    title:            "ユーザーマニュアル"
-    shortcuts:        "キーボードショートカット"
-    manual_button:    "マニュアル"
-    shortcuts_list:   "ショートカット一覧"
   history:
     title:            "取り消しの履歴"
     item:             "変更：%{name}"
@@ -835,7 +828,7 @@ marks:
   layout:
     pag: "改ページ"
     del: "区切り"
-    del_message: "前後の間の高さ（例：10 mm、1 cm、20 pt）"
+    del_message: "前後の間の高さ（例：1 cm、1.5 cm、20 pt）"
     tit: "見出し"
     tit_default: "見出し"
     tit_message: "見出しの文字"

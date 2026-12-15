@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "Annulla l'adattamento"
 
 selection_menu:
-  group:            "Raggruppa gli elementi selezionati"
-  ungroup:          "Separa gli elementi selezionati"
   select_all:       "Seleziona segni…"
   same_type:        "Seleziona stesso tipo"
   goto_first:       "Vai alla prima selezione"
@@ -313,11 +311,6 @@ panels:
     build:            "Costruisci"
   prefs:
     title:            "Preferenze"
-  manual:
-    title:            "Manuale d'uso"
-    shortcuts:        "Scorciatoie da tastiera"
-    manual_button:    "Manuale"
-    shortcuts_list:   "Elenco delle scorciatoie"
   history:
     title:            "Cronologia degli annullamenti"
     item:             "Modifica: %{name}"
@@ -836,7 +829,7 @@ marks:
   layout:
     pag: "Interruzione di pagina"
     del: "Separazione"
-    del_message: "Altezza tra ciò che precede e ciò che segue (es. 10 mm, 1 cm, 20 pt)"
+    del_message: "Altezza tra ciò che precede e ciò che segue (es. 1 cm, 1,5 cm, 20 pt)"
     tit: "Titolo"
     tit_default: "Titolo"
     tit_message: "Testo del titolo"

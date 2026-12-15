@@ -100,7 +100,7 @@ Object.entries(FORME_CADRE_BORNE).forEach(([b, c]) => FORME_CADRE_BORNE[c] = b)
  */
 export const TYPES_MISE_EN_PAGE = {
     'pag': {name: t('ui.marks.layout.pag'), value: 'pag', shortcut: 'p'}
-  , 'del': {name: t('ui.marks.layout.del'), value: 'del', shortcut: 'd', default: '10 mm', message: t('ui.marks.layout.del_message')}
+  , 'del': {name: t('ui.marks.layout.del'), value: 'del', shortcut: 'd', default: '1 cm', message: t('ui.marks.layout.del_message')}
   , 'tit': {name: t('ui.marks.layout.tit'), value: 'tit', shortcut: 't', default: t('ui.marks.layout.tit_default'), message: t('ui.marks.layout.tit_message')}
 }
 

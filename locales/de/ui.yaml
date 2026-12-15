@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "Anpassung widerrufen"
 
 selection_menu:
-  group:            "Ausgewählte Elemente gruppieren"
-  ungroup:          "Gruppierung der Auswahl aufheben"
   select_all:       "Markierungen auswählen…"
   same_type:        "Gleichen Typ auswählen"
   goto_first:       "Zur ersten Auswahl"
@@ -313,11 +311,6 @@ panels:
     build:            "Erzeugen"
   prefs:
     title:            "Einstellungen"
-  manual:
-    title:            "Benutzerhandbuch"
-    shortcuts:        "Tastaturkürzel"
-    manual_button:    "Handbuch"
-    shortcuts_list:   "Liste der Tastaturkürzel"
   history:
     title:            "Verlauf der Widerrufe"
     item:             "Änderung: %{name}"
@@ -836,7 +829,7 @@ marks:
   layout:
     pag: "Seitenumbruch"
     del: "Abstand"
-    del_message: "Höhe zwischen Vorangehendem und Folgendem (z. B. 10 mm, 1 cm, 20 pt)"
+    del_message: "Höhe zwischen Vorangehendem und Folgendem (z. B. 1 cm, 1,5 cm, 20 pt)"
     tit: "Titel"
     tit_default: "Titel"
     tit_message: "Text des Titels"

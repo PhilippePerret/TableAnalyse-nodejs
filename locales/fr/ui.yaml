@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "Annuler l'ajustement"
 
 selection_menu:
-  group:            "Grouper les éléments sélectionnés"
-  ungroup:          "Dégrouper les éléments sélectionnés"
   select_all:       "Sélectionner les marques…"
   same_type:        "Sélectionner même type"
   goto_first:       "Aller à la première sélection"
@@ -313,11 +311,6 @@ panels:
     build:            "Construire"
   prefs:
     title:            "Préférences"
-  manual:
-    title:            "Manuel d'utilisation"
-    shortcuts:        "Raccourcis clavier"
-    manual_button:    "Manuel"
-    shortcuts_list:   "Liste des raccourcis"
   history:
     title:            "Historique des annulations"
     item:             "Changement : %{name}"
@@ -836,7 +829,7 @@ marks:
   layout:
     pag: "Saut de page"
     del: "Délimitation"
-    del_message: "Hauteur entre ce qui précède et ce qui suit (p.e. 10 mm, 1 cm, 20 pt)"
+    del_message: "Hauteur entre ce qui précède et ce qui suit (p.e. 1 cm, 1,5 cm, 20 pt)"
     tit: "Titre"
     tit_default: "Titre"
     tit_message: "Texte du titre"

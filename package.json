@@ -38,9 +38,7 @@
       "Manuels/Manuel/Manuel.html",
       "Manuels/Manuel/images/**",
       "!Manuels/Manuel/images/**/*.md",
-      "Manuels/Manuel/Manuel.epub",
-      "Manuels/Manuel/Manuel.pdf",
-      "Manuels/Mus/Manuel_code_MUS.pdf"
+      "Manuels/Manuel/Manuel.epub"
     ],
     "directories": {
       "output": "dist"

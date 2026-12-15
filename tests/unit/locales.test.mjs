@@ -52,7 +52,7 @@ test('clés utilisées dans le code présentes dans fr', () => {
   const walk = d => fs.readdirSync(d).forEach(f => {
     const p = path.join(d, f)
     if ( fs.statSync(p).isDirectory() ) walk(p)
-    else if ( /\.(m?js|cjs)$/.test(f) && f != 'Manuel_AppData.js' ) jsFiles.push(p)
+    else if ( /\.(m?js|cjs)$/.test(f) ) jsFiles.push(p)
   })
   walk(path.join(ROOT, 'renderer', 'js')) ; walk(path.join(ROOT, 'main'))
   const missing = []

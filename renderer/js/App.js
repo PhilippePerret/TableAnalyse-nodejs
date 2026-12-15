@@ -9,7 +9,6 @@ import { PreferencesPanel } from './PreferencesPanel.js'
 import { QuickKeyboard } from './QuickKeyboard.js'
 import { Reglette } from './Reglette.js'
 import { IS_MIRROR } from './api.js'
-import { Manuel } from './Manuel.js'
 import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
 import { Voice } from './Voice.js'
@@ -134,7 +133,6 @@ class AppClass {
       case 'animate':       return Animation.start()
       case 'removeBlanks':  return TableAnalyse.removeBlanks()
       case 'prefs':         return PreferencesPanel.toggle()
-      case 'manual':        return Manuel.toggle()
       case 'toggleSplit':   return Split.toggle()
       case 'partageInvite': return Partage.openInvite()
       case 'partageJoin':   return Partage.openJoin()

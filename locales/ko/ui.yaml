@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "조정 실행 취소"
 
 selection_menu:
-  group:            "선택한 요소 그룹화"
-  ungroup:          "선택한 요소 그룹 해제"
   select_all:       "표시 선택…"
   same_type:        "같은 유형 선택"
   goto_first:       "첫 번째 선택으로 이동"
@@ -313,11 +311,6 @@ panels:
     build:            "만들기"
   prefs:
     title:            "환경설정"
-  manual:
-    title:            "사용 설명서"
-    shortcuts:        "키보드 단축키"
-    manual_button:    "설명서"
-    shortcuts_list:   "단축키 목록"
   history:
     title:            "실행 취소 기록"
     item:             "변경: %{name}"
@@ -835,7 +828,7 @@ marks:
   layout:
     pag: "페이지 나누기"
     del: "간격"
-    del_message: "앞뒤 사이의 높이 (예: 10 mm, 1 cm, 20 pt)"
+    del_message: "앞뒤 사이의 높이 (예: 1 cm, 1.5 cm, 20 pt)"
     tit: "제목"
     tit_default: "제목"
     tit_message: "제목 텍스트"

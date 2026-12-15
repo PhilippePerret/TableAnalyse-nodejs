@@ -164,8 +164,6 @@ adjust_menu:
   cancel:           "Undo Adjustment"
 
 selection_menu:
-  group:            "Group Selected Items"
-  ungroup:          "Ungroup Selected Items"
   select_all:       "Select Marks…"
   same_type:        "Select same type"
   goto_first:       "Go to first selection"
@@ -313,11 +311,6 @@ panels:
     build:            "Build"
   prefs:
     title:            "Preferences"
-  manual:
-    title:            "User Manual"
-    shortcuts:        "Keyboard Shortcuts"
-    manual_button:    "Manual"
-    shortcuts_list:   "List of Shortcuts"
   history:
     title:            "Undo History"
     item:             "Change: %{name}"
@@ -836,7 +829,7 @@ marks:
   layout:
     pag: "Page break"
     del: "Spacing"
-    del_message: "Height between what precedes and what follows (e.g. 10 mm, 1 cm, 20 pt)"
+    del_message: "Height between what precedes and what follows (e.g. 1 cm, 1.5 cm, 20 pt)"
     tit: "Title"
     tit_default: "Title"
     tit_message: "Title text"
