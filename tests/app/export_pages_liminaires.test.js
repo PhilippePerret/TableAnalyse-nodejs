@@ -34,22 +34,20 @@ T.test('panneau d’export : section « Pages liminaires »', async () => {
     T.ok(sec.querySelector('.export-section-title #export_credits'), '« Crédits… » dans le titre de la section')
     const rows = [...cols[1].querySelectorAll('div.row:not(.export-section)')]
     const iTheme = rows.findIndex(r => r.querySelector('#export_theme'))
-    T.ok(iTheme > rows.findIndex(r => r.querySelector('#export_measures_position')) && iTheme < rows.findIndex(r => r.querySelector('#export_num_blank')), 'thème dans « Pages liminaires »')
+    T.ok(iTheme > rows.findIndex(r => r.querySelector('#export_measures_position')) && iTheme < rows.findIndex(r => r.querySelector('#export_limin_title')), 'thème dans « Pages liminaires »')
     T.eq([...P().querySelectorAll('div.export-limin-row div.num-choice > label')].map(l => l.textContent), ['Page titre', 'Page Faux-titre', 'Page copyright', 'Nomenclature', 'Table des matières', 'Page crédits'], 'pages')
     const pos = P().querySelector('#export_toc_position')
     T.eq([...pos.options].map(o => o.textContent), ['début', 'fin'], 'position : début, fin')
-    T.ok(pos.closest('div.num-choice').previousElementSibling.querySelector('#export_limin_toc'), 'position sous la table des matières')
+    T.ok(pos.closest('div.num-choice').querySelector('#export_limin_toc'), 'menu sur la ligne de la table des matières (#488)')
+    T.no(P().querySelector('div.export-limin-row').textContent.includes('position'), 'sans « position »')
     const btn = P().querySelector('#export_credits')
-    T.ok(pos.disabled && btn.disabled, 'grisés au départ')
+    T.ok(pos.disabled, 'menu grisé au départ')
+    T.no(btn.disabled, '« Crédits… » toujours actif (#486)')
     const check = (k, v) => { const b = P().querySelector(`#export_limin_${k}`) ; b.checked = v ; b.dispatchEvent(new Event('change')) }
     check('toc', true)
-    T.no(pos.disabled, 'table des matières cochée : position dégrisée')
-    for ( const k of ['title', 'copyright', 'credits'] ) {
-      check(k, true) ; T.no(btn.disabled, `« Crédits… » dégrisé (${k})`) ; check(k, false)
-    }
-    T.ok(btn.disabled, '« Crédits… » regrisé')
+    T.no(pos.disabled, 'table des matières cochée : menu dégrisé')
     check('half', true)
-    T.ok(btn.disabled, 'faux-titre seul : « Crédits… » grisé')
+    T.no(btn.disabled, 'faux-titre seul : « Crédits… » actif')
     check('credits', true)
     btn.click()
     await T.until(() => C(), '« Crédits… » ouvre le panneau')
@@ -88,11 +86,11 @@ T.test('panneau « Crédits » : rubriques classiques, ajout, suppression, enreg
     T.no(C().querySelector('tr[data-key="logo"] input.vmail.cell'), 'logo : pas de courriel')
     T.eq(parseFloat(getComputedStyle(C().querySelector('tbody input.vname')).fontSize), 17, 'police agrandie')
     // Valeurs
+    const set = (key, v) => { C().querySelector(`tr[data-key="${key}"] input.vvalue`).value = v }
+    set('publisher', 'Éditions du Préau') ; set('copyright', '© 2026 M. D.') ; set('isbn', '978-2-00-000000-0') ; set('layout', 'P. M.')
     C().querySelector('tr[data-key="layout"] input.vmail').value = 'pm@exemple.fr'
     // ISBN hors de la page crédits (« In » décochée)
     C().querySelector('tr[data-key="isbn"] input.vin').checked = false
-    const set = (key, v) => { C().querySelector(`tr[data-key="${key}"] input.vvalue`).value = v }
-    set('publisher', 'Éditions du Préau') ; set('copyright', '© 2026 M. D.') ; set('isbn', '978-2-00-000000-0') ; set('layout', 'P. M.')
     // Rubrique classique renommée, puis supprimée
     C().querySelector('tr[data-key="printer"] input.vname').value = 'Impression'
     C().querySelector('tr[data-key="publisher_site"] span.vars-del').click()

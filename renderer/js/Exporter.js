@@ -406,15 +406,15 @@ class ExporterClass {
     }
     const selTocPos = DCreate('SELECT', {id: 'export_toc_position', inner: TOC_POSITIONS.map(v => DCreate('OPTION', {value: v, text: T(`toc_${v}`)}))})
     selTocPos.value = lim0.tocPosition
-    const tocPosLine = DCreate('DIV', {class: 'num-choice export-toc-position', inner: [DCreate('SPAN', {text: T('toc_position')}), selTocPos]})
     const btnCredits = DCreate('BUTTON', {type: 'button', id: 'export_credits', text: T('credits_button')})
     listen(btnCredits, 'click', (e) => { e.stopPropagation() ; CreditsPanel.open() })
-    const liminChoices = [liminBox('title'), liminBox('half'), liminBox('copyright'), liminBox('nomenclature'), liminBox('toc'), tocPosLine, liminBox('credits')]
-    const updateLiminary = () => {
-      selTocPos.disabled = !liminBoxes.toc.checked
-      tocPosLine.classList.toggle('disabled', selTocPos.disabled)
-      btnCredits.disabled = !['title', 'copyright', 'credits'].some(k => liminBoxes[k].checked)
-    }
+    // (menu de la position sur la ligne de la table des matières, #488 ;
+    // « Crédits… » toujours actif, #486)
+    const tocLine = liminBox('toc')
+    tocLine.appendChild(selTocPos)
+    tocLine.classList.add('export-toc-line')
+    const liminChoices = [liminBox('title'), liminBox('half'), liminBox('copyright'), liminBox('nomenclature'), tocLine, liminBox('credits')]
+    const updateLiminary = () => { selTocPos.disabled = !liminBoxes.toc.checked }
     Object.values(liminBoxes).forEach(b => listen(b, 'change', updateLiminary))
     updateLiminary()
     const colFile = DCreate('DIV', {class: 'rows export-col', inner: [
@@ -653,7 +653,7 @@ class ExporterClass {
         , theme:    selTheme.value
         , reduction: Number(pref('export_systems_reduction')) || 100
         , headers:  hfValues()
-        , liminary: Object.assign(Object.fromEntries(Object.entries(liminBoxes).map(([k, b]) => [k, b.checked])), {tocPosition: selTocPos.value})
+        , liminary: Object.assign(Object.fromEntries(LIMINARY_KEYS.map(k => [k, liminBoxes[k].checked])), {tocPosition: selTocPos.value})
       }
     }
 

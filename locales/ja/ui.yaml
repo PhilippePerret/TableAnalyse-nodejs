@@ -396,7 +396,6 @@ panels:
     limin_nomenclature: "記号一覧"
     limin_toc:        "目次"
     limin_credits:    "奥付"
-    toc_position:     "位置"
     toc_start:        "最初"
     toc_end:          "最後"
     credits_button:   "クレジット…"
@@ -1114,6 +1113,7 @@ credits:
   add:              "項目を追加"
   remove:           "削除"
   choose:           "選択…"
+  line:             "%{name}：%{value}"
   email:            "メール"
   in:               "In"
   in_title:         "奥付に記載"
@@ -1133,7 +1133,6 @@ credits:
     layout: "paul.martin@exemple.fr"
     copyright: "marie.durand@exemple.fr"
     printer: "contact@dupuis.fr"
-  line:             "%{name}：%{value}"
   keys:
     publisher: "出版社"
     publisher_address: "出版社住所"

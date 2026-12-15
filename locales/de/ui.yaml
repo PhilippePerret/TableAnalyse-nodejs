@@ -396,7 +396,6 @@ panels:
     limin_nomenclature: "Zeichenerklärung"
     limin_toc:        "Inhaltsverzeichnis"
     limin_credits:    "Impressumseite"
-    toc_position:     "Position"
     toc_start:        "Anfang"
     toc_end:          "Ende"
     credits_button:   "Impressum…"
@@ -1115,6 +1114,7 @@ credits:
   add:              "Rubrik hinzufügen"
   remove:           "Entfernen"
   choose:           "Wählen…"
+  line:             "%{name}: %{value}"
   email:            "E-Mail"
   in:               "In"
   in_title:         "Auf der Impressumseite"
@@ -1134,7 +1134,6 @@ credits:
     layout: "paul.martin@exemple.fr"
     copyright: "marie.durand@exemple.fr"
     printer: "contact@dupuis.fr"
-  line:             "%{name}: %{value}"
   keys:
     publisher: "Verlag"
     publisher_address: "Verlagsadresse"

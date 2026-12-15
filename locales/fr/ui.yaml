@@ -396,7 +396,6 @@ panels:
     limin_nomenclature: "Nomenclature"
     limin_toc:        "Table des matières"
     limin_credits:    "Page crédits"
-    toc_position:     "position"
     toc_start:        "début"
     toc_end:          "fin"
     credits_button:   "Crédits…"
@@ -1116,6 +1115,7 @@ credits:
   add:              "Ajouter une rubrique"
   remove:           "Supprimer"
   choose:           "Choisir…"
+  line:             "%{name} : %{value}"
   email:            "Courriel"
   in:               "In"
   in_title:         "Dans la page des crédits"
@@ -1135,7 +1135,6 @@ credits:
     layout: "paul.martin@exemple.fr"
     copyright: "marie.durand@exemple.fr"
     printer: "contact@dupuis.fr"
-  line:             "%{name} : %{value}"
   keys:
     publisher: "Éditeur"
     publisher_address: "Adresse éditeur"

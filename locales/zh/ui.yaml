@@ -396,7 +396,6 @@ panels:
     limin_nomenclature: "符号说明"
     limin_toc:        "目录"
     limin_credits:    "版本记录页"
-    toc_position:     "位置"
     toc_start:        "开头"
     toc_end:          "结尾"
     credits_button:   "版权信息…"
@@ -1114,6 +1113,7 @@ credits:
   add:              "添加项目"
   remove:           "删除"
   choose:           "选择…"
+  line:             "%{name}：%{value}"
   email:            "邮箱"
   in:               "In"
   in_title:         "在版本记录页中"
@@ -1133,7 +1133,6 @@ credits:
     layout: "paul.martin@exemple.fr"
     copyright: "marie.durand@exemple.fr"
     printer: "contact@dupuis.fr"
-  line:             "%{name}：%{value}"
   keys:
     publisher: "出版社"
     publisher_address: "出版社地址"

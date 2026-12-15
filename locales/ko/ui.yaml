@@ -396,7 +396,6 @@ panels:
     limin_nomenclature: "기호 설명"
     limin_toc:        "목차"
     limin_credits:    "판권 페이지"
-    toc_position:     "위치"
     toc_start:        "처음"
     toc_end:          "끝"
     credits_button:   "크레딧…"
@@ -1114,6 +1113,7 @@ credits:
   add:              "항목 추가"
   remove:           "삭제"
   choose:           "선택…"
+  line:             "%{name}: %{value}"
   email:            "이메일"
   in:               "In"
   in_title:         "판권 페이지에 표시"
@@ -1133,7 +1133,6 @@ credits:
     layout: "paul.martin@exemple.fr"
     copyright: "marie.durand@exemple.fr"
     printer: "contact@dupuis.fr"
-  line:             "%{name}: %{value}"
   keys:
     publisher: "출판사"
     publisher_address: "출판사 주소"
