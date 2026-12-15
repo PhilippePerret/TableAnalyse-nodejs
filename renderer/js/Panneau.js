@@ -180,6 +180,9 @@ export function addPanelHead(obj, {title, onClose, target, place = true, message
   }))
   listen(obj, 'keydown', (e) => {
     if ( e.key != 'Enter' || e.isComposing || ['TEXTAREA', 'BUTTON', 'SELECT'].includes(e.target.tagName) ) return
+    // (champ dont Entrée valide seulement la valeur, p.e. table des valeurs
+    // de l'export, #487)
+    if ( e.target.dataset && e.target.dataset.enter == 'field' ) return
     const btn = Array.from(obj.querySelectorAll('button.btn-default')).find(b => !b.disabled && b.offsetParent)
     if ( !btn ) return
     return onRelease(e, () => btn.click())

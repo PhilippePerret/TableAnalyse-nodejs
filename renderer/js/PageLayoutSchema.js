@@ -166,7 +166,7 @@ export class PageLayoutSchema {
     rows.forEach(([k, name, computed, group, span]) => {
       const c = computed
         ? el('SPAN', {class: `pls-computed pls-val-${k}`})
-        : el('INPUT', {type: 'text', class: `pls-val pls-val-${k}`, spellcheck: 'false'})
+        : el('INPUT', {type: 'text', class: `pls-val pls-val-${k}`, spellcheck: 'false', 'data-enter': 'field'})
       if ( !computed ) {
         c.addEventListener('change', () => this.setValue(k, c.value))
         c.addEventListener('keydown', e => e.key == 'Enter' && c.blur())
