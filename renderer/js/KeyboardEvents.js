@@ -219,10 +219,8 @@ export function onKeyDownUniversel(e){
         // Fermer l'analyse : ⌘/Ctrl + w (#361)
         if ( e.shiftKey || e.altKey ) return null
         return onRelease(e, () => Analyse.current && Analyse.closeAnalyse())
-      case 'o':
-        // Boite à outils : ⌘/Ctrl + Maj + O (#257)
-        if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => Tools.toggle())
+      // (Boite à outils : ⌘/Ctrl + Maj + O désactivé, #481 ; panneau gardé,
+      // Tools.toggle)
       case 'g':
         // Grouper (Maj : dégrouper) les marques sélectionnées
         if ( inTextField(e) || !AObjet.selection ) return null

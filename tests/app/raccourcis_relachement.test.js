@@ -133,7 +133,7 @@ T.test('Entrée sur une marque sélectionnée : édition au relâchement', async
   }
 })
 
-T.test('boite à outils : ⌘ + Maj + O, plus Maj + O (#257)', async () => {
+T.test('boite à outils : ni menu, ni raccourci ⌘ + Maj + O (#481)', async () => {
   const { Tools } = await T.imp('Tools')
   const orig = Tools.toggle
   let n = 0
@@ -144,12 +144,10 @@ T.test('boite à outils : ⌘ + Maj + O, plus Maj + O (#257)', async () => {
     kev('keyup', 'O', {code: 'KeyO', shiftKey: true}, document.body)
     T.eq(n, 0, 'Maj + O : rien')
     kev('keydown', 'o', {code: 'KeyO', shiftKey: true, metaKey: true}, document.body)
-    T.eq(n, 0, '⌘ + Maj + O pressées : rien encore')
     kev('keyup', 'o', {code: 'KeyO', shiftKey: true, metaKey: true}, document.body)
-    T.eq(n, 1, '⌘ + Maj + O relâchées : boite à outils')
-    kev('keydown', 'o', {code: 'KeyO', metaKey: true}, document.body)
-    kev('keyup', 'o', {code: 'KeyO', metaKey: true}, document.body)
-    T.eq(n, 1, '⌘ + O (sans Maj) : pas la boite à outils')
+    T.eq(n, 0, '⌘ + Maj + O : rien')
+    const tools = await T.invoke('test:appMenuLabels', {path: ['Outils']})
+    T.no(tools.includes('Boite à outils…') || tools.includes('Boite à outils'), `pas dans « Outils » (${tools.join(', ')})`)
   } finally {
     Tools.toggle = orig
     cancelPendingShortcut()

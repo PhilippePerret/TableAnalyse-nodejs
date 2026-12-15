@@ -687,8 +687,9 @@ function buildMenu(){
     {
       label: t('ui.menu.tools_menu'),
       submenu: [
-          {label: t('ui.menu.tools'),           accelerator: 'CmdOrCtrl+Shift+O', registerAccelerator: false, click: byClick(() => sendMenuCommand('toolsPanel'))}
-        , {label: t('ui.menu.quick_score'),     accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, click: byClick(() => sendMenuCommand('quickScore'))}
+          // (« Boite à outils » retirée du menu, #481 : panneau gardé,
+          // commande « toolsPanel »)
+          {label: t('ui.menu.quick_score'),     accelerator: 'CmdOrCtrl+Shift+P', registerAccelerator: false, click: byClick(() => sendMenuCommand('quickScore'))}
         , {label: t('ui.menu.animate'),         accelerator: 'CmdOrCtrl+Shift+A', registerAccelerator: false, click: byClick(() => sendMenuCommand('animate'))}
           // (même sous-menu que « Options > Commande vocale »)
         , {label: t('ui.menu.voice'),           submenu: [
