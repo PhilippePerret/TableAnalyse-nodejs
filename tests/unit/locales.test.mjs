@@ -65,8 +65,8 @@ test('clés utilisées dans le code présentes dans fr', () => {
   assert.deepEqual([...new Set(missing)], [])
 })
 
-test('menu « Forme › Type de marques » (#377)', () => {
-  assert.equal(load('fr', 'ui')['menu.form_marks'], 'Type de marques')
+test('menu « Forme › Types de marques » (#377, #480)', () => {
+  assert.equal(load('fr', 'ui')['menu.form_marks'], 'Types de marques')
 })
 
 test('menu « Marques › Ajuster » : « Horizontalement », « Verticalement »', () => {
