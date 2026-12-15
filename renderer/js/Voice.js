@@ -330,8 +330,9 @@ export const Voice = {
           result.mark = mark
           place && place.after && place.after(mark)
           // (valeur par défaut seulement : jamais un contenu automatique,
-          // p.e. cadence, type de note)
-          undefined === cmd.content && editor.isRequiringContent && !editor.hasAutoContent && cmd.type != 'ext' && mark.edit()
+          // p.e. cadence, type de note ; note de texte : lettre ou numéro
+          // suivant, #483)
+          undefined === cmd.content && editor.isRequiringContent && !editor.hasAutoContent && !['ext', 'ntx'].includes(cmd.type) && mark.edit()
         }
     })
     this.open = {editor, result}

@@ -176,6 +176,8 @@ const TYPES = [
   , [['cadence'], 'cad'], [['cadre'], 'bbx'], [['note'], 'not'], [['forme'], 'frm'], [['motif'], 'mot']
   , [['degré'], 'deg'], [['segment'], 'seg'], [['image'], 'img'], [['texte'], 'txt'], [['pédale'], 'ped']
   , [['cercle'], 'cir'], [['mise', 'en', 'page'], 'lay'], [['extrait'], 'ext']
+    // Note de texte (#483) : « note de texte [lettre | numéro] »
+  , [['note', 'de', 'texte'], 'ntx']
 ]
 
 // Sous-types dits après leur type : type → [[mots], sous-type]
@@ -205,6 +207,7 @@ const SUBTYPES = {
     , [['numéro', 'de', 'mesure'], 'mes'], [['long'], 'long'], [['index'], 'idx'], [['marge'], 'idx']
   ],
   lay: [[['saut', 'de', 'page'], 'pag'], [['délimitation'], 'del'], [['titre'], 'tit']],
+  ntx: [[['lettre'], 'l'], [['numéro'], 'n']],
 }
 
 // Sous-types directs (sans leur type, cf. manuel) : [[mots], type, sous-type]

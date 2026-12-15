@@ -162,6 +162,17 @@ test('commande : types, sous-types, sous-types directs', () => {
   assert.equal(parseCommand('fa').open, undefined)
 })
 
+test('commande : note de texte, lettre ou numéro (#483)', () => {
+  assert.equal(brief(parseCommand('note de texte lettre')), 'mark ntx l')
+  assert.equal(brief(parseCommand('note de texte numéro')), 'mark ntx n')
+  assert.equal(brief(parseCommand('mesure douze note de texte lettre')), 'mark ntx l 12:debut')
+  assert.equal(parseCommand('note de texte').open, true, 'sous-type attendu')
+  assert.equal(parseCommand('note de'), 'partial', '« note de » : suite attendue')
+  assert.equal(brief(parseCommand('note de passage')), 'mark not np', 'note de passage inchangée')
+  const phrases = commandPhrases(10)
+  for ( const p of ['note de texte', 'note de texte lettre', 'note de texte numéro'] ) assert.ok(phrases.includes(p), p)
+})
+
 test('commande : mesure, emplacement, autres commandes', () => {
   assert.equal(brief(parseCommand('mesure vingt trois fin de partie')), 'mark frm prtz 23:debut')
   assert.equal(brief(parseCommand('Mesure 12, milieu, note de passage chromatique')), 'mark not pc 12:milieu')
