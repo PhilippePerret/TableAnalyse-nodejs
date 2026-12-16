@@ -3,7 +3,7 @@
 
 === Partager une analyse ===
 
-Vous pouvez partager à distance une analyse que vous faites sur __**Table d’analyse**__ de façon très simple grâce à l'outil « Partage » (« Outils > Partage > ... »).
+Vous pouvez partager à distance une analyse que vous faites en direct sur __**Table d’analyse**__ de façon très simple grâce à l'outil « Partage » (« Outils > Partage > ... »).
 
 Pour partager une analyse, vous avez seulement besoin de connaitre l'adresse email des personnes avec qui vous voulez la partager et de les inviter grâce à « Outils > Partage > Inviter… ».
 
@@ -13,10 +13,46 @@ NOTE: Pour être en contact plus __serré__ avec vos spectateurs, utilisez un mo
 
 À la fin de l'analyse, mettez fin au partage par le menu « Outils > Partage > Arrêter ».
 
+[cols="5,2,4"]
+|===
+.10+| image:images/panneaux/partage/_panel.png[]
+| Votre nom | Pour savoir comment les participants vont vous connaitre
+
+2+| ** Section Invités**
+
+| Déja invités        | Liste des participants que vous avez déjà invités. Cochez ceux que vous voulez inviter pour cette session.
+| Nouvelles adresses  | Entrez dans ce champ les nouvelles adresses.
+
+2+| **Section Groupes**
+| Liste des groupes | Sélectionnez le ou les groupes d'invités.
+| image:images/panneaux/partage/bouton-create-group.png[] | Pour créer un nouveau groupe d'invité(e)s à partir de la liste courante. Entrez son nom dans le champ prévu.
+| image:images/panneaux/partage/bouton-update-group.png[] | Cliquez sur ce bouton si vous avez modifié la liste des invité(e)s du groupe.
+
+2+| **Lancer les invitations**
+| image:images/panneaux/partage/bouton-inviter.png[]
+| Cliquez sur ce bouton pour lancer les invitations.
+
+|===
+
+Si la <<prefs, sauvegarde automatique>> n'est pas enclenchée, l'application propose de la mettre le temps de ce partage afin que les participants puissent suivre vraiment en direct. En effet, ils ne voient les changements que lorsque l'analyse est enregistrée.
+
 === Suivre une analyse ===
 
-Vous pouvez aussi être spectateur d'une analyse si un ou une __analyste__ vous a invité(e) à suivre son analyse :
+Vous pouvez être spectateur ou spectatrice d'une analyse si un ou une __analyste__ vous a invité(e) à suivre son analyse :
 
-* relevez le mail qui vous a été envoyé,
+* relevez le courriel qui vous a été envoyé (et contient un code d'identification),
 * activez le menu « Outils > Partage > Rejoindre… »,
-* entrez le code reçu par mail.
+* entrez le code reçu,
+* validez.
+
+Vous êtes alors __branché(e)__ à l'analyse et pouvez la suivre en direct.
+
+NOTE: À la fin du partage, vous gardez l'analyse sur votre table et pouvez tout à fait la sauver pour la compléter ou la partager à votre tour !
+
+==== Aucun partage en cours ====
+
+En cas de problème, lorsque vous faites « Outils > Partage > Rejoindre… », si vous tombez sur ce memssage :
+
+image
+
+… c'est que l'analyste a sans doute mal rentrer votre adresse-mail ou que vous avez fournie une autre adresse que celle donnée pour un précédent partage.

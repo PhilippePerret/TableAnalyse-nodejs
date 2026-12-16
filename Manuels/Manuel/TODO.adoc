@@ -1,7 +1,11 @@
 ////
 
 MANUEL : À CORRIGER/AJOUTER
- 40. Partage : groupes d'adresses, « Rejoindre… » (code), demander / passer / reprendre la main (⌘⇧s), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
+ 40. Partage : gdemander / passer / reprendre la main (`⌘ + ⇧ + s`), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
+  a. fenêtre première fois "Rejoindre" (pour entrer adresse mail et code de mail)
+  b. fenêtre "Rejoindre" quand adresse validée
+  c. fenêtre Analyste quand partage en cours
+  d. fenêtre Participant quand partage en cours
  41. Préférences non décrites : 
   a. Mise à jour automatique (« Vérifier la version »), 
   b. Aide (format du manuel), 
