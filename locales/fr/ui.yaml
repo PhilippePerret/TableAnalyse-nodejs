@@ -189,8 +189,14 @@ mark_context:
   close_right:      "Fermer à droite"
   open_left:        "Ouvrir à gauche"
   close_left:       "Fermer à gauche"
-  goto_portion_start: "Aller au début de la portion"
-  goto_portion_end:   "Aller à la fin de la portion"
+  goto_portion_start:
+    1: "Aller au début de la partie"
+    2: "Aller au début de la section"
+    3: "Aller au début du segment"
+  goto_portion_end:
+    1: "Aller à la fin de la partie"
+    2: "Aller à la fin de la section"
+    3: "Aller à la fin du segment"
   to_marker:        "Version borne"
   delete:           "Supprimer"
   link:             "Relier"

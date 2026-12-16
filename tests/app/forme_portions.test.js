@@ -42,12 +42,19 @@ T.test('étendue des portions', async () => {
 
 T.test('menu contextuel : début et fin de la portion', async () => {
   const values = m => m.contextMenuItems.map(i => i.value)
-  for ( const m of [p1, s2, e2] ) {
-    T.ok(values(m).includes('gotoPortionStart'), `« Aller au début de la portion » (${m.subtype})`)
-    T.ok(values(m).includes('gotoPortionEnd'), `« Aller à la fin de la portion » (${m.subtype})`)
+  // Début : seulement « Aller à la fin », fin : seulement « Aller au
+  // début », du nom de la portion (#501)
+  for ( const m of [p1, s2] ) {
+    T.ok(values(m).includes('gotoPortionEnd'), `début : « Aller à la fin » (${m.subtype})`)
+    T.no(values(m).includes('gotoPortionStart'), `début : pas de « Aller au début » (${m.subtype})`)
   }
-  T.includes(s2.contextMenuItems.map(i => i.label).join('|'), 'Aller au début de la portion', 'libellé début')
-  T.includes(s2.contextMenuItems.map(i => i.label).join('|'), 'Aller à la fin de la portion', 'libellé fin')
+  T.ok(values(e2).includes('gotoPortionStart'), 'fin : « Aller au début »')
+  T.no(values(e2).includes('gotoPortionEnd'), 'fin : pas de « Aller à la fin »')
+  const labels = m => m.contextMenuItems.map(i => i.label)
+  T.includes(labels(p1), 'Aller à la fin de la partie', 'libellé : partie')
+  T.includes(labels(s2), 'Aller à la fin de la section', 'libellé : section')
+  T.includes(labels(e2), 'Aller au début de la section', 'libellé : fin de section')
+  T.no(labels(s2).some(l => /portion/.test(l)), 'plus de « portion »')
   const txt = await T.mark({type: 'txt', content: 'Texte', top: 400, left: 300})
   T.no(values(txt).includes('gotoPortionStart'), 'pas sur une autre marque')
   AObjet.remove(txt)

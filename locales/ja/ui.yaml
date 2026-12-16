@@ -189,8 +189,14 @@ mark_context:
   close_right:      "右を閉じる"
   open_left:        "左を開く"
   close_left:       "左を閉じる"
-  goto_portion_start: "部分の始めへ移動"
-  goto_portion_end:   "部分の終わりへ移動"
+  goto_portion_start:
+    1: "パートの始めへ移動"
+    2: "セクションの始めへ移動"
+    3: "セグメントの始めへ移動"
+  goto_portion_end:
+    1: "パートの終わりへ移動"
+    2: "セクションの終わりへ移動"
+    3: "セグメントの終わりへ移動"
   to_marker:        "境界石版"
   delete:           "削除"
   link:             "つなぐ"

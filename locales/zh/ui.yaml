@@ -189,8 +189,14 @@ mark_context:
   close_right:      "右侧闭合"
   open_left:        "左侧开口"
   close_left:       "左侧闭合"
-  goto_portion_start: "转到段落开头"
-  goto_portion_end:   "转到段落结尾"
+  goto_portion_start:
+    1: "转到部分开头"
+    2: "转到段落开头"
+    3: "转到片段开头"
+  goto_portion_end:
+    1: "转到部分结尾"
+    2: "转到段落结尾"
+    3: "转到片段结尾"
   to_marker:        "界碑版本"
   delete:           "删除"
   link:             "连接"

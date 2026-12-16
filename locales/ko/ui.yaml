@@ -189,8 +189,14 @@ mark_context:
   close_right:      "오른쪽 닫기"
   open_left:        "왼쪽 열기"
   close_left:       "왼쪽 닫기"
-  goto_portion_start: "부분의 시작으로 이동"
-  goto_portion_end:   "부분의 끝으로 이동"
+  goto_portion_start:
+    1: "파트의 시작으로 이동"
+    2: "섹션의 시작으로 이동"
+    3: "세그먼트의 시작으로 이동"
+  goto_portion_end:
+    1: "파트의 끝으로 이동"
+    2: "섹션의 끝으로 이동"
+    3: "세그먼트의 끝으로 이동"
   to_marker:        "경계석 버전"
   delete:           "삭제"
   link:             "연결"

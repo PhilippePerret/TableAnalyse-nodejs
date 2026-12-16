@@ -189,8 +189,14 @@ mark_context:
   close_right:      "Cerrar a la derecha"
   open_left:        "Abrir a la izquierda"
   close_left:       "Cerrar a la izquierda"
-  goto_portion_start: "Ir al inicio de la porción"
-  goto_portion_end:   "Ir al final de la porción"
+  goto_portion_start:
+    1: "Ir al inicio de la parte"
+    2: "Ir al inicio de la sección"
+    3: "Ir al inicio del segmento"
+  goto_portion_end:
+    1: "Ir al final de la parte"
+    2: "Ir al final de la sección"
+    3: "Ir al final del segmento"
   to_marker:        "Versión mojón"
   delete:           "Eliminar"
   link:             "Unir"

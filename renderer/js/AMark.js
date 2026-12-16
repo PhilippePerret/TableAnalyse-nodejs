@@ -1118,8 +1118,15 @@ get contextMenuItems(){
   // Marque de forme : passage de la version borne à la version cadre et
   // inversement
   FORME_CADRE_BORNE[this.subtype] && this.isForme && items.push({label: T(this.isBorne ? 'to_frame' : 'to_marker'), value: 'toggleFrame'})
-  // Marque de forme : début et fin de sa portion (#354)
-  Forme.portionStartOf(this) && items.push({type: 'separator'}, {label: T('goto_portion_start'), value: 'gotoPortionStart'}, {label: T('goto_portion_end'), value: 'gotoPortionEnd'})
+  // Marque de forme : début de portion → sa fin, fin de portion → son
+  // début (#354, #501)
+  const portionStart = Forme.portionStartOf(this)
+  if ( portionStart ) {
+    const level = TYPES_FORME[portionStart.subtype].level
+    items.push({type: 'separator'}, portionStart === this
+      ? {label: T(`goto_portion_end.${level}`),   value: 'gotoPortionEnd'}
+      : {label: T(`goto_portion_start.${level}`), value: 'gotoPortionStart'})
+  }
   // Segment horizontal : ouvert ou fermé à droite, à gauche (#291)
   if ( this.isSegmentHorizontal ) {
     items.push(

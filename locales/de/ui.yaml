@@ -189,8 +189,14 @@ mark_context:
   close_right:      "Rechts schließen"
   open_left:        "Links öffnen"
   close_left:       "Links schließen"
-  goto_portion_start: "Zum Anfang des Abschnitts"
-  goto_portion_end:   "Zum Ende des Abschnitts"
+  goto_portion_start:
+    1: "Zum Anfang des Teils"
+    2: "Zum Anfang des Abschnitts"
+    3: "Zum Anfang des Segments"
+  goto_portion_end:
+    1: "Zum Ende des Teils"
+    2: "Zum Ende des Abschnitts"
+    3: "Zum Ende des Segments"
   to_marker:        "Grenzstein-Version"
   delete:           "Löschen"
   link:             "Verbinden"

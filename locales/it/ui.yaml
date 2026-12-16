@@ -189,8 +189,14 @@ mark_context:
   close_right:      "Chiudi a destra"
   open_left:        "Apri a sinistra"
   close_left:       "Chiudi a sinistra"
-  goto_portion_start: "Vai all’inizio della porzione"
-  goto_portion_end:   "Vai alla fine della porzione"
+  goto_portion_start:
+    1: "Vai all’inizio della parte"
+    2: "Vai all’inizio della sezione"
+    3: "Vai all’inizio del segmento"
+  goto_portion_end:
+    1: "Vai alla fine della parte"
+    2: "Vai alla fine della sezione"
+    3: "Vai alla fine del segmento"
   to_marker:        "Versione cippo"
   delete:           "Elimina"
   link:             "Collega"

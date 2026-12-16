@@ -189,8 +189,14 @@ mark_context:
   close_right:      "Close on the right"
   open_left:        "Open on the left"
   close_left:       "Close on the left"
-  goto_portion_start: "Go to the start of the section"
-  goto_portion_end:   "Go to the end of the section"
+  goto_portion_start:
+    1: "Go to the start of the part"
+    2: "Go to the start of the section"
+    3: "Go to the start of the segment"
+  goto_portion_end:
+    1: "Go to the end of the part"
+    2: "Go to the end of the section"
+    3: "Go to the end of the segment"
   to_marker:        "Marker version"
   delete:           "Delete"
   link:             "Link"
