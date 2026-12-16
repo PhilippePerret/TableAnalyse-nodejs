@@ -924,7 +924,7 @@ div#partage-sidebar {
   right: 0;
   bottom: 0;
   width: 300px;
-  z-index: 4000;
+  z-index: 9200; /* au-dessus du voile (lecture seule), #503 */
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
