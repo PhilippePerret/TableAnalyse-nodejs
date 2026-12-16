@@ -75,15 +75,15 @@ export const TYPES_NOTES = {
 // (cf. Forme.endOf). :frame, version cadre (dessinée comme une boite),
 // sinon version borne
 export const TYPES_FORME = {
-    'fpar':  {name:t('ui.marks.forms.fpar.name'),  value:'fpar',  shortcut:'p', level:1, default:t('ui.marks.forms.fpar.default')}
-  , 'prt':   {name:t('ui.marks.forms.prt.name'),   value:'prt',   shortcut:'a', level:1, default:t('ui.marks.forms.prt.default'),  frame:true}
-  , 'fsec':  {name:t('ui.marks.forms.fsec.name'),  value:'fsec',  shortcut:'s', level:2, default:t('ui.marks.forms.fsec.default')}
-  , 'sec':   {name:t('ui.marks.forms.sec.name'),   value:'sec',   shortcut:'c', level:2, default:t('ui.marks.forms.sec.default'),  frame:true}
+    'fpar':  {name:t('ui.marks.forms.fpar.name'),  value:'fpar',  shortcut:'b', level:1, default:t('ui.marks.forms.fpar.default')}
+  , 'prt':   {name:t('ui.marks.forms.prt.name'),   value:'prt',   shortcut:'p', level:1, default:t('ui.marks.forms.prt.default'),  frame:true}
+  , 'fsec':  {name:t('ui.marks.forms.fsec.name'),  value:'fsec',  shortcut:'c', level:2, default:t('ui.marks.forms.fsec.default')}
+  , 'sec':   {name:t('ui.marks.forms.sec.name'),   value:'sec',   shortcut:'s', level:2, default:t('ui.marks.forms.sec.default'),  frame:true}
   , 'fseg':  {name:t('ui.marks.forms.fseg.name'),  value:'fseg',  shortcut:'g', level:3, default:t('ui.marks.forms.fseg.default')}
-  , 'fparz': {name:t('ui.marks.forms.fparz.name'), value:'fparz', shortcut:'P', startOf:'fpar'}
-  , 'prtz':  {name:t('ui.marks.forms.prtz.name'),  value:'prtz',  shortcut:'A', startOf:'prt',  frame:true}
-  , 'fsecz': {name:t('ui.marks.forms.fsecz.name'), value:'fsecz', shortcut:'S', startOf:'fsec'}
-  , 'secz':  {name:t('ui.marks.forms.secz.name'),  value:'secz',  shortcut:'C', startOf:'sec',  frame:true}
+  , 'fparz': {name:t('ui.marks.forms.fparz.name'), value:'fparz', shortcut:'B', startOf:'fpar'}
+  , 'prtz':  {name:t('ui.marks.forms.prtz.name'),  value:'prtz',  shortcut:'P', startOf:'prt',  frame:true}
+  , 'fsecz': {name:t('ui.marks.forms.fsecz.name'), value:'fsecz', shortcut:'C', startOf:'fsec'}
+  , 'secz':  {name:t('ui.marks.forms.secz.name'),  value:'secz',  shortcut:'S', startOf:'sec',  frame:true}
   , 'fsegz': {name:t('ui.marks.forms.fsegz.name'), value:'fsegz', shortcut:'G', startOf:'fseg'}
 }
 
