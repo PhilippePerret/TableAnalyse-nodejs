@@ -77,7 +77,6 @@ menu:
   input:            "入力"
   adjust:           "調整"
   selection:        "選択"
-  borders:          "枠線"
   window:           "ウインドウ"
   minimize:
     darwin:         "Dock に入れる"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "次の選択"
   goto_previous:    "前の選択"
   deselect_all:     "すべて選択解除"
-
-borders_menu:
-  remove_left:      "左の枠線を削除"
-  add_left:         "左の枠線を戻す"
-  remove_right:     "右の枠線を削除"
-  add_right:        "右の枠線を戻す"
-  remove_bottom:    "下の枠線を削除"
-  add_bottom:       "下の枠線を戻す"
-  remove_top:       "上の枠線を削除"
-  add_top:          "上の枠線を戻す"
 
 # マークのコンテキストメニュー
 mark_context:

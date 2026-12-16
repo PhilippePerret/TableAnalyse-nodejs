@@ -1,9 +1,8 @@
 // « Aspect » / « Bords » : rangée « Traits » (type et rectangle des côtés
-// cliquables), aucune restriction ; même mécanisme que le menu « Marques ›
-// Bords » ; zone de message ; exports (#376)
+// cliquables), aucune restriction ; zone de message ; exports (#376) ;
+// menu « Marques › Bords » supprimé, son effet gardé (#500)
 const { AObjet } = await T.imp('AObjet')
 const { BorderEditor } = await T.imp('BorderEditor')
-const { BordersTool } = await T.imp('MenuBords')
 const { Stage } = await T.imp('Exporter')
 
 const P = () => document.querySelector('#border_editor')
@@ -45,7 +44,7 @@ T.test('motif : rangée « Traits » (type, épaisseur, rectangle des côtés), 
   } finally { BorderEditor.close() ; AObjet.remove(m) }
 })
 
-T.test('côté cliqué : aperçu ; Renoncer rend ; OK garde (même classe que le menu « Bords »)', async () => {
+T.test('côté cliqué : aperçu ; Renoncer rend ; OK garde (classe no_right_border)', async () => {
   const m = await T.mark({type: 'mot', content: 'Motif', top: 500, left: 300})
   try {
     BorderEditor.open([m])
@@ -57,10 +56,8 @@ T.test('côté cliqué : aperçu ; Renoncer rend ; OK garde (même classe que le
     T.ok(drawn(m, 'right'), 'Renoncer : côté droit rendu')
     T.no((m.data.css || []).includes('no_right_border'), 'Renoncer : rien gardé')
     BorderEditor.open([m]) ; side('right').click() ; ok()
-    T.includes(m.data.css, 'no_right_border', 'OK : classe du menu « Bords » gardée')
+    T.includes(m.data.css, 'no_right_border', 'OK : classe gardée')
     T.no(drawn(m, 'right'), 'OK : côté retiré')
-    BordersTool.setMenuBordsFor(m)
-    T.ok(document.querySelector('#borders_tool option[value="remove"][data-css="no_right_border"], option[value="remove"][data-css="no_right_border"]').disabled === false, 'menu « Bords » : « Remettre le bord droit » accessible')
     BorderEditor.open([m])
     T.eq(offs(), ['right'], 'réouverture : côté droit gris')
     P().querySelectorAll('button').forEach(x => x.textContent == 'Valeurs par défaut' && x.click())
@@ -91,13 +88,9 @@ T.test('segment au-dessus inversé : bas ajouté, haut retiré, même avec un bo
     ok()
     T.no(drawn(s, 'top'), 'couleur réglée : haut toujours retiré')
     T.eq(getComputedStyle(s.obj).borderBottomColor, getComputedStyle(s.obj).borderLeftColor, 'bas de la couleur des autres')
-    // Menu « Bords » : même mécanisme
-    BordersTool.setMenuBordsFor(s)
-    T.no(document.querySelector('option[value="add"][data-css="no_bottom_border"]').disabled, 'menu : « Supprimer le bord bas » accessible')
-    T.ok(document.querySelector('option[value="remove"][data-css="no_bottom_border"]').disabled, 'menu : « Remettre le bord bas » grisé')
     s.setSide('bottom', false)
-    T.no(drawn(s, 'bottom'), 'menu : bas retiré')
-    T.no((s.data.css || []).includes('with_bottom_border'), 'menu : classe d’ajout retirée')
+    T.no(drawn(s, 'bottom'), 'bas retiré')
+    T.no((s.data.css || []).includes('with_bottom_border'), 'classe d’ajout retirée')
     s.setSide('bottom', true)
     // Export SVG : bas, gauche, droite ; pas de haut
     const st = new Stage() ; await st.build() ; st.prepareForSvg() ; st.images = new Map()
@@ -133,4 +126,13 @@ T.test('cadence (sélectionnée ou non) : traits bas et droit seulement, réglag
       T.eq(getComputedStyle(cad.obj).borderRightWidth, '7px', `${tag} : épaisseur réglée`)
     }
   } finally { BorderEditor.close() ; AObjet.deselectAll() ; AObjet.remove(cad) }
+})
+
+T.test('menu « Marques › Bords » supprimé (#500)', async () => {
+  T.no(document.querySelector('#borders_tool'), 'aucun menu « Bords » dans la page')
+  const tree = await T.invoke('test:appMenuTree')
+  const found = []
+  const walk = (items, path) => items.forEach(i => { i.label == 'Bords' && found.push(path.concat(i.label).join(' > ')) ; i.submenu && walk(i.submenu, path.concat(i.label)) })
+  walk(tree, [])
+  T.eq(found, [], 'aucun menu « Bords » dans la barre des menus')
 })

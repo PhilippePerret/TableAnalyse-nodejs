@@ -77,7 +77,6 @@ menu:
   input:            "Saisie"
   adjust:           "Ajuster"
   selection:        "Sélection"
-  borders:          "Bords"
   window:           "Fenêtre"
   minimize:
     darwin:         "Placer dans le Dock"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "Sélection suivante"
   goto_previous:    "Sélection précédente"
   deselect_all:     "Tout désélectionner"
-
-borders_menu:
-  remove_left:      "Supprimer le bord gauche"
-  add_left:         "Remettre le bord gauche"
-  remove_right:     "Supprimer le bord droit"
-  add_right:        "Remettre le bord droit"
-  remove_bottom:    "Supprimer le bord bas"
-  add_bottom:       "Remettre le bord bas"
-  remove_top:       "Supprimer le bord haut"
-  add_top:          "Remettre le bord haut"
 
 # Menu contextuel d'une marque
 mark_context:

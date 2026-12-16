@@ -77,7 +77,6 @@ menu:
   input:            "입력"
   adjust:           "조정"
   selection:        "선택"
-  borders:          "테두리"
   window:           "윈도우"
   minimize:
     darwin:         "Dock으로 최소화"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "다음 선택"
   goto_previous:    "이전 선택"
   deselect_all:     "모두 선택 해제"
-
-borders_menu:
-  remove_left:      "왼쪽 테두리 제거"
-  add_left:         "왼쪽 테두리 복원"
-  remove_right:     "오른쪽 테두리 제거"
-  add_right:        "오른쪽 테두리 복원"
-  remove_bottom:    "아래쪽 테두리 제거"
-  add_bottom:       "아래쪽 테두리 복원"
-  remove_top:       "위쪽 테두리 제거"
-  add_top:          "위쪽 테두리 복원"
 
 # 표시의 컨텍스트 메뉴
 mark_context:

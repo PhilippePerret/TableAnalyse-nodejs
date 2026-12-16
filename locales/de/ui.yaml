@@ -77,7 +77,6 @@ menu:
   input:            "Eingabe"
   adjust:           "Anpassen"
   selection:        "Auswahl"
-  borders:          "Ränder"
   window:           "Fenster"
   minimize:
     darwin:         "Im Dock ablegen"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "Nächste Auswahl"
   goto_previous:    "Vorherige Auswahl"
   deselect_all:     "Alles abwählen"
-
-borders_menu:
-  remove_left:      "Linken Rand entfernen"
-  add_left:         "Linken Rand wiederherstellen"
-  remove_right:     "Rechten Rand entfernen"
-  add_right:        "Rechten Rand wiederherstellen"
-  remove_bottom:    "Unteren Rand entfernen"
-  add_bottom:       "Unteren Rand wiederherstellen"
-  remove_top:       "Oberen Rand entfernen"
-  add_top:          "Oberen Rand wiederherstellen"
 
 # Kontextmenü einer Markierung
 mark_context:

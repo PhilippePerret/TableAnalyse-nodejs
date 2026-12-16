@@ -77,7 +77,6 @@ menu:
   input:            "输入"
   adjust:           "调整"
   selection:        "选择"
-  borders:          "边框"
   window:           "窗口"
   minimize:
     darwin:         "最小化到程序坞"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "下一个选择"
   goto_previous:    "上一个选择"
   deselect_all:     "全部取消选择"
-
-borders_menu:
-  remove_left:      "去除左边框"
-  add_left:         "恢复左边框"
-  remove_right:     "去除右边框"
-  add_right:        "恢复右边框"
-  remove_bottom:    "去除下边框"
-  add_bottom:       "恢复下边框"
-  remove_top:       "去除上边框"
-  add_top:          "恢复上边框"
 
 # 标记的上下文菜单
 mark_context:

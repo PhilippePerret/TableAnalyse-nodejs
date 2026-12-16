@@ -13,7 +13,6 @@ import { QuickScore } from './QuickScore.js'
 import { Voice } from './Voice.js'
 import { Mouse } from './Mouse.js'
 import { SelectionTool } from './MenuSelection.js'
-import { BordersTool } from './MenuBords.js'
 import { OptionsTool, VoiceMenu } from './MenuOptions.js'
 import { AmarkMenu, TextAlignMenu, LockTypeMenu, InputMenu } from './MenuAMark.js'
 import { AlignMenu } from './MenuAligner.js'
@@ -70,7 +69,6 @@ export class UIClass {
     SelectionTool.init()
 
     // Le menu "Bords" du pied de page
-    BordersTool.init()
 
     // Le menu "Options" du pied de page
     OptionsTool.init()

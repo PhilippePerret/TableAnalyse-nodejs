@@ -77,7 +77,6 @@ menu:
   input:            "Input"
   adjust:           "Adjust"
   selection:        "Selection"
-  borders:          "Borders"
   window:           "Window"
   minimize:
     darwin:         "Minimize"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "Next selection"
   goto_previous:    "Previous selection"
   deselect_all:     "Deselect all"
-
-borders_menu:
-  remove_left:      "Remove Left Border"
-  add_left:         "Restore Left Border"
-  remove_right:     "Remove Right Border"
-  add_right:        "Restore Right Border"
-  remove_bottom:    "Remove Bottom Border"
-  add_bottom:       "Restore Bottom Border"
-  remove_top:       "Remove Top Border"
-  add_top:          "Restore Top Border"
 
 # Context menu of a mark
 mark_context:

@@ -77,7 +77,6 @@ menu:
   input:            "Inserimento"
   adjust:           "Adatta"
   selection:        "Selezione"
-  borders:          "Bordi"
   window:           "Finestra"
   minimize:
     darwin:         "Contrai nel Dock"
@@ -170,16 +169,6 @@ selection_menu:
   goto_next:        "Selezione successiva"
   goto_previous:    "Selezione precedente"
   deselect_all:     "Deseleziona tutto"
-
-borders_menu:
-  remove_left:      "Rimuovi il bordo sinistro"
-  add_left:         "Ripristina il bordo sinistro"
-  remove_right:     "Rimuovi il bordo destro"
-  add_right:        "Ripristina il bordo destro"
-  remove_bottom:    "Rimuovi il bordo inferiore"
-  add_bottom:       "Ripristina il bordo inferiore"
-  remove_top:       "Rimuovi il bordo superiore"
-  add_top:          "Ripristina il bordo superiore"
 
 # Menu contestuale di un segno
 mark_context:
