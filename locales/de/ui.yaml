@@ -1000,7 +1000,7 @@ partage:
   group_empty: "Kreuzen Sie zuerst die Adressen der Gruppe an."
   remove: "Entfernen"
   join_title: "Teilen — teilnehmen"
-  no_share: "Zurzeit keine Freigabe für Sie."
+  no_share: "Zurzeit keine Freigabe für Ihre Adresse %{email}"
   banner_given: "Steuerung an %{pseudo} übergeben · nur lesen"
   takeback: "Steuerung zurücknehmen"
   banner_control: "Sie steuern die Analyse von %{pseudo}"

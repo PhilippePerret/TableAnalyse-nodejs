@@ -999,7 +999,7 @@ partage:
   group_empty: "먼저 그룹의 주소를 선택하세요."
   remove: "제거"
   join_title: "공유 — 참여"
-  no_share: "현재 참여할 수 있는 공유가 없습니다."
+  no_share: "현재 회원님의 주소 %{email}(으)로 된 공유가 없습니다"
   banner_given: "%{pseudo}에게 제어권을 넘김 · 읽기 전용"
   takeback: "제어권 되찾기"
   banner_control: "%{pseudo}의 분석 제어권이 있습니다"

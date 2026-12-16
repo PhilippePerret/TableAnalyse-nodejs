@@ -1000,7 +1000,7 @@ partage:
   group_empty: "Marque primero las direcciones del grupo."
   remove: "Quitar"
   join_title: "Compartir — unirse"
-  no_share: "No hay ninguna sesión compartida para usted."
+  no_share: "No hay ninguna sesión compartida para su dirección %{email}"
   banner_given: "Control cedido a %{pseudo} · solo lectura"
   takeback: "Recuperar el control"
   banner_control: "Tiene el control del análisis de %{pseudo}"

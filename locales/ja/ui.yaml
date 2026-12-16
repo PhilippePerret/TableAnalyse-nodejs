@@ -999,7 +999,7 @@ partage:
   group_empty: "先にグループのアドレスにチェックを入れてください。"
   remove: "削除"
   join_title: "共有 — 参加"
-  no_share: "現在、参加できる共有はありません。"
+  no_share: "あなたのアドレス %{email} 宛ての共有は現在ありません"
   banner_given: "操作権を %{pseudo} に渡しました · 読み取り専用"
   takeback: "操作権を取り戻す"
   banner_control: "%{pseudo} の分析の操作権があります"

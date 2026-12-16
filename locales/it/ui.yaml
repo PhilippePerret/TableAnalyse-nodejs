@@ -1000,7 +1000,7 @@ partage:
   group_empty: "Spunta prima gli indirizzi del gruppo."
   remove: "Rimuovi"
   join_title: "Condivisione — partecipa"
-  no_share: "Nessuna condivisione in corso per te."
+  no_share: "Nessuna condivisione in corso per il tuo indirizzo %{email}"
   banner_given: "Controllo dato a %{pseudo} · sola lettura"
   takeback: "Riprendi il controllo"
   banner_control: "Hai il controllo dell'analisi di %{pseudo}"

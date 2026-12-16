@@ -1001,7 +1001,7 @@ partage:
   group_empty: "Cochez d'abord les adresses du groupe."
   remove: "Retirer"
   join_title: "Partage — rejoindre"
-  no_share: "Aucun partage en cours pour vous."
+  no_share: "Aucun partage en cours pour votre adresse %{email}"
   banner_given: "Main passée à %{pseudo} · lecture seule"
   takeback: "Reprendre la main"
   banner_control: "Vous avez la main sur l'analyse de %{pseudo}"

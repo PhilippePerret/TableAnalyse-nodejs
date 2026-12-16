@@ -999,7 +999,7 @@ partage:
   group_empty: "请先勾选该分组的地址。"
   remove: "移除"
   join_title: "共享 — 加入"
-  no_share: "目前没有您可加入的共享。"
+  no_share: "目前没有发给您的地址 %{email} 的共享"
   banner_given: "控制权已交给 %{pseudo} · 只读"
   takeback: "收回控制权"
   banner_control: "您正在控制 %{pseudo} 的分析"

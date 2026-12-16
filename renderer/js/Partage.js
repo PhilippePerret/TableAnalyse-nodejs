@@ -373,7 +373,8 @@ class PartageClass {
 
   // Partages proposés : choix de l'analyse, puis « Rejoindre »
   async join(){
-    this.buildJoinPanel(await invoke('partage:list'))
+    const [shares, s] = await Promise.all([invoke('partage:list'), invoke('partage:state')])
+    this.buildJoinPanel(shares, s.identity && s.identity.email)
   }
 
   closePanel(){
@@ -566,10 +567,11 @@ class PartageClass {
     render()
   }
 
-  // Partages proposés : analyse choisie, bouton « Rejoindre »
-  buildJoinPanel(shares){
+  // Partages proposés : analyse choisie, bouton « Rejoindre » ; aucun :
+  // adresse attendue rappelée (#502)
+  buildJoinPanel(shares, email = ''){
     const list = DCreate('DIV', {class: 'partage-list'})
-    shares.length || list.appendChild(DCreate('DIV', {class: 'partage-empty', text: T('no_share')}))
+    shares.length || list.appendChild(DCreate('DIV', {class: 'partage-empty', text: T('no_share', {email: esc(email || '')})}))
     shares.forEach((sh, i) => {
       const radio = DCreate('INPUT', {type: 'radio', name: 'partage-choix', value: sh.id})
       radio.checked = i == 0
