@@ -60,8 +60,8 @@ export const TYPES_NOTES = {
   , 'dac': {name:t('ui.marks.notes.dac'), value:'dac', autocontent:'DAC' , shortcut:'G', full:t('ui.marks.notes_full.dac')}
   , 're': {name:t('ui.marks.notes.re')            , value:'re', autocontent:'R'   , shortcut:'r'}
   , 'br': {name:t('ui.marks.notes.br')          , value:'br', autocontent:'BR'  , shortcut:'b'}
-  , 'db': {name:t('ui.marks.notes.db')   , value:'db', autocontent:'DB'  , shortcut:'d'}
   , 'bc': {name:t('ui.marks.notes.bc')   , value:'bc', autocontent:'BC'  , shortcut:'B', full:t('ui.marks.notes_full.bc')}
+  , 'db': {name:t('ui.marks.notes.db')   , value:'db', autocontent:'DB'  , shortcut:'d'}
   , 'dc': {name:t('ui.marks.notes.dc')   , value:'dc', autocontent:'DC'  , shortcut:'D', full:t('ui.marks.notes_full.dc')}
   , 'ec': {name:t('ui.marks.notes.ec')          , value:'ec', autocontent:'E'   , shortcut:'e'}
   , 'in': {name:t('ui.marks.notes.in')    , value:'in', autocontent:'NN'  , shortcut:'n'}

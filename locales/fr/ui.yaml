@@ -878,7 +878,7 @@ marks:
     ap: "Appoggiature"
     ac: "Appog.chromatique"
     da: "Double appogiature"
-    dac: "Dbl appog. chr."
+    dac: "Dbl. appog. chromatique"
     re: "Retard"
     br: "Broderie"
     db: "Double-broderie"
