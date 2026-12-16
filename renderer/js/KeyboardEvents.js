@@ -13,6 +13,7 @@ import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
 import { Animation } from './Animation.js'
 import { MarksListPanel } from './MarksListPanel.js'
+import { History } from './History.js'
 import { MarksClipboard } from './MarksClipboard.js'
 import { Groups } from './Groups.js'
 import { Split } from './Split.js'
@@ -215,6 +216,10 @@ export function onKeyDownUniversel(e){
         // (#258, #428)
         if ( !e.shiftKey || e.altKey ) return null
         return onRelease(e, () => invoke('app:openManualPref').catch(err => console.error(err)))
+      case 'j':
+        // Historique de l'analyse : ⌘/Ctrl + j (#497)
+        if ( e.shiftKey || e.altKey ) return null
+        return onRelease(e, () => Analyse.current && History.show())
       case 'w':
         // Fermer l'analyse : ⌘/Ctrl + w (#361)
         if ( e.shiftKey || e.altKey ) return null

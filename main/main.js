@@ -621,7 +621,7 @@ function buildMenu(){
         , {type: 'separator'}
         , {label: t('ui.menu.infos'),           accelerator: 'CmdOrCtrl+Shift+I', click: () => sendMenuCommand('infosAnalyse')}
         , {label: t('ui.menu.credits'),         click: byClick(() => sendMenuCommand('credits'))}
-        , {label: t('ui.menu.history'),         click: byClick(() => sendMenuCommand('history'))}
+        , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+J', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
         , {label: t('ui.menu.show_in_finder'),  click: () => current && showInFinder(current.path, true)}

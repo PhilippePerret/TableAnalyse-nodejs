@@ -1,8 +1,8 @@
 // Raccourcis (#428) : ⌘/Ctrl + Maj + h = aide, ⌘/Ctrl + Maj + m = liste
-// des marques ; « Historique de l'analyse… » sans raccourci
-T.test('menus : ⌘⇧H aide, ⌘⇧M liste des marques, historique sans raccourci ; « Masquer » garde ⌘H (macOS)', async () => {
+// des marques ; « Historique de l'analyse… » : ⌘/Ctrl + j (#497)
+T.test('menus : ⌘⇧H aide, ⌘⇧M liste des marques, ⌘J historique ; « Masquer » garde ⌘H (macOS)', async () => {
   const hist = await T.invoke('test:appMenu', {path: ['Analyse', 'Historique de l\'analyse…']})
-  T.no(hist.accelerator, 'historique sans raccourci')
+  T.eq(hist.accelerator, 'CmdOrCtrl+J', 'historique : ⌘/Ctrl + j (#497)')
   const tree = await T.invoke('test:appMenuTree')
   const hits = {H: [], M: []}
   const walk = (items, path) => items.forEach(i => {
@@ -31,4 +31,12 @@ T.test('⌘/Ctrl + Maj + m (vraie touche) ouvre et ferme la liste des marques, e
   T.ok(Math.abs(r.bottom - window.innerHeight) <= 1 || Math.abs(r.bottom - document.documentElement.clientHeight) <= 1, `jusqu’en bas de la fenêtre (${Math.round(r.bottom)} / ${window.innerHeight} / ${document.documentElement.clientHeight})`)
   await T.invoke('test:realKey', {key: 'm', cmd: true, modifiers: ['shift']})
   await T.until(() => !document.querySelector('#marks_list_panel'), 'liste fermée')
+})
+
+T.test('⌘/Ctrl + j (vraie touche) ouvre l’historique de l’analyse (#497)', async () => {
+  const { History } = await T.imp('History')
+  History.close()
+  await T.invoke('test:realKey', {key: 'j', cmd: true})
+  await T.until(() => History.panel && document.body.contains(History.panel), 'historique ouvert')
+  History.close()
 })
