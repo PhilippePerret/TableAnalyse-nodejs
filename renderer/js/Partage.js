@@ -29,6 +29,7 @@ import { t } from './i18n.js'
  *   enregistrement de l'analyste (cf. onUpdate).
  */
 const T = (key, params) => t(`ui.partage.${key}`, params)
+const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))
 const VIEW_DELAY = 80 // ms entre deux envois de la partie visible
 const SIDEBAR = 300   // px : barre latérale de l'analyste (#229)
@@ -401,15 +402,27 @@ class PartageClass {
   openCode(){
     const email = DCreate('INPUT', {type: 'text', inputmode: 'email', class: 'partage-email', placeholder: T('email_ph')})
     const code  = DCreate('INPUT', {type: 'text', class: 'partage-code', maxlength: '6', inputmode: 'numeric', placeholder: '000000'})
-    const btnNew  = DCreate('BUTTON', {text: T('new_code')})
+    const btnNew  = DCreate('BUTTON', {class: 'partage-new-code', text: T('new_code')})
     const btnJoin = DCreate('BUTTON', {class: 'btn-default', text: T('join')})
-    this.makePanel('partage_code', T('join_title'), [
+    // Libellés discrets au-dessus des champs, « Nouveau code » à droite
+    // du code
+    // (largeur : celle de la ligne du code, cf. main.css)
+    this.makePanel('partage_code', T('join_title'), [DCreate('DIV', {class: 'partage-fields', inner: [
         DCreate('P', {class: 'partage-intro', text: T('code_intro')})
-      , DCreate('LABEL', {text: T('email')}), email
-      , DCreate('LABEL', {text: T('code')}), code
-    ], [btnNew, btnJoin])
+      , DCreate('LABEL', {class: 'partage-lab', text: T('email')}), email
+      , DCreate('LABEL', {class: 'partage-lab', text: T('code')})
+      , DCreate('DIV', {class: 'partage-code-line', inner: [code, btnNew]})
+    ]})], [btnJoin])
     email.focus()
+    // Adresse et code vérifiés avant tout envoi au serveur
+    const check = (withCode) => {
+      const e = email.value.trim()
+      const err = !e ? 'no_email' : (!isEmail(e) ? 'email' : (withCode && !code.value.trim() ? 'no_code' : null))
+      if ( err ) panelMessage(this.panel, t(`errors.partage.${err}`), {error: true})
+      return !err
+    }
     listen(btnNew, 'click', async () => {
+      if ( !check(false) ) return
       try {
         await invoke('partage:identify', {email: email.value.trim()})
         panelMessage(this.panel, T('code_sent', {email: esc(email.value.trim())}))
@@ -417,6 +430,7 @@ class PartageClass {
       } catch(err) { panelMessage(this.panel, err.message, {error: true}) }
     })
     listen(btnJoin, 'click', async () => {
+      if ( !check(true) ) return
       try {
         await invoke('partage:validate', {email: email.value.trim(), code: code.value.trim()})
         this.closePanel()
@@ -449,7 +463,6 @@ class PartageClass {
 
     // Adresses du champ (une par ligne, ou séparées par virgules, espaces…)
     const typed = () => area.value.split(/[\s,;]+/).map(e => e.trim().toLowerCase()).filter(Boolean)
-    const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
     const chosen = () => [...new Set([...checked, ...typed()])]
     const save = async () => {
       try { ({contacts, groups} = await invoke('partage:saveBook', {contacts, groups})) } catch(err) { panelMessage(this.panel, err.message, {error: true}) }
@@ -567,27 +580,38 @@ class PartageClass {
     render()
   }
 
-  // Partages proposés : analyse choisie, bouton « Rejoindre » ; aucun :
-  // adresse attendue rappelée (#502)
+  // Partages proposés : une carte par partage (choisie : bord vert),
+  // bouton « Rejoindre » ; aucun : adresse attendue rappelée (#502) ;
+  // « Réinitialiser » : adresse oubliée, nouvelle saisie
   buildJoinPanel(shares, email = ''){
-    const list = DCreate('DIV', {class: 'partage-list'})
-    shares.length || list.appendChild(DCreate('DIV', {class: 'partage-empty', text: T('no_share', {email: esc(email || '')})}))
+    const list = DCreate('DIV', {class: 'partage-cards'})
+    shares.length || list.appendChild(DCreate('DIV', {class: 'partage-empty', text: T('no_share', {email: `<br><b>${esc(email || '')}</b>`})}))
+    let chosen = shares.length ? shares[0].id : null
     shares.forEach((sh, i) => {
-      const radio = DCreate('INPUT', {type: 'radio', name: 'partage-choix', value: sh.id})
-      radio.checked = i == 0
-      list.appendChild(DCreate('DIV', {class: 'partage-row', inner: [DCreate('LABEL', {inner: [
-          radio, DCreate('SPAN', {text: `« ${esc(sh.titre)} » — <b>${esc(sh.pseudo)}</b>`})
-      ]})]}))
+      const card = DCreate('DIV', {class: 'partage-card' + (i == 0 ? ' selected' : ''), 'data-id': sh.id, inner: [
+          DCreate('SPAN', {class: 'partage-card-title',  text: esc(String(sh.titre || '').trim() || t('ui.app.untitled'))})
+        , DCreate('SPAN', {class: 'partage-card-pseudo', text: T('shared_by', {pseudo: esc(sh.pseudo)})})
+      ]})
+      listen(card, 'click', () => {
+        chosen = sh.id
+        list.querySelectorAll('div.partage-card').forEach(c => c.classList.toggle('selected', c === card))
+      })
+      listen(card, 'dblclick', () => { this.closePanel() ; this.accept(sh.id) })
+      list.appendChild(card)
+    })
+    const btnReset = DCreate('BUTTON', {class: 'partage-reset', text: T('reset')})
+    listen(btnReset, 'click', async () => {
+      try { await invoke('partage:reset') ; this.openCode() }
+      catch(err) { panelMessage(this.panel, err.message, {error: true}) }
     })
     const btn = DCreate('BUTTON', {class: 'btn-default', text: T('join')})
     btn.disabled = !shares.length
     listen(btn, 'click', () => {
-      const chosen = list.querySelector('input[name="partage-choix"]:checked')
       if ( !chosen ) return
       this.closePanel()
-      this.accept(chosen.value)
+      this.accept(chosen)
     })
-    this.makePanel('partage_join', T('join_title'), [list], [btn])
+    this.makePanel('partage_join', T('join_title'), [list], [btnReset, btn])
   }
 }
 

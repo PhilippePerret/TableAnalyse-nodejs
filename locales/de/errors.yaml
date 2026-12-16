@@ -64,6 +64,8 @@ aspect_name: "Das Aussehen braucht einen Namen."
 partage:
   offline: "Der Freigabeserver ist nicht erreichbar (Internetverbindung?)."
   email: "Ungültige E-Mail-Adresse."
+  no_email: "Keine Adresse angegeben."
+  no_code: "Kein Code angegeben."
   trop: "Zu viele Anfragen: in einer Stunde erneut versuchen."
   aucune: "Kein ausstehender Code für diese Adresse: fordern Sie einen neuen Code an."
   code: "Falscher Code."

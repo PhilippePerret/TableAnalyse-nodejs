@@ -64,6 +64,8 @@ aspect_name: "Il faut donner un nom à l’aspect."
 partage:
   offline: "Le serveur de partage est injoignable (connexion internet ?)."
   email: "Adresse email invalide."
+  no_email: "Aucune adresse indiquée."
+  no_code: "Aucun code indiqué."
   trop: "Trop de demandes : réessayez dans une heure."
   aucune: "Aucun code en attente pour cette adresse : demandez un nouveau code."
   code: "Code erroné."

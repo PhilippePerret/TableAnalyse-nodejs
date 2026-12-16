@@ -1720,6 +1720,7 @@ function registerIpc(){
   handle('partage:ended',    () => Partage.takeEnded())
   handle('partage:identify', (data) => Partage.identify(data))
   handle('partage:validate', (data) => Partage.validate(data))
+  handle('partage:reset',    () => Partage.reset())
   handle('partage:book',     () => Partage.book)
   handle('partage:saveBook', (data) => Partage.saveBook(data))
   handle('partage:start',    ({invites, pseudo, autosave}) => Partage.start({invites: invites || [], pseudo, autosave}))

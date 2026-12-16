@@ -64,6 +64,8 @@ aspect_name: "外观需要名称。"
 partage:
   offline: "无法连接共享服务器（网络连接？）。"
   email: "邮箱地址无效。"
+  no_email: "未填写地址。"
+  no_code: "未填写代码。"
   trop: "请求过多：请一小时后再试。"
   aucune: "此地址没有待用代码：请获取新代码。"
   code: "代码错误。"

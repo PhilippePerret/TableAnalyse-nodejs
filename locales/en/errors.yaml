@@ -64,6 +64,8 @@ aspect_name: "The aspect needs a name."
 partage:
   offline: "The sharing server cannot be reached (internet connection?)."
   email: "Invalid email address."
+  no_email: "No address given."
+  no_code: "No code given."
   trop: "Too many requests: try again in an hour."
   aucune: "No pending code for this address: ask for a new code."
   code: "Wrong code."

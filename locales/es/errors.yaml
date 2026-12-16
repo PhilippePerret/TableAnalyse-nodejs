@@ -64,6 +64,8 @@ aspect_name: "El aspecto necesita un nombre."
 partage:
   offline: "No se puede contactar con el servidor de compartición (¿conexión a internet?)."
   email: "Dirección de email no válida."
+  no_email: "No se ha indicado ninguna dirección."
+  no_code: "No se ha indicado ningún código."
   trop: "Demasiadas solicitudes: inténtelo dentro de una hora."
   aucune: "No hay ningún código pendiente para esta dirección: pida un nuevo código."
   code: "Código erróneo."

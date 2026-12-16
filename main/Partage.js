@@ -218,6 +218,14 @@ class PartageClass {
     return this.identity
   }
 
+  // Spectateur : adresse validée oubliée (« Réinitialiser » du panneau
+  // « Rejoindre »)
+  reset(){
+    AppPrefs.set({partage_jeton: null, partage_email: null})
+    this.sendState()
+    return this.identity
+  }
+
   on_welcome(){
     this.online = true
     this.flush()
