@@ -251,6 +251,7 @@ panels:
     title: "分析の履歴"
     delete: "削除"
     show: "状態を表示"
+    show_cancel: "キャンセル"
     restore_to: "この状態に戻す"
     initial: "初期状態"
     restore: "ステップ %{n} に戻る"

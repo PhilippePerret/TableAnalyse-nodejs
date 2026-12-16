@@ -339,7 +339,10 @@ export class History {
       list.querySelectorAll('div.history-step').forEach(r => r.classList.toggle('selected', Number(r.dataset.index) === i))
       const none = null === i, isLast = i === last
       btnDelete.disabled  = none || isLast
-      btnShow.disabled    = none || i === shown
+      // État de l'étape montré : « Annuler » (retour à l'état actuel, #499)
+      const cancel = this.isPreviewing && i === shown
+      btnShow.textContent = cancel ? T('show_cancel') : T('show')
+      btnShow.disabled    = none || (!cancel && i === shown)
       btnRestore.disabled = none || isLast
     }
     for ( let i = last ; i >= 0 ; --i ) {
@@ -354,7 +357,7 @@ export class History {
     }
     listen(btnDelete,  'click', (e) => { e.stopPropagation() ; null !== selected && this.deleteStep(selected) })
     // Autre étape montrée (ou, pour la dernière, l'état actuel)
-    listen(btnShow,    'click', (e) => { e.stopPropagation() ; null !== selected && this.showState(selected === last ? null : selected, selected) })
+    listen(btnShow,    'click', (e) => { e.stopPropagation() ; null !== selected && this.showState(selected === last || (this.isPreviewing && selected === shown) ? null : selected, selected) })
     listen(btnRestore, 'click', (e) => { e.stopPropagation() ; null !== selected && this.restore(selected) })
     this.panel = DCreate('DIV', {id: 'analysis_history', inner: [
         list

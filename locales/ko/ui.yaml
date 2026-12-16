@@ -251,6 +251,7 @@ panels:
     title: "분석 기록"
     delete: "삭제"
     show: "상태 보기"
+    show_cancel: "취소"
     restore_to: "이 상태로 되돌리기"
     initial: "초기 상태"
     restore: "%{n}단계로 돌아가기"

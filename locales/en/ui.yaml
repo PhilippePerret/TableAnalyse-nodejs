@@ -251,6 +251,7 @@ panels:
     title: "Analysis history"
     delete: "Delete"
     show: "Show state"
+    show_cancel: "Cancel"
     restore_to: "Return to this state"
     initial: "Initial state"
     restore: "Back to step %{n}"

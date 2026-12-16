@@ -90,7 +90,24 @@ T.test('« Montrer l’état » : état de l’étape montré, rien enregistré,
   History.reopenPanel()
   await T.until(() => panel(), 'panneau rouvert')
   T.ok(row(idx).classList.contains('selected') && row(idx).classList.contains('shown'), 'étape sélectionnée et montrée')
-  T.ok(btn('btn-show').disabled, '« Montrer l’état » inactif pour l’étape montrée')
+  // « Annuler » à la place de « Montrer l’état » : retour à l'état actuel (#499)
+  T.eq(btn('btn-show').textContent, 'Annuler', '« Annuler » pour l’étape montrée')
+  T.no(btn('btn-show').disabled, '« Annuler » actif')
+  reloads = 0
+  await realClick(btn('btn-show'))
+  await T.until(() => reloads == 1, 'rechargement')
+  T.eq(History.previewIndex, null, '« Annuler » : plus d’étape montrée')
+  T.eq(JSON.parse(sessionStorage.getItem('history_panel')), {selected: idx}, '« Annuler » : panneau à rouvrir sur l’étape')
+  History.reopenPanel()
+  await T.until(() => panel(), 'panneau rouvert')
+  T.eq(btn('btn-show').textContent, 'Montrer l’état', 'de nouveau « Montrer l’état »')
+  T.no(btn('btn-show').disabled, '« Montrer l’état » actif')
+  // Étape de nouveau montrée
+  reloads = 0
+  await realClick(btn('btn-show'))
+  await T.until(() => reloads == 1, 'rechargement')
+  History.reopenPanel()
+  await T.until(() => panel(), 'panneau rouvert')
   // Fermeture : retour à l'état actuel
   reloads = 0
   panel().querySelector('button.btn-close').click()

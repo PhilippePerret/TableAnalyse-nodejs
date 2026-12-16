@@ -251,6 +251,7 @@ panels:
     title: "Verlauf der Analyse"
     delete: "Löschen"
     show: "Zustand zeigen"
+    show_cancel: "Abbrechen"
     restore_to: "Zu diesem Zustand zurückkehren"
     initial: "Ausgangszustand"
     restore: "Zurück zu Schritt %{n}"

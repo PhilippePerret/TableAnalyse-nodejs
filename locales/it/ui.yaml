@@ -251,6 +251,7 @@ panels:
     title: "Cronologia dell'analisi"
     delete: "Elimina"
     show: "Mostra lo stato"
+    show_cancel: "Annulla"
     restore_to: "Torna a questo stato"
     initial: "Stato iniziale"
     restore: "Ritorno al passo %{n}"

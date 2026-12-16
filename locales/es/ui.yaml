@@ -251,6 +251,7 @@ panels:
     title: "Historial del análisis"
     delete: "Eliminar"
     show: "Mostrar el estado"
+    show_cancel: "Cancelar"
     restore_to: "Volver a este estado"
     initial: "Estado inicial"
     restore: "Vuelta al paso %{n}"
