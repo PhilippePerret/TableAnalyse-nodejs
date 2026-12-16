@@ -96,3 +96,16 @@ test('découpe sans aucun système : erreur signalée (#383)', () => {
     assert.match(res.stdout + res.stderr, /aucun système|no system/)
   } finally { fs.rmSync(out, {recursive: true, force: true}) }
 })
+
+// Pages démesurées (3700 × 4882 points, comme certains scans) : rendu
+// plafonné, portées détectées (sinon canevas vide : « Aucune portée »)
+test('découpe : page démesurée, systèmes trouvés', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sa-decoupe-'))
+  const res = spawnSync(ELECTRON, [path.join(ROOT, 'main', 'cutter', 'cli.js'), path.join(ROOT, 'tests', 'fixtures', 'partition', 'geante.pdf'), '--out', out], {encoding: 'utf8', timeout: 120000})
+  const log = res.stdout + res.stderr
+  try {
+    assert.equal(res.status, 0, log)
+    assert.doesNotMatch(log, /Aucune portée/)
+    assert.match(log, /Page 1\/1 : 12 portées, 6 systèmes/)
+  } finally { fs.rmSync(out, {recursive: true, force: true}) }
+})

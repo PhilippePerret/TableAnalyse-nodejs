@@ -21,6 +21,10 @@ const log  = (msg) => ipcRenderer.send('cutter:log', msg)
 // Textes du journal (locales/<lang>/messages.yaml, transmis par runCutter)
 const T    = (key, params) => String(opts.texts[key]).replace(/%\{(\w+)\}/g, (m, k) => (k in params ? params[k] : m))
 
+// Plus grand côté de la page rendue, en pixels (A4 à 300 dpi : 3508 ; au-delà
+// de ~16000 le canevas reste vide)
+export const MAX_RENDER_SIDE = 5000
+
 async function saveJPG(imageData, file){
   const canvas = new OffscreenCanvas(imageData.width, imageData.height)
   canvas.getContext('2d').putImageData(imageData, 0, 0)
@@ -112,7 +116,10 @@ async function run(){
   const mesures = []
   for ( let p = 1 ; p <= pdf.numPages ; ++p ) {
     const page     = await pdf.getPage(p)
-    const viewport = page.getViewport({scale: opts.dpi / 72})
+    // Pages démesurées (scans en points = pixels, p.e. 3700 × 4882) :
+    // rendu plafonné (au-delà, le canevas reste vide : aucune portée)
+    const base     = page.getViewport({scale: 1})
+    const viewport = page.getViewport({scale: Math.min(opts.dpi / 72, MAX_RENDER_SIDE / Math.max(base.width, base.height))})
     const canvas   = document.createElement('canvas')
     canvas.width   = Math.round(viewport.width)
     canvas.height  = Math.round(viewport.height)
