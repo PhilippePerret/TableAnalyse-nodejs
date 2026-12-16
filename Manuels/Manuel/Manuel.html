@@ -479,7 +479,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#systems-position">Positionnement des systèmes</a></li>
 </ul>
 </li>
-<li><a href="#tags">Les Marques</a>
+<li><a href="#tags">Les marques</a>
 <ul class="sectlevel2">
 <li><a href="#tags-types">Les types de marques</a></li>
 <li><a href="#tags-handing">Manipulation des marques</a></li>
@@ -1568,18 +1568,42 @@ Il vaut mieux quand même éviter les trop grandes disparités qui enlaidissent 
 <p>Grâce à un historique complet de l&#8217;analyse, vous pouvez voir la progression de travail, supprimer des étapes, voir un état passé ou revenir à cet état passé.</p>
 </div>
 <div class="paragraph">
-<p>Pour ouvrir l&#8217;histoire de l&#8217;application :</p>
+<p>Pour ouvrir l&#8217;historique de l&#8217;application :</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Analyse &gt; Historique de l&#8217;analyse… » ou jouez le raccourci-clavier <code>⌘ + h</code> (<code>Ctrl</code> sous Windows)</p>
+<p>activez le menu « Analyse &gt; Historique de l&#8217;analyse… » ou jouez le raccourci-clavier <code>⌘ + j</code> (<code>Ctrl</code> sous Windows)</p>
 </li>
 <li>
 <p>cliquez ensuite sur les lignes pour agir sur l&#8217;historique à l&#8217;aide des boutons.</p>
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>Chaque ligne représente une marque ajoutée à l&#8217;analyse de la pièce. Des boutons permettent d&#8217;interagir avec ces marques.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/historique/bouton-supprimer.png" alt="bouton supprimer"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permet de supprimer la marque sélectionnée dans la liste.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/historique/bouton-montrer-etat.png" alt="bouton montrer etat"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Montre l&#8217;état de l&#8217;analyse au moment de la création de la marque sélectionnée.<br>
+Cliquer sur le même bouton (qui s&#8217;est changé en « Annuler ») pour revenir à l&#8217;état normal.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/historique/bouton-revenir.png" alt="bouton revenir"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permet de supprimer toutes les marques jusqu&#8217;à la marque sélectionnée pour revenir à cet état de l&#8217;analyse. Attention, toutes les marques suivantes seront alors détruites.</p></td>
+</tr>
+</tbody>
+</table>
 <hr>
 </div>
 <div class="sect2">
@@ -1872,7 +1896,7 @@ La distance est automatiquement mémorisée.
 </ul>
 </div>
 <div class="paragraph">
-<p>Ce nettoyage se fait en choisissant « Corriger l&#8217;image » dans le <a href="#tags-contextual">menu contextuel du système</a>. L&#8217;image du système s&#8217;ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ».</p>
+<p>Ce nettoyage se fait en choisissant « Corriger l&#8217;image » dans le <a href="#tags-contextual">menu contextuel du système</a> (ou le menu principal « Marques &gt; Corriger l&#8217;image du système »). L&#8217;image du système s&#8217;ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ».</p>
 </div>
 <div class="paragraph">
 <p>Vous pouvez appliquer ses marques par rectangle ou par polyhèdre :</p>
@@ -2071,7 +2095,7 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </div>
 </div>
 <div class="sect1">
-<h2 id="tags">Les Marques</h2>
+<h2 id="tags">Les marques</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Les <em>marques</em> (ou <em>tags</em>) sont <strong>tous les <em>signes</em> et <em>textes</em> que l&#8217;on pose sur la table d&#8217;analyse pour analyser la partition</strong>. Ce sont, pour commencer, les noms des accords, les marques d&#8217;harmonie, les marques de modulation, d&#8217;emprunt, etc.</p>
@@ -2847,7 +2871,7 @@ Pour les <em>expressions régulières</em> voir un site consacré à ce sujet qu
 <div class="sect3">
 <h4 id="tags-align">Alignement de la marque</h4>
 <div class="paragraph">
-<p>Quand on pose une marque <em>alignable</em>, et si la préférence « Ajuster marques de même type » est activtée, cette marque s&#8217;aligne automatiquement aux marques de même type déjà posées sur la table d&#8217;analyse si elle est à moins de la distance minimale de magnétisme définie par les <a href="#prefs-magnet-tag">préférences (section « Grille et alignement »)</a>.</p>
+<p>Quand on pose une marque <em>alignable</em> (c&#8217;est-à-dire qui peut s&#8217;aligner avec une autre marque, souvent de même type), et si la préférence « Ajuster marques de même type » est activtée, cette marque s&#8217;aligne automatiquement aux marques de même type déjà posées sur la table d&#8217;analyse si elle est à moins de la distance minimale de magnétisme définie par les <a href="#prefs-magnet-tag">préférences (section « Grille et alignement »)</a>.</p>
 </div>
 <div class="paragraph">
 <p>On peut cependant forcer l&#8217;alignement d&#8217;une marque avec les autres marques de même type. Pour ce faire :</p>
@@ -2962,6 +2986,16 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 <div class="paragraph">
 <p>Outil classique également, on peut répartir horizontalement ou verticalement toutes les marques sélectionnées, quelle qu&#8217;elles soient à l&#8217;aide des menus :</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>activez les menus de « Marques &gt; Ajuster &gt; &#8230;&#8203; »,</p>
+</li>
+<li>
+<p>choisissez une valeur ci-dessous en fonction de l&#8217;effet voulu.</p>
+</li>
+</ul>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -3008,6 +3042,12 @@ Dans le tableau ci-dessous, « les marques » désigne <strong>toutes les marq
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect4">
+<h5 id="tags-text-align">Alignement du texte</h5>
+<div class="paragraph">
+<p>On peut aligner les textes dans les marques de plusieurs moyens, notamment dans leur <a href="#tags-aspect">panneau Aspect</a> mais également grâce au menu principal « Marques &gt; Aligner le texte &gt; … » qui contient les quatre valeurs traditionnelles : "gauche", "centre", "droite" et "justifié".</p>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -3579,6 +3619,9 @@ Notez que ce réglage n&#8217;affecte en rien l&#8217;affichage sur la table d&#
 <div class="paragraph">
 <p>On peut se rendre très rapidement à un endroit de la partition en activant un menu : « Forme &gt; Aller à la portion &gt; &#8230;&#8203; » en choisissant le début ou la fin de la portion à voir.</p>
 </div>
+<div class="paragraph">
+<p>On peut aussi utiliser les <a href="#tags-contextual">menus contextuels</a> et choisir « Allez au début/à la fin de la partie/la section » de chaque marque, en fonction de son type (partie ou section) et sa nature (début ou fin).</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -3769,6 +3812,12 @@ Les segments verticaux ne se ferment pas.
 <p>L&#8217;image se pose alors sur la table d&#8217;analyse.</p>
 </div>
 <div class="sect4">
+<h5 id="_rechargement_de_limage">Rechargement de l&#8217;image</h5>
+<div class="paragraph">
+<p>Après une modification de l&#8217;image dans un logiciel externe, vous pouvez forcer son rechargement par son <a href="#tags-contextual">menu contextuel</a> en choisissant « Recharger l&#8217;image ».</p>
+</div>
+</div>
+<div class="sect4">
 <h5 id="_construction_dune_image_de_partition">Construction d&#8217;une image de partition</h5>
 <div class="paragraph">
 <p>On peut aussi, grâce au langage Mus développé par le concepteur de l&#8217;application <strong><em>Table d’Analyse</em></strong>, écrire un bout de partition de façon très simple, avec de simples lettres comme notes, pour produire grâce à Lilypond une portion de musique tout à fait professionnelle.</p>
@@ -3779,7 +3828,7 @@ Les segments verticaux ne se ferment pas.
 <div class="ulist">
 <ul>
 <li>
-<p>activez le menu « Outils &gt; Boite à outils » ou jouez <code>⌘ + ⇧ + p</code> (Ctrl sous Windows),</p>
+<p>activez le menu « Outils &gt; Partition rapide… » ou jouez <code>⌘ + ⇧ + p</code> (Ctrl sous Windows),</p>
 </li>
 <li>
 <p>tapez le code Mus dans le champ adéquat (vous pouvez consulter le <a href="#code-mus">mode d&#8217;emploi du langage Mus</a>),</p>
@@ -3851,6 +3900,83 @@ Les segments verticaux ne se ferment pas.
 </div>
 </div>
 <div class="sect4">
+<h5 id="tags-texte-court">Les textes courts</h5>
+<div class="paragraph">
+<p>Il existe <strong>quatre tailles</strong> de texte court : grand, moyen, petit, mini. Chacun définit sa taille par défaut dans les <a href="#pref-tags-size">préférences</a>.</p>
+</div>
+<div class="paragraph">
+<p>Pour ajouter un texte sur la table d&#8217;analyse :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>cliquez à l&#8217;endroit voulu en tenant la touche <code>t</code> appuyée (« t » comme « texte »),</p>
+</li>
+<li>
+<p>choisissez une des tailles (<code>g</code>, <code>m</code>, <code>p</code> ou <code>x</code>),</p>
+</li>
+<li>
+<p>entrez le texte voulu,</p>
+</li>
+<li>
+<p>confirmez par le bouton « OK » ou jouez le raccourcis <code>⌘ + Entrée</code> (<code>Ctrl</code> sur Windows).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Notez que pour un texte, le raccourci-clavier du bouton « OK » demande la touche <code>⌘</code>. Tout simplement parce que la touche <code>Entrée</code> seule produit un retour chariot dans le texte.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="tags-numero-mesure">Numéros de mesure</h5>
+<div class="paragraph">
+<p>Normalement, il n&#8217;y a pas de raisons d&#8217;ajouter manuelle des numéros de mesure, mais si vous désirez le faire, un type de texte le permet :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>cliquez à l&#8217;endroit voulu avec la touche <code>t</code> appuyée,</p>
+</li>
+<li>
+<p>choisissez « Numéro de mesure » ou pressez la touche <code>n</code></p>
+</li>
+<li>
+<p>entrez le numéro de mesure,</p>
+</li>
+<li>
+<p>confirmez avec « OK » ou la touche <code>Entrée</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="tags-texte-marge">Les textes en marge</h5>
+<div class="paragraph">
+<p>Pour écrire un texte qui restera toujours collé à la marge gauche, vous pouvez choisir le type « À la marge (index) ».</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Le concepteur de l&#8217;application <strong><em>Table d’Analyse</em></strong> avoue humblement qu&#8217;il ne se souvient plus vraiment pourquoi il avait créé ce type de texte… Mais il le laisse, en souvenir.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
 <h5 id="tags-texte-long">Les textes longs</h5>
 <div class="paragraph">
 <p>Les textes longs nécessitent une description particulière qui est faite dans le chapitre <a href="#long-texts">Les Textes longs</a>.</p>
@@ -3867,6 +3993,32 @@ Les segments verticaux ne se ferment pas.
 <h4 id="tags-note-text">Note de texte (annotations)</h4>
 <div class="paragraph">
 <p>Les « notes de texte » permettent d&#8217;utiliser des marques — soit des lettres, soit des chiffres entre crochets —, pour <em>annoter</em> la partition.</p>
+</div>
+<div class="paragraph">
+<p>Pour ajouter cette marque :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>double-cliquez (<a href="#pref-create-tag">ou cliquez</a>) à l&#8217;endroit voulu sur la table d&#8217;analyse,</p>
+</li>
+<li>
+<p>dans le panneau des types, choisissez « Note de texte » ou tapez <code>L</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ou :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>tenez appuyées les touches <code>⇧ + l</code>,</p>
+</li>
+<li>
+<p>cliquez à l&#8217;endroit voulu sur la table d&#8217;analyse.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
 <p>Ce sont des marques comme les autres, c&#8217;est-à-dire qu&#8217;on peut en utiliser la mesure en utilisant le code <code>{mesure(x)</code>} dans le code. À la différence des autres marques, qui ont besoin d&#8217;une variable pour être <em>référencées</em> (au sens propre du terme), on peut faire simplement référence aux <em>notes de texte</em> par leur lettre ou leur chiffre.</p>
@@ -3907,10 +4059,10 @@ Les segments verticaux ne se ferment pas.
 <div class="ulist">
 <ul>
 <li>
-<p>Double-cliqer à l&#8217;endroit voulu,</p>
+<p>Double-cliquez à l&#8217;endroit voulu,</p>
 </li>
 <li>
-<p>choisir « Cercle » ou taper la lettre « r ».</p>
+<p>choisissez « Cercle » ou tapez <code>r</code>.</p>
 </li>
 </ul>
 </div>
@@ -3942,6 +4094,9 @@ Les segments verticaux ne se ferment pas.
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>Vous pouvez régler en profondeur l'<a href="#tags-aspect">aspect de la marque</a>.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="tags-mep">Marques de mise en page</h4>
@@ -4179,7 +4334,7 @@ Les segments verticaux ne se ferment pas.
 <div class="sect4">
 <h5 id="_aspect_dans_les_préférences">Aspect dans les préférences</h5>
 <div class="paragraph">
-<p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#pref-motif">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
+<p>On peut régler l&#8217;aspect des motifs de façon générale grâce à ses <a href="#prefs">préférences</a> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l&#8217;item « Aspect… »).</p>
 </div>
 <hr>
 </div>
@@ -4196,7 +4351,7 @@ Les segments verticaux ne se ferment pas.
 <p>sélectionner les deux marques (deux marques « liables »),</p>
 </li>
 <li>
-<p>choisir l&#8217;item « Relier » du <a href="#tags-contextual">menu contextuel</a> d&#8217;une des deux marques.</p>
+<p>choisir l&#8217;item « Relier » du <a href="#tags-contextual">menu contextuel</a> d&#8217;une des deux marques (ou le menu « Marques &gt; Relier »).</p>
 </li>
 </ul>
 </div>
@@ -4256,6 +4411,19 @@ Si le nom existe déjà, les réglages actuels remplacent les précédents.</p><
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>Pour délier deux marques :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>sélectionnez les deux marques,</p>
+</li>
+<li>
+<p>activez le menu « Marques &gt; Délier » ou jouez le menu contextuel « Délier ».</p>
+</li>
+</ul>
+</div>
 </div>
 <div class="sect2">
 <h3 id="tags-overlap">Chevauchement des marques</h3>
@@ -5828,6 +5996,12 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-note-text">Note de texte (annotations)</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de texte.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>L</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-pedal">Pédale</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Degré de la note pédale</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sous la portée</p></td>
@@ -5857,44 +6031,274 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <h4 id="tags-sous-types">Sous-type par type de marque</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 50%;">
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 14.2858%;">
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><a href="#tags-note">Note</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Passage</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Passage chromatique</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature chromatique</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><a href="#tags-cadence">cadence</a></p></td>
+<td class="tableblock halign-left valign-top" rowspan="7"><p class="tableblock"><a href="#tags-cadence">cadence</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">parfaite</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enchainement V / I à l&#8217;état fondamental</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>p</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">imparfaite</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">V / I en renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">demi-cadence</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">I / V</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>d</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">italienne</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">II (ou IV) / V / I</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>i</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plagale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">I / IV / I</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rompue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V / autre que I, souvent VI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>r</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">fauréenne</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Im / IV746 / V</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code> → <code>f</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="15"><p class="tableblock"><a href="#tags-note">Note</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Passage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de passage diatonique</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Passage chromatique</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de passage chromatique</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>⇧ p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>a</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appogiature chromatique</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>⇧ a</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double-appogiature</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dbl-appog. chromatique</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>⇧ g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Retard</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note retard</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>r</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Broderie</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>b</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Broderie chromatique</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>⇧ b</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double-broderie</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>d</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dbl-broderie chromatique</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double broderie avec une des notes chromatique</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>⇧ d</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Échappée</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>e</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note naturelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note appartenant à l&#8217;accord qui la contient</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anacrouse</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>s</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Différence</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour marquer une différence de note</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code> → <code>≠</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="10"><p class="tableblock"><a href="#tags-form">Forme</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partie (cadre)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de partie marquée dans un cadre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partie (borne)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem marquée par une borne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>a</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section (cadre)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de section marquée dans un cadre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>s</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section (borne)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem, marquée par une borne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>c</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de partie (cadre)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de partie marquée dans un cadre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>⇧ p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de partie (borne)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem marquée par une borne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>⇧ a</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de section (cadre)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de section marquée dans un cadre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>⇧ s</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de section (borne)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem, marquée par une borne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>⇧ c</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fin de segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Début de segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f</code> → <code>⇧ g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock"><a href="#tags-segment">Segment</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">À plat <em>sur</em> la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mnémo : un « m » couvre le dessus.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code> → <code>m</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">À plat <em>sous</em> la portée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mnémo : un « u » représente le segment.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code> → <code>u</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vertical trait à gauche</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour montrer une partie sur tout la hauteur du système, par le début.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code> → <code>d</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verticla trait à droite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idem, mais par la fin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code> → <code>b</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="7"><p class="tableblock"><a href="#tags-text">Textes</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gros</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>g</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Moyen</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>m</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Petit</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mini</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>x</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numéro de mesure</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#tags-texte-long">Texte long</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>l</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">En marge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(index) Texte bloqué sur le bord gauche</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t</code> → <code>i</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><a href="#tags-note-text">Note de texte</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lettre dans un cercle</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>L</code> → <code>l</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numéro de note</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>L</code> → <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"><a href="#tags-mep">Mise en page</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saut de page</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour forcer un saut de page à l&#8217;endroit de la marque.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P</code> → <code>p</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Délimiteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour forcer un espace défini vertical.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P</code> → <code>d</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Titre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour ajouter un titre avec la marque.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P</code> → <code>t</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"><a href="#tags-cadre">Cadre</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cellule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">De type motif, un cadre nommé.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code> → <code>c</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Texte dans cadre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour obtenir directement un texte dans un cadre.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code> → <code>t</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cadre simple</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Juste un cadre, sans texte ni à l&#8217;intérieur ni à l&#8217;extérieur.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b</code> → <code>x</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -6264,6 +6668,12 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre les textes (voir ci-dessous).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + l</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de texte</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panneau des types</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permet d&#8217;ajouter une marque de note de texte par lettre ou chiffre.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pédale</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Panneau des types</p></td>
@@ -6450,25 +6860,25 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Sous-types : forme</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partie (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Les bornes et les cadres proposés dépendent du menu « Forme &gt; Types de marques ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partie (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Section (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Section (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6480,25 +6890,25 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + a</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Partie (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + p</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Partie (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + c</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Section (borne)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>⇧ + s</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fin de Section (cadre)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Forme</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -6585,6 +6995,21 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>i</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">En marge (index)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Textes</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Sous-types : Note de texte</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>l</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note par lettre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de texte</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note par chiffre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Note de texte</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -7086,7 +7511,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-motif"></a><strong>Taille des marques</strong></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-tags-size"></a><strong>Taille des marques</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Comme son nom l&#8217;indique, cette section permet de définir la taille par défaut de toutes les marques.</em></p></td>
@@ -7099,8 +7524,8 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-marques"></a><strong>Marques</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Création d&#8217;une nouvelle marque</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon de créer une marque sur la table, par clic simple ou double-clic.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-create-tag"></a><em>Création d&#8217;une nouvelle marque</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon de créer une marque sur la table, par <strong>simple clic</strong> ou <strong>double-clic</strong> de souris. Si vous êtes une utilisatrice ou un utilisateur habitué(e) à cliquer sur un plan de travail pour désélectionner des éléments ou fermer une fenêtre flottante, le <em>simple clic</em> pour créer la marque vous gênera dans le sens où il vous faudra fermer chaque fois le panneau des types qui s&#8217;ouvrira. Dans ce cas, préférez la création par double-clic de souris sur la table d&#8217;analyse.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-default-harmonies"></a><em>Valeurs par défaut des harmonies</em></p></td>

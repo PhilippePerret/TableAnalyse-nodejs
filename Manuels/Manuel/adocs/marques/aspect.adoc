@@ -125,6 +125,6 @@ image:images/panneaux/aspect/position-2.png[]
 
 ===== Aspect dans les préférences =====
 
-On peut régler l'aspect des motifs de façon générale grâce à ses <<pref-motif, préférences>> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l'item « Aspect… »).
+On peut régler l'aspect des motifs de façon générale grâce à ses <<prefs, préférences>> ou de façon ponctuelle, personnalisée, grâce à son menu contextuel « Aspect… » (clic-droit ou ctrl-clic sur la marque et choisir l'item « Aspect… »).
 
 // TODO: Développer en expliquant chaque paramètre

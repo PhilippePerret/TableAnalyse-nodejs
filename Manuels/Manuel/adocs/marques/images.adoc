@@ -11,13 +11,17 @@ Pour insérer une image quelconque dans l'analyse de la partition. Il suffit pou
 
 L'image se pose alors sur la table d'analyse.
 
+===== Rechargement de l'image =====
+
+Après une modification de l'image dans un logiciel externe, vous pouvez forcer son rechargement par son <<tags-contextual, menu contextuel>> en choisissant « Recharger l'image ».
+
 ===== Construction d'une image de partition =====
 
 On peut aussi, grâce au langage Mus développé par le concepteur de l'application **__Table d’Analyse__**, écrire un bout de partition de façon très simple, avec de simples lettres comme notes, pour produire grâce à Lilypond une portion de musique tout à fait professionnelle.
 
 Pour ce faire : 
 
-* activez le menu « Outils > Boite à outils » ou jouez `⌘ + ⇧ + p` (Ctrl sous Windows),
+* activez le menu « Outils > Partition rapide… » ou jouez `⌘ + ⇧ + p` (Ctrl sous Windows),
 * tapez le code Mus dans le champ adéquat (vous pouvez consulter le <<code-mus, mode d'emploi du langage Mus>>), 
 * cliquez sur le bouton « Contruire ».
 

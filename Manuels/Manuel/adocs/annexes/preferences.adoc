@@ -102,14 +102,14 @@ Dans les préférences de l'application (`⌘ + ,` — ou `Ctrl` sous Windows), 
 | __Pas vertical de la grille__
 | Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.
 
-2+| [[pref-motif]]**Taille des marques**
+2+|[[pref-tags-size]]**Taille des marques**
 2+| __Comme son nom l'indique, cette section permet de définir la taille par défaut de toutes les marques.__
 |
 | Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.
 
 2+| [[pref-marques]]**Marques**
-| __Création d'une nouvelle marque__
-| Définit la façon de créer une marque sur la table, par clic simple ou double-clic.
+| [[pref-create-tag]]__Création d'une nouvelle marque__
+| Définit la façon de créer une marque sur la table, par **simple clic** ou **double-clic** de souris. Si vous êtes une utilisatrice ou un utilisateur habitué(e) à cliquer sur un plan de travail pour désélectionner des éléments ou fermer une fenêtre flottante, le __simple clic__ pour créer la marque vous gênera dans le sens où il vous faudra fermer chaque fois le panneau des types qui s'ouvrira. Dans ce cas, préférez la création par double-clic de souris sur la table d'analyse.
 
 | [[pref-default-harmonies]]__Valeurs par défaut des harmonies__
 | Liste des harmonies pour les valeurs suggérées. Notez qu'elle peut être propre à chaque analyse.

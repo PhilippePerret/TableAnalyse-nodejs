@@ -86,7 +86,7 @@ La __préparation des systèmes__ consiste surtout, après le découpage de la p
 * indication de mouvement au début de la partition,
 * etc.
 
-Ce nettoyage se fait en choisissant « Corriger l'image » dans le <<tags-contextual, menu contextuel du système>>. L'image du système s'ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ». 
+Ce nettoyage se fait en choisissant « Corriger l'image » dans le <<tags-contextual, menu contextuel du système>> (ou le menu principal « Marques > Corriger l'image du système »). L'image du système s'ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ». 
 
 Vous pouvez appliquer ses marques par rectangle ou par polyhèdre :
 

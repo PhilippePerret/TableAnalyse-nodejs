@@ -1,8 +1,8 @@
 [[tags-circle]]
 ==== Cercle ====
 
-* Double-cliqer à l'endroit voulu,
-* choisir « Cercle » ou taper la lettre « r ».
+* Double-cliquez à l'endroit voulu,
+* choisissez « Cercle » ou tapez `r`.
 
 Pour définir la taille du cercle, bouger ses bords. La touche ⇧ permet d'augmenter la taille en conservant la forme (le cercle, par défaut, ou l'ovale si la dimension horizontale a été modifiéee).
 
@@ -13,3 +13,5 @@ Pour définir la taille du cercle, bouger ses bords. La touche ⇧ permet d'augm
 | ⌥     | Maitient le centre du cercle (ou de l'ovale) en place
 | ⇧+⌥ | Accomplit les deux en même temps
 |====
+
+Vous pouvez régler en profondeur l'<<tags-aspect, aspect de la marque>>.

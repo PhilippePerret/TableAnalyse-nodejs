@@ -1,8 +1,18 @@
 ////
-TODO
-DOCUMENTER : 
-  * Poursuivre le détail du panneau Aspect pour un texte long
-  * Gestion d'un système trop grand (possibilité de jouer sur le zoom et la taille de la page)
+
+MANUEL : À CORRIGER/AJOUTER
+ 40. Partage : groupes d'adresses, « Rejoindre… » (code), demander / passer / reprendre la main (⌘⇧s), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
+ 41. Préférences non décrites : 
+  a. Mise à jour automatique (« Vérifier la version »), 
+  b. Aide (format du manuel), 
+  c. Délai entre parties, 
+  d. Signe avant note, 
+  e. « Dans les textes » (mes. 12 / mesure 12), 
+  f. Tailles des lettres cerclées
+  g. Taille des numéros de note.
+1. Triez les préférences dans le bon ordre (dans le manuel)
+
+
 
 TUTORIEL : Utilisation des VARIABLES
   + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.
@@ -56,14 +66,4 @@ TUTORIEL : écriture des textes
 TUTORIEL : Faire des images de code
   * par des extraits (type de marque)
   * par du code MUS (montrer comment charger le mode d'emploi)
-
-MANUEL : MANQUES
- 30. Note de texte : absente de l'annexe des types (types-marques.adoc) et de l'annexe des raccourcis (⇧ + l, sous-types lettre / numéro).
- 31. Textes : sous-types Mini, Numéro de mesure, En marge (index) non décrits (textes.adoc).
- 32. Types de note : liste et sens non décrits (type-note.adoc) ; annexe des sous-types « TODO À compléter » (4 cadences sur 7).
- 35. Historique de l'analyse : TODO image + boutons (Supprimer, Montrer l'état, Revenir à cet état).
- 39. Menus non décrits : « Marque > Aligner le texte », « Marque > Bords », nom du sous-menu « Ajuster » (répartition), « Délier », « Aller au début / à la fin de la portion » (menu contextuel), « Recharger l'image » (marque image), « Marque > Corriger l'image du système ».
- 40. Partage : groupes d'adresses, « Rejoindre… » (code), demander / passer / reprendre la main (⌘⇧s), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
- 41. Préférences non décrites : Mise à jour automatique (« Vérifier la version »), Aide (format du manuel), Délai entre parties, Signe avant note, « Dans les textes » (mes. 12 / mesure 12), tailles des lettres cerclées et des numéros de note.
-
 ////

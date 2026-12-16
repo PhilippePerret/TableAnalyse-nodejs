@@ -3,9 +3,23 @@
 
 Grâce à un historique complet de l'analyse, vous pouvez voir la progression de travail, supprimer des étapes, voir un état passé ou revenir à cet état passé.
 
-Pour ouvrir l'histoire de l'application : 
+Pour ouvrir l'historique de l'application : 
 
-* activez le menu « Analyse > Historique de l'analyse… » ou jouez le raccourci-clavier `⌘ + h` (`Ctrl` sous Windows)
+* activez le menu « Analyse > Historique de l'analyse… » ou jouez le raccourci-clavier `⌘ + j` (`Ctrl` sous Windows)
 * cliquez ensuite sur les lignes pour agir sur l'historique à l'aide des boutons.
 
-// TODO image de la fenêtre avec les boutons + description
+Chaque ligne représente une marque ajoutée à l'analyse de la pièce. Des boutons permettent d'interagir avec ces marques.
+
+[cols="1,4"]
+|===
+^| image:images/panneaux/historique/bouton-supprimer.png[]
+| Permet de supprimer la marque sélectionnée dans la liste.
+
+^| image:images/panneaux/historique/bouton-montrer-etat.png[]
+| Montre l'état de l'analyse au moment de la création de la marque sélectionnée. +
+Cliquer sur le même bouton (qui s'est changé en « Annuler ») pour revenir à l'état normal.
+
+^| image:images/panneaux/historique/bouton-revenir.png[]
+| Permet de supprimer toutes les marques jusqu'à la marque sélectionnée pour revenir à cet état de l'analyse. Attention, toutes les marques suivantes seront alors détruites.
+
+|===

@@ -3,6 +3,16 @@
 
 Les « notes de texte » permettent d'utiliser des marques — soit des lettres, soit des chiffres entre crochets —, pour __annoter__ la partition.
 
+Pour ajouter cette marque : 
+
+* double-cliquez (<<pref-create-tag, ou cliquez>>) à l'endroit voulu sur la table d'analyse,
+* dans le panneau des types, choisissez « Note de texte » ou tapez `L`.
+
+Ou :
+
+* tenez appuyées les touches `⇧ + l`,
+* cliquez à l'endroit voulu sur la table d'analyse.
+
 Ce sont des marques comme les autres, c'est-à-dire qu'on peut en utiliser la mesure en utilisant le code `{mesure(x)`} dans le code. À la différence des autres marques, qui ont besoin d'une variable pour être __référencées__ (au sens propre du terme), on peut faire simplement référence aux __notes de texte__ par leur lettre ou leur chiffre. 
 
 Par exemple, ici : 

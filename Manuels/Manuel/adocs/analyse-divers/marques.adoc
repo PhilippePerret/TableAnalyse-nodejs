@@ -1,5 +1,5 @@
 [[tags]]
-== Les Marques ==
+== Les marques ==
 
 Les __marques__ (ou __tags__) sont **tous les __signes__ et __textes__ que l'on pose sur la table d'analyse pour analyser la partition**. Ce sont, pour commencer, les noms des accords, les marques d'harmonie, les marques de modulation, d'emprunt, etc. 
 
@@ -330,7 +330,7 @@ Vous pouvez modifiez complètement la marque, jusqu'à même changer son <<tags-
 [[tags-align]]
 ==== Alignement de la marque ====
 
-Quand on pose une marque __alignable__, et si la préférence « Ajuster marques de même type » est activtée, cette marque s'aligne automatiquement aux marques de même type déjà posées sur la table d'analyse si elle est à moins de la distance minimale de magnétisme définie par les <<prefs-magnet-tag, préférences (section « Grille et alignement »)>>.
+Quand on pose une marque __alignable__ (c'est-à-dire qui peut s'aligner avec une autre marque, souvent de même type), et si la préférence « Ajuster marques de même type » est activtée, cette marque s'aligne automatiquement aux marques de même type déjà posées sur la table d'analyse si elle est à moins de la distance minimale de magnétisme définie par les <<prefs-magnet-tag, préférences (section « Grille et alignement »)>>.
 
 On peut cependant forcer l'alignement d'une marque avec les autres marques de même type. Pour ce faire : 
 
@@ -397,6 +397,9 @@ Pour **annuler l'alignement** :
 
 Outil classique également, on peut répartir horizontalement ou verticalement toutes les marques sélectionnées, quelle qu'elles soient à l'aide des menus :
 
+* activez les menus de « Marques > Ajuster > ... »,
+* choisissez une valeur ci-dessous en fonction de l'effet voulu.
+
 NOTE: Dans le tableau ci-dessous, « les marques » désigne **toutes les marques sélectionnées**.
 
 [cols="1,3", options="header"]
@@ -419,6 +422,11 @@ NOTE: Dans le tableau ci-dessous, « les marques » désigne **toutes les marq
 | Annule l'alignement qui vient d'être effectué.
 
 |====
+
+[[tags-text-align]]
+===== Alignement du texte =====
+
+On peut aligner les textes dans les marques de plusieurs moyens, notamment dans leur <<tags-aspect, panneau Aspect>> mais également grâce au menu principal « Marques > Aligner le texte > … » qui contient les quatre valeurs traditionnelles : "gauche", "centre", "droite" et "justifié".
 
 
 [[tags-delete]]
@@ -503,7 +511,7 @@ include::../marques/aspect.adoc[]
 On peut « tirer un trait », une liaison, entre deux marques. Pour se faire, il faut :
 
 * sélectionner les deux marques (deux marques « liables »),
-* choisir l'item « Relier » du <<tags-contextual, menu contextuel>> d'une des deux marques.
+* choisir l'item « Relier » du <<tags-contextual, menu contextuel>> d'une des deux marques (ou le menu « Marques > Relier »).
 
 image::images/liaison/relier.png[]
 
@@ -543,6 +551,10 @@ Si le nom existe déjà, les réglages actuels remplacent les précédents.
 
 |====
 
+Pour délier deux marques : 
+
+* sélectionnez les deux marques,
+* activez le menu « Marques > Délier » ou jouez le menu contextuel « Délier ».
 
 
 [[tags-overlap]]

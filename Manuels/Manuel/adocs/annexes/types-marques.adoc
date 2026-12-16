@@ -96,6 +96,11 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | Au-dessus de la portée
 | `t`
 
+| <<tags-note-text>>
+| Note de texte.
+| Dans la portée
+| `L`
+
 | <<tags-pedal, Pédale>>
 | Degré de la note pédale
 | Sous la portée
@@ -124,17 +129,74 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 
 // TODO: À compléter
 
-[cols="1,1,2"]
+[cols="1,2,3,1"]
 |===
-.4+| <<tags-note, Note>>
-| Passage | 
-| Passage chromatique |
-| Appogiature |
-| Appogiature chromatique |
 
-.4+| <<tags-cadence, cadence>>
-| parfaite | Enchainement V / I à l'état fondamental
-| imparfaite  | V / I en renversement
-| italienne   | II (ou IV) / V / I
-| fauréenne   | Im / IV746 / V
+.7+| <<tags-cadence, cadence>>
+| parfaite              | Enchainement V / I à l'état fondamental | `c` → `p`   
+| imparfaite            | V / I en renversement         | `c` → `n`
+| demi-cadence          | I / V                         | `c` → `d`
+| italienne             | II (ou IV) / V / I            | `c` → `i`
+| plagale               | I / IV / I                    | `c` → `g`
+| rompue                | V / autre que I, souvent VI   | `c` → `r`
+| fauréenne             | Im / IV746 / V                | `c` → `f`
+
+.15+| <<tags-note, Note>>
+| Passage                   | Note de passage diatonique | `n` → `p`
+| Passage chromatique       | Note de passage chromatique | `n` → `⇧ p`
+| Appogiature               ^| --- | `n` → `a`
+| Appogiature chromatique   ^| --- | `n` → `⇧ a`
+| Double-appogiature        ^| --- | `n` → `g`
+| Dbl-appog. chromatique    ^| --- | `n` → `⇧ g`
+| Retard                    | Note retard | `n` → `r`
+| Broderie                  ^| --- | `n` → `b`
+| Broderie chromatique      ^| --- | `n` → `⇧ b`
+| Double-broderie           ^| --- | `n` → `d`
+| Dbl-broderie chromatique  | Double broderie avec une des notes chromatique | `n` → `⇧ d`
+| Échappée                  ^| --- | `n` → `e`
+| Note naturelle            | Note appartenant à l'accord qui la contient | `n` → `n`
+| Anacrouse                 ^| --- | `n` → `s`
+| Différence                | Pour marquer une différence de note | `n` → `≠`
+
+.10+| <<tags-form, Forme>>
+| Partie (cadre)          | Début de partie marquée dans un cadre        | `f` → `p`
+| Partie (borne)          | Idem marquée par une borne                   | `f` → `a`
+| Section (cadre)         | Début de section marquée dans un cadre       | `f` → `s`
+| Section (borne)         | Idem, marquée par une borne                  | `f` → `c`
+| Segment                 | Début de segment                             | `f` → `g`
+| Fin de partie (cadre)   | Début de partie marquée dans un cadre        | `f` → `⇧ p`
+| Fin de partie (borne)   | Idem marquée par une borne                   | `f` → `⇧ a`
+| Fin de section (cadre)  | Début de section marquée dans un cadre       | `f` → `⇧ s`
+| Fin de section (borne)  | Idem, marquée par une borne                  | `f` → `⇧ c`
+| Fin de segment          | Début de segment                             | `f` → `⇧ g`
+
+.4+| <<tags-segment, Segment>>
+| À plat __sur__ la portée  | Mnémo : un « m » couvre le dessus.      | `s` → `m`
+| À plat __sous__ la portée | Mnémo : un « u » représente le segment. | `s` → `u`
+| Vertical trait à gauche   | Pour montrer une partie sur tout la hauteur du système, par le début. | `s` → `d`
+| Verticla trait à droite   | Idem, mais par la fin | `s` → `b`
+
+.7+| <<tags-text, Textes>>
+| Gros  |   | `t` → `g`
+| Moyen |   | `t` → `m`
+| Petit |   | `t` → `p`
+| Mini  |   | `t` → `x`
+| Numéro de mesure  |   | `t` → `n`
+| <<tags-texte-long, Texte long>> |   | `t` → `l`
+| En marge  | (index) Texte bloqué sur le bord gauche | `t` → `i`
+
+
+.2+| <<tags-note-text, Note de texte>>
+| Lettre dans un cercle     |   | `L` → `l`
+| Numéro de note            |   | `L` → `n`
+
+.3+| <<tags-mep, Mise en page>>
+| Saut de page | Pour forcer un saut de page à l'endroit de la marque. | `P` → `p`
+| Délimiteur | Pour forcer un espace défini vertical. | `P` → `d`
+| Titre | Pour ajouter un titre avec la marque. | `P` → `t`
+
+.3+| <<tags-cadre, Cadre>>
+| Cellule | De type motif, un cadre nommé. |  `b` → `c`
+| Texte dans cadre | Pour obtenir directement un texte dans un cadre. |  `b` → `t`
+| Cadre simple | Juste un cadre, sans texte ni à l'intérieur ni à l'extérieur. |  `b` → `x`
 |===

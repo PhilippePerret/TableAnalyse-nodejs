@@ -81,6 +81,8 @@ On obtient le même effet avec le menu : « Forme > Voir la forme ».
 
 On peut se rendre très rapidement à un endroit de la partition en activant un menu : « Forme > Aller à la portion > ... » en choisissant le début ou la fin de la portion à voir.
 
+On peut aussi utiliser les <<tags-contextual, menus contextuels>> et choisir « Allez au début/à la fin de la partie/la section » de chaque marque, en fonction de son type (partie ou section) et sa nature (début ou fin).
+
 NOTE: Notez qu'on peut aussi se rendre directement au début d'une portion en cliquant sur elle dans la <<form-building, forme construite>> ou sur le numéro de mesure de début ou de fin de la même forme.
 
 [[tags-form-position-borne]]

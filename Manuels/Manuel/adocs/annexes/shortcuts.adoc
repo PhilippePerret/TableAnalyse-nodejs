@@ -289,6 +289,11 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Panneau des types
 | Ouvre les textes (voir ci-dessous).
 
+| `⇧ + l`
+| Note de texte
+| Panneau des types
+| Permet d'ajouter une marque de note de texte par lettre ou chiffre.
+
 | `p`
 | Pédale
 | Panneau des types
@@ -442,22 +447,22 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 4+| **Sous-types : forme**
 
-| `p`
+| `a`
 | Partie (borne)
 | Forme
 | Les bornes et les cadres proposés dépendent du menu « Forme > Types de marques ».
 
-| `a`
+| `p`
 | Partie (cadre)
 | Forme
 | 
 
-| `s`
+| `c`
 | Section (borne)
 | Forme
 | 
 
-| `c`
+| `s`
 | Section (cadre)
 | Forme
 | 
@@ -467,22 +472,22 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Forme
 | 
 
-| `⇧ + p`
+| `⇧ + a`
 | Fin de Partie (borne)
 | Forme
 | 
 
-| `⇧ + a`
+| `⇧ + p`
 | Fin de Partie (cadre)
 | Forme
 | 
 
-| `⇧ + s`
+| `⇧ + c`
 | Fin de Section (borne)
 | Forme
 | 
 
-| `⇧ + c`
+| `⇧ + s`
 | Fin de Section (cadre)
 | Forme
 | 
@@ -555,6 +560,11 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | En marge (index)
 | Textes
 | 
+
+4+| **Sous-types : Note de texte**
+
+| `l` | Note par lettre   | Note de texte |
+| `c` | Note par chiffre  | Note de texte |
 
 4+| **Sous-types : mise en page**
 
