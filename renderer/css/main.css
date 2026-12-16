@@ -614,8 +614,6 @@ div#analysis_history {
   display: flex;
   flex-direction: column;
 }
-/* Boutons du pied jamais serrés l'un contre l'autre (#498, charte) */
-div#analysis_history > div.panneau-foot button + button { margin-left: 14px; }
 div#analysis_history div.history-list {
   overflow-y: auto;
   min-height: 0;

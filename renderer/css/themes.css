@@ -35,6 +35,11 @@
   background-color: inherit;
 }
 .panneau-ui > div.panneau-foot::after { content: ""; display: block; clear: both; }
+/* Boutons JAMAIS serrés l'un contre l'autre : 14 px (charte, règle 31, #498) ;
+   pieds en flex : leur gap */
+.panneau-ui > div.panneau-foot button + button { margin-left: 14px; }
+body div.panneau-ui.mini_editeur > div.panneau-foot button + button,
+div#panneau_partition_rapide div.panneau-foot button + button { margin-left: 0; }
 /* Zone des messages (#370) : place réservée, vide sans message */
 .panneau-ui > div.panneau-msg {
   height:        24px;
