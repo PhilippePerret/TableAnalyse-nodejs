@@ -225,14 +225,16 @@ export const PreferencesAppData = {
       , {name: t('ui.notation.it'),  value: 'it'}
     ]}
   // Caractère précédant une note dans les textes (« _A », #250)
-  , note_char               :{type:'select'       ,typeV:'string'   ,default:'_', values: NOTE_CHARS.map(c => ({name: `${c} (${c}F)`, value: c}))}
+  , note_char               :{type:'select'       ,typeV:'string'   ,default:'_', values: NOTE_CHARS.map(c => ({name: c, value: c})), unite: t('ui.note_char_after')}
   // Convention pour les accords (#504) : 'classic' (CAPITALE = accord,
   // minuscule = note) ou 'minor' (capitale = accord majeur, minuscule =
   // accord mineur). Le texte saisi n'est JAMAIS transformé.
-  , chord_convention        :{type:'select'       ,typeV:'string'   ,default:'classic', values: [
-        {name: t('ui.chord_convention.classic'), value: 'classic'}
-      , {name: t('ui.chord_convention.minor'),   value: 'minor'}
-    ]}
+  // Menu en colonnes (#506) : « Majuscules » et « Minuscules » au-dessus,
+  // valeurs dessous (cf. ColumnsMenu.js)
+  , chord_convention        :{type:'select'       ,typeV:'string'   ,default:'classic'
+      , columns: [t('ui.chord_convention.upper'), t('ui.chord_convention.lower')]
+      , values: ['classic', 'minor'].map(value => ({value, cols: t(`ui.chord_convention.${value}`), name: t(`ui.chord_convention.${value}`).join(' / ')}))
+    }
   // Valeurs proposées pour les harmonies, séparées par une espace (#307) ;
   // par défaut, suivant la convention pour les accords (#504)
   , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,get default(){ return harmonyValuesFor(Preferences.get('chord_convention')) }}

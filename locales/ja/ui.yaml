@@ -710,7 +710,7 @@ prefs:
   animate:                {label: "開くときにアニメーションを開始"}
   notation_display:       {label: "コードの音名の表示"}
   notation_input:         {label: "コードの音名の入力"}
-  note_char:              {label: "音名の前の記号（テキスト）"}
+  note_char:              {label: "テキスト内の接頭辞"}
   chord_convention:       {label: "和音の表記法"}
   harmony_values:         {label: "和声の既定値"}
   reglette_hideable:      {label: "自動的に隠すバー"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "音声コマンド"
   long_texts:             "長いテキスト"
   animation:              "アニメーション"
-  notation:               "コード表記"
+  notation:               "音名の表記"
   layout:                 "レイアウト"
   general:                "一般"
   systems:                "段"
@@ -946,9 +946,13 @@ notation:
   it:  "イタリア式（音名）"
   us:  "米国式"
 
+note_char_after: "+ 音名"
+
 chord_convention:
-  classic: "大文字 = 和音 / 小文字 = 音"
-  minor:   "大文字 = 長三和音 / 小文字 = 短三和音"
+  upper:   "大文字"
+  lower:   "小文字"
+  classic: ["和音", "単音"]
+  minor:   ["長和音", "短和音"]
 
 form_position:
   before: "楽譜の前"

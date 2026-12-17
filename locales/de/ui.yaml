@@ -710,8 +710,8 @@ prefs:
   animate:                {label: "Animation beim Öffnen starten"}
   notation_display:       {label: "Anzeige der Akkordnoten"}
   notation_input:         {label: "Eingabe der Akkordnoten"}
-  note_char:              {label: "Zeichen vor einer Note (Text)"}
-  chord_convention:       {label: "Konvention für Akkorde"}
+  note_char:              {label: "Präfix im Text"}
+  chord_convention:       {label: "Akkordkonvention"}
   harmony_values:         {label: "Standardwerte der Harmonien"}
   reglette_hideable:      {label: "Einklappbare Leiste"}
   reglette_aspect:        {label: "Aussehen"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "Sprachsteuerung"
   long_texts:             "Lange Texte"
   animation:              "Animation"
-  notation:               "Akkordnotation"
+  notation:               "Notenschreibung"
   layout:                 "Seitenlayout"
   general:                "Allgemein"
   systems:                "Systeme"
@@ -947,9 +947,13 @@ notation:
   it:  "italienisch (Note)"
   us:  "amerikanisch"
 
+note_char_after: "+ Note"
+
 chord_convention:
-  classic: "GROSS = AKKORD / klein = Ton"
-  minor:   "GROSS = Durakkord / klein = Mollakkord"
+  upper:   "Großbuchstaben"
+  lower:   "Kleinbuchstaben"
+  classic: ["Akkord", "Einzelne Note"]
+  minor:   ["Durakkord", "Mollakkord"]
 
 form_position:
   before: "Vor der Partitur"

@@ -710,7 +710,7 @@ prefs:
   animate:                {label: "열 때 애니메이션 시작"}
   notation_display:       {label: "코드 음이름 표시"}
   notation_input:         {label: "코드 음이름 입력"}
-  note_char:              {label: "음 앞의 기호 (텍스트)"}
+  note_char:              {label: "텍스트 내 접두사"}
   chord_convention:       {label: "화음 표기 규칙"}
   harmony_values:         {label: "화성 기본값"}
   reglette_hideable:      {label: "숨길 수 있는 막대"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "음성 명령"
   long_texts:             "긴 텍스트"
   animation:              "애니메이션"
-  notation:               "코드 표기법"
+  notation:               "음표 표기"
   layout:                 "페이지 구성"
   general:                "일반"
   systems:                "단"
@@ -946,9 +946,13 @@ notation:
   it:  "이탈리아식 (음이름)"
   us:  "미국식"
 
+note_char_after: "+ 음표"
+
 chord_convention:
-  classic: "대문자 = 화음 / 소문자 = 음"
-  minor:   "대문자 = 장화음 / 소문자 = 단화음"
+  upper:   "대문자"
+  lower:   "소문자"
+  classic: ["화음", "단음"]
+  minor:   ["장화음", "단화음"]
 
 form_position:
   before: "악보 앞"

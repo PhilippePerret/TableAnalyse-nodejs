@@ -122,3 +122,6 @@ section#preferences-panel div.type-valeur:has(span.pref-named) > label { align-s
 section#preferences-panel span.pref-named-field input.range-value { width: 2.2em !important; }
 section#preferences-panel span.pref-named-field { gap: 6px; }
 section#preferences-panel span.with-current input.range-value { width: 3.4em !important; }
+/* Menu en colonnes (#506) : libellé et verrou sur la ligne du menu, sous
+   les noms des colonnes */
+section#preferences-panel div.div-data:has(span.cm-menu) > :not(span.cm-menu) { align-self: end; }

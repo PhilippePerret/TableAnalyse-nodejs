@@ -710,7 +710,7 @@ prefs:
   animate:                {label: "Start the animation on opening"}
   notation_display:       {label: "Chord note display"}
   notation_input:         {label: "Chord note input"}
-  note_char:              {label: "Sign before a note (text)"}
+  note_char:              {label: "Prefix in text"}
   chord_convention:       {label: "Chord convention"}
   harmony_values:         {label: "Default harmony values"}
   reglette_hideable:      {label: "Retractable strip"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "Voice command"
   long_texts:             "Long texts"
   animation:              "Animation"
-  notation:               "Chord notation"
+  notation:               "Note writing"
   layout:                 "Layout"
   general:                "General"
   systems:                "Systems"
@@ -947,9 +947,13 @@ notation:
   it:  "italian (note)"
   us:  "american"
 
+note_char_after: "+ note"
+
 chord_convention:
-  classic: "CAPITAL = CHORD / lowercase = note"
-  minor:   "CAP. = Major chord / Low. = Minor chord"
+  upper:   "Upper case"
+  lower:   "Lower case"
+  classic: ["Chord", "Single note"]
+  minor:   ["Major chord", "Minor chord"]
 
 form_position:
   before: "Before the score"

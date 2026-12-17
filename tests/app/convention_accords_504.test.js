@@ -23,18 +23,18 @@ const createHar = typed => {
   return AObjet.items.find(m => !before.has(m.id))
 }
 
-T.test('préférence : libellé, choix, défaut, explication, section « Notation des accords »', async () => {
+T.test('préférence : libellé, choix, défaut, explication, section « Écriture des notes »', async () => {
   const d = PreferencesAppData.chord_convention
   T.eq(d.default, 'classic', 'défaut : convention habituelle')
-  T.eq(d.values.map(v => v.name), ['CAPITALE = ACCORD / minuscule = note', 'CAP. = Accord majeur / Min. = Accord mineur'], 'choix')
+  T.eq(d.values.map(v => v.cols), [['Accord', 'Simple note'], ['Accord majeur', 'Accord mineur']], 'choix')
   PreferencesPanel.toggle() ; await T.wait(100)
   try {
     T.ok(field(), 'dans le panneau')
     const label = field().closest('.div-data').querySelector('label')
-    T.eq(label.textContent.replace(/\s*:\s*$/, '').trim(), 'Convention pour les accords', 'libellé')
+    T.eq(label.textContent.replace(/\s*:\s*$/, '').trim(), 'Convention accords', 'libellé')
     T.ok(label.title, 'explication au survol')
     const row = field().closest('.div-data')
-    T.ok(row.previousElementSibling && row.previousElementSibling.querySelector('#pref-note_char'), 'après « Signe avant note »')
+    T.ok(row.previousElementSibling && row.previousElementSibling.querySelector('#pref-note_char'), 'après « Préfixe dans texte »')
     // Libellé sur une seule ligne, sans déborder
     const lr = label.getBoundingClientRect()
     T.ok(lr.height < 30, `libellé sur une ligne (${Math.round(lr.height)} px)`)

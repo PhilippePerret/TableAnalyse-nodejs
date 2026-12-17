@@ -710,8 +710,8 @@ prefs:
   animate:                {label: "Iniciar la animación al abrir"}
   notation_display:       {label: "Visualización de las notas de los acordes"}
   notation_input:         {label: "Entrada de las notas de los acordes"}
-  note_char:              {label: "Signo antes de una nota (texto)"}
-  chord_convention:       {label: "Convención para los acordes"}
+  note_char:              {label: "Prefijo en texto"}
+  chord_convention:       {label: "Convención acordes"}
   harmony_values:         {label: "Valores predeterminados de las armonías"}
   reglette_hideable:      {label: "Regleta ocultable"}
   reglette_aspect:        {label: "Aspecto"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "Control por voz"
   long_texts:             "Textos largos"
   animation:              "Animación"
-  notation:               "Notación de los acordes"
+  notation:               "Escritura de las notas"
   layout:                 "Maquetación"
   general:                "General"
   systems:                "Sistemas"
@@ -947,9 +947,13 @@ notation:
   it:  "italiana (nota)"
   us:  "americano"
 
+note_char_after: "+ nota"
+
 chord_convention:
-  classic: "MAYÚSCULA = ACORDE / minúscula = nota"
-  minor:   "MAY. = Acorde mayor / Min. = Acorde menor"
+  upper:   "Mayúsculas"
+  lower:   "Minúsculas"
+  classic: ["Acorde", "Nota simple"]
+  minor:   ["Acorde mayor", "Acorde menor"]
 
 form_position:
   before: "Antes de la partitura"

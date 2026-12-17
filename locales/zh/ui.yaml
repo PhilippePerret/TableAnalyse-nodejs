@@ -710,8 +710,8 @@ prefs:
   animate:                {label: "打开时启动动画"}
   notation_display:       {label: "和弦音名显示"}
   notation_input:         {label: "和弦音名输入"}
-  note_char:              {label: "音符前的符号（文本）"}
-  chord_convention:       {label: "和弦记法约定"}
+  note_char:              {label: "文本中的前缀"}
+  chord_convention:       {label: "和弦约定"}
   harmony_values:         {label: "和声的默认值"}
   reglette_hideable:      {label: "可隐藏的标尺"}
   reglette_aspect:        {label: "外观"}
@@ -803,7 +803,7 @@ prefs_groups:
   voice:                  "语音命令"
   long_texts:             "长文本"
   animation:              "动画"
-  notation:               "和弦记法"
+  notation:               "音符书写"
   layout:                 "版面"
   general:                "常规"
   systems:                "声部组"
@@ -946,9 +946,13 @@ notation:
   it:  "意大利式（唱名）"
   us:  "美式"
 
+note_char_after: "+ 音符"
+
 chord_convention:
-  classic: "大写 = 和弦 / 小写 = 音"
-  minor:   "大写 = 大三和弦 / 小写 = 小三和弦"
+  upper:   "大写"
+  lower:   "小写"
+  classic: ["和弦", "单音"]
+  minor:   ["大三和弦", "小三和弦"]
 
 form_position:
   before: "乐谱之前"

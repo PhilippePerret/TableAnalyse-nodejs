@@ -11,6 +11,7 @@ import { Current } from './Current.js'
 import { draggable } from './lib/interact.js'
 import { Panneau } from './Panneau.js'
 import { Preferences } from './Preferences.js'
+import { ColumnsMenu } from './ColumnsMenu.js'
 import { PreferencesAppData, BORDER_INTENSITY, HARMONY_VALUES, harmonyValuesFor } from './Preferences_AppData.js'
 import { Grid } from './Grid.js'
 import { Systeme } from './Systeme.js'
@@ -810,7 +811,16 @@ buildMenuSelect(params){
   div.appendChild(label)
 
   const menu = DCreate('SELECT', {id: `pref-${params.id}`})
-  div.appendChild(menu)
+  // Texte après le menu (« + note », #506) : menu et texte dans une même
+  // cellule, comme l'unité d'un champ
+  if ( params.columns ) {
+    // (menu en colonnes, #506 : le vrai menu reste, caché, dans la cellule)
+    div.appendChild(new ColumnsMenu(menu, {heads: params.columns, rows: Object.fromEntries(params.values.map(v => [v.value, v.cols]))}).obj)
+  } else if ( params.unite ) {
+    div.appendChild(DCreate('SPAN', {class:'pref-field', inner: [menu, DCreate('SPAN', {class:'pref-unit', text: params.unite})]}))
+  } else {
+    div.appendChild(menu)
+  }
 
   
   var values = params.values;
@@ -822,6 +832,8 @@ buildMenuSelect(params){
   })
   const current = Preferences.get(params.id)
   null != current && (menu.value = current)
+  // (menu en colonnes : valeur affichée)
+  menu.dispatchEvent(new Event('cm-sync'))
 
   return div
 }

@@ -32,8 +32,9 @@ T.test('sans baratin : libellés exacts, aucune description (#282)', async () =>
     T.no(next && next.classList.contains('description'), `${id} : aucune description`)
   }
   T.ok(divOf('help_format').textContent.includes('Aide (⌘ + Maj + h)'), 'libellé de l’aide')
-  T.ok(divOf('note_char').textContent.includes('Signe avant note'), 'libellé du caractère des notes')
-  T.eq([...P.querySelectorAll('#pref-note_char option')].map(o => o.textContent), ['_ (_F)', ': (:F)', '! (!F)', '^ (^F)'], 'menu du caractère des notes')
+  T.ok(divOf('note_char').textContent.includes('Préfixe dans texte'), 'libellé du caractère des notes')
+  T.eq(divOf('note_char').querySelector('span.pref-unit').textContent, '+ note', '« + note » après le menu')
+  T.eq([...P.querySelectorAll('#pref-note_char option')].map(o => o.textContent), ['_', ':', '!', '^'], 'menu du caractère des notes')
 })
 
 T.test('préférence de l’application : enregistrée hors de l’analyse', async () => {

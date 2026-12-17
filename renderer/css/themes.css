@@ -133,7 +133,8 @@ body.theme-A .panneau-ui select {
   background-color: white;
 }
 /* Menus : flèche dessinée, un peu écartée du bord droit */
-body.theme-A .panneau-ui select:not([multiple]) {
+body.theme-A .panneau-ui select:not([multiple]),
+body.theme-A .panneau-ui button.cm-button {
   appearance:       none;
   padding-right:    30px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23222' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -213,7 +214,8 @@ body.theme-B .panneau-ui select {
   color:            #3a925e;
 }
 /* Menus : flèche dessinée, un peu écartée du bord droit */
-body.theme-B .panneau-ui select:not([multiple]) {
+body.theme-B .panneau-ui select:not([multiple]),
+body.theme-B .panneau-ui button.cm-button {
   appearance:       none;
   padding-right:    30px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233a925e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -280,7 +282,8 @@ body.theme-C .panneau-ui select {
   color:            #e8e6e3;
 }
 /* Menus : flèche dessinée, un peu écartée du bord droit */
-body.theme-C .panneau-ui select:not([multiple]) {
+body.theme-C .panneau-ui select:not([multiple]),
+body.theme-C .panneau-ui button.cm-button {
   appearance:       none;
   padding-right:    30px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8e6e3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -384,3 +387,24 @@ body.theme-A .panneau-ui span.range-stepper input.range-value { width: 2.6em; ma
 /* Air au-dessus du pied de page : jamais de contenu collé aux boutons du
    bas (sauf zone des messages, qui a déjà son air) */
 body[class] .panneau-ui > :not(.panneau-msg) + div.panneau-foot { margin-top: 40px; }
+
+/* Menu en colonnes (#506, ColumnsMenu.js) : noms des colonnes au-dessus,
+   valeurs exactement dessous (même retrait que le texte du menu) */
+.panneau-ui span.cm-menu { display: inline-flex; flex-direction: column; justify-self: start; }
+.panneau-ui span.cm-menu select.cm-select { display: none; }
+.panneau-ui span.cm-head { display: flex; gap: 14px; margin: 0 0 3px; padding-left: 15px; }
+.panneau-ui span.cm-head span.cm-name { color: #777; font-size: .75em; line-height: 1.1; }
+.panneau-ui span.cm-cell { display: inline-grid; justify-items: start; }
+.panneau-ui span.cm-cell > span { grid-area: 1 / 1; white-space: nowrap; }
+.panneau-ui span.cm-cell > span.cm-sizer { visibility: hidden; height: 0; overflow: hidden; font-size: 14px; }
+.panneau-ui span.cm-field { position: relative; display: inline-block; }
+.panneau-ui button.cm-button { display: inline-flex; gap: 14px; text-align: left; }
+.panneau-ui span.cm-list { position: absolute; left: 0; top: calc(100% + 2px); z-index: 50; display: flex; flex-direction: column;
+  min-width: 100%; box-sizing: border-box; padding: 4px 0; border: 1px solid; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); font-size: 14px; }
+.panneau-ui span.cm-list.hidden { display: none; }
+.panneau-ui span.cm-list span.cm-row { display: flex; gap: 14px; padding: 4px 30px 4px 14px; cursor: default; }
+.panneau-ui span.cm-list span.cm-row.on { background-color: #2f6fde; color: white; }
+body.theme-B .panneau-ui span.cm-head { padding-left: 17px; }
+body.theme-B .panneau-ui span.cm-list span.cm-row,
+body.theme-C .panneau-ui span.cm-list span.cm-row { padding-left: 16px; }
+body.theme-C .panneau-ui span.cm-head { padding-left: 17px; }
