@@ -10,7 +10,7 @@ const groups = () => [...document.querySelectorAll('#preferences-panel div.pref-
 
 T.test('libellés des numéros de mesure', async () => {
   T.eq(labelOf('measure_line_offset'), 'Système ←→ numéros', 'distance au système')
-  T.eq(labelOf('distance_after_measure_line'), 'Numéros ←→ système suivant', 'distance au système suivant')
+  T.eq(labelOf('distance_after_measure_line'), 'Num. ←→ système suivant', 'distance au système suivant')
   T.eq(labelOf('marque_measure'), 'Taille et couleur', 'taille et couleur (#507)')
   T.eq(labelOf('color_mesure'), 'Taille et couleur', 'couleur sur la ligne de la taille')
 })

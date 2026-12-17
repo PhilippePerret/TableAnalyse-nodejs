@@ -679,7 +679,7 @@ prefs:
   marque_texte_size_1:    {label: "Tamaño de los textos grandes"}
   marque_texte_size_2:    {label: "Tamaño de los textos medianos"}
   measure_line_offset:    {label: "Sistema ←→ números"}
-  distance_after_measure_line: {label: "Números ←→ sistema siguiente"}
+  distance_after_measure_line: {label: "Núm. ←→ sistema siguiente"}
   marque_measure:         {label: "Tamaño"}
   marque_texte_size_3:    {label: "Tamaño de los textos pequeños"}
   marque_texte_size_4:    {label: "Tamaño de los textos muy pequeños"}

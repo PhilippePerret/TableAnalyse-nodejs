@@ -22,7 +22,7 @@ T.test('Numéros de mesure : « Distance », réglages en retrait, taille et cou
     T.eq(head.querySelector('label').textContent, 'Distance', '« Distance » seul')
     T.no(head.querySelector('[id^="pref-"]'), '« Distance » : aucun champ')
     T.eq(labelOf('measure_line_offset'), 'Système ←→ numéros', 'distance au système')
-    T.eq(labelOf('distance_after_measure_line'), 'Numéros ←→ système suivant', 'distance au système suivant')
+    T.eq(labelOf('distance_after_measure_line'), 'Num. ←→ système suivant', 'distance au système suivant')
     const x = el => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft)
     T.ok(x(r1.querySelector('label')) > x(head.querySelector('label')) + 8, 'premier réglage en retrait')
     T.eq(x(r2.querySelector('label')), x(r1.querySelector('label')), 'second réglage au même retrait')
