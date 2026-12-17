@@ -1000,7 +1000,7 @@ partage:
   remove: "제거"
   join_title: "공유 — 참여"
   no_share: "현재 회원님의 주소 %{email}(으)로 된 공유가 없습니다"
-  banner_given: "%{pseudo}에게 제어권을 넘김 · 읽기 전용"
+  banner_given: "%{pseudo}에게 제어권을 넘김<br>읽기 전용 상태입니다."
   takeback: "제어권 되찾기"
   banner_control: "%{pseudo}의 분석 제어권이 있습니다"
   controller: "%{pseudo}이(가) 제어 중"

@@ -1000,7 +1000,7 @@ partage:
   remove: "移除"
   join_title: "共享 — 加入"
   no_share: "目前没有发给您的地址 %{email} 的共享"
-  banner_given: "控制权已交给 %{pseudo} · 只读"
+  banner_given: "控制权已交给 %{pseudo}<br>您处于只读模式。"
   takeback: "收回控制权"
   banner_control: "您正在控制 %{pseudo} 的分析"
   controller: "由 %{pseudo} 控制"

@@ -1000,7 +1000,7 @@ partage:
   remove: "削除"
   join_title: "共有 — 参加"
   no_share: "あなたのアドレス %{email} 宛ての共有は現在ありません"
-  banner_given: "操作権を %{pseudo} に渡しました · 読み取り専用"
+  banner_given: "操作権を %{pseudo} に渡しました<br>読み取り専用です。"
   takeback: "操作権を取り戻す"
   banner_control: "%{pseudo} の分析の操作権があります"
   controller: "%{pseudo} が操作中"

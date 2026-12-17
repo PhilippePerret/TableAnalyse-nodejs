@@ -1001,7 +1001,7 @@ partage:
   remove: "Entfernen"
   join_title: "Teilen — teilnehmen"
   no_share: "Zurzeit keine Freigabe für Ihre Adresse %{email}"
-  banner_given: "Steuerung an %{pseudo} übergeben · nur lesen"
+  banner_given: "Steuerung an %{pseudo} übergeben<br>Sie sind im Lesemodus."
   takeback: "Steuerung zurücknehmen"
   banner_control: "Sie steuern die Analyse von %{pseudo}"
   controller: "gesteuert von %{pseudo}"

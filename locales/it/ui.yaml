@@ -1001,7 +1001,7 @@ partage:
   remove: "Rimuovi"
   join_title: "Condivisione — partecipa"
   no_share: "Nessuna condivisione in corso per il tuo indirizzo %{email}"
-  banner_given: "Controllo dato a %{pseudo} · sola lettura"
+  banner_given: "Controllo dato a %{pseudo}<br>Sei in sola lettura."
   takeback: "Riprendi il controllo"
   banner_control: "Hai il controllo dell'analisi di %{pseudo}"
   controller: "controllo a %{pseudo}"

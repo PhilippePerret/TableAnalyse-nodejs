@@ -1002,7 +1002,7 @@ partage:
   remove: "Retirer"
   join_title: "Partage — rejoindre"
   no_share: "Aucun partage en cours pour votre adresse %{email}"
-  banner_given: "Main passée à %{pseudo} · lecture seule"
+  banner_given: "Main passée à %{pseudo}<br>Vous êtes en lecture seule."
   takeback: "Reprendre la main"
   banner_control: "Vous avez la main sur l'analyse de %{pseudo}"
   controller: "main à %{pseudo}"

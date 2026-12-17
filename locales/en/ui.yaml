@@ -1001,7 +1001,7 @@ partage:
   remove: "Remove"
   join_title: "Sharing — join"
   no_share: "No sharing session for your address %{email}"
-  banner_given: "Control given to %{pseudo} · read only"
+  banner_given: "Control given to %{pseudo}<br>You are in read-only mode."
   takeback: "Take back control"
   banner_control: "You have control of %{pseudo}'s analysis"
   controller: "controlled by %{pseudo}"
