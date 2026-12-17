@@ -15,6 +15,10 @@ include::deplacement.adoc[]
 
 include::move-and-view.adoc[]
 
+=== Partager une analyse en direct ===
+
+Cf. section <<partage>>.
+
 include::credits.adoc[]
  
 include::export.adoc[]

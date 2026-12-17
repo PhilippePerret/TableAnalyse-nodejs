@@ -1,22 +1,5 @@
 ////
 
-MANUEL : À CORRIGER/AJOUTER
- 40. Partage : gdemander / passer / reprendre la main (`⌘ + ⇧ + s`), messages aux spectateurs, sauvegarde automatique proposée, analyse récupérée par le spectateur en fin de partage.
-  a. fenêtre première fois "Rejoindre" (pour entrer adresse mail et code de mail)
-  b. fenêtre "Rejoindre" quand adresse validée
-  c. fenêtre Analyste quand partage en cours
-  d. fenêtre Participant quand partage en cours
- 41. Préférences non décrites : 
-  a. Mise à jour automatique (« Vérifier la version »), 
-  b. Aide (format du manuel), 
-  c. Délai entre parties, 
-  d. Signe avant note, 
-  e. « Dans les textes » (mes. 12 / mesure 12), 
-  f. Tailles des lettres cerclées
-  g. Taille des numéros de note.
-1. Triez les préférences dans le bon ordre (dans le manuel)
-
-
 
 TUTORIEL : Utilisation des VARIABLES
   + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.

@@ -1,13 +1,7 @@
 [[tags-chiffrage]]
 ==== Marque d'Harmonie (chiffrage) ====
 
-Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.
-
-[options="header"]
-|====
-| Description | Code | Effet
-| Ligne de prolongation | "V --" | image:images/marques/marque-harmonie-prolongation.svg[Harmonie avec prolongation]
-|====
+Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit de la marque pour obtenir une ligne de prolongation.
 
 
 [cols="1,2", options="header"]
@@ -32,3 +26,8 @@ Les marques d'harmonie sont régis par les <<tags-align, règles d'alignement>> 
 
 Contrairement aux <<tags-accord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
 
+===== Traitement des majuscules et des minuscules =====
+
+Bien que le concepteur de cette application s'inscrive contre cette convention qui 1) ne lui semble n'avoir aucune raison d'être et 2) distingue des accords par leur genre alors qu'ils sont différents par bien d'autres aspects, il a implémenté la possibilité de choisir l'écriture avec des lettres minuscules pour les accords mineurs (p.e. « iii ») et majuscules pour les accords majeurs. Cette convention se choisit dans les <<prefs-chords-convention, préférences>>.
+
+NOTE: Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d'un accord majeur et pas un accord de quinte diminuée, ou un accord de sixte augmentée, ou un accord de 7^e^ de dominante, etc. Cette discrimination par genre, en plus de ne pas être justifiée, me semble préjudiciable à la bonne formation de la musicienne ou du musicien — qui aurait plutôt profit à bien apprendre le genre des accords en fonction des tonalités. Et la lettre « m » viendrait tout naturellement offrir une possibilité de distinction dans les cas exceptionnels.

@@ -465,6 +465,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#reload-analyse">Recharger l&#8217;analyse</a></li>
 <li><a href="#move-analyse">Déplacer/renommer l&#8217;analyse</a></li>
 <li><a href="#analyse-move-view">Se déplacer et voir l&#8217;analyse</a></li>
+<li><a href="#_partager_une_analyse_en_direct">Partager une analyse en direct</a></li>
 <li><a href="#analyse-credits">Crédits</a></li>
 <li><a href="#analyse-export">Exporter l&#8217;analyse</a></li>
 <li><a href="#analyse-tdm">Table des matières</a></li>
@@ -481,7 +482,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#tags">Les marques</a>
 <ul class="sectlevel2">
-<li><a href="#tags-types">Les types de marques</a></li>
+<li><a href="#tags-types"><strong>Tous les types de marques</strong></a></li>
 <li><a href="#tags-handing">Manipulation des marques</a></li>
 <li><a href="#tags-list">Liste des marques de l&#8217;analyse</a></li>
 <li><a href="#tags-aspect">Aspect des marques</a></li>
@@ -523,10 +524,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#commande-vocale-at-mesure">Marque à la mesure spécifiée</a></li>
 </ul>
 </li>
-<li><a href="#partage">Partage</a>
+<li><a href="#partage">Partager une analyse en direct</a>
 <ul class="sectlevel2">
-<li><a href="#_partager_une_analyse">Partager une analyse</a></li>
-<li><a href="#_suivre_une_analyse">Suivre une analyse</a></li>
+<li><a href="#analyse-share">Partager une analyse</a></li>
+<li><a href="#analyse-follow">Suivre une analyse</a></li>
 </ul>
 </li>
 <li><a href="#toolbox">La Boite à outils</a></li>
@@ -1165,6 +1166,12 @@ Vous pouvez <strong>appliquer le zoom</strong> pour augmenter la partie visible 
 <div class="paragraph">
 <p>Les marques sont alors affichées en respectant les couleurs définies dans <a href="#prefs-couleurs">les préférences (section « Couleurs »)</a>.</p>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_partager_une_analyse_en_direct">Partager une analyse en direct</h3>
+<div class="paragraph">
+<p>Cf. section <a href="#partage">Partager une analyse en direct</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2173,7 +2180,7 @@ Après déplacement, si le système était verrouillé, il se verrouille à nouv
 </div>
 </div>
 <div class="sect2">
-<h3 id="tags-types">Les types de marques</h3>
+<h3 id="tags-types"><strong>Tous les types de marques</strong></h3>
 <div class="paragraph">
 <p>On choisit le type de marque grâce à un panneau qui s&#8217;ouvre dès qu&#8217;on clique sur la table d&#8217;analyse.</p>
 </div>
@@ -3276,38 +3283,14 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 <div class="ulist">
 <ul>
 <li>
-<p>choisissez l&#8217;item « Aligner sur l&#8217;harmonie » de son <a href="#tags-contextual">menu contextuel</a>.</p>
+<p>choisissez l&#8217;item « Aligner sur l&#8217;harmonie » de son <a href="#tags-contextual">menu contextuel</a>.
+==== Marque d&#8217;Harmonie (chiffrage) ====</p>
 </li>
 </ul>
 </div>
-</div>
-</div>
-<div class="sect3">
-<h4 id="tags-chiffrage">Marque d&#8217;Harmonie (chiffrage)</h4>
 <div class="paragraph">
-<p>Comme pour l'<a href="#tags-accord">accord</a>, on peut également tirer le bord droit ou ajouter ` --` après le chiffrage pour obtenir une ligne de prolongation.</p>
+<p>Comme pour l'<a href="#tags-accord">accord</a>, on peut également tirer le bord droit de la marque pour obtenir une ligne de prolongation.</p>
 </div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Description</th>
-<th class="tableblock halign-left valign-top">Code</th>
-<th class="tableblock halign-left valign-top">Effet</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ligne de prolongation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">"V --"</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/marques/marque-harmonie-prolongation.svg" alt="Harmonie avec prolongation"></span></p></td>
-</tr>
-</tbody>
-</table>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -3346,6 +3329,7 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 </tr>
 </tbody>
 </table>
+</div>
 <div class="sect4">
 <h5 id="_aligner_une_harmonie_à_son_accord">aligner une harmonie à son accord</h5>
 <div class="paragraph">
@@ -3363,6 +3347,24 @@ Attention, une marque verrouillée ne sera jamais ajoutée à un groupe. Il faut
 <h5 id="harmonies-valeurs-defaut">Valeurs par défaut des harmonies</h5>
 <div class="paragraph">
 <p>Contrairement aux <a href="#tags-accord">accords</a> dont les valeurs s&#8217;actualisent en fonction des accords employés dans l&#8217;analyse, la listes harmonies est fixe et peut se redéfinir dans les <a href="#prefs">préférences</a>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d&#8217;une espace.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_traitement_des_majuscules_et_des_minuscules">Traitement des majuscules et des minuscules</h5>
+<div class="paragraph">
+<p>Bien que le concepteur de cette application s&#8217;inscrive contre cette convention qui 1) ne lui semble n&#8217;avoir aucune raison d&#8217;être et 2) distingue des accords par leur genre alors qu&#8217;ils sont différents par bien d&#8217;autres aspects, il a implémenté la possibilité de choisir l&#8217;écriture avec des lettres minuscules pour les accords mineurs (p.e. « iii ») et majuscules pour les accords majeurs. Cette convention se choisit dans les <a href="#prefs-chords-convention">préférences</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d&#8217;un accord majeur et pas un accord de quinte diminuée, ou un accord de sixte augmentée, ou un accord de 7<sup>e</sup> de dominante, etc. Cette discrimination par genre, en plus de ne pas être justifiée, me semble préjudiciable à la bonne formation de la musicienne ou du musicien — qui aurait plutôt profit à bien apprendre le genre des accords en fonction des tonalités. Et la lettre « m » viendrait tout naturellement offrir une possibilité de distinction dans les cas exceptionnels.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -4537,6 +4539,23 @@ On peut rendre ce cercle ou ce cadre invisible pour ne pas le voir dans l&#8217;
 <div class="sect1">
 <h2 id="chords">Les Accords</h2>
 <div class="sectionbody">
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#chord-writing">Écriture valide des accords</a></p>
+</li>
+<li>
+<p><a href="#chords-input">Entrée des accords</a></p>
+</li>
+<li>
+<p><a href="#chords-output">Affichage des accords</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="paragraph">
 <p><em>(ce qui est valide ici pour les </em>accords<em> l&#8217;est aussi pour les notes simples).</em></p>
 </div>
@@ -5708,10 +5727,24 @@ Comme pour les accords, si un silence trop long (&gt; 3 s) est placé entre les 
 </div>
 </div>
 <div class="sect1">
-<h2 id="partage">Partage</h2>
+<h2 id="partage">Partager une analyse en direct</h2>
 <div class="sectionbody">
+<div class="sidebarblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#analyse-share">Partager une analyse</a></p>
+</li>
+<li>
+<p><a href="#analyse-follow">Suivre une analyse</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="sect2">
-<h3 id="_partager_une_analyse">Partager une analyse</h3>
+<h3 id="analyse-share">Partager une analyse</h3>
 <div class="paragraph">
 <p>Vous pouvez partager à distance une analyse que vous faites en direct sur <em><strong>Table d’analyse</strong></em> de façon très simple grâce à l&#8217;outil « Partage » (« Outils &gt; Partage &gt; &#8230;&#8203; »).</p>
 </div>
@@ -5783,14 +5816,80 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </tr>
 </tbody>
 </table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Si la <a href="#prefs">sauvegarde automatique</a> n&#8217;est pas enclenchée, l&#8217;application propose de la mettre le temps de ce partage afin que les participants puissent suivre vraiment en direct. En effet, ils ne voient les changements que lorsque l&#8217;analyse est enregistrée.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quand le partage est actif mais qu&#8217;aucun(e) auditeur/trice n&#8217;est présent(e), le panneau latéral ressemble à cela :</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Puis il passe à l&#8217;aspect ci-dessous dès que le premier participant ou la première participante arrive.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/panel-lat-analyst-no-user.png" alt="panel lat analyst no user"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/panel-lat-analyst-one-user.png" alt="panel lat analyst one user"></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_demande_de_prise_de_main">Demande de prise de main</h4>
 <div class="paragraph">
-<p>Si la <a href="#prefs">sauvegarde automatique</a> n&#8217;est pas enclenchée, l&#8217;application propose de la mettre le temps de ce partage afin que les participants puissent suivre vraiment en direct. En effet, ils ne voient les changements que lorsque l&#8217;analyse est enregistrée.</p>
+<p>Au cours du partage, un auditeur ou une auditrice peut demander à prendre la main pour poursuivre l&#8217;analyse. En tant qu&#8217;analyste, vous pouvez ou non lui accorder ce privilège.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Demande d&#8217;une prise de main par un auditeur ou une auditrice.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque vous cliquez sur le bouton <span class="image"><img src="images/panneaux/partage/bouton-passer-main.png" alt="bouton passer main"></span>, l&#8217;auditeur/trice prend la main.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/2-main-asked-analyste.png" alt="2 main asked analyste"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/4-main-asked-analyste.png" alt="4 main asked analyste"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vous pouvez reprendre la main en cliquant sur le bouton <span class="image"><img src="images/panneaux/partage/bouton-reprendre-main.png" alt="bouton reprendre main"></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_fin_du_partage">Fin du partage</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">À tout moment, vous, en tant qu&#8217;analyste, pouvez mettre fin au partage en cliquant sur ce bouton :</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/bouton-finir.png" alt="bouton finir"></span></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_suivre_une_analyse">Suivre une analyse</h3>
+<h3 id="analyse-follow">Suivre une analyse</h3>
 <div class="paragraph">
-<p>Vous pouvez être spectateur ou spectatrice d&#8217;une analyse si un ou une <em>analyste</em> vous a invité(e) à suivre son analyse :</p>
+<p>Vous pouvez être spectateur ou spectatrice d&#8217;une analyse — et même prendre la main pour la poursuivre — si un ou une <em>analyste</em> vous a invité(e) à suivre son analyse. Procédure décrite rapidement :</p>
 </div>
 <div class="ulist">
 <ul>
@@ -5823,17 +5922,90 @@ Pour être en contact plus <em>serré</em> avec vos spectateurs, utilisez un moy
 </tr>
 </table>
 </div>
-<div class="sect3">
-<h4 id="_aucun_partage_en_cours">Aucun partage en cours</h4>
 <div class="paragraph">
-<p>En cas de problème, lorsque vous faites « Outils &gt; Partage &gt; Rejoindre… », si vous tombez sur ce memssage :</p>
+<p>La première fois que vous activez le menu « Outils &gt; Partage &gt; Rejoindre… », vous obtenez cette fenêtre :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 66.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top" rowspan="4"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/panel-join-identify.png" alt="panel join identify"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vous devez entrer <strong>l&#8217;adresse mail</strong> que vous avez communiquée à l&#8217;analyste qui partage son analyse en direct</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">… et le <strong>code secret</strong> qui vous a été envoyé à cette même adresse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">… puis cliquez sur le bouton « Rejoindre ».</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Si vous tombez sur un message disant qu&#8217;aucune analyse n&#8217;est partagée pour vous, c&#8217;est que vous ou l&#8217;analyse a commis une erreur. Recommencez simplement la procédure.</p>
 </div>
 <div class="paragraph">
-<p>image</p>
+<p>Sinon, vous devez voir s&#8217;afficher un panneau ressemblant à :</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 66.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/panel-join-choose.png" alt="panel join choose"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Il peut y avoir plusieurs analyses partagées en cours.<br>
+Choisissez celle que vous voulez rejoindre.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Une fois, rejointe, vous trouvez l&#8217;analyse affichée sur votre table d&#8217;analyse, telle qu&#8217;elle est chez l&#8217;analyste et ce bandeau au-dessus de votre fenêtre :</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/shared-user-window.png" alt="shared user window"></span></p></td>
+</tr>
+</tbody>
+</table>
 <div class="paragraph">
-<p>… c&#8217;est que l&#8217;analyste a sans doute mal rentrer votre adresse-mail ou que vous avez fournie une autre adresse que celle donnée pour un précédent partage.</p>
+<p>Vous pouvez suivre l&#8217;analyse établie par l&#8217;analyste.</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peut-être, à un moment, voudrez-vous prendre la main pour donner votre grain de sel. Pour ce faire, cliquez sur le bouton « Demander la main ». Votre fenêtre devient :</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/1-main-asked-user.png" alt="1 main asked user"></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Si l&#8217;analyse accepte, il vous donne la main :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vous avez maintenant la main et pouvez procéder à l&#8217;analyse vous aussi. Tous ceux qui suivent l&#8217;analyse, analyste compris(e), verront vos changements.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="images/panneaux/partage/3-main-asked-user-get-it.png" alt="3 main asked user get it"></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>L&#8217;analyste peut à tout moment reprendre simplement la main pour poursuivre son analyse.</p>
 </div>
 </div>
 </div>
@@ -7502,103 +7674,20 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit comment l&#8217;analyse doit s&#8217;afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que <em>clair de gris</em> mais plus clair que <em>commun</em>). En mode « Gris » ou « Clair de gris », on peut <em>sortir</em> la marque de ce mode grâce à l&#8217;item « Sortir du mode gris » de son <a href="#tags-contextual">menu contextuel</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-comvoc"></a><em>Micro de commande vocale</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit si le micro est ouvert lorsque l&#8217;on active la commande vocale. Cocher la case « ouvert à l&#8217;activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Mise à jour automatique</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Si cette case est cochée, l&#8217;application vérifie automatiquement si elle est à jour et vous propose, le cas échéant, d&#8217;actualiser sa version (cf. ci-dessous).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Notation des accords</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Vérifier la version</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vous pouvez forcer la vérification de la version de votre application en cliquant sur ce bouton. Si une version plus récente existe, le bouton ci-dessous se débloquera.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Entrée des notes des accords</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon dont seront tapées les notes, soit en version italienne (Do, Ré, Mi…), soit en notation batave (A, B, C…). Ce paramètre n&#8217;a <strong>aucun impact</strong> sur l&#8217;écriture des notes sur la table d&#8217;analyse.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Actualiser maintenant</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cliquez sur ce bouton pour actualiser votre application (c&#8217;est-à-dire télécharger la nouvelle version). Pour débloquer ce bouton, vous devez cliquer sur le bouton « Vérifier la version ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Affichage des notes des accords</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon dont les notes seront marquées sur la partition pour l&#8217;analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n&#8217;a <strong>aucun impact</strong> sur la façon dont sont entrées (définies) les notes dans leur boite d&#8217;édition.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-systems-distance"></a><strong>Systèmes</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Grosse section des paramètres gérant les systèmes, donc les ensembles de portées.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Verrouiller les systèmes</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Afin de <a href="#tags-pose">poser les marques</a> plus confortablement, les systèmes sont verrouillés par défaut (on nen peut pas les bouger). On peut cependant les déverrouiller ponctuellement pour les ajuster.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Largeur des systèmes</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la largeur total que prendront les systèmes. Le régler en fonction de votre écran.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Décalage haut du premier système</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit l&#8217;espace à laisser tout en haut, avant le premier système. Il peut permettre d&#8217;ajouter le titre de l&#8217;œuvre, le compositeur, etc.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance par défaut des systèmes</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la distance entre chaque système. <span class="small">Attention, cette mesure se fait par rapport à l&#8217;image et non pas par rapport à la note la plus haute ou la première ligne de la première portée. D&#8217;où la nécessité de bien découper les iamges.</span></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Espace blanc vertical maximal (sur la table)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Permet de ne jamais trop espacer les systèmes sur la table d&#8217;analyse (i.e. ce paramètre n&#8217;a aucun impact sur la sortie)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Espace blanc vertical maximal (export)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">À l&#8217;export, tous les « blancs » sont réduits au maximum pour ne pas laisser de « trous » dans les documents. La hauteur maximale de « trou » tolérée est définie par cette valeur.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Numéros de mesure</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Cette section traite de tout ce qui concerne les numéros de mesure.</em></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance entre système et numéros de mesures</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler la place sous le système, pour y poser les marques d&#8217;harmonie, les degrés harmoniques.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance entre numéros de mesures et système suivant</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler la distance qui va donc se trouver au-dessus du système pour poser le nom des accords (ou les segments et autres textes explicatifs)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Taille des numéros de mesure</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Comme son nom l&#8217;indique on peut définir ici la grosseur, à l&#8217;affichage et à l&#8217;exportation, des numéros de mesure sur la partition.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Couleur des numéros de mesure</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur héxadécimale des numéros de mesure. Vous pouvez utiliser un service comme <a href="https://htmlcolorcodes.com/fr/">Code couleur HTML</a> pour trouver votre couleur.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-magnet-tag"></a><strong>Grille et alignement</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Il est question dans cette partie de tout ce qui concerne l&#8217;alignement des marques, pour obtenir l&#8217;aspect le plus esthétique possible très rapidement.</em></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Ajuster en hauteur les marques de même type</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Si cette fonctionnalité est activée, lorsque l&#8217;on crée et que l&#8217;on déplace les marques, elles s&#8217;alignent naturellement aux autres marques de même type déjà posées sur la table, bien sûr seulement si elles se trouvent à une distance minimale définie ci-dessous.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance maximale de magnétisation des marques</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">En relation avec la préférence précédente, si la différence de hauteur d&#8217;une nouvelle marque est égale ou inférieur à cette valeur, la nouvelle marque sera alignée aux autres marques. Si, au contraire, la différence de hauteur est supérieure à cette valeur, la marque rester en place.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Pas horizontal de la grille</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer horizontalement de cette valeur.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Pas vertical de la grille</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-tags-size"></a><strong>Taille des marques</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Comme son nom l&#8217;indique, cette section permet de définir la taille par défaut de toutes les marques.</em></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Aide `⌘ + ⇧ + h`</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Détermine le format du fichier à ouvrir quand vous jouez le raccourci pour ouvrir l&#8217;aide. Trois formats sont disponibles : <code>HTML</code>, <code>PDF</code> et <code>ePub</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-marques"></a><strong>Marques</strong></p></td>
@@ -7614,6 +7703,84 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="pref-tag-suggestion"></a><em>Suggestions</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Les trois modes pour suggérer les valeurs : par menu, par panneau latéral ou pas de suggestions du tout (choisissez chaque mode pour en voir le résultat et choisir celui qui vous convient).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Notation des accords</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Saisie des notes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon dont seront tapées les notes, soit en version italienne (Do, Ré, Mi…), soit en notation batave (A, B, C…). Ce paramètre n&#8217;a <strong>aucun impact</strong> sur l&#8217;écriture des notes sur la table d&#8217;analyse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Affichage des notes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la façon dont les notes seront marquées sur la partition pour l&#8217;analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n&#8217;a <strong>aucun impact</strong> sur la façon dont sont entrées (définies) les notes dans leur boite d&#8217;édition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Préfixe dans texte</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour qu&#8217;il n&#8217;y ait pas de confusion dans les textes entre un « A » qui serait la lettre « A » et un « A » qui serait un accord (ou une note en minuscule), on ajoute un préfixe devant la lettre qui sera une note (« _A »). Vous pouvez choisir avec ce menu le préfixe à utiliser.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-chords-convention"></a><em>Convention accords</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le concepteur a permis de choisir une autre convention qui s&#8217;impose malheureusement, bien qu&#8217;il soit définitivement contre l&#8217;emploi des minuscules pour désigner des accords mineurs (« ii » = « II » mineur) — pourquoi ce régime de faveur pour ces accords-là alors 1) qu&#8217;il existe des accords de toute nature, quinte diminuée, quinte augmentés, sixte augmentée, 7<sup>e</sup> de dominante etc. et 2) qu&#8217;il considère qu&#8217;un musicien(ne) bien formé(e) doit connaitre le genre d&#8217;un accord de tel degré dans telle ou telle tonalité, sans béquille de ce genre.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-magnet-tag"></a><strong>Grille et alignement</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Il est question dans cette partie de tout ce qui concerne l&#8217;alignement des marques, pour obtenir l&#8217;aspect le plus esthétique possible très rapidement.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Alignement par type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Si cette case est cochée, les marques de même type sont automatiquement alignées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Magnétisation</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Étendue de la magnétisation. Si une marque est proche de la hauteur d&#8217;une autre de moins que cette valeur, elle sera automatiquement alignée si la préférence <em>Alignement par type</em> est cochée.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Pas horizontal de la grille</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer horizontalement de cette valeur.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Pas vertical de la grille</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer verticalement de cette valeur.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Commande vocale</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="prefs-comvoc"></a><em>Micro</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit si le micro est ouvert lorsque l&#8217;on active la commande vocale. Cocher la case « ouvert à l&#8217;activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Délai entre parties</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Temps minimal, en seconde, pour considérer que la commande ou le mot de la commande est achevée. Si la valeur est de 3 secondes, l&#8217;application attendra 3 secondes de silence avant de considérer que la commande est énoncée et qu&#8217;il faut l&#8217;exécuter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Numéros de mesure</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Cette section traite de tout ce qui concerne les numéros de mesure.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance système ←→ numéros</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler la place sous le système, pour y poser les marques d&#8217;harmonie, les degrés harmoniques.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance numéros ←→ système suivant</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pour régler la distance qui va donc se trouver au-dessus du système pour poser le nom des accords (ou les segments et autres textes explicatifs)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Taille</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comme son nom l&#8217;indique on peut définir ici la grosseur, à l&#8217;affichage et à l&#8217;exportation, des numéros de mesure sur la partition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Couleur</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur héxadécimale des numéros de mesure. Vous pouvez utiliser un service comme <a href="https://htmlcolorcodes.com/fr/">Code couleur HTML</a> pour trouver votre couleur.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Écriture dans textes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Détermine comment les mesures seront écrites quand des variables y font référence par exemple. Par exemple, si le texte contient <code>c&#8217;est {mesure(sensible)} qu&#8217;on trouve la sensible</code> et que le choix « mes. 12 » est fait ici, le texte sera transformé en « c&#8217;est mes. 113 qu&#8217;on trouve la sensible. »</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-reglette"></a><strong>Réglette des accords et harmonies</strong></p></td>
@@ -7643,8 +7810,48 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Réglage de la taille des marques sur la réglette. <em>Notez qu&#8217;il s&#8217;agit bien de la taille des marques sur la réglette seulement, pas sur l&#8217;analyse. Pour l&#8217;analyse, voir le paramètres ci-dessus, dans « Taille des marques ».</em></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Itérations minimales</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Emploi minimal (%)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu&#8217;on puisse la trouver dans la réglette.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-systems-distance"></a><strong>Systèmes</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Grosse section des paramètres gérant les systèmes, donc les ensembles de portées.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Verrouiller les systèmes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Afin de <a href="#tags-pose">poser les marques</a> plus confortablement, les systèmes sont verrouillés par défaut (on nen peut pas les bouger). On peut cependant les déverrouiller ponctuellement pour les ajuster.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Largeur des systèmes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la largeur total que prendront les systèmes. Le régler en fonction de votre écran.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur premier système</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit l&#8217;espace à laisser tout en haut, avant le premier système. Il peut permettre d&#8217;ajouter le titre de l&#8217;œuvre, le compositeur, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance entre systèmes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Définit la distance entre chaque système. <span class="small">Attention, cette mesure se fait par rapport à l&#8217;image et non pas par rapport à la note la plus haute ou la première ligne de la première portée. D&#8217;où la nécessité de bien découper les iamges.</span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Blanc maximal (table)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permet de ne jamais trop espacer les systèmes sur la table d&#8217;analyse (i.e. ce paramètre n&#8217;a aucun impact sur la sortie)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Blanc maximal (export)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">À l&#8217;export, tous les « blancs » sont réduits au maximum pour ne pas laisser de « trous » dans les documents. La hauteur maximale de « trou » tolérée est définie par cette valeur.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="pref-tags-size"></a><strong>Taille des marques</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Comme son nom l&#8217;indique, cette section permet de définir la taille par défaut de toutes les marques.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-forme"></a><strong>Forme</strong></p></td>
@@ -7653,15 +7860,15 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">__Préférences concernant la forme, la structure de la pièce et sa construction sur la table d&#8217;analyse ainsi que l&#8217;aspect des marques au cours de la partition.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur des marques de parties</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur marques « Partie »</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit à quelle hauteur les marques de <em>Parties</em> vont s&#8217;afficher par défaut. Si ce sont des portions type « cadres », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur des marques de section</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur marques « Section »</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit à quelle hauteur les marques de <em>Section</em> vont s&#8217;afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur des marques de segment</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur marques « Segment »</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Définit à quelle hauteur des marques de <em>Segment</em> vont s&#8217;afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.</p></td>
 </tr>
 <tr>
@@ -7669,13 +7876,35 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Détermine si la forme doit être construite avant l&#8217;analyse ou après. Notez qu&#8217;une fois construite, elle se construit toujours au même endroit ensuite. Pour la construire ailleurs, il faut détruire la construction présente.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Mise en page</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-long-texts"></a><strong>Textes longs</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut régler dans cette partie l&#8217;aspect général des longs textes. Le propriétés sont suffisamment connues pour ne pas avoir à toutes les détailler.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Gouttière</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C&#8217;est l&#8217;espace horizontal entre deux colonnes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Césures</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Concene les coupure des mots en fin de phrase. Souvent pour un meilleur aspect, il vaut mieux les décider manuellement.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Veuves et orphelines</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ligne qui se retrouve seule en haut (veuves) ou en bas (orphelines) de page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Traits</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Détemine l&#8217;aspect du trait autour du texte, au besoin. Les marges permettent alors de définir la distance entre le texte et les traits.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Mise en page</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">__Préférence concernant l&#8217;aspect des titres sur la table et lors de l&#8217;exportation en PDF ou en SVG.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut régler dans cette les marques de type « Mise en forme » qui permettent d&#8217;écrire des titres sur la table d&#8217;analyse.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">On peut régler dans cette partie les marques de type « Mise en forme » qui permettent d&#8217;écrire des titres sur la table d&#8217;analyse.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Police</p></td>
@@ -7694,56 +7923,10 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top"><p class="tableblock">Espace blanc laissé au-dessous du titre, mais seulement à l&#8217;export en PDF ou SVG, pas sur la table d&#8217;analyse.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-long-texts"></a><strong>Textes longs</strong></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences concernant les textes longs (certaines concernant aussi les textes de tout type)</em></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Police</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Choix de la police et de la taille par défaut.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Interlignage</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Taille de l&#8217;interligne.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Alignement</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alignement par défaut du texte.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Identation première ligne</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Indentation de la première ligne d&#8217;un paragraphe.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Césures</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cochez cette case pour que les césures de texte soient traitées.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Marges</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Marges, mais seulement à l&#8217;intérieur du bloc de texte.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Colonnes</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Réglez ce paramètre si le texte doit toujours être présenté dans des colonnes.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Veuves et orphelines</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Traitement des lignes isolées.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Traits</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Aspect du traits entourant le texte, s&#8217;il en possède un.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Couleur</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Couleur du texte.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Traits</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences concernant tous les traits utilisables pour l&#8217;analyse, cadre et autres cercles.</em></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences concernant tous les traits utilisables pour l&#8217;analyse, trait de cercle, trait de cadre simple, trait de cellule musicale, de cadre de texte, de cadre de motif, trait de segment, trait d&#8217;emprunt, trait de cadence, contour du type de note, trait de portion cadre, bordure de numéro de mesure et cercle autour de lettre dans une « note de texte ».</em></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>Épaisseur</em></p></td>
@@ -7757,27 +7940,29 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="prefs-couleurs"></a><strong>Couleurs</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences pour régler toutes les couleurs</em></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences pour régler la couleur de tous les éléments coloriables</em></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Lorsque des éléments sont mis en couleur, il ne faut pas oublier de cocher la case « Export en couleur » dans le panneau de l&#8217;export pour que ces couleurs soient exportées.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Lorsque des éléments sont mis en couleur, il ne faut pas oublier<br>
+– d&#8217;activer l&#8217;option « Options &gt; Version couleur » pour voir l&#8217;analyse en couleur<br>
+– de cocher la case « Export en couleur » dans le panneau de l&#8217;export pour que ces couleurs soient exportées si on le désire.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Fenêtre</strong></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>Fenêtre à l&#8217;ouverture</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Pour définir le comportement de la fenêtre de la table d&#8217;analyse</em></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Largeur de la fenêtre à l&#8217;ouverture</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Largeur de la fenêtre</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir explicitement la taille de la fenêtre quand on ouvre la table d&#8217;analyse. Par défaut (vide), la taille sera ajustée à la partition, à la largeur des systèmes. On peut appliquer la largeur actuelle en cliquant sur le bouton « Largeur actuelle ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur de la fenêtre à l&#8217;ouverture</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Hauteur de la fenêtre</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pour définir explicitement la hauteur de la fenêtre quand on ouvre la table d&#8217;analyse. Par défaut (vide), il n&#8217;y a pas de taille définie, c&#8217;est la taille « naturelle » qui est utilisées. On peut appliquer la hateur actuelle en cliquant sur le bouton « Hauteur actuelle ».</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Scroll à l&#8217;ouverture</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Scroll</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">On peut définir un scroll à appliquer à l&#8217;ouverture. On peut prendre la valeur actuelle en cliquant sur le bouton « Scroll actuel ».</p></td>
 </tr>
 <tr>
@@ -7787,7 +7972,7 @@ La « position » indiquée ci-dessous correspond à une position <em>naturell
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><em>Préférences pour tout ce qui relève de l&#8217;animation</em></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Animer l&#8217;animation à l&#8217;ouverture</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Lancer à l&#8217;ouverture</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Si cette case est cochée, à l&#8217;ouverture de la table, l&#8217;animation se mettra toujours en action.</p></td>
 </tr>
 <tr>

@@ -1,6 +1,12 @@
 [[partage]]
-== Partage ==
+== Partager une analyse en direct ==
 
+****
+* <<analyse-share>>
+* <<analyse-follow>>
+****
+
+[[analyse-share]]
 === Partager une analyse ===
 
 Vous pouvez partager à distance une analyse que vous faites en direct sur __**Table d’analyse**__ de façon très simple grâce à l'outil « Partage » (« Outils > Partage > ... »).
@@ -34,11 +40,41 @@ NOTE: Pour être en contact plus __serré__ avec vos spectateurs, utilisez un mo
 
 |===
 
-Si la <<prefs, sauvegarde automatique>> n'est pas enclenchée, l'application propose de la mettre le temps de ce partage afin que les participants puissent suivre vraiment en direct. En effet, ils ne voient les changements que lorsque l'analyse est enregistrée.
+NOTE: Si la <<prefs, sauvegarde automatique>> n'est pas enclenchée, l'application propose de la mettre le temps de ce partage afin que les participants puissent suivre vraiment en direct. En effet, ils ne voient les changements que lorsque l'analyse est enregistrée.
 
+[cols="1,1"]
+|===
+| Quand le partage est actif mais qu'aucun(e) auditeur/trice n'est présent(e), le panneau latéral ressemble à cela :
+| Puis il passe à l'aspect ci-dessous dès que le premier participant ou la première participante arrive.
+| image:images/panneaux/partage/panel-lat-analyst-no-user.png[]
+| image:images/panneaux/partage/panel-lat-analyst-one-user.png[]
+|===
+
+==== Demande de prise de main ====
+
+Au cours du partage, un auditeur ou une auditrice peut demander à prendre la main pour poursuivre l'analyse. En tant qu'analyste, vous pouvez ou non lui accorder ce privilège.
+
+[cols="1,1"]
+|===
+| Demande d'une prise de main par un auditeur ou une auditrice.
+| Lorsque vous cliquez sur le bouton image:images/panneaux/partage/bouton-passer-main.png[], l'auditeur/trice prend la main.
+| image:images/panneaux/partage/2-main-asked-analyste.png[]
+| image:images/panneaux/partage/4-main-asked-analyste.png[]
+|
+| Vous pouvez reprendre la main en cliquant sur le bouton image:images/panneaux/partage/bouton-reprendre-main.png[]
+|===
+
+==== Fin du partage ====
+[cols="1,1"]
+|===
+| À tout moment, vous, en tant qu'analyste, pouvez mettre fin au partage en cliquant sur ce bouton :
+| image:images/panneaux/partage/bouton-finir.png[]
+|===
+
+[[analyse-follow]]
 === Suivre une analyse ===
 
-Vous pouvez être spectateur ou spectatrice d'une analyse si un ou une __analyste__ vous a invité(e) à suivre son analyse :
+Vous pouvez être spectateur ou spectatrice d'une analyse — et même prendre la main pour la poursuivre — si un ou une __analyste__ vous a invité(e) à suivre son analyse. Procédure décrite rapidement :
 
 * relevez le courriel qui vous a été envoyé (et contient un code d'identification),
 * activez le menu « Outils > Partage > Rejoindre… »,
@@ -49,10 +85,49 @@ Vous êtes alors __branché(e)__ à l'analyse et pouvez la suivre en direct.
 
 NOTE: À la fin du partage, vous gardez l'analyse sur votre table et pouvez tout à fait la sauver pour la compléter ou la partager à votre tour !
 
-==== Aucun partage en cours ====
+La première fois que vous activez le menu « Outils > Partage > Rejoindre… », vous obtenez cette fenêtre :
 
-En cas de problème, lorsque vous faites « Outils > Partage > Rejoindre… », si vous tombez sur ce memssage :
+[cols="2,1"]
+|===
+.4+^| image:images/panneaux/partage/panel-join-identify.png[]
+| Vous devez entrer **l'adresse mail** que vous avez communiquée à l'analyste qui partage son analyse en direct
+| … et le **code secret** qui vous a été envoyé à cette même adresse. 
+| … puis cliquez sur le bouton « Rejoindre ».
+|===
 
-image
+Si vous tombez sur un message disant qu'aucune analyse n'est partagée pour vous, c'est que vous ou l'analyse a commis une erreur. Recommencez simplement la procédure.
 
-… c'est que l'analyste a sans doute mal rentrer votre adresse-mail ou que vous avez fournie une autre adresse que celle donnée pour un précédent partage.
+Sinon, vous devez voir s'afficher un panneau ressemblant à : 
+
+[cols="2,1"]
+|===
+^| image:images/panneaux/partage/panel-join-choose.png[]
+| Il peut y avoir plusieurs analyses partagées en cours. +
+Choisissez celle que vous voulez rejoindre.
+|===
+
+[cols="2,3"]
+|===
+| Une fois, rejointe, vous trouvez l'analyse affichée sur votre table d'analyse, telle qu'elle est chez l'analyste et ce bandeau au-dessus de votre fenêtre :
+| image:images/panneaux/partage/shared-user-window.png[]
+|===
+
+Vous pouvez suivre l'analyse établie par l'analyste.
+
+[cols="2,3"]
+|===
+| Peut-être, à un moment, voudrez-vous prendre la main pour donner votre grain de sel. Pour ce faire, cliquez sur le bouton « Demander la main ». Votre fenêtre devient :
+| image:images/panneaux/partage/1-main-asked-user.png[]
+|===
+
+Si l'analyse accepte, il vous donne la main : 
+
+[cols="2,3"]
+|===
+| Vous avez maintenant la main et pouvez procéder à l'analyse vous aussi. Tous ceux qui suivent l'analyse, analyste compris(e), verront vos changements.
+| image:images/panneaux/partage/3-main-asked-user-get-it.png[]
+|===
+
+L'analyste peut à tout moment reprendre simplement la main pour poursuivre son analyse.
+
+
