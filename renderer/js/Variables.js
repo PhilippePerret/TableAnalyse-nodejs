@@ -188,8 +188,11 @@ export class Variables {
   // system, page ; préférence « Dans les textes », measure_in_texts)
   static refText(kind, txt, several){
     const K = {measure: ['measures_abbr', 'measure_word', 'measures_word'], system: ['system_abbr', 'system_word', 'systems_word'], page: ['page_abbr', 'page_word', 'pages_word']}[kind]
-    const word = pref('measure_in_texts') != 'full' ? K[0] : (several ? K[2] : K[1])
-    return `${t(`ui.variables.${word}`)} ${txt}`
+    const mode = pref('measure_in_texts')
+    const word = mode != 'full' ? K[0] : (several ? K[2] : K[1])
+    // (« mes 12 » : abréviation sans son point, #507)
+    const w = t(`ui.variables.${word}`)
+    return `${mode == 'abbr_nodot' ? w.replace(/\.$/, '') : w} ${txt}`
   }
 
   /**

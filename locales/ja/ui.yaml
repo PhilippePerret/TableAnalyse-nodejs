@@ -616,16 +616,16 @@ dialogs:
 # 分析の環境設定（ラベルと説明）
 prefs:
   form_position:          {label: "形式の作成"}
-  form_height_1:          {label: "部マークの高さ"}
-  form_height_2:          {label: "セクションマークの高さ"}
-  form_height_3:          {label: "セグメントマークの高さ"}
+  form_height_1:          {label: "「部」マークの高さ"}
+  form_height_2:          {label: "「セクション」マークの高さ"}
+  form_height_3:          {label: "「セグメント」マークの高さ"}
   theme:                  {label: "分析の外観"}
   lock_systems:           {label: "段をロック"}
   grid_horizontal_space:  {label: "グリッドの横の間隔"}
   grid_vertical_space:    {label: "グリッドの縦の間隔"}
   systeme_width:          {label: "段の幅"}
-  top_first_system:       {label: "最初の段の上の位置"}
-  distance_systemes:      {label: "段の既定の間隔"}
+  top_first_system:       {label: "最初の段の高さ"}
+  distance_systemes:      {label: "段の間隔"}
   max_table_blank:        {label: "垂直方向の最大余白（テーブル）"}
   layout_title_1_font: {label: "レベル 1 の見出しのフォント"}
   layout_title_1_size: {label: "レベル 1 の見出しのサイズ"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "保続音のサイズ"}
   marque_texte_size_1:    {label: "大きいテキストのサイズ"}
   marque_texte_size_2:    {label: "中くらいのテキストのサイズ"}
-  measure_line_offset:    {label: "距離 段 ←→ 小節番号"}
-  distance_after_measure_line: {label: "距離 小節番号 ←→ 次の段"}
-  marque_measure:         {label: "小節番号のサイズ"}
+  measure_line_offset:    {label: "段 ←→ 番号"}
+  distance_after_measure_line: {label: "番号 ←→ 次の段"}
+  marque_measure:         {label: "サイズ"}
   marque_texte_size_3:    {label: "小さいテキストのサイズ"}
   marque_texte_size_4:    {label: "とても小さいテキストのサイズ"}
   marque_partie_size:     {label: "部のサイズ"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "ウインドウの幅"}
   window_height:          {label: "ウインドウの高さ"}
   last_scroll:            {label: "スクロール位置"}
-  color_mesure:           {label: "小節番号の色"}
-  measure_in_texts:       {label: "テキスト内"}
+  color_mesure:           {label: "色"}
+  measure_in_texts:       {label: "テキスト内の表記"}
+  measure_distance:       {label: "距離"}
+  measure_size_color:     {label: "サイズと色"}
   color_accords:          {label: "コードネーム"}
   color_harmonie:         {label: "和声記号"}
   color_mark_parties:     {label: "部分のマーク"}
@@ -1240,6 +1242,8 @@ prefs_titles:
   marque_measure: "小節番号の大きさ"
   color_mesure: "小節番号の色"
   measure_in_texts: "テキスト内で、マーク {mesure(a|1)} を小節番号に置き換えます"
+  measure_distance: "小節番号と段の間の距離"
+  measure_size_color: "小節番号のサイズと色"
   adjust_same_mark: "近くにある同じ種類のマークに高さを揃えます"
   snap_for_adjust_pos: "マークが他に揃う最大の高さの差"
   grid_horizontal_space: "グリッド表示時のマークの横方向の刻み"

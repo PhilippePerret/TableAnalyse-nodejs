@@ -616,16 +616,16 @@ dialogs:
 # Preferencias del análisis (etiqueta y precisión)
 prefs:
   form_position:          {label: "Construcción de la forma"}
-  form_height_1:          {label: "Altura de las marcas de parte"}
-  form_height_2:          {label: "Altura de las marcas de sección"}
-  form_height_3:          {label: "Altura de las marcas de segmento"}
+  form_height_1:          {label: "Altura marcas « Parte »"}
+  form_height_2:          {label: "Altura marcas « Sección »"}
+  form_height_3:          {label: "Altura marcas « Segmento »"}
   theme:                  {label: "Aspecto del análisis"}
   lock_systems:           {label: "Bloquear los sistemas"}
   grid_horizontal_space:  {label: "Paso horizontal de la cuadrícula"}
   grid_vertical_space:    {label: "Paso vertical de la cuadrícula"}
   systeme_width:          {label: "Anchura de los sistemas"}
-  top_first_system:       {label: "Desplazamiento superior del primer sistema"}
-  distance_systemes:      {label: "Distancia por defecto de los sistemas"}
+  top_first_system:       {label: "Altura primer sistema"}
+  distance_systemes:      {label: "Distancia entre sistemas"}
   max_table_blank:        {label: "Espacio en blanco vertical máximo (mesa)"}
   layout_title_1_font: {label: "Fuente de los títulos de nivel 1"}
   layout_title_1_size: {label: "Tamaño de los títulos de nivel 1"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "Tamaño de los pedales"}
   marque_texte_size_1:    {label: "Tamaño de los textos grandes"}
   marque_texte_size_2:    {label: "Tamaño de los textos medianos"}
-  measure_line_offset:    {label: "Distancia sistema ←→ núm. compases"}
-  distance_after_measure_line: {label: "Distancia núm. compases ←→ sist. siguiente"}
-  marque_measure:         {label: "Tamaño de los números de compás"}
+  measure_line_offset:    {label: "Sistema ←→ números"}
+  distance_after_measure_line: {label: "Números ←→ sistema siguiente"}
+  marque_measure:         {label: "Tamaño"}
   marque_texte_size_3:    {label: "Tamaño de los textos pequeños"}
   marque_texte_size_4:    {label: "Tamaño de los textos muy pequeños"}
   marque_partie_size:     {label: "Tamaño de las partes"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "Anchura de la ventana"}
   window_height:          {label: "Altura de la ventana"}
   last_scroll:            {label: "Desplazamiento"}
-  color_mesure:           {label: "Color de los números de compás"}
-  measure_in_texts:       {label: "En los textos"}
+  color_mesure:           {label: "Color"}
+  measure_in_texts:       {label: "Escritura en textos"}
+  measure_distance:       {label: "Distancia"}
+  measure_size_color:     {label: "Tamaño y color"}
   color_accords:          {label: "Nombres de acordes"}
   color_harmonie:         {label: "Cifrados armónicos"}
   color_mark_parties:     {label: "Marcas de parte"}
@@ -1241,6 +1243,8 @@ prefs_titles:
   marque_measure: "Tamaño de los números de compás"
   color_mesure: "Color de los números de compás"
   measure_in_texts: "En los textos, sustitución de la marca {mesure(a|1)} por el número de compás"
+  measure_distance: "Distancias entre números de compás y sistemas"
+  measure_size_color: "Tamaño y color de los números de compás"
   adjust_same_mark: "Alinea en altura una marca con las marcas cercanas del mismo tipo"
   snap_for_adjust_pos: "Diferencia de altura máxima para que una marca se alinee con las demás"
   grid_horizontal_space: "Paso horizontal de las marcas cuando se muestra la cuadrícula"

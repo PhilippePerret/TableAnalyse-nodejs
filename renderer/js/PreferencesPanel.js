@@ -393,6 +393,7 @@ build(){
     if ( group.id == 'long_texts' ) return this.buildLongTextRows(o)
     if ( group.id == 'lines' )  return this.buildLinesRows(o)
     if ( group.id == 'marks' )  return this.buildMarksRows(o)
+    if ( group.id == 'measures' ) return this.buildMeasuresRows(o, prefs)
     prefs.forEach(dp => {
       this.buildPref(o, dp)
       dp.id == 'auto_update' && o.appendChild(this.buildVersionRow())
@@ -570,6 +571,8 @@ buildLongTextRows(o){
   // (suite d'une ligne, réglage nommé en tête de la colonne des réglages,
   // comme « taille » dans « Mise en page », #440)
   const sub = n => DCreate('LABEL', {class: 'sub', text: n})
+  // (nom d'un second réglage sur la ligne, sans largeur fixe, #507)
+  const inlineSub = n => DCreate('LABEL', {class: 'sub inline', text: n})
   const row = (label, keys, items) => DCreate('DIV', {class: 'div-data type-valeur lt-row own-lock', inner: [
       DCreate('LABEL', {text: label}), DCreate('SPAN', {class: 'pref-field', inner: items})
     , this.buildLock(keys.map(k => `long_text_${k}`))
@@ -620,13 +623,43 @@ buildLongTextRows(o){
     , row(L('indent'), ['indent'], [stepper('indent', {max: 300}), unit('px')])
     , row(L('hyphens'), ['hyphens'], [hyphens])
     , row(L('margins'), ['padding'], [padding.obj, unit('px')])
-    , row(L('columns'), ['columns'], [stepper('columns', {min: 1, max: 12, width: '2em'})])
-    , row('', ['gutter'], [sub(L('gutter')), stepper('gutter', {max: 200}), unit('px')])
+    // (gouttière sur la ligne des colonnes, #507)
+    , row(L('columns'), ['columns', 'gutter'], [stepper('columns', {min: 1, max: 12, width: '2em'}), inlineSub(L('gutter')), stepper('gutter', {max: 200, width: '2em'}), unit('px')])
     , row(L('widows_orphans'), ['widows'], [sub(L('widows')), stepper('widows', {min: 1, max: 9, width: '2em'})])
     , row('', ['orphans'], [sub(L('orphans')), stepper('orphans', {min: 1, max: 9, width: '2em'})])
     , row(L('traits'), ['line', 'border'], [line, stepper('border', {max: 20, width: '2em'}), unit('px')])
     , row(L('color'), ['color'], [picker, colorField])
   ].forEach(r => o.appendChild(r))
+}
+
+/**
+ * Numéros de mesure (#507) : « Distance » seul, puis ses deux réglages
+ * en retrait ; taille et couleur sur une même ligne (« Taille et
+ * couleur », un cadenas pour les deux) ; « Écriture dans textes »
+ */
+buildMeasuresRows(o, prefs){
+  const tmp = DCreate('DIV')
+  prefs.forEach(dp => this.buildPref(tmp, dp))
+  const rowOf = id => tmp.querySelector(`#pref-${id}`).closest('.div-data')
+  // « Distance »
+  o.appendChild(DCreate('DIV', {class: 'div-data type-valeur own-lock pref-head-row', inner: [
+      DCreate('LABEL', {text: t('ui.prefs.measure_distance.label'), 'data-title-key': 'measure_distance'}), DCreate('SPAN'), DCreate('SPAN', {class: 'pref-lock-none'})
+  ]}))
+  ;['measure_line_offset', 'distance_after_measure_line'].forEach(id => {
+    const r = rowOf(id) ; r.classList.add('pref-indent') ; o.appendChild(r)
+  })
+  // Taille et couleur
+  const size = rowOf('marque_measure'), color = rowOf('color_mesure')
+  const sizeLabel = size.querySelector('label')
+  sizeLabel.textContent = t('ui.prefs.measure_size_color.label')
+  sizeLabel.dataset.titleKey = 'measure_size_color'
+  const cell = size.querySelector('span.pref-field')
+  cell.classList.add('pref-pair')
+  ;[...color.querySelector('span.pref-field').childNodes].forEach(n => cell.appendChild(n))
+  size.classList.add('own-lock')
+  size.appendChild(this.buildLock(['marque_measure', 'color_mesure']))
+  o.appendChild(size)
+  o.appendChild(rowOf('measure_in_texts'))
 }
 
 /**
@@ -638,7 +671,11 @@ buildLongTextRows(o){
 applyTitles(o){
   const T = (k, p) => { const v = t(`ui.prefs_titles.${k}`, p) ; return v == `ui.prefs_titles.${k}` ? null : v }
   const keyOf = el => {
+    // (libellé propre à une ligne composée, #507)
+    if ( el.dataset.titleKey ) return el.dataset.titleKey
     if ( el.htmlFor ) return el.htmlFor.replace(/^pref-/, '')
+    // (nom d'un second réglage sur la ligne : celui du champ qui le suit)
+    if ( el.classList.contains('inline') ) { const f = el.nextElementSibling && el.nextElementSibling.querySelector('[id^="pref-"]') ; return f ? f.id.replace(/^pref-/, '') : null }
     const box = el.closest('span.pref-named') || el.parentNode
     let f = box.querySelector('[id^="pref-"]')
     if ( !f ) { const r = box.querySelector('input[type="radio"][name^="pref-"]') ; return r ? r.name.replace(/^pref-/, '') : null }
@@ -674,10 +711,31 @@ buildLayoutRows(o){
   const S = k => t(`ui.prefs_rows.${k}`)
   ;[1, 2, 3].forEach(n => {
     this.subRow(o, `layout_title_${n}_font`,   t('ui.prefs_layout.level', {n}), S('font'))
+    this.fontMenuFor(o, `layout_title_${n}_font`)
     this.subRow(o, `layout_title_${n}_size`,   '', S('size'))
     this.subRow(o, `layout_title_${n}_before`, '', S('before'))
     this.subRow(o, `layout_title_${n}_after`,  '', S('after'))
   })
+}
+
+// Police d'un titre : menu des polices (celles de l'analyse, puis celles
+// du système), à la place du champ (même identifiant, « input » comme
+// le champ : enregistrement et styles aussitôt), #507
+fontMenuFor(o, key){
+  const field = o.querySelector(`#pref-${key}`)
+  if ( !field ) return
+  const menu = DCreate('SELECT', {id: field.id, class: 'pref-font-menu'})
+  const fill = fams => {
+    const cur = String(Preferences.get(key) || '')
+    menu.innerHTML = ''
+    const all = [...Fonts.analyse.map(f => f.family), ...fams]
+    cur && !all.includes(cur) && all.unshift(cur)
+    ;[...new Set(all)].forEach(f => menu.appendChild(DCreate('OPTION', {value: f, text: f})))
+    menu.value = cur
+  }
+  fill([])
+  Fonts.systemFamilies().then(fill)
+  field.replaceWith(menu)
 }
 
 // Traits (section « Traits », #403) : épaisseur et intensité sur une
@@ -1028,7 +1086,15 @@ buildInputText(params){
   // suite l'analyse ouverte. Inutile pour les styles (taille,
   // épaisseur…), appliqués à chaque frappe (cf. prepareOnChangeMethods)
   const live = params.selector && !params.border && 'function' != typeof this[`onApply_${params.id}`]
-  if ( params.apply && !live ) {
+  if ( params.apply && !live && params.liveApply ) {
+    // (sans « Appliquer » : appliqué dès que la valeur est complète, #507)
+    listen(field, 'input', () => {
+      if ( !/^#?[0-9a-f]{6}$/i.test(field.value) ) return
+      const old = Preferences.get(params.id)
+      Preferences.saveData(params.id, field.value)
+      this.apply(params.id, old)
+    })
+  } else if ( params.apply && !live ) {
     const btn = DCreate('BUTTON', {class:'btn-apply', text: t('ui.buttons.apply')})
     listen(btn, 'click', (e) => {
       stopEvent(e)

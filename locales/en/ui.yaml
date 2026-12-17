@@ -616,16 +616,16 @@ dialogs:
 # Analysis preferences (label and precision)
 prefs:
   form_position:          {label: "Form construction"}
-  form_height_1:          {label: "Height of part marks"}
-  form_height_2:          {label: "Height of section marks"}
-  form_height_3:          {label: "Height of segment marks"}
+  form_height_1:          {label: "Height of “Part” marks"}
+  form_height_2:          {label: "Height of “Section” marks"}
+  form_height_3:          {label: "Height of “Segment” marks"}
   theme:                  {label: "Look of the analysis"}
   lock_systems:           {label: "Lock systems"}
   grid_horizontal_space:  {label: "Horizontal grid step"}
   grid_vertical_space:    {label: "Vertical grid step"}
   systeme_width:          {label: "Width of the systems"}
-  top_first_system:       {label: "Top offset of the first system"}
-  distance_systemes:      {label: "Default space between systems"}
+  top_first_system:       {label: "Height of first system"}
+  distance_systemes:      {label: "Distance between systems"}
   max_table_blank:        {label: "Maximum vertical blank space (table)"}
   layout_title_1_font: {label: "Font of level 1 titles"}
   layout_title_1_size: {label: "Size of level 1 titles"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "Size of pedals"}
   marque_texte_size_1:    {label: "Size of large texts"}
   marque_texte_size_2:    {label: "Size of medium texts"}
-  measure_line_offset:    {label: "Distance system ←→ measure nos."}
-  distance_after_measure_line: {label: "Distance measure nos. ←→ next sys."}
-  marque_measure:         {label: "Size of measure numbers"}
+  measure_line_offset:    {label: "System ←→ numbers"}
+  distance_after_measure_line: {label: "Numbers ←→ next system"}
+  marque_measure:         {label: "Size"}
   marque_texte_size_3:    {label: "Size of small texts"}
   marque_texte_size_4:    {label: "Size of very small texts"}
   marque_partie_size:     {label: "Size of parts"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "Window width"}
   window_height:          {label: "Window height"}
   last_scroll:            {label: "Scroll"}
-  color_mesure:           {label: "Color of measure numbers"}
-  measure_in_texts:       {label: "In texts"}
+  color_mesure:           {label: "Color"}
+  measure_in_texts:       {label: "Writing in texts"}
+  measure_distance:       {label: "Distance"}
+  measure_size_color:     {label: "Size and color"}
   color_accords:          {label: "Chord names"}
   color_harmonie:         {label: "Harmonic figures"}
   color_mark_parties:     {label: "Part marks"}
@@ -1241,6 +1243,8 @@ prefs_titles:
   marque_measure: "Size of the bar numbers"
   color_mesure: "Color of the bar numbers"
   measure_in_texts: "In texts, replacement of the mark {mesure(a|1)} by the bar number"
+  measure_distance: "Distances between measure numbers and systems"
+  measure_size_color: "Size and color of measure numbers"
   adjust_same_mark: "Aligns a mark vertically with nearby marks of the same type"
   snap_for_adjust_pos: "Maximum height difference for a mark to align with the others"
   grid_horizontal_space: "Horizontal step of the marks when the grid is shown"

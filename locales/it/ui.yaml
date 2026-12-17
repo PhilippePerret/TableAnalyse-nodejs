@@ -616,16 +616,16 @@ dialogs:
 # Preferenze dell'analisi (etichetta e precisazione)
 prefs:
   form_position:          {label: "Costruzione della forma"}
-  form_height_1:          {label: "Altezza delle marche di parte"}
-  form_height_2:          {label: "Altezza delle marche di sezione"}
-  form_height_3:          {label: "Altezza delle marche di segmento"}
+  form_height_1:          {label: "Altezza marche « Parte »"}
+  form_height_2:          {label: "Altezza marche « Sezione »"}
+  form_height_3:          {label: "Altezza marche « Segmento »"}
   theme:                  {label: "Aspetto dell'analisi"}
   lock_systems:           {label: "Blocca i sistemi"}
   grid_horizontal_space:  {label: "Passo orizzontale della griglia"}
   grid_vertical_space:    {label: "Passo verticale della griglia"}
   systeme_width:          {label: "Larghezza dei sistemi"}
-  top_first_system:       {label: "Scostamento superiore del primo sistema"}
-  distance_systemes:      {label: "Distanza predefinita dei sistemi"}
+  top_first_system:       {label: "Altezza primo sistema"}
+  distance_systemes:      {label: "Distanza tra sistemi"}
   max_table_blank:        {label: "Spazio vuoto verticale massimo (tavolo)"}
   layout_title_1_font: {label: "Carattere dei titoli di livello 1"}
   layout_title_1_size: {label: "Dimensione dei titoli di livello 1"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "Dimensione dei pedali"}
   marque_texte_size_1:    {label: "Dimensione dei testi grandi"}
   marque_texte_size_2:    {label: "Dimensione dei testi medi"}
-  measure_line_offset:    {label: "Distanza sistema ←→ num. battute"}
-  distance_after_measure_line: {label: "Distanza num. battute ←→ sist. seguente"}
-  marque_measure:         {label: "Dimensione dei numeri di battuta"}
+  measure_line_offset:    {label: "Sistema ←→ numeri"}
+  distance_after_measure_line: {label: "Numeri ←→ sistema seguente"}
+  marque_measure:         {label: "Dimensione"}
   marque_texte_size_3:    {label: "Dimensione dei testi piccoli"}
   marque_texte_size_4:    {label: "Dimensione dei testi molto piccoli"}
   marque_partie_size:     {label: "Dimensione delle parti"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "Larghezza della finestra"}
   window_height:          {label: "Altezza della finestra"}
   last_scroll:            {label: "Scorrimento"}
-  color_mesure:           {label: "Colore dei numeri di battuta"}
-  measure_in_texts:       {label: "Nei testi"}
+  color_mesure:           {label: "Colore"}
+  measure_in_texts:       {label: "Scrittura nei testi"}
+  measure_distance:       {label: "Distanza"}
+  measure_size_color:     {label: "Dimensione e colore"}
   color_accords:          {label: "Nomi degli accordi"}
   color_harmonie:         {label: "Cifrature armoniche"}
   color_mark_parties:     {label: "Segni di parte"}
@@ -1241,6 +1243,8 @@ prefs_titles:
   marque_measure: "Dimensione dei numeri di battuta"
   color_mesure: "Colore dei numeri di battuta"
   measure_in_texts: "Nei testi, sostituzione del segno {mesure(a|1)} con il numero di battuta"
+  measure_distance: "Distanze tra numeri di battuta e sistemi"
+  measure_size_color: "Dimensione e colore dei numeri di battuta"
   adjust_same_mark: "Allinea in altezza un segno ai segni vicini dello stesso tipo"
   snap_for_adjust_pos: "Differenza di altezza massima perché un segno si allinei agli altri"
   grid_horizontal_space: "Passo orizzontale dei segni quando la griglia è mostrata"

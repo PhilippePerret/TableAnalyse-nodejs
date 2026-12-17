@@ -12,7 +12,7 @@ T.test('Textes longs : marges sans « < » ni « > », taille, gouttière et orp
     T.eq(marges.querySelectorAll('button').length, 0, 'marges : ni « < » ni « > »')
     const rowOf = id => document.querySelector(`#${id}`).closest('div.lt-row')
     T.ok(rowOf('pref-long_text_font') !== rowOf('pref-long_text_size'), 'taille : ligne à part')
-    T.ok(rowOf('pref-long_text_columns') !== rowOf('pref-long_text_gutter'), 'gouttière : ligne à part')
+    T.ok(rowOf('pref-long_text_columns') === rowOf('pref-long_text_gutter'), 'gouttière : sur la ligne des colonnes (#507)')
     T.ok(rowOf('pref-long_text_widows') !== rowOf('pref-long_text_orphans'), 'orphelines : ligne à part')
     T.eq(rowOf('pref-long_text_size').querySelector('label.sub').textContent, 'taille', 'nom « taille »')
     T.eq(rowOf('pref-long_text_orphans').querySelector('label.sub').textContent, 'orphelines', 'nom « orphelines »')

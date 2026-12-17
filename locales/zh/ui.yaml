@@ -616,16 +616,16 @@ dialogs:
 # 分析的偏好设置（标签与说明）
 prefs:
   form_position:          {label: "曲式构建"}
-  form_height_1:          {label: "部标记的高度"}
-  form_height_2:          {label: "段标记的高度"}
-  form_height_3:          {label: "片段标记的高度"}
+  form_height_1:          {label: "「部」标记的高度"}
+  form_height_2:          {label: "「段」标记的高度"}
+  form_height_3:          {label: "「片段」标记的高度"}
   theme:                  {label: "分析的外观"}
   lock_systems:           {label: "锁定声部组"}
   grid_horizontal_space:  {label: "网格水平步长"}
   grid_vertical_space:    {label: "网格垂直步长"}
   systeme_width:          {label: "声部组宽度"}
-  top_first_system:       {label: "第一个声部组的顶部偏移"}
-  distance_systemes:      {label: "声部组默认间距"}
+  top_first_system:       {label: "第一个声部组的高度"}
+  distance_systemes:      {label: "声部组间距"}
   max_table_blank:        {label: "最大垂直空白（分析表）"}
   layout_title_1_font: {label: "1 级标题字体"}
   layout_title_1_size: {label: "1 级标题大小"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "持续音大小"}
   marque_texte_size_1:    {label: "大号文本大小"}
   marque_texte_size_2:    {label: "中号文本大小"}
-  measure_line_offset:    {label: "距离 声部组 ←→ 小节号"}
-  distance_after_measure_line: {label: "距离 小节号 ←→ 下一声部组"}
-  marque_measure:         {label: "小节号大小"}
+  measure_line_offset:    {label: "声部组 ←→ 编号"}
+  distance_after_measure_line: {label: "编号 ←→ 下一声部组"}
+  marque_measure:         {label: "大小"}
   marque_texte_size_3:    {label: "小号文本大小"}
   marque_texte_size_4:    {label: "极小文本大小"}
   marque_partie_size:     {label: "部的大小"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "窗口宽度"}
   window_height:          {label: "窗口高度"}
   last_scroll:            {label: "滚动位置"}
-  color_mesure:           {label: "小节号颜色"}
-  measure_in_texts:       {label: "文本中"}
+  color_mesure:           {label: "颜色"}
+  measure_in_texts:       {label: "文本中的写法"}
+  measure_distance:       {label: "距离"}
+  measure_size_color:     {label: "大小和颜色"}
   color_accords:          {label: "和弦名称"}
   color_harmonie:         {label: "和声级数标记"}
   color_mark_parties:     {label: "部分标记"}
@@ -1240,6 +1242,8 @@ prefs_titles:
   marque_measure: "小节号的大小"
   color_mesure: "小节号的颜色"
   measure_in_texts: "在文本中，将标记 {mesure(a|1)} 替换为小节号"
+  measure_distance: "小节号与声部组之间的距离"
+  measure_size_color: "小节号的大小和颜色"
   adjust_same_mark: "将标记的高度与附近同类标记对齐"
   snap_for_adjust_pos: "标记与其他标记对齐的最大高度差"
   grid_horizontal_space: "显示网格时标记的水平步长"

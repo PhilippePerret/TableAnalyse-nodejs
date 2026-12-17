@@ -15,5 +15,5 @@ T.test('tout libellé du panneau des préférences a son explication (title)', a
   T.eq(titleOf('Cercle'), 'Épaisseur et intensité par défaut du trait « Cercle »', 'section « Traits »')
   T.eq(titleOf('Titres de niveau 2'), 'Police, taille et espaces des titres de niveau 2', 'titres')
   T.eq(titleOf('gouttière'), 'Espace entre les colonnes', 'sous-libellé')
-  T.eq(titleOf('Dans les textes'), 'Dans les textes, remplacement de la marque {mesure(a|1)} par le numéro de mesure', 'mesure dans les textes')
+  T.eq(titleOf('Écriture dans textes'), 'Dans les textes, remplacement de la marque {mesure(a|1)} par le numéro de mesure', 'mesure dans les textes')
 })

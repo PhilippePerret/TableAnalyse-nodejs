@@ -155,7 +155,7 @@ export const PreferencesAppData = {
   , last_scroll             :{type:'inputtext'    ,typeV:'number'   ,default:0 ,current:'scroll'}
   
   // --- Couleurs ---
-  , color_mesure            :{type:'inputtext'    ,typeV:'color'    ,default:'000099'      ,selectors:'div.amark.txt.mes span.content' ,apply:true}
+  , color_mesure            :{type:'inputtext'    ,typeV:'color'    ,default:'000099'      ,selectors:'div.amark.txt.mes span.content' ,apply:true ,liveApply:true}
   , color_accords           :{type:'inputtext'    ,typeV:'color'    ,default:'999999'         ,selectors:'div.amark.acc span.content' ,apply:true}
   , color_harmonie          :{type:'inputtext'    ,typeV:'color'    ,default:'999999' ,selectors:'div.amark.har span.content' ,apply:true}
   , color_mark_parties      :{type:'inputtext'    ,typeV:'color'    ,default:'CC0000'      ,selectors:'div.amark.prt span.content, div.amark.prt span.vline, div.amark.prtz span.content, div.amark.prtz span.vline, div.form-diagram div.portion.fpar' ,apply:true}
@@ -174,6 +174,9 @@ export const PreferencesAppData = {
   // « mes. 12 » ou « mesure 12 »
   , measure_in_texts        :{type:'select'       ,typeV:'string'   ,default:'abbr', values: () => [
         {name: `${t('ui.variables.measures_abbr')} 12`, value: 'abbr'}
+      // (abréviation sans point, « mes 12 », #507 ; seulement quand
+      // l'abréviation en a un)
+      , ...(/\.$/.test(t('ui.variables.measures_abbr')) ? [{name: `${t('ui.variables.measures_abbr').replace(/\.$/, '')} 12`, value: 'abbr_nodot'}] : [])
       , {name: `${t('ui.variables.measure_word')} 12`, value: 'full'}
     ]}
   , form_position           :{type:'select'       ,typeV:'string'   ,default:'after', values: [
@@ -248,7 +251,7 @@ export const PreferencesAppData = {
   , reglette_size           :{type:'select'       ,typeV:'string'   ,default:'large', values: () => ['small', 'medium', 'large', 'xlarge'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}
   // Emplois (%) d'une valeur par rapport à la valeur la plus employée de
   // son type pour qu'elle soit dans la réglette (#319)
-  , reglette_min_rate       :{type:'inputtext'    ,typeV:'number'   ,default:25, noValue: true, step: 0.5}
+  , reglette_min_rate       :{type:'inputtext'    ,typeV:'number'   ,default:25, step: 0.5}
 }
 
 /**

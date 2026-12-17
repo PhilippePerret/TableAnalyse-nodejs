@@ -9,10 +9,10 @@ const labelOf = key => {
 const groups = () => [...document.querySelectorAll('#preferences-panel div.pref-group')]
 
 T.test('libellés des numéros de mesure', async () => {
-  T.eq(labelOf('measure_line_offset'), 'Distance Système/Numéros', 'distance au système')
+  T.eq(labelOf('measure_line_offset'), 'Système ←→ numéros', 'distance au système')
   T.eq(labelOf('distance_after_measure_line'), 'Numéros ←→ système suivant', 'distance au système suivant')
-  T.eq(labelOf('marque_measure'), 'Taille numéros', 'taille')
-  T.eq(labelOf('color_mesure'), 'Couleur numéros', 'couleur')
+  T.eq(labelOf('marque_measure'), 'Taille et couleur', 'taille et couleur (#507)')
+  T.eq(labelOf('color_mesure'), 'Taille et couleur', 'couleur sur la ligne de la taille')
 })
 
 T.test('« Ajuster en hauteur » en premier dans la section de l’alignement', async () => {

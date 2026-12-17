@@ -154,12 +154,12 @@ T.test('préférence « Dans les textes » (Numéros de mesure) : « mes. 12 » 
     const sel = document.querySelector('#pref-measure_in_texts')
     T.ok(sel, 'menu dans les préférences')
     const row = sel.closest('div.div-data')
-    T.eq(row.querySelector('label').textContent, 'Dans les textes', 'libellé')
+    T.eq(row.querySelector('label').textContent, 'Écriture dans textes', 'libellé')
     T.eq(row.querySelector('label').title, 'Dans les textes, remplacement de la marque {mesure(a|1)} par le numéro de mesure', 'survol du libellé')
-    T.eq([...sel.options].map(o => o.textContent), ['mes. 12', 'mesure 12'], 'choix')
+    T.eq([...sel.options].map(o => o.textContent), ['mes. 12', 'mes 12', 'mesure 12'], 'choix')
     let prev = row.previousElementSibling
     while ( prev && !prev.querySelector('#pref-color_mesure') && !prev.matches('h3, .pref-title, [class*="title"]') ) prev = prev.previousElementSibling
-    T.ok(prev && prev.querySelector('#pref-color_mesure'), 'section « Numéros de mesure », sous « Couleur numéros »')
+    T.ok(prev && prev.querySelector('#pref-color_mesure'), 'section « Numéros de mesure », sous « Taille et couleur »')
     sel.value = 'full' ; sel.dispatchEvent(new Event('change'))
     await T.until(() => txt.contentSpan.textContent == `Voir mesure ${n}`, '« mesure X »')
     T.eq(Preferences.get('measure_in_texts'), 'full', 'enregistré')

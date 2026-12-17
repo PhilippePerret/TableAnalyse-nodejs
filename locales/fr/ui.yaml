@@ -616,16 +616,16 @@ dialogs:
 # Préférences de l'analyse (label et précision)
 prefs:
   form_position:          {label: "Construction de la forme"}
-  form_height_1:          {label: "Hauteur marque parties"}
-  form_height_2:          {label: "Hauteur marque sections"}
-  form_height_3:          {label: "Hauteur marque segments"}
+  form_height_1:          {label: "Hauteur marques « Partie »"}
+  form_height_2:          {label: "Hauteur marques « Section »"}
+  form_height_3:          {label: "Hauteur marques « Segment »"}
   theme:                  {label: "Aspect de l’analyse"}
   lock_systems:           {label: "Verrouiller les systèmes"}
   grid_horizontal_space:  {label: "Pas horizontal de la grille"}
   grid_vertical_space:    {label: "Pas vertical de la grille"}
   systeme_width:          {label: "Largeur des systèmes"}
-  top_first_system:       {label: "Haut premier système"}
-  distance_systemes:      {label: "Dist. entre systèmes"}
+  top_first_system:       {label: "Hauteur premier système"}
+  distance_systemes:      {label: "Distance entre systèmes"}
   max_table_blank:        {label: "Blanc maximal (table)"}
   layout_title_1_font: {label: "Police des titres de niveau 1"}
   layout_title_1_size: {label: "Taille des titres de niveau 1"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "Taille des pédales"}
   marque_texte_size_1:    {label: "Taille des gros textes"}
   marque_texte_size_2:    {label: "Taille des textes moyens"}
-  measure_line_offset:    {label: "Distance Système/Numéros"}
+  measure_line_offset:    {label: "Système ←→ numéros"}
   distance_after_measure_line: {label: "Numéros ←→ système suivant"}
-  marque_measure:         {label: "Taille numéros"}
+  marque_measure:         {label: "Taille"}
   marque_texte_size_3:    {label: "Taille des petits textes"}
   marque_texte_size_4:    {label: "Taille des textes très petits"}
   marque_partie_size:     {label: "Taille des parties"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "Largeur de la fenêtre"}
   window_height:          {label: "Hauteur de la fenêtre"}
   last_scroll:            {label: "Scroll"}
-  color_mesure:           {label: "Couleur numéros"}
-  measure_in_texts:       {label: "Dans les textes"}
+  color_mesure:           {label: "Couleur"}
+  measure_in_texts:       {label: "Écriture dans textes"}
+  measure_distance:       {label: "Distance"}
+  measure_size_color:     {label: "Taille et couleur"}
   color_accords:          {label: "Noms d’accords"}
   color_harmonie:         {label: "Chiffrages harmoniques"}
   color_mark_parties:     {label: "Marques de partie"}
@@ -1242,6 +1244,8 @@ prefs_titles:
   marque_measure: "Taille des numéros de mesure"
   color_mesure: "Couleur des numéros de mesure"
   measure_in_texts: "Dans les textes, remplacement de la marque {mesure(a|1)} par le numéro de mesure"
+  measure_distance: "Distances entre les numéros de mesure et les systèmes"
+  measure_size_color: "Taille et couleur des numéros de mesure"
   adjust_same_mark: "Aligne en hauteur une marque sur les marques de même type proches"
   snap_for_adjust_pos: "Écart de hauteur maximal pour qu’une marque s’aligne sur les autres"
   grid_horizontal_space: "Pas du déplacement horizontal des marques quand la grille est affichée"

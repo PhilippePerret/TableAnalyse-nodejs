@@ -616,16 +616,16 @@ dialogs:
 # Einstellungen der Analyse (Beschriftung und Erläuterung)
 prefs:
   form_position:          {label: "Aufbau der Form"}
-  form_height_1:          {label: "Höhe der Teilmarken"}
-  form_height_2:          {label: "Höhe der Abschnittsmarken"}
-  form_height_3:          {label: "Höhe der Segmentmarken"}
+  form_height_1:          {label: "Höhe der Marken „Teil“"}
+  form_height_2:          {label: "Höhe der Marken „Abschnitt“"}
+  form_height_3:          {label: "Höhe der Marken „Segment“"}
   theme:                  {label: "Aussehen der Analyse"}
   lock_systems:           {label: "Systeme sperren"}
   grid_horizontal_space:  {label: "Horizontaler Rasterschritt"}
   grid_vertical_space:    {label: "Vertikaler Rasterschritt"}
   systeme_width:          {label: "Breite der Systeme"}
-  top_first_system:       {label: "Oberer Abstand des ersten Systems"}
-  distance_systemes:      {label: "Standardabstand der Systeme"}
+  top_first_system:       {label: "Höhe erstes System"}
+  distance_systemes:      {label: "Abstand zwischen Systemen"}
   max_table_blank:        {label: "Maximaler vertikaler Leerraum (Tafel)"}
   layout_title_1_font: {label: "Schrift der Titel Ebene 1"}
   layout_title_1_size: {label: "Größe der Titel Ebene 1"}
@@ -678,9 +678,9 @@ prefs:
   marque_pedale_size:     {label: "Größe der Orgelpunkte"}
   marque_texte_size_1:    {label: "Größe großer Texte"}
   marque_texte_size_2:    {label: "Größe mittlerer Texte"}
-  measure_line_offset:    {label: "Abstand System ←→ Taktnr."}
-  distance_after_measure_line: {label: "Abstand Taktnr. ←→ nächstes Sys."}
-  marque_measure:         {label: "Größe der Taktnummern"}
+  measure_line_offset:    {label: "System ←→ Nummern"}
+  distance_after_measure_line: {label: "Nummern ←→ nächstes System"}
+  marque_measure:         {label: "Größe"}
   marque_texte_size_3:    {label: "Größe kleiner Texte"}
   marque_texte_size_4:    {label: "Größe sehr kleiner Texte"}
   marque_partie_size:     {label: "Größe der Teile"}
@@ -689,8 +689,10 @@ prefs:
   window_width:           {label: "Fensterbreite"}
   window_height:          {label: "Fensterhöhe"}
   last_scroll:            {label: "Bildlauf"}
-  color_mesure:           {label: "Farbe der Taktnummern"}
-  measure_in_texts:       {label: "In Texten"}
+  color_mesure:           {label: "Farbe"}
+  measure_in_texts:       {label: "Schreibweise in Texten"}
+  measure_distance:       {label: "Abstand"}
+  measure_size_color:     {label: "Größe und Farbe"}
   color_accords:          {label: "Akkordnamen"}
   color_harmonie:         {label: "Harmonische Bezifferung"}
   color_mark_parties:     {label: "Teilmarkierungen"}
@@ -1241,6 +1243,8 @@ prefs_titles:
   marque_measure: "Größe der Taktnummern"
   color_mesure: "Farbe der Taktnummern"
   measure_in_texts: "In Texten wird die Markierung {mesure(a|1)} durch die Taktnummer ersetzt"
+  measure_distance: "Abstände zwischen Taktnummern und Systemen"
+  measure_size_color: "Größe und Farbe der Taktnummern"
   adjust_same_mark: "Richtet eine Markierung in der Höhe an nahen Markierungen gleichen Typs aus"
   snap_for_adjust_pos: "Größter Höhenunterschied, damit sich eine Markierung an den anderen ausrichtet"
   grid_horizontal_space: "Waagerechter Schritt der Markierungen bei angezeigtem Raster"

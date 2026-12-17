@@ -104,6 +104,8 @@ section#preferences-panel label.pref-lock.locked:hover { color: #a8385a; }
 section#preferences-panel span.lt-name { font-size: 15px; color: #444; margin-right: -4px; }
 section#preferences-panel span.lt-name:not(:first-child) { margin-left: 8px; }
 section#preferences-panel select#pref-long_text_font { width: 13em; }
+/* Polices des titres (#507) : dans la largeur étalon, après « police » */
+section#preferences-panel select.pref-font-menu { width: 11em; }
 section#preferences-panel span.multi-field + span.pref-unit { align-self: flex-end; line-height: 30px; }
 section#preferences-panel span.multi-field input.range-value { width: 2.4em !important; }
 /* Traits (#403) : épaisseur et intensité sur une ligne, nom au-dessus de
@@ -125,3 +127,11 @@ section#preferences-panel span.with-current input.range-value { width: 3.4em !im
 /* Menu en colonnes (#506) : libellé et verrou sur la ligne du menu, sous
    les noms des colonnes */
 section#preferences-panel div.div-data:has(span.cm-menu) > :not(span.cm-menu) { align-self: end; }
+/* Numéros de mesure (#507) : « Distance » seul, ses réglages en retrait ;
+   taille et couleur sur une ligne */
+section#preferences-panel div.div-data.pref-indent > label:first-child { padding-left: 14px; }
+section#preferences-panel span.pref-field.pref-pair { gap: 8px; }
+section#preferences-panel span.pref-field:has(> label.sub.inline) { gap: 6px; }
+section#preferences-panel div.type-valeur span.pref-pair input[id^="pref-color_"] { width: 62px; }
+/* Nom d'un second réglage sur la ligne (gouttière, #507) : sans largeur fixe */
+section#preferences-panel span.pref-field > label.sub.inline { width: auto; }
