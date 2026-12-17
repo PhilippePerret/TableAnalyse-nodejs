@@ -11,7 +11,7 @@ import { Current } from './Current.js'
 import { draggable } from './lib/interact.js'
 import { Panneau } from './Panneau.js'
 import { Preferences } from './Preferences.js'
-import { PreferencesAppData, BORDER_INTENSITY } from './Preferences_AppData.js'
+import { PreferencesAppData, BORDER_INTENSITY, HARMONY_VALUES, harmonyValuesFor } from './Preferences_AppData.js'
 import { Grid } from './Grid.js'
 import { Systeme } from './Systeme.js'
 import { UI } from './UI.js'
@@ -78,7 +78,7 @@ const LONG_TEXT_KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens',
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
   , {id: 'mark_values', keys: ['mark_creation_click', 'harmony_values', 'marks_suggestions']}
-  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char']}
+  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char', 'chord_convention']}
   , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
   , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
   , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure', 'measure_in_texts']}
@@ -206,6 +206,18 @@ onChange_reglette_min_rate(){ this.reglettePref('reglette_min_rate', false) }
 onChange_notation_display(){
   Preferences.saveData('notation_display', Preferences.getValueOf('notation_display'))
   this.updateStylesInHead()
+}
+// Convention pour les accords (#504) : harmonies proposées par défaut
+// suivant la convention, sauf si l'utilisateur a redéfini les siennes
+onChange_chord_convention(){
+  const conv = Preferences.getValueOf('chord_convention')
+  Preferences.saveData('chord_convention', conv)
+  const field = document.querySelector('#pref-harmony_values')
+  const cur = String(field ? field.value : Preferences.get('harmony_values') || '').trim()
+  if ( !Object.values(HARMONY_VALUES).includes(cur) ) return
+  Preferences.set('harmony_values', harmonyValuesFor(conv))
+  Preferences.saveData('harmony_values', harmonyValuesFor(conv))
+  field && (field.value = harmonyValuesFor(conv))
 }
 // Caractère de note : textes des marques réécrits (#250)
 onChange_note_char(){

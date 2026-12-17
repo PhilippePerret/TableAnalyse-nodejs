@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "コードの音名の表示"}
   notation_input:         {label: "コードの音名の入力"}
   note_char:              {label: "音名の前の記号（テキスト）"}
+  chord_convention:       {label: "和音の表記法"}
   harmony_values:         {label: "和声の既定値"}
   reglette_hideable:      {label: "自動的に隠すバー"}
   reglette_aspect:        {label: "外観"}
@@ -944,6 +945,10 @@ notation:
   bat: "バタヴィア式（文字）"
   it:  "イタリア式（音名）"
   us:  "米国式"
+
+chord_convention:
+  classic: "大文字 = 和音 / 小文字 = 音"
+  minor:   "大文字 = 長三和音 / 小文字 = 短三和音"
 
 form_position:
   before: "楽譜の前"
@@ -1219,6 +1224,7 @@ prefs_titles:
   notation_input: "和音の音を入力する表記"
   notation_display: "和音の音を表示する表記"
   note_char: "テキスト内で音として書くために音の前に付ける記号（例：「_F」）"
+  chord_convention: "和声記号での大文字と小文字の意味"
   lock_systems: "マークを置くときに動かないよう段を固定します"
   systeme_width: "テーブル上の段の幅"
   top_first_system: "最初の段の上の余白"

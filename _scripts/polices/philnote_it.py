@@ -4,6 +4,7 @@
 #
 #   fontforge -lang=py -script _scripts/polices/philnote_it.py \
 #       assets/fonts/PhilNote7-Regular.otf assets/fonts/PhilNote7-it.otf
+# (puis _scripts/polices/philnote_minuscules.py : « i » et « v », #504)
 import fontforge, psMat, sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]

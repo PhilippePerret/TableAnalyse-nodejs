@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "和弦音名显示"}
   notation_input:         {label: "和弦音名输入"}
   note_char:              {label: "音符前的符号（文本）"}
+  chord_convention:       {label: "和弦记法约定"}
   harmony_values:         {label: "和声的默认值"}
   reglette_hideable:      {label: "可隐藏的标尺"}
   reglette_aspect:        {label: "外观"}
@@ -944,6 +945,10 @@ notation:
   bat: "字母式（字母）"
   it:  "意大利式（唱名）"
   us:  "美式"
+
+chord_convention:
+  classic: "大写 = 和弦 / 小写 = 音"
+  minor:   "大写 = 大三和弦 / 小写 = 小三和弦"
 
 form_position:
   before: "乐谱之前"
@@ -1219,6 +1224,7 @@ prefs_titles:
   notation_input: "输入和弦音符所用的记谱法"
   notation_display: "显示和弦音符所用的记谱法"
   note_char: "在文本中将音符写成音符时放在其前面的符号（例如“_F”）"
+  chord_convention: "和声记号中大写与小写的含义"
   lock_systems: "固定谱行，放置标记时不会移动"
   systeme_width: "桌面上谱行的宽度"
   top_first_system: "第一个谱行上方的空间"

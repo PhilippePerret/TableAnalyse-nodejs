@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "Chord note display"}
   notation_input:         {label: "Chord note input"}
   note_char:              {label: "Sign before a note (text)"}
+  chord_convention:       {label: "Chord convention"}
   harmony_values:         {label: "Default harmony values"}
   reglette_hideable:      {label: "Retractable strip"}
   reglette_aspect:        {label: "Appearance"}
@@ -945,6 +946,10 @@ notation:
   bat: "batavian (letter)"
   it:  "italian (note)"
   us:  "american"
+
+chord_convention:
+  classic: "CAPITAL = CHORD / lowercase = note"
+  minor:   "CAP. = Major chord / Low. = Minor chord"
 
 form_position:
   before: "Before the score"
@@ -1220,6 +1225,7 @@ prefs_titles:
   notation_input: "Notation in which chord notes are typed"
   notation_display: "Notation in which chord notes are displayed"
   note_char: "Sign to put before a note in a text to write it as a note (e.g. “_F”)"
+  chord_convention: "Meaning of capitals and lowercase letters in harmonies"
   lock_systems: "Systems fixed, to place marks without moving them"
   systeme_width: "Width of the systems on the table"
   top_first_system: "Space left above the first system"

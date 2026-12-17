@@ -142,9 +142,32 @@ function readInversion(w, i){
   return {stars: '', next: i}
 }
 
+// Convention pour les accords (#504) : 'minor' (minuscule = accord
+// mineur) → « <degré> mineur » (« deux mineur », « sustonique mineur »)
+// donne le degré en minuscules (« ii ») ; sinon « mineur » n'est pas
+// accepté après un degré
+let convention = 'classic'
+export function setChordConvention(conv){ convention = conv == 'minor' ? 'minor' : 'classic' }
+
+// Degré +roman+ suivi, en w[j], de « mineur » (convention minuscules) et
+// d'un renversement : {content, next}, {partial} ou null
+function minorDegree(roman, w, j){
+  if ( convention != 'minor' ) return null
+  if ( w[j] != 'mineur' ) return null
+  const inv = readInversion(w, j + 1)
+  if ( inv.partial ) return inv
+  return {content: roman.toLowerCase() + inv.stars, next: inv.next}
+}
+
 // Harmonie à partir de w[i] : {content, next}, {partial} ou null
 function readHarmony(w, i){
   if ( matchAt(w, i, ['napolitaine']) ) return {content: 'N', next: i + 1}
+  // Convention minuscules : « un mineur » … « sept mineur » (#504)
+  if ( convention == 'minor' && ROMAN_OF[w[i]] ) {
+    if ( i + 1 == w.length ) return {partial: true}
+    const md = minorDegree(ROMAN_OF[w[i]], w, i + 1)
+    if ( md ) return md
+  }
   if ( matchAt(w, i, ['sixte', 'augmentée']) || matchAt(w, i, ['sixte', 'augmenté']) ) return {content: 'VI6+', next: i + 2}
   // Dominantes secondaires : « cinq de cinq », « sept de deux »…
   if ( ['cinq', 'sept'].includes(w[i]) ) {
@@ -161,6 +184,9 @@ function readHarmony(w, i){
     return null
   }
   let j = i + deg[0].length
+  // Convention minuscules : « sustonique mineur » → « ii » (#504)
+  const md = minorDegree(deg[1], w, j)
+  if ( md ) return md
   if ( matchAt(w, j, ['quarte', 'et', 'sixte']) ) return {content: `${deg[1]}46`, next: j + 3}
   if ( w[j] == 'quarte' && (j + 1 == w.length || (w[j + 1] == 'et' && j + 2 == w.length)) ) return {partial: true}
   const inv = readInversion(w, j)

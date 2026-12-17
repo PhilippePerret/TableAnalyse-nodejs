@@ -1,10 +1,20 @@
 import { t, cmdText } from './i18n.js'
 import { NOTE_CHARS } from './lib/notation.js'
+// (import circulaire : Preferences n'est lu qu'à l'appel, cf. harmony_values)
+import { Preferences } from './Preferences.js'
 
 /**
  * Préférences propres à l'application
  * 
  */
+
+// Harmonies proposées par défaut suivant la convention pour les accords
+// (#504) : minuscules = accords mineurs du mode majeur (ii, iii, vi, vii°)
+export const HARMONY_VALUES = {
+    classic: 'I I46 I* V V7 V* V** IV II II* II7 VII V/V VII/V'
+  , minor:   'I I46 I* V V7 V* V** IV ii ii* ii7 iii vi vii° V/V vii°/V'
+}
+export function harmonyValuesFor(convention){ return HARMONY_VALUES[convention] || HARMONY_VALUES.classic }
 
 export const PreferencesAppData = {
     theme                   :{type:'select'       ,typeV:'string'   ,default:null, values: null /* défini par Preferences */}
@@ -216,8 +226,16 @@ export const PreferencesAppData = {
     ]}
   // Caractère précédant une note dans les textes (« _A », #250)
   , note_char               :{type:'select'       ,typeV:'string'   ,default:'_', values: NOTE_CHARS.map(c => ({name: `${c} (${c}F)`, value: c}))}
-  // Valeurs proposées pour les harmonies, séparées par une espace (#307)
-  , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,default:'I I46 I* V V7 V* V** IV II II* II7 VII V/V VII/V'}
+  // Convention pour les accords (#504) : 'classic' (CAPITALE = accord,
+  // minuscule = note) ou 'minor' (capitale = accord majeur, minuscule =
+  // accord mineur). Le texte saisi n'est JAMAIS transformé.
+  , chord_convention        :{type:'select'       ,typeV:'string'   ,default:'classic', values: [
+        {name: t('ui.chord_convention.classic'), value: 'classic'}
+      , {name: t('ui.chord_convention.minor'),   value: 'minor'}
+    ]}
+  // Valeurs proposées pour les harmonies, séparées par une espace (#307) ;
+  // par défaut, suivant la convention pour les accords (#504)
+  , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,get default(){ return harmonyValuesFor(Preferences.get('chord_convention')) }}
   // Réglette des accords et des harmonies (#309, cf. Reglette.js) : même
   // position (sauf « none ») = une seule réglette
   , reglette_position_acc   :{type:'select'       ,typeV:'string'   ,default:'left', values: () => ['left', 'right', 'bottom', 'none'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}

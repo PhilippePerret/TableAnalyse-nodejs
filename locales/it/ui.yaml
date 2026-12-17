@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "Visualizzazione delle note degli accordi"}
   notation_input:         {label: "Inserimento delle note degli accordi"}
   note_char:              {label: "Segno prima di una nota (testo)"}
+  chord_convention:       {label: "Convenzione per gli accordi"}
   harmony_values:         {label: "Valori predefiniti delle armonie"}
   reglette_hideable:      {label: "Barra a scomparsa"}
   reglette_aspect:        {label: "Aspetto"}
@@ -945,6 +946,10 @@ notation:
   bat: "batava (lettera)"
   it:  "italiana (nota)"
   us:  "americano"
+
+chord_convention:
+  classic: "MAIUSCOLA = ACCORDO / minuscola = nota"
+  minor:   "MAIUSC. = Accordo maggiore / Min. = Accordo minore"
 
 form_position:
   before: "Prima della partitura"
@@ -1220,6 +1225,7 @@ prefs_titles:
   notation_input: "Notazione in cui si digitano le note degli accordi"
   notation_display: "Notazione in cui sono mostrate le note degli accordi"
   note_char: "Segno da mettere prima di una nota in un testo per scriverla come nota (es. «_F»)"
+  chord_convention: "Significato di maiuscole e minuscole nelle armonie"
   lock_systems: "Sistemi immobili, per posare i segni senza spostarli"
   systeme_width: "Larghezza dei sistemi sul tavolo"
   top_first_system: "Spazio lasciato sopra il primo sistema"

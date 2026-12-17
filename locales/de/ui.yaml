@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "Anzeige der Akkordnoten"}
   notation_input:         {label: "Eingabe der Akkordnoten"}
   note_char:              {label: "Zeichen vor einer Note (Text)"}
+  chord_convention:       {label: "Konvention für Akkorde"}
   harmony_values:         {label: "Standardwerte der Harmonien"}
   reglette_hideable:      {label: "Einklappbare Leiste"}
   reglette_aspect:        {label: "Aussehen"}
@@ -945,6 +946,10 @@ notation:
   bat: "batavisch (Buchstabe)"
   it:  "italienisch (Note)"
   us:  "amerikanisch"
+
+chord_convention:
+  classic: "GROSS = AKKORD / klein = Ton"
+  minor:   "GROSS = Durakkord / klein = Mollakkord"
 
 form_position:
   before: "Vor der Partitur"
@@ -1220,6 +1225,7 @@ prefs_titles:
   notation_input: "Notation, in der die Akkordnoten eingegeben werden"
   notation_display: "Notation, in der die Akkordnoten angezeigt werden"
   note_char: "Zeichen vor einer Note in einem Text, um sie als Note zu schreiben (z. B. „_F“)"
+  chord_convention: "Bedeutung von Groß- und Kleinbuchstaben in Harmonien"
   lock_systems: "Systeme unbeweglich, um Markierungen zu setzen, ohne sie zu verschieben"
   systeme_width: "Breite der Systeme auf dem Tisch"
   top_first_system: "Abstand über dem ersten System"

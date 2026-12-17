@@ -116,7 +116,7 @@ test('marque dite : accord par défaut, « modulation en … », « emprunt en �
 })
 
 /* --- Commandes (manuel, « Commande vocale ») --- */
-import { parseCommand, readNumber, spellNumber, wordsOf, commandPhrases, COMMAND_WORDS, ALIASES } from '../../renderer/js/lib/voiceCommands.js'
+import { parseCommand, readNumber, spellNumber, wordsOf, commandPhrases, COMMAND_WORDS, ALIASES, setChordConvention } from '../../renderer/js/lib/voiceCommands.js'
 
 const brief = c => c && c !== 'partial' ? [c.kind, c.type, c.subtype, c.content, c.at && `${c.at.measure}:${c.at.place}`, c.measure].filter(x => x !== undefined && x !== null).join(' ') : c
 
@@ -137,6 +137,29 @@ test('commande : harmonies strictes', () => {
     , 'napolitaine': 'N', 'sixte augmentée': 'VI6+', 'harmonie dominante': 'V'
   }
   for ( const [said, h] of Object.entries(cases) ) assert.equal(brief(parseCommand(said)), `mark har ${h}`, said)
+})
+
+// Convention pour les accords « minuscule = accord mineur » (#504)
+test('commande : « <degré> mineur » en convention minuscules', () => {
+  try {
+    setChordConvention('minor')
+    const cases = {
+        'un mineur': 'i', 'deux mineur': 'ii', 'trois mineur': 'iii', 'quatre mineur': 'iv', 'cinq mineur': 'v', 'six mineur': 'vi', 'sept mineur': 'vii'
+      , 'sus tonique mineur': 'ii', 'sustonique mineur': 'ii', 'médiante mineur': 'iii', 'sus dominante mineur': 'vi'
+      , 'deux mineur premier renversement': 'ii*', 'six mineur deuxième renversement': 'vi**'
+      , 'harmonie deux mineur': 'ii'
+      // (le reste inchangé)
+      , 'sus tonique': 'II', 'dominante': 'V', 'cinq de cinq': 'V/V', 'sept de deux': 'VII/II', 'tonique quarte et sixte': 'I46'
+    }
+    for ( const [said, h] of Object.entries(cases) ) assert.equal(brief(parseCommand(said)), `mark har ${h}`, said)
+    // « deux » seul : « mineur » peut suivre
+    assert.equal(parseCommand('deux'), 'partial')
+    assert.equal(parseCommand('deux mineur premier'), 'partial')
+  } finally { setChordConvention('classic') }
+  // Convention habituelle : « mineur » refusé après un degré, rien changé
+  assert.equal(parseCommand('deux mineur'), null)
+  assert.equal(parseCommand('sus tonique mineur'), null)
+  assert.equal(brief(parseCommand('sus tonique')), 'mark har II')
 })
 
 test('commande : types, sous-types, sous-types directs', () => {

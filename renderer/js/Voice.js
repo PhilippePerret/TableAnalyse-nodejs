@@ -30,8 +30,8 @@ import { isCleanRelease } from './KeyRelease.js'
 import { setModified } from './Current.js'
 import { message, erreur } from './lib/Message.js'
 import { t } from './i18n.js'
-import { parseCommand } from './lib/voiceCommands.js'
-import { Preferences } from './Preferences.js'
+import { parseCommand, setChordConvention } from './lib/voiceCommands.js'
+import { Preferences, pref } from './Preferences.js'
 
 // Délai maximal entre les parties d'une commande, en ms (préférence
 // voice_delay, en secondes)
@@ -177,6 +177,8 @@ export const Voice = {
   onHeard(text, now = Date.now(), id = null){
     if ( !this.on || this.muted ) return
     const pos = this.takeSpeechMouse(id)
+    // Convention pour les accords (« deux mineur » → « ii », #504)
+    setChordConvention(pref('chord_convention'))
     // Supprimer, annuler, annuler la commande : toujours seules
     const ctl = parseCommand(text)
     if ( ctl && ['delete', 'undo', 'cancel'].includes(ctl.kind) ) return this.control(ctl.kind, now)

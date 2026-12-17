@@ -711,6 +711,7 @@ prefs:
   notation_display:       {label: "Visualización de las notas de los acordes"}
   notation_input:         {label: "Entrada de las notas de los acordes"}
   note_char:              {label: "Signo antes de una nota (texto)"}
+  chord_convention:       {label: "Convención para los acordes"}
   harmony_values:         {label: "Valores predeterminados de las armonías"}
   reglette_hideable:      {label: "Regleta ocultable"}
   reglette_aspect:        {label: "Aspecto"}
@@ -945,6 +946,10 @@ notation:
   bat: "bátava (letra)"
   it:  "italiana (nota)"
   us:  "americano"
+
+chord_convention:
+  classic: "MAYÚSCULA = ACORDE / minúscula = nota"
+  minor:   "MAY. = Acorde mayor / Min. = Acorde menor"
 
 form_position:
   before: "Antes de la partitura"
@@ -1220,6 +1225,7 @@ prefs_titles:
   notation_input: "Notación en la que se escriben las notas de los acordes"
   notation_display: "Notación en la que se muestran las notas de los acordes"
   note_char: "Signo que se pone delante de una nota en un texto para escribirla como nota (p. ej. «_F»)"
+  chord_convention: "Significado de mayúsculas y minúsculas en las armonías"
   lock_systems: "Sistemas inmóviles, para colocar las marcas sin moverlos"
   systeme_width: "Anchura de los sistemas en la mesa"
   top_first_system: "Espacio dejado encima del primer sistema"
