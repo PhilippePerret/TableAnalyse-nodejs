@@ -1004,6 +1004,8 @@ observe(){
             Object.assign(data, {left: ao.left + dx, top: ao.top + dy})
             const copy = AMark.createNew(null, data)
             copy && copy.isBorne && copy.placeAtHeight()
+            // (partition rapide : son propre fichier, #509)
+            copy && copy.ownMusImage && copy.ownMusImage()
             return copy
           }).filter(Boolean)
           AObjet.deselectAll()
@@ -1017,6 +1019,8 @@ observe(){
           newMark.ajustePosition(ui.position.left, ui.position.top)
           // Marque de forme : toujours à sa hauteur
           newMark.isBorne && newMark.placeAtHeight()
+          // Partition rapide : nouvelle instance, son propre fichier (#509)
+          newMark.ownMusImage && newMark.ownMusImage()
           saufId = newMark.id
         } else {
           // Une seule annulation pour la marque et celles déplacées avec
@@ -2313,6 +2317,18 @@ get content(){
 
 get srcPath(){
   return analyseUrl(`images/${this.content}`)
+}
+
+/**
+ * Copie (Alt + glisser) d'une image de partition rapide (#509) : son
+ * propre fichier, pour que la modifier ne modifie pas l'original
+ */
+async ownMusImage(){
+  if ( !this.data.mus ) return
+  const name = await invoke('images:duplicate', {name: this.content})
+  if ( !name ) return
+  this.content = name
+  setModified()
 }
 
 }// class AMIage

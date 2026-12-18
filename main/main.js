@@ -1559,6 +1559,23 @@ function registerIpc(){
   })
   handle('system:hasOriginal', ({name}) => requireCurrent().hasOriginalImage(name))
 
+  // Copie (Alt + glisser) d'une image de partition rapide (#509) : son
+  // propre fichier (et son .ly), pour être modifiée seule ; retourne son nom
+  handle('images:duplicate', ({name}) => {
+    const analyse = requireCurrent()
+    const file = path.basename(String(name))
+    const src = path.join(analyse.imagesFolder, file)
+    if ( !fs.existsSync(src) ) return null
+    const ext = path.extname(file), base = path.basename(file, ext).replace(/-\d+$/, '')
+    let n = 2, copy
+    while ( fs.existsSync(path.join(analyse.imagesFolder, copy = `${base}-${n}${ext}`)) ) n++
+    fs.copyFileSync(src, path.join(analyse.imagesFolder, copy))
+    const ly = path.join(analyse.imagesFolder, `${path.basename(file, ext)}.ly`)
+    fs.existsSync(ly) && fs.copyFileSync(ly, path.join(analyse.imagesFolder, `${base}-${n}.ly`))
+    written()
+    return copy
+  })
+
   // Image d'un extrait de partition (PNG) enregistrée dans le dossier
   // images de l'analyse ; retourne son nom
   handle('extract:save', ({id, data}) => {
