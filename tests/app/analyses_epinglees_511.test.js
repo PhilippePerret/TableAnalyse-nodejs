@@ -32,7 +32,7 @@ T.test('épinglées au-dessus des récentes, sans doublon ; disparues retirées'
   T.eq(fx.slice(0, 2), ['Analyses épinglées', '📌 ' + label(other)], 'titre, épinglée en haut avec son picto')
   T.eq(fx.slice(2), ['---', 'Analyses récentes', label(cur)], 'séparateur, titre puis récentes, sans doublon')
   await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
-  T.eq((await T.invoke('test:recentAnalyses', {})).menu, [label(cur)], 'sans épinglée : ni titre, ni séparateur')
+  T.eq((await T.invoke('test:recentAnalyses', {})).menu, ['Analyses épinglées', '---', 'Analyses récentes', label(cur)], 'sans épinglée : titre quand même')
 })
 
 T.test('épinglée : toujours en haut, même plus ancienne que toutes les récentes', async () => {
@@ -42,5 +42,17 @@ T.test('épinglée : toujours en haut, même plus ancienne que toutes les récen
   const old = [dir, 'Vieille'].join(sep)
   const r = await T.invoke('test:recentAnalyses', {set: [cur], pinned: [old]})
   T.eq(r.menu[1], '📌 ' + `Vieille  ${dir}`, 'hors des récentes, épinglée en haut')
+  await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
+})
+
+T.test('épinglées : aucune limite (au-delà des 10 récentes)', async () => {
+  const cur = (await T.invoke('test:recentAnalyses', {})).current
+  const files = Array.from({length: 15}, (_, i) => [`P${i}/infos.yaml`, `P${i}/systems/`]).flat()
+  const dir = await T.invoke('test:tmpFolder', {files})
+  const sep = cur.includes('\\') ? '\\' : '/'
+  const many = Array.from({length: 15}, (_, i) => [dir, `P${i}`].join(sep))
+  const r = await T.invoke('test:recentAnalyses', {set: [cur], pinned: many})
+  T.eq(r.pinned.length, 15, '15 épinglées gardées')
+  T.eq(r.menu.filter(l => l.startsWith('📌')).length, 15, '15 dans le menu')
   await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
 })

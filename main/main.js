@@ -146,12 +146,9 @@ function recentItem(){
   const item = {label: t('ui.menu.recent_analyses'), id: 'recentAnalyses'}
   if ( !pinned.length && !list.length ) return Object.assign(item, {enabled: false})
   const entry = (p, pin) => ({label: (pin ? '📌 ' : '') + recentLabel(p), click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)})
-  const submenu = []
-  if ( pinned.length ) {
-    submenu.push({label: t('ui.menu.pinned_analyses'), enabled: false}, ...pinned.map(p => entry(p, true)))
-    list.length && submenu.push({type: 'separator'}, {label: t('ui.menu.recent_analyses'), enabled: false})
-  }
-  submenu.push(...list.map(p => entry(p, false)))
+  // (titre « Analyses épinglées » toujours présent, même sans épinglée)
+  const submenu = [{label: t('ui.menu.pinned_analyses'), enabled: false}, ...pinned.map(p => entry(p, true))]
+  list.length && submenu.push({type: 'separator'}, {label: t('ui.menu.recent_analyses'), enabled: false}, ...list.map(p => entry(p, false)))
   return Object.assign(item, {submenu})
 }
 
