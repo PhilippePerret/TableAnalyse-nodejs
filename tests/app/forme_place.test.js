@@ -60,6 +60,30 @@ T.test('placement gardé avec l’analyse (réouverture), et « Supprimer les bl
   T.eq(box().top, after, 'reconstruite à sa nouvelle place')
 })
 
+T.test('après la partition : analyse allongée (numéros de mesure descendus) : reconstruite au nouveau bout (#508)', async () => {
+  resetStored() ; setPos('after')
+  FormeBuilder.remove()
+  T.ok(FormeBuilder.build(), 'première construction')
+  const first = box()
+  const txt = await T.mark({type: 'txt', content: 'Après la forme 508', top: first.bottom + 200, left: 300})
+  marks.push(txt)
+  const gapAfter = txt.top - first.bottom
+  // Numéro de mesure du dernier système poussé sur la forme
+  const mes = Forme.measureMarks[Forme.measureMarks.length - 1].mark
+  const mesTop0 = mes.top
+  mes.top = first.top + 40
+  try {
+    T.ok(FormeBuilder.build(), 'reconstruction')
+    const mesBottom = mes.obj.offsetTop + mes.obj.offsetHeight
+    T.ok(box().top > mesBottom, `forme sous le numéro de mesure (${box().top} > ${mesBottom})`)
+    T.eq(box().top, mesBottom + 300, 'au nouveau bout, même écart qu’à la première construction')
+    T.eq(txt.top - box().bottom, gapAfter, 'espace après gardé')
+    const placed = box().top
+    T.ok(FormeBuilder.build(), 'nouvelle reconstruction')
+    T.eq(box().top, placed, 'puis à cette place')
+  } finally { mes.top = mesTop0 }
+})
+
 T.test('avant la partition : reconstruction à la même place, partition décalée de la différence', async () => {
   resetStored() ; setPos('before')
   FormeBuilder.remove()

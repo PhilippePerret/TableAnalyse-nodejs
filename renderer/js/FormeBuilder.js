@@ -293,20 +293,27 @@ export class FormeBuilder {
     const num = k => { const v = pref(k) ; return '' === v || null == v || isNaN(Number(v)) ? null : Number(v) }
     const storedTop = num('form_top'), storedH = num('form_height')
     const same = pref('form_place') == o.dataset.position && null !== storedTop && null !== storedH
-    same ? this.placeAt(o, storedTop, storedH) : this.placeFirst(o)
+    if ( same && o.dataset.position == 'after' ) {
+      // Après la partition : jamais sur l'analyse, qui a pu s'allonger
+      // depuis (#508) ; au nouveau bout si elle empiète
+      const end = this.analysisEnd(o, storedTop + storedH)
+      this.placeAt(o, end > storedTop ? end + GAP : storedTop, storedH, storedTop)
+    } else {
+      same ? this.placeAt(o, storedTop, storedH) : this.placeFirst(o)
+    }
     Preferences.saveData('form_top', o.offsetTop)
     Preferences.saveData('form_height', o.offsetHeight)
     Preferences.saveData('form_place', o.dataset.position)
     UI.TableAnalyse.style.height = px(Math.max(UI.TableAnalyse.offsetHeight, o.offsetTop + o.offsetHeight + GAP))
   }
 
-  // Forme placée en +top+ ; ce qui était sous l'ancienne (hauteur
-  // +oldHeight+) décalé de la différence de hauteur
-  static placeAt(o, top, oldHeight){
+  // Forme placée en +top+ ; ce qui était sous l'ancienne (en +oldTop+,
+  // hauteur +oldHeight+) décalé d'autant (espace après gardé)
+  static placeAt(o, top, oldHeight, oldTop = top){
     o.style.top = px(top)
-    const delta = o.offsetHeight - oldHeight
+    const delta = top - oldTop + o.offsetHeight - oldHeight
     if ( !delta ) return
-    const limit = top + oldHeight
+    const limit = oldTop + oldHeight
     AObjet.items.forEach(ao => {
       if ( typeof ao.top != 'number' || (ao.data && ao.data.line) ) return
       ao.top >= limit && (ao.top = ao.top + delta)
@@ -336,6 +343,24 @@ export class FormeBuilder {
     o && (o.style.top = px(o.offsetTop - shift))
     const top = o ? o.offsetTop : Number(pref('form_top'))
     isNaN(top) || Preferences.saveData('form_top', top)
+  }
+
+  // Bas (px de la table) de l'analyse, hors de la forme +o+ : ce qui
+  // commence au-dessus de +limit+ (bas de l'ancienne forme) et les
+  // numéros de mesure (#508)
+  static analysisEnd(o, limit){
+    const base = UI.TableAnalyse.getBoundingClientRect()
+    const z = UI.TableAnalyse.currentCSSZoom || 1
+    let bottom = 0
+    Array.from(UI.TableAnalyse.children).forEach(el => {
+      if ( el === o || el.offsetParent === null ) return
+      const r = el.getBoundingClientRect()
+      if ( !r.height ) return
+      const top = (r.top - base.top) / z
+      const measure = el.classList.contains('mes') || el.classList.contains('measure-line')
+      ;(top < limit || measure) && (bottom = Math.max(bottom, (r.bottom - base.top) / z))
+    })
+    return bottom
   }
 
   // Étendue verticale (px de la table) de tout ce qui est sur la table,
