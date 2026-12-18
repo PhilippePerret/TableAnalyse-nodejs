@@ -108,13 +108,48 @@ function addRecentAnalyse(folder){
   Menu.getApplicationMenu() && buildMenu()
 }
 
-// Sous-menu « Analyses récentes » (chemins) ; choisie : ouverte par le
-// renderer, après enregistrement de l'analyse courante
+// Analyses épinglées (#511), dans l'ordre d'épinglage ; celles qui
+// n'existent plus sont retirées
+function pinnedAnalyses(){
+  const list = Array.isArray(AppPrefs.get('pinned_analyses')) ? AppPrefs.get('pinned_analyses') : []
+  const existing = list.filter(p => typeof p == 'string' && Analyse.isConform(p))
+  existing.length != list.length && AppPrefs.set({pinned_analyses: existing})
+  return existing
+}
+
+function isPinned(folder){
+  return !!folder && pinnedAnalyses().includes(path.resolve(folder))
+}
+
+// Épingle (+pin+ vrai) ou désépingle l'analyse courante
+function pinCurrent(pin){
+  if ( !current ) return
+  const p = path.resolve(current.path)
+  const others = pinnedAnalyses().filter(r => r != p)
+  AppPrefs.set({pinned_analyses: pin ? [...others, p] : others})
+  buildMenu()
+}
+
+// Ancien chemin épinglé remplacé par le nouveau (dossier renommé)
+function movePinned(old, moved){
+  const list = Array.isArray(AppPrefs.get('pinned_analyses')) ? AppPrefs.get('pinned_analyses') : []
+  const o = path.resolve(old)
+  list.includes(o) && AppPrefs.set({pinned_analyses: list.map(p => p == o ? path.resolve(moved) : p)})
+}
+
+// Sous-menu « Analyses récentes » (chemins) : les épinglées (#511) en
+// haut, puis les récentes ; choisie : ouverte par le renderer, après
+// enregistrement de l'analyse courante
 function recentItem(){
-  const list = recentAnalyses()
+  const pinned = pinnedAnalyses()
+  const list = recentAnalyses().filter(p => !pinned.includes(p))
   const item = {label: t('ui.menu.recent_analyses'), id: 'recentAnalyses'}
-  if ( !list.length ) return Object.assign(item, {enabled: false})
-  return Object.assign(item, {submenu: list.map(p => ({label: recentLabel(p), click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)}))})
+  if ( !pinned.length && !list.length ) return Object.assign(item, {enabled: false})
+  const entry = p => ({label: recentLabel(p), click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)})
+  const submenu = pinned.map(entry)
+  pinned.length && list.length && submenu.push({type: 'separator'})
+  submenu.push(...list.map(entry))
+  return Object.assign(item, {submenu})
 }
 
 // « <nom du dossier>  <dossier parent> », le dossier de l'utilisateur
@@ -163,6 +198,7 @@ function locateCurrent(){
   current.path = moved
   current.fixLocation()
   AppPrefs.set({last_analyse_path: moved})
+  movePinned(old, moved)
   // (l'ancien chemin a pu déjà être retiré de la liste : disparu)
   addRecentAnalyse(moved)
   Partage.onCurrentMoved(old, moved)
@@ -614,6 +650,9 @@ function buildMenu(){
           {label: t('ui.menu.new_analyse'),     accelerator: 'CmdOrCtrl+N', click: () => sendMenuCommand('newAnalyse')}
         , {label: t('ui.menu.open_analyse'),    accelerator: 'CmdOrCtrl+O', click: () => sendMenuCommand('openAnalyse')}
         , recentItem()
+        // Épinglage de l'analyse courante dans les récentes (#511)
+        , {label: t('ui.menu.pin_analyse'),   id: 'pinAnalyse',   enabled: !!current && !isPinned(current.path), click: () => pinCurrent(true)}
+        , {label: t('ui.menu.unpin_analyse'), id: 'unpinAnalyse', enabled: !!current && isPinned(current.path),  click: () => pinCurrent(false)}
         , {label: t('ui.menu.reload_analyse'),  accelerator: 'CmdOrCtrl+R', click: () => sendMenuCommand('reloadAnalyse')}
         , {label: t('ui.menu.close_analyse'),   id: 'closeAnalyse', accelerator: 'CmdOrCtrl+W', registerAccelerator: false, click: byClick(() => sendMenuCommand('closeAnalyse'))}
         , {type: 'separator'}
@@ -805,6 +844,11 @@ function updateMenu(){
   })
   const invite = menu.getMenuItemById('partageInvite')
   if ( invite ) invite.enabled = !!current && !Partage.spectator
+  const pinned = !!current && isPinned(current.path)
+  const pin = menu.getMenuItemById('pinAnalyse')
+  if ( pin ) pin.enabled = !!current && !pinned
+  const unpin = menu.getMenuItemById('unpinAnalyse')
+  if ( unpin ) unpin.enabled = pinned
 }
 
 /* --- Fenêtres de choix (dernier dossier mémorisé) --- */
@@ -882,11 +926,13 @@ function registerIpc(){
     // Analyses récentes (#318) : liste enregistrée remplacée par +set+
     // (puis menu reconstruit, comme au chargement) ; {saved, recent,
     // current, menu : libellés du sous-menu}
-    handle('test:recentAnalyses', ({set}) => {
+    handle('test:recentAnalyses', ({set, pinned}) => {
       set && AppPrefs.set({recent_analyses: set})
-      set && buildMenu()
-      const item = Menu.getApplicationMenu().getMenuItemById('recentAnalyses')
-      return {saved: AppPrefs.get('recent_analyses'), current: current && current.path, enabled: item.enabled, menu: item.submenu ? item.submenu.items.map(i => i.label) : null}
+      pinned && AppPrefs.set({pinned_analyses: pinned})
+      ;(set || pinned) && buildMenu()
+      const m = Menu.getApplicationMenu()
+      const item = m.getMenuItemById('recentAnalyses')
+      return {saved: AppPrefs.get('recent_analyses'), pinned: AppPrefs.get('pinned_analyses'), current: current && current.path, enabled: item.enabled, menu: item.submenu ? item.submenu.items.map(i => i.type == 'separator' ? '---' : i.label) : null, pinEnabled: m.getMenuItemById('pinAnalyse').enabled, unpinEnabled: m.getMenuItemById('unpinAnalyse').enabled}
     })
     // Clic « réel » (chaîne d'entrée de Chromium : focus, mousedown,
     // mouseup, click) au point (x, y) de la fenêtre

@@ -1,0 +1,36 @@
+// Menu « Analyse > Épingler comme récente » / « Ne plus épingler comme
+// récente » (#511) : analyses épinglées en haut du sous-menu « Analyses
+// récentes », au-dessus des récentes
+T.test('menus après « Analyses récentes »', async () => {
+  const tree = await T.invoke('test:appMenuLabels', {path: ['Analyse']})
+  const i = tree.indexOf('Analyses récentes')
+  T.eq(tree.slice(i + 1, i + 3), ['Épingler comme récente', 'Ne plus épingler comme récente'], 'ordre')
+})
+
+T.test('épingler / désépingler l’analyse courante', async () => {
+  const r0 = await T.invoke('test:recentAnalyses', {pinned: []})
+  T.eq([r0.pinEnabled, r0.unpinEnabled], [true, false], 'non épinglée')
+  await T.invoke('test:appMenu', {path: ['Analyse', 'Épingler comme récente'], click: true})
+  const r1 = await T.invoke('test:recentAnalyses', {})
+  T.eq(r1.pinned, [r1.current], 'enregistrée')
+  T.eq([r1.pinEnabled, r1.unpinEnabled], [false, true], 'épinglée')
+  await T.invoke('test:appMenu', {path: ['Analyse', 'Ne plus épingler comme récente'], click: true})
+  const r2 = await T.invoke('test:recentAnalyses', {})
+  T.eq(r2.pinned, [], 'retirée')
+  T.eq([r2.pinEnabled, r2.unpinEnabled], [true, false], 'désépinglée')
+})
+
+T.test('épinglées au-dessus des récentes, sans doublon ; disparues retirées', async () => {
+  const cur = (await T.invoke('test:recentAnalyses', {})).current
+  const dir = await T.invoke('test:tmpFolder', {files: ['Epinglee/infos.yaml', 'Epinglee/systems/']})
+  const sep = cur.includes('\\') ? '\\' : '/'
+  const other = [dir, 'Epinglee'].join(sep)
+  const label = p => { const parts = p.split(sep) ; return `${parts.pop()}  ${parts.join(sep)}` }
+  const r = await T.invoke('test:recentAnalyses', {set: [cur, other], pinned: [other, '/dossier/inexistant/P']})
+  T.eq(r.pinned, [other], 'disparue retirée')
+  const fx = r.menu
+  T.eq(fx[0], label(other), 'épinglée en haut')
+  T.eq(fx.slice(1), ['---', label(cur)], 'séparateur puis récentes, sans doublon')
+  await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
+  T.eq((await T.invoke('test:recentAnalyses', {})).menu, [label(cur)], 'sans épinglée : aucun séparateur')
+})

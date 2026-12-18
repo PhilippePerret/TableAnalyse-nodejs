@@ -15,6 +15,8 @@ menu:
   new_analyse:      "새 분석…"
   open_analyse:     "분석 열기…"
   recent_analyses:  "최근 분석"
+  pin_analyse:      "최근 항목에 고정"
+  unpin_analyse:    "최근 항목 고정 해제"
   reload_analyse:   "분석 다시 불러오기"
   close_analyse:    "분석 닫기"
   save:             "저장"

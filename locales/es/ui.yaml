@@ -15,6 +15,8 @@ menu:
   new_analyse:      "Nuevo análisis…"
   open_analyse:     "Abrir análisis…"
   recent_analyses:  "Análisis recientes"
+  pin_analyse:      "Fijar como reciente"
+  unpin_analyse:    "Dejar de fijar como reciente"
   reload_analyse:   "Recargar el análisis"
   close_analyse:    "Cerrar el análisis"
   save:             "Guardar"

@@ -11,6 +11,7 @@ const DEFAULT_PREFERENCES = {
   , lang:               null   // null : langue du système (cf. i18n.js)
   , last_analyse_path:  null
   , recent_analyses:    []     // analyses récentes, la plus récente en premier (#318)
+  , pinned_analyses:    []     // analyses épinglées, au-dessus des récentes (#511)
   , last_dialog_folder: null
   , lilypond_command:   null   // chemin de LilyPond (partition rapide, #328) ; null : cherché
   , link_types:         {}     // types de liaison {nom: style}

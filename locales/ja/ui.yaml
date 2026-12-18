@@ -15,6 +15,8 @@ menu:
   new_analyse:      "新規分析…"
   open_analyse:     "分析を開く…"
   recent_analyses:  "最近の分析"
+  pin_analyse:      "最近の項目に固定"
+  unpin_analyse:    "最近の項目への固定を解除"
   reload_analyse:   "分析を再読み込み"
   close_analyse:    "分析を閉じる"
   save:             "保存"

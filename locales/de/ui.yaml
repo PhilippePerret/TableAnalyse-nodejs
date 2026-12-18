@@ -15,6 +15,8 @@ menu:
   new_analyse:      "Neue Analyse…"
   open_analyse:     "Analyse öffnen…"
   recent_analyses:  "Letzte Analysen"
+  pin_analyse:      "Als zuletzt verwendet anheften"
+  unpin_analyse:    "Nicht mehr als zuletzt verwendet anheften"
   reload_analyse:   "Analyse neu laden"
   close_analyse:    "Analyse schließen"
   save:             "Sichern"
