@@ -1,5 +1,8 @@
 ////
-
+MANUEL :
+  * épingler des analyses récentes
+    menus "Épingler comme récente" puis "Ne plus épingler comme récente"
+  
 
 TUTORIEL : Utilisation des VARIABLES
   + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.
