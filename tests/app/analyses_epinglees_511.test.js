@@ -29,8 +29,18 @@ T.test('épinglées au-dessus des récentes, sans doublon ; disparues retirées'
   const r = await T.invoke('test:recentAnalyses', {set: [cur, other], pinned: [other, '/dossier/inexistant/P']})
   T.eq(r.pinned, [other], 'disparue retirée')
   const fx = r.menu
-  T.eq(fx[0], label(other), 'épinglée en haut')
-  T.eq(fx.slice(1), ['---', label(cur)], 'séparateur puis récentes, sans doublon')
+  T.eq(fx.slice(0, 2), ['Analyses épinglées', '📌 ' + label(other)], 'titre, épinglée en haut avec son picto')
+  T.eq(fx.slice(2), ['---', 'Analyses récentes', label(cur)], 'séparateur, titre puis récentes, sans doublon')
   await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
-  T.eq((await T.invoke('test:recentAnalyses', {})).menu, [label(cur)], 'sans épinglée : aucun séparateur')
+  T.eq((await T.invoke('test:recentAnalyses', {})).menu, [label(cur)], 'sans épinglée : ni titre, ni séparateur')
+})
+
+T.test('épinglée : toujours en haut, même plus ancienne que toutes les récentes', async () => {
+  const cur = (await T.invoke('test:recentAnalyses', {})).current
+  const dir = await T.invoke('test:tmpFolder', {files: ['Vieille/infos.yaml', 'Vieille/systems/']})
+  const sep = cur.includes('\\') ? '\\' : '/'
+  const old = [dir, 'Vieille'].join(sep)
+  const r = await T.invoke('test:recentAnalyses', {set: [cur], pinned: [old]})
+  T.eq(r.menu[1], '📌 ' + `Vieille  ${dir}`, 'hors des récentes, épinglée en haut')
+  await T.invoke('test:recentAnalyses', {set: [cur], pinned: []})
 })

@@ -15,6 +15,7 @@ menu:
   new_analyse:      "New Analysis…"
   open_analyse:     "Open Analysis…"
   recent_analyses:  "Recent analyses"
+  pinned_analyses:  "Pinned analyses"
   pin_analyse:      "Pin as recent"
   unpin_analyse:    "Unpin from recent"
   reload_analyse:   "Reload Analysis"
