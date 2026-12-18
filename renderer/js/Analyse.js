@@ -736,7 +736,7 @@ static async exportCurrentToHtml(){
   if ( not(this.current) ) {
     return erreur(t('errors.no_analyse_to_export'))
   }
-  message(t('messages.exporting_html'))
+  Sablier.show(t('messages.exporting_html'))
   try {
     const content = DGet('section#content').cloneNode(true)
     /*
@@ -762,8 +762,10 @@ static async exportCurrentToHtml(){
     const faces = await Fonts.fontFaces(Fonts.analyse.map(f => f.family).filter(f => html.includes(f)), fileDataUrl)
     const code = `<style type="text/css">\n${faces}\n${PreferencesPanel.buildSelectorsInHead()}\n${TextStyles.scoped()}\n</style>\n${html}`
     const htmlPath = await invoke('analyse:exportHtml', {code_html: code})
+    Sablier.hide()
     message(t('messages.exported_html', {path: Analyse.current.relativePath(htmlPath)}))
   } catch(err) {
+    Sablier.hide()
     erreur(t('errors.export_failed', {error: err.message}))
   }
 }

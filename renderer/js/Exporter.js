@@ -24,6 +24,7 @@ import { emit } from './events.js'
 import { CreditsPanel } from './CreditsPanel.js'
 import { INCLUDE_REG } from './Variables.js'
 import { Credits } from './Credits.js'
+import { Sablier } from './Sablier.js'
 /**
 
   Exporter
@@ -890,7 +891,8 @@ class ExporterClass {
   }
 
   async export(format, opts){
-    message(t(`messages.exporting_${format}`), {keep: true})
+    // Sablier pendant l'export (#510)
+    Sablier.show(t(`messages.exporting_${format}`))
     // Forme construite à la largeur de la page de cet export
     const form = DGet('#form-diagram')
     if ( form && opts.mode == 'book' && Number(form.dataset.widthMm) != pageUsefulWidthMm(opts) ) {
@@ -905,8 +907,10 @@ class ExporterClass {
       stage.addLegend(opts.theme)
       // Système plus haut que la page : réduction des systèmes et/ou
       // hauteur de la page, choisies par l'analyste (#474)
-      if ( opts.mode == 'book' && stage.missingHeightMm(opts) > 0 && !await this.askFit(stage, opts) ) {
-        return message(t('messages.export_cancelled'))
+      if ( opts.mode == 'book' && stage.missingHeightMm(opts) > 0 ) {
+        Sablier.hide()
+        if ( !await this.askFit(stage, opts) ) return message(t('messages.export_cancelled'))
+        Sablier.show(t(`messages.exporting_${format}`))
       }
       // Export en couleur (case cochée, #247), sinon en niveaux de gris
       stage.colors = !!opts.colors
@@ -915,13 +919,16 @@ class ExporterClass {
       const res = format == 'pdf'
         ? await invoke('analyse:exportPdf', {...await stage.pdfData(layout), reduce: !!opts.reduce})
         : await invoke('analyse:exportSvg', {pages: await stage.svgPages(layout)})
+      Sablier.hide()
       message(t(`messages.exported_${format}`, {path: Analyse.current.relativePath(res)}))
       // (réglages de l'export peut-être changés : pages des textes, {page(x)})
       Pagination.invalidate() ; emit('variables:refresh')
     } catch(err) {
       console.error(err)
+      Sablier.hide()
       erreur(t('errors.export_failed', {error: err.message || err}))
     } finally {
+      Sablier.hide()
       stage.remove()
     }
   }
