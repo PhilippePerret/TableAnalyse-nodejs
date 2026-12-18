@@ -21,7 +21,7 @@ import { onKeyDownUniversel } from './KeyboardEvents.js'
 import { t } from './i18n.js'
 import { notationCss } from './Notation.js'
 import { Verifications } from './Verifications.js'
-import { invoke } from './api.js'
+import { invoke, isSpectator } from './api.js'
 import { AObjet } from './AObjet.js'
 import { setModified } from './Current.js'
 import { Aspect } from './Aspect.js'
@@ -97,7 +97,25 @@ const PREFS_GROUPS = [
 
 class PreferencesPanelClass {
 
-toggle(){this.panneau.toggle.call(this.panneau)}
+toggle(){
+  this.panneau.toggle.call(this.panneau)
+  isSpectator() && this.obj && this.lockAnalysePrefs()
+}
+
+/**
+ * Participant d'un partage (#512) : réglages de l'analyse inactifs ;
+ * seuls ceux de l'application restent modifiables
+ */
+lockAnalysePrefs(){
+  this.obj.querySelectorAll('input, select, textarea, button').forEach(el => {
+    if ( el.closest('div.buttons, .pref-version') ) return
+    const row = el.closest('div.type-valeur, div.div-data')
+    const field = row && row.querySelector('[id^="pref-"]')
+    const dp = field && PreferencesAppData[field.id.replace(/^pref-/, '')]
+    el.disabled = !(dp && dp.app)
+  })
+  this.obj.querySelectorAll('button.btn-defaults').forEach(b => b.disabled = true)
+}
 get panneau(){return this._pano || (this._pano = new Panneau(this))}
 get panneauId(){return 'preferences-panel'}
 get panneauTitle(){return t('ui.panels.prefs.title')}

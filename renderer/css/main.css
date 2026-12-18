@@ -815,6 +815,8 @@ div#partage-voile {
   z-index: 9000;
   cursor: not-allowed;
 }
+/* Participant (#512) : panneaux au-dessus du voile (utilisables, fermables) */
+html.partage-spectateur .panneau-ui:not(#partage-bandeau):not(#partage-sidebar):not(.partage-notif) { z-index: 9100 !important; }
 div#partage-bandeau {
   position: fixed;
   top: 34px;

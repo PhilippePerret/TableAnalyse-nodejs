@@ -1,5 +1,5 @@
 import { DGet } from './dom.js'
-import { invoke, onMain } from './api.js'
+import { invoke, onMain, isSpectator } from './api.js'
 import { t } from './i18n.js'
 /**
 
@@ -66,7 +66,7 @@ class MenusBarClass {
           if ( option.value == '' ) items.push({type: 'separator'})
           return
         }
-        const item = {label, index, enabled: !select.disabled && !option.disabled, accelerator: option.dataset.accelerator}
+        const item = {label, index, enabled: !select.disabled && !option.disabled && !spectatorBlocked(m.id, option.value), accelerator: option.dataset.accelerator}
         // Option à cocher (data-checked) : coche du système
         if ( undefined !== option.dataset.checked ) Object.assign(item, {checkbox: true, checked: option.dataset.checked == 'true'})
         items.push(item)
@@ -77,9 +77,23 @@ class MenusBarClass {
 
   onChoose({id, index}){
     const select = DGet(`select#${id}`)
+    if ( spectatorBlocked(id, select.options[index] && select.options[index].value) ) return
     select.selectedIndex = index
     select.dispatchEvent(new Event('change'))
   }
+}
+
+/**
+ * Participant d'un partage (#512) : menus qui agissent sur l'analyse
+ * inactifs (marque, sélection, commande vocale ; dans « Options » : tout
+ * sauf l'affichage)
+ */
+const SPECTATOR_MENUS = ['amark_menu', 'lock_type_menu', 'input_menu', 'align_menu', 'text_align_menu', 'adjust_menu', 'voice_menu', 'selection_tool']
+const SPECTATOR_OPTIONS = ['toggleGridV', 'toggleGridH', 'toggleColor', 'toggleHideMeasures', 'toggleCoordinates', 'toggleFormNames', 'help']
+export function spectatorBlocked(menuId, value){
+  if ( !isSpectator() ) return false
+  if ( SPECTATOR_MENUS.includes(menuId) ) return true
+  return menuId == 'options_tool' && !SPECTATOR_OPTIONS.includes(value)
 }
 
 // Pas de séparateur au début, à la fin ni deux de suite

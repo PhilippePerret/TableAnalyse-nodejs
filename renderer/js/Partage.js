@@ -10,6 +10,7 @@ import { Variables } from './Variables.js'
 import { Current } from './Current.js'
 import { pref } from './Preferences.js'
 import { t } from './i18n.js'
+import { MenusBar } from './MenusBar.js'
 /**
  * Partage
  * -------
@@ -305,6 +306,8 @@ class PartageClass {
         e.metaKey || e.ctrlKey || e.preventDefault()
       }, true)
     })
+    // Menus qui agissent sur l'analyse : inactifs (#512)
+    MenusBar.update()
     this.updateBanner()
     invoke('partage:ready').catch(() => {})
   }

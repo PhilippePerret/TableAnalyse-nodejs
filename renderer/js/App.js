@@ -108,6 +108,8 @@ class AppClass {
    * Commandes envoyées par le menu de l'application
    */
   onMenuCommand(command){
+    // Participant d'un partage (#512) : rien qui agisse sur l'analyse
+    if ( Partage.spectator && SPECTATOR_BLOCKED.includes(command) ) return
     switch(command){
       case 'newAnalyse':    return Analyse.newAnalyse()
       case 'openAnalyse':   return Analyse.openAnalyse()
@@ -184,5 +186,17 @@ class AppClass {
     }
   }
 }
+
+/**
+ * Commandes de menu refusées au participant d'un partage (#512) : elles
+ * agissent sur l'analyse (ou sur sa partie affichée, qui suit celle de
+ * l'analyste)
+ */
+const SPECTATOR_BLOCKED = [
+    'reloadAnalyse', 'save', 'cutScore', 'numberScore', 'renumberMeasures'
+  , 'infosAnalyse', 'variables', 'credits', 'toolsPanel', 'quickScore'
+  , 'voiceToggle', 'voiceMic', 'gotoMeasure', 'buildForm', 'animate'
+  , 'removeBlanks', 'toggleSplit', 'partageInvite'
+]
 
 export const App = new AppClass()
