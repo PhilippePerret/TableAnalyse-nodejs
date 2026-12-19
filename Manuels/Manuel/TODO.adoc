@@ -1,9 +1,13 @@
 ////
 MANUEL :
-  * épingler des analyses récentes
-    menus "Épingler comme récente" puis "Ne plus épingler comme récente"
   
-
+TUTORIEL : La notation des notes et accords
+  * Batave ou Italien / saisie et écriture
+  * Chiffrage romain versus Chiffrage par intervalles
+    - attention : impossible de passer directement de l'un à l'autre (alerte)
+  * Exemples romains
+  * Exemples basse continue
+  
 TUTORIEL : Utilisation des VARIABLES
   + Grâce aux variables (multi-marques) et aux "traits transparents", faire référence à plusieurs mesures. Par exemple, écriture dans un texte des mesures où on trouve des sensibles, sans les mettre en exergue sur la partition.
   * utilisation des variables
@@ -37,7 +41,9 @@ TUTORIEL : toutes les façons de CRÉER UNE MARQUE
     - division de fenêtre
 
 TUTORIEL : Utiliser la table pour autre chose que de l'analyse.
-  * réaliser un quiz
+  * En harmonie (chiffrage par intervalles)
+  * Musique baroque (chiffrage par intervalles)
+  * réaliser un quiz musical
   * commenter une partition d'élève
   
 TUTORIEL : Définition de la forme
