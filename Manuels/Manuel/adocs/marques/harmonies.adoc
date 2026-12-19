@@ -3,6 +3,23 @@
 
 Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit de la marque pour obtenir une ligne de prolongation.
 
+Il est important de comprendre que **__Table d’Analyse__** peut travailler en deux modes : 
+
+* chiffrage harmonique à la Chaillez (chiffres romain, points pour les renversements — parfait pour l'analyse musicale)
+* chiffrage par intervalles façon Harmonie ou basse continue.
+
+**Une fois un système adopté, et un chiffrage posé, il est impossible de changer de système sans avoir à réécrire toutes les marques d'harmonie.**
+
+*****
+* <<harmonie-romain-chaillez>>
+* <<harmonie-basse-continue>>
+*****
+
+[[harmonie-romain-chaillez]]
+===== Chiffage harmonique romain et Chaillez =====
+
+Pour passer dans ce système de notation (appliqué par défaut), réglez en tout premier lieu vos <<prefs, préférences>>. Dans la section « Notation des notes », paramètre « Chiffrage harmonie », choisir « Romain/Chaillez ».
+
 
 [cols="1,2", options="header"]
 |====
@@ -26,8 +43,128 @@ Les marques d'harmonie sont régis par les <<tags-align, règles d'alignement>> 
 
 Contrairement aux <<tags-accord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
 
+[[convention-maj-min]]
 ===== Traitement des majuscules et des minuscules =====
 
 Bien que le concepteur de cette application s'inscrive contre cette convention qui 1) ne lui semble n'avoir aucune raison d'être et 2) distingue des accords par leur genre alors qu'ils sont différents par bien d'autres aspects, il a implémenté la possibilité de choisir l'écriture avec des lettres minuscules pour les accords mineurs (p.e. « iii ») et majuscules pour les accords majeurs. Cette convention se choisit dans les <<prefs-chords-convention, préférences>>.
 
 NOTE: Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d'un accord majeur et pas un accord de quinte diminuée, ou un accord de sixte augmentée, ou un accord de 7^e^ de dominante, etc. Cette discrimination par genre, en plus de ne pas être justifiée, me semble préjudiciable à la bonne formation de la musicienne ou du musicien — qui aurait plutôt profit à bien apprendre le genre des accords en fonction des tonalités. Et la lettre « m » viendrait tout naturellement offrir une possibilité de distinction dans les cas exceptionnels.
+
+
+[[harmonie-basse-continue]]
+===== Chiffrage par intervalles (Harmonie et basse continue) =====
+
+Pour passer dans ce système de notation, réglez en tout premier lieu vos <<prefs, préférences>>. Dans la section « Notation des notes », paramètre « Chiffrage accords », choisir « Harmonie ou basse continue ».
+
+Ensuite, la convention d'écriture est simple (vous pouvez aussi passer directement au <<all-chiffrage-basse-continue, tableau de tous les chiffrages>>) :
+
+[cols="2,2,1,1", options="header"]
+|===
+| Pour…       | on utilise :     | Par exemple…    | … qui produira :
+
+.2+| Intervalle simple .2+| un chiffre   | `5`     ^| image:images/intervalles/5.png[height=18]
+| `6`   ^| image:images/intervalles/6.png[height=19]
+
+.2+| Chiffres ou signes superposés   .2+| des chiffres ou des signes  | `46` ou `64`  ^| image:images/intervalles/46.png[height=37]
+| `7+`  ^| image:images/intervalles/7plus.png[height=34]
+
+.3+| Diminué     .3+| `/`       | `5/`    ^| image:images/intervalles/5dim.png[height=18]
+| `7/` ^| image:images/intervalles/7dim.png[height=18]
+| `65/` ^|  image:images/intervalles/65dim.png[height=38]
+
+.2+| Sensible     .2+| `+`                    | `7+`    ^| image:images/intervalles/7plus.png[height=34]
+                                              | `+4`    ^| image:images/intervalles/plus4.png[height=19]
+
+| Augmenté ou diésé        | `#` (croisillon)          |  `#6` ^| image:images/intervalles/diese6.png[height=24]
+
+| Bémol           |  `b` (lettre "b")         | `b7`  ^| image:images/intervalles/bemol7.png[height=22]
+
+| Bécarre         |   'c' (comme "b carré")   | `c6`  ^| image:images/intervalles/becarre6.png[height=27]
+
+|===
+
+[[all-chiffrage-basse-continue]]
+**Tous les chiffrages**
+
+[cols="2,3,2,1", options="header"]
+|===
+| Accord | Précision | Écriture | Rendu
+
+4+| **Accord parfait et renversements**
+
+| État fondamental |  | `5` ^| image:images/chiffrages/5.png[5, height=16]
+| État fondamental | tierce seule | `3` ^| image:images/chiffrages/3.png[3, height=16]
+| État fondamental | complet | `53` ou `35` ^| image:images/chiffrages/53.png[53, height=34]
+| 1^er^ renversement | accord de sixte | `6` ^| image:images/chiffrages/6.png[6, height=16]
+| 1^er^ renversement | complet | `63` ou `36` ^| image:images/chiffrages/63.png[63, height=34]
+| 2^e^ renversement | accord de quarte et sixte | `46` ou `64` ^| image:images/chiffrages/46.png[46, height=34]
+
+4+| **Septième de dominante**
+
+| État fondamental | septième et sensible | `7+` ^| image:images/chiffrages/7plus.png[7+, height=31]
+| 1^er^ renversement | quinte diminuée et sixte | `65/` ou `5/6` ^| image:images/chiffrages/65dim.png[65/, height=34]
+| 2^e^ renversement | sensible à la sixte | `+6` ^| image:images/chiffrages/plus6.png[+6, height=16]
+| 3^e^ renversement | sensible à la quarte | `+4` ^| image:images/chiffrages/plus4.png[+4, height=16]
+
+4+| **Septième diminuée**
+
+| État fondamental | septième diminuée | `7/` ^| image:images/chiffrages/7dim.png[7/, height=16]
+| 1^er^ renversement |  | `+65/` ou `5/+6` ^| image:images/chiffrages/plus65dim.png[+65/, height=34]
+| 2^e^ renversement |  | `+43` ou `3+4` ^| image:images/chiffrages/plus43.png[+43, height=34]
+| 3^e^ renversement |  | `2+` ^| image:images/chiffrages/2plus.png[2+, height=31]
+
+4+| **Autres septièmes**
+
+| État fondamental | septième | `7` ^| image:images/chiffrages/7.png[7, height=16]
+| État fondamental | complet | `753` (ordre indifférent) ^| image:images/chiffrages/753.png[753, height=53]
+| 1^er^ renversement | sixte et quinte | `65` ou `56` ^| image:images/chiffrages/65.png[65, height=34]
+| 1^er^ renversement | quinte diminuée | `65/` ou `5/6` ^| image:images/chiffrages/65dim.png[65/, height=34]
+| 2^e^ renversement | quarte et tierce | `43` ou `34` ^| image:images/chiffrages/43.png[43, height=34]
+| 2^e^ renversement | complet | `643` (ordre indifférent) ^| image:images/chiffrages/643.png[643, height=53]
+| 3^e^ renversement | seconde | `2` ^| image:images/chiffrages/2.png[2, height=16]
+| 3^e^ renversement | complet | `642` (ordre indifférent) ^| image:images/chiffrages/642.png[642, height=52]
+| Septième diminuée et quarte |  | `7/4` ou `47/` ^| image:images/chiffrages/7dim4.png[7/4, height=34]
+
+4+| **Neuvièmes**
+
+| Neuvième |  | `9` ^| image:images/chiffrages/9.png[9, height=16]
+| Neuvième | et sensible | `9+` ^| image:images/chiffrages/9plus.png[9+, height=31]
+| Neuvième | et septième | `97` ou `79` ^| image:images/chiffrages/97.png[97, height=34]
+| Neuvième de dominante |  | `97+` ou `7+9` ^| image:images/chiffrages/97plus.png[97+, height=49]
+| Neuvième | complet | `975` (ordre indifférent) ^| image:images/chiffrages/975.png[975, height=52]
+
+4+| **Retards**
+
+| Retard | quarte se résolvant sur la tierce | `4 3` ^| image:images/chiffrages/4_3.png[4 3, height=16]
+| Retard | neuvième se résolvant sur l’octave | `9 8` ^| image:images/chiffrages/9_8.png[9 8, height=16]
+| Double retard |  | `94 83` ou `49 38` ^| image:images/chiffrages/94_83.png[94 83, height=35]
+| Double retard |  | `98 76` ou `89 67` ^| image:images/chiffrages/98_76.png[98 76, height=34]
+| Retard | sixte tenue, retard de la tierce | `64 3` ou `46 3` ^| image:images/chiffrages/64_3.png[64 3, height=34]
+
+4+| **Altérations**
+
+| Tierce diésée |  | `#` ^| image:images/chiffrages/diese.png[#, height=19]
+| Tierce bémolisée |  | `b` ^| image:images/chiffrages/bemol.png[b, height=18]
+| Tierce bécarre |  | `c` ^| image:images/chiffrages/becarre.png[c, height=21]
+| Sixte diésée |  | `#6` ^| image:images/chiffrages/diese6.png[#6, height=19]
+| Septième mineure |  | `b7` ^| image:images/chiffrages/bemol7.png[b7, height=16]
+| Sixte bécarre |  | `c6` ^| image:images/chiffrages/becarre6.png[c6, height=21]
+| Quarte diésée | sous la sixte | `6#4` ou `#46` ^| image:images/chiffrages/6diese4.png[6#4, height=37]
+| Tierce bémolisée | sous la sixte | `6b3` ou `b36` ^| image:images/chiffrages/6bemol3.png[6b3, height=35]
+| Quinte augmentée |  | `#5` ^| image:images/chiffrages/diese5.png[#5, height=19]
+| Quinte diminuée |  | `b5` ^| image:images/chiffrages/bemol5.png[b5, height=16]
+| Quarte augmentée |  | `#4` ^| image:images/chiffrages/diese4.png[#4, height=19]
+
+4+| **Sensible**
+
+| Tierce sensible |  | `+` ^| image:images/chiffrages/plus.png[+, height=13]
+| Quarte sensible | sous la sixte | `6+4` ou `+46` ^| image:images/chiffrages/6plus4.png[6+4, height=34]
+| Quinte augmentée | sensible | `5+` ^| image:images/chiffrages/5plus.png[5+, height=31]
+
+4+| **Intervalles composés**
+
+| Dixième |  | `10` ^| image:images/chiffrages/10.png[10, height=17]
+| Onzième |  | `11` ^| image:images/chiffrages/11.png[11, height=16]
+| Treizième |  | `13` ^| image:images/chiffrages/13.png[13, height=17]
+
+|===
