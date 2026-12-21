@@ -726,7 +726,9 @@ markdownize(str){
     return m ? {title: true, html: `<span class="txt-title t${m[1].length}">${m[2]}</span>`} : {title: false, html: line}
   }
   // « __italiques__ » (cf. manuel, #327), avant « _souligné_ »
-  const inline = (line) => line.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  // (marques communes à tous les textes : code, indice, surligné, style
+  // nommé, #519)
+  const inline = (line) => styleMarks(namedStyle(line)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
           .replace(/__(.+?)__/g, '<i>$1</i>')
           .replace(/\*(.+?)\*/g, '<i>$1</i>')
           .replace(/\b_(.+?)_\b/g, '<u>$1</u>')
@@ -2856,16 +2858,26 @@ export function circled(str){
   })
 }
 
+/**
+ * Marques de style communes à tous les textes (#519) : style nommé
+ * (« {.char}#texte# »), code (« `code` »), indice (« ~2~ »), surligné
+ * (« ##texte## », « #texte# »)
+ */
+export function styleMarks(line){
+  return line
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/~(\S+?)~/g, '<sub>$1</sub>')
+    .replace(/##(?!\s)([^#<>]+?)(?<!\s)##/g, '<mark>$1</mark>')
+    .replace(/(^|[^\w#&])#(?!\s)([^#<>]+?)(?<!\s)#(?![\w#])/g, '$1<mark>$2</mark>')
+}
+const namedStyle = line => line.replace(new RegExp(`(?:\\{|\\[)\\.(${STYLE_NAME})(?:\\}|\\])#(.+?)#`, 'g'), '<span class="$1">$2</span>')
+
 export function longMarkup(str){
-  const inline = (line) => line
-    .replace(new RegExp(`(?:\\{|\\[)\\.(${STYLE_NAME})(?:\\}|\\])#(.+?)#`, 'g'), '<span class="$1">$2</span>')
+  const inline = (line) => styleMarks(namedStyle(line)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/__(.+?)__/g, '<i>$1</i>')
     .replace(/(^|[^\p{L}\p{N}*])\*(?!\s)(.+?)(?<!\s)\*(?![\p{L}\p{N}*])/gu, '$1<b>$2</b>')
-    .replace(/(^|[^\p{L}\p{N}_])_(?!\s)(.+?)(?<!\s)_(?![\p{L}\p{N}_])/gu, '$1<i>$2</i>')
-    .replace(/`(.+?)`/g, '<code>$1</code>')
-    .replace(/~(\S+?)~/g, '<sub>$1</sub>')
-    .replace(/(^|[^\w#&])#(?!\s)([^#<>]+?)(?<!\s)#(?![\w#])/g, '$1<mark>$2</mark>')
+    .replace(/(^|[^\p{L}\p{N}_])_(?!\s)(.+?)(?<!\s)_(?![\p{L}\p{N}_])/gu, '$1<i>$2</i>'))
   const title = (line) => {
     const m = line.match(/^\s*(={1,3})\s+(.+?)\s+\1\s*$/)
     return m && `<span class="txt-title t${m[1].length}">${inline(m[2])}</span>`
