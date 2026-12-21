@@ -1,6 +1,7 @@
 # 오류 메시지
 # 변수: %{이름}
 
+analyse_already_open: "이 분석은 이미 다른 창에서 열려 있습니다(%{path})."
 no_analyse_open: "열린 분석이 없습니다."
 need_analyse_first: "먼저 분석을 열어야 합니다."
 need_analyse_to_save: "저장하려면 분석을 열거나 만들어야 합니다."

@@ -1,6 +1,7 @@
 # エラーメッセージ
 # 変数：%{名前}
 
+analyse_already_open: "この分析は別のウィンドウですでに開かれています（%{path}）。"
 no_analyse_open: "開いている分析はありません。"
 need_analyse_first: "まず分析を開いてください。"
 need_analyse_to_save: "保存するには分析を開くか作成してください。"

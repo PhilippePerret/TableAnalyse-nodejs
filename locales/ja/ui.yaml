@@ -12,6 +12,7 @@ decimal_separator: "."
 
 menu:
   file:             "分析"
+  new_window:       "新しい分析テーブル"
   new_analyse:      "新規分析…"
   open_analyse:     "分析を開く…"
   recent_analyses:  "最近の分析"

@@ -35,6 +35,12 @@ assets/               Fontes, thèmes, modèle de préférences
 * `sa://app/assets/<chemin>` : dossier `assets`,
 * `sa://app/analyse/<chemin>` : dossier de l'analyse courante (images des systèmes, images).
 
+Plusieurs fenêtres (#515) : le nom d'hôte désigne la fenêtre (`app`, `app2`, `app3`… ; vue du bas de la fenêtre scindée : `viewer`, `viewer2`…), donc l'analyse servie par `sa://<hôte>/analyse/…`.
+
+### Fenêtres (#515)
+
+Menu « Analyse > Nouvelle table d’analyse » (⌘/Ctrl + Maj + N) : nouvelle fenêtre, avec sa propre analyse. Dans `main/main.js`, tout ce qui est propre à une fenêtre (analyse courante, fenêtre scindée, zoom, états des menus…) est dans son contexte (`WinContext`). `W()` donne le contexte concerné : celui de la fenêtre qui envoie la requête IPC (`handle`, via `AsyncLocalStorage`), celui d'un évènement de fenêtre (`inWin`), sinon celui de la dernière fenêtre active (menus). Jamais deux fenêtres sur la même analyse (`setCurrent` : l'autre fenêtre passe devant, erreur). Partage à distance : fenêtre de l'analyse partagée ou suivie (`partageCtx`). Tests : `test:newWindow`, `test:windows`, `test:windowEval`, `test:closeWindow`.
+
 ### Canaux IPC
 
 `analyse:getCurrent`, `analyse:saveInfos`, `analyse:savePreferences`, `analyse:saveTags`, `analyse:refresh`, `analyse:open`, `analyse:reload`, `analyse:create`, `analyse:exportHtml`, `dialog:chooseFolder`, `app:themes`, `tools:buildImage`, `window:setSize`, `app:closeReady`.

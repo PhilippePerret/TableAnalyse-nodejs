@@ -12,6 +12,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, protocol, screen, shell, systemPreferences, WebContentsView } from 'electron'
 import { Analyse, isSystemImage } from './Analyse.js'
 import { AppPrefs } from './AppPrefs.js'
@@ -54,23 +55,63 @@ app.setPath('userData', USER_DATA_FOLDER)
 app.setName(t('ui.app.name'))
 app.setAboutPanelOptions({applicationName: t('ui.app.name'), applicationVersion: APP_VERSION, copyright: COPYRIGHT})
 
-let mainWindow  = null
-let current     = null    // {Analyse} analyse courante
-let closeAllowed = false
-let closeTimer = null
-let justCut     = false   // la partition vient d'être découpée (message au rechargement)
 let testUseExistingAnswer = null  // tests : réponse à « dossier existant » (#432)
-let formShown   = false   // menu « Forme > Voir la forme » coché
-let formEnabled = false   // menu « Voir la forme » accessible (bornes de forme, #373)
-let variableNames = {general: [], custom: [], motifs: []} // menu « Outils > Variable »
-let dynamicMenus = []     // menus « Options », « Marque »… décrits par le renderer (MenusBar.js)
-let split       = null    // fenêtre scindée : {view, bar, ratio, dragging} (cf. openSplit)
 // Raccourci affiché de « Scinder la fenêtre » (« ⌘/ » sur tout clavier,
 // calculé par le renderer, #252)
 let splitAccel  = 'CmdOrCtrl+/'
 let titlebarHeight = 29   // hauteur (px de la page) de la bande supérieure de la page (cf. layoutSplit)
-let fitZoom     = 1       // zoom qui fait tenir les systèmes dans la fenêtre (cf. window:fitWidth)
-let userZoom    = 1       // zoom choisi (menu « Fenêtre > Zoom », cf. changeZoom)
+
+/* --- Fenêtres (#515) ---
+ * Plusieurs fenêtres, chacune avec son analyse. Tout ce qui est propre à
+ * une fenêtre est dans son contexte (WinContext) ; W() donne le contexte
+ * de la fenêtre concernée : celle qui envoie la requête (IPC, cf.
+ * handle), celle dont vient un évènement (cf. inWin), sinon la dernière
+ * active (menus, raccourcis).
+ */
+class WinContext {
+  constructor(){
+    this.window       = null
+    this.current      = null    // {Analyse} analyse de la fenêtre
+    this.closeAllowed = false
+    this.closeTimer   = null
+    this.justCut      = false   // la partition vient d'être découpée (message au rechargement)
+    this.formShown    = false   // menu « Forme > Voir la forme » coché
+    this.formEnabled  = false   // menu « Voir la forme » accessible (bornes de forme, #373)
+    this.variableNames = {general: [], custom: [], motifs: []} // menu « Outils > Variable »
+    this.dynamicMenus = []      // menus « Options », « Marque »… décrits par le renderer (MenusBar.js)
+    this.split        = null    // fenêtre scindée : {view, bar, ratio, dragging} (cf. openSplit)
+    this.fitZoom      = 1       // zoom qui fait tenir les systèmes dans la fenêtre (cf. window:fitWidth)
+    this.userZoom     = 1       // zoom choisi (menu « Fenêtre > Zoom », cf. changeZoom)
+    // Nombre de marques sélectionnées (couper, copier) et copiées
+    // (coller), cf. renderer MarksClipboard
+    this.marksCount   = {cut: 0, copy: 0, paste: 0}
+    // Portions de la forme (menu « Forme > Aller à la portion », #354)
+    this.formPortions = []
+  }
+}
+const winStore = new AsyncLocalStorage()
+const contexts = []
+const NO_WINDOW = new WinContext()
+let lastFocused = null
+const alive = c => c && c.window && !c.window.isDestroyed()
+function W(){
+  const c = winStore.getStore()
+  if ( c ) return c
+  if ( alive(lastFocused) ) return lastFocused
+  return contexts.find(alive) || NO_WINDOW
+}
+// +fn+ exécutée dans le contexte de +ctx+
+const inWin = (ctx, fn) => (...args) => winStore.run(ctx, () => fn(...args))
+// Contexte de la fenêtre dont vient +sender+ (webContents : page de la
+// fenêtre ou vue du bas de la fenêtre scindée)
+function ctxOfSender(sender){
+  return contexts.find(c => alive(c) && (c.window.webContents === sender || (c.split && (c.split.view.webContents === sender || c.split.bar.webContents === sender)))) || null
+}
+// Contexte d'une autre fenêtre où l'analyse de dossier +folder+ est ouverte
+function ctxWithAnalyse(folder, except){
+  const p = folder && path.resolve(folder)
+  return contexts.find(c => c !== except && alive(c) && c.current && path.resolve(c.current.path) == p) || null
+}
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'sa',
@@ -80,12 +121,19 @@ protocol.registerSchemesAsPrivileged([{
 /* --- Analyse courante --- */
 
 function setCurrent(folder){
-  current = folder ? new Analyse(folder) : null
-  if ( current ) {
-    AppPrefs.set({last_analyse_path: current.path})
-    addRecentAnalyse(current.path)
+  // Analyse déjà ouverte dans une autre fenêtre : celle-ci passe devant
+  // (jamais deux fenêtres sur la même analyse, #515)
+  const other = folder && ctxWithAnalyse(folder, W())
+  if ( other ) {
+    other.window.show() ; other.window.focus()
+    throw new Error(t('errors.analyse_already_open', {path: folder}))
   }
-  Partage.onCurrentChanged(current && current.path)
+  W().current = folder ? new Analyse(folder) : null
+  if ( W().current ) {
+    AppPrefs.set({last_analyse_path: W().current.path})
+    addRecentAnalyse(W().current.path)
+  }
+  Partage.onCurrentChanged(W().current && W().current.path)
   updateMenu()
 }
 
@@ -123,8 +171,8 @@ function isPinned(folder){
 
 // Épingle (+pin+ vrai) ou désépingle l'analyse courante
 function pinCurrent(pin){
-  if ( !current ) return
-  const p = path.resolve(current.path)
+  if ( !W().current ) return
+  const p = path.resolve(W().current.path)
   const others = pinnedAnalyses().filter(r => r != p)
   AppPrefs.set({pinned_analyses: pin ? [...others, p] : others})
   buildMenu()
@@ -145,7 +193,7 @@ function recentItem(){
   const list = recentAnalyses().filter(p => !pinned.includes(p))
   const item = {label: t('ui.menu.recent_analyses'), id: 'recentAnalyses'}
   if ( !pinned.length && !list.length ) return Object.assign(item, {enabled: false})
-  const entry = (p, pin) => ({label: (pin ? '📌 ' : '') + recentLabel(p), click: () => mainWindow && mainWindow.webContents.send('menu:openRecent', p)})
+  const entry = (p, pin) => ({label: (pin ? '📌 ' : '') + recentLabel(p), click: () => W().window && W().window.webContents.send('menu:openRecent', p)})
   // (titre « Analyses épinglées » toujours présent, même sans épinglée)
   const submenu = [{label: t('ui.menu.pinned_analyses'), enabled: false}, ...pinned.map(p => entry(p, true))]
   list.length && submenu.push({type: 'separator'}, {label: t('ui.menu.recent_analyses'), enabled: false}, ...list.map(p => entry(p, false)))
@@ -163,7 +211,7 @@ function recentLabel(p){
 
 // Fichier de l'analyse courante écrit : envoyé aux spectateurs (partage)
 function written(){
-  current && Partage.changed(current.path)
+  W().current && Partage.changed(W().current.path)
 }
 
 function findStartAnalyse(){
@@ -179,9 +227,9 @@ function findStartAnalyse(){
 }
 
 function requireCurrent(){
-  if ( !current ) throw new Error(t('errors.no_analyse_open'))
+  if ( !W().current ) throw new Error(t('errors.no_analyse_open'))
   locateCurrent()
-  return current
+  return W().current
 }
 
 /**
@@ -191,19 +239,19 @@ function requireCurrent(){
  * introuvable : erreur
  */
 function locateCurrent(){
-  if ( !current || fs.existsSync(current.path) ) return current
-  const moved = current.findMoved()
-  if ( !moved ) throw new Error(t('errors.analyse_folder_missing', {path: current.path}))
-  const old = current.path
-  current.path = moved
-  current.fixLocation()
+  if ( !W().current || fs.existsSync(W().current.path) ) return W().current
+  const moved = W().current.findMoved()
+  if ( !moved ) throw new Error(t('errors.analyse_folder_missing', {path: W().current.path}))
+  const old = W().current.path
+  W().current.path = moved
+  W().current.fixLocation()
   AppPrefs.set({last_analyse_path: moved})
   movePinned(old, moved)
   // (l'ancien chemin a pu déjà être retiré de la liste : disparu)
   addRecentAnalyse(moved)
   Partage.onCurrentMoved(old, moved)
-  mainWindow && mainWindow.webContents.send('analyse:moved', {path: moved, infos: current.infos})
-  return current
+  W().window && W().window.webContents.send('analyse:moved', {path: moved, infos: W().current.infos})
+  return W().current
 }
 
 /* --- Protocole sa:// ---
@@ -215,9 +263,12 @@ function resolveRequestPath(url){
   const pathname = decodeURIComponent(new URL(url).pathname)
   let root, rel
   if ( pathname.startsWith('/analyse/') ) {
-    if ( !current ) return null
-    try { locateCurrent() } catch(err) {}
-    root = current.path ; rel = pathname.substring('/analyse/'.length)
+    // (fenêtre de la page : d'après le nom d'hôte, cf. freeHost, #515)
+    const host = new URL(url).host
+    const ctx = contexts.find(c => alive(c) && (c.host == host || c.viewerHost == host))
+    if ( !ctx || !ctx.current ) return null
+    try { winStore.run(ctx, locateCurrent) } catch(err) {}
+    root = ctx.current.path ; rel = pathname.substring('/analyse/'.length)
   } else if ( pathname.startsWith('/assets/') ) {
     root = ASSETS_FOLDER ; rel = pathname.substring('/assets/'.length)
   } else if ( pathname.startsWith('/voice/') ) {
@@ -246,8 +297,36 @@ function registerProtocol(){
 
 /* --- Fenêtre --- */
 
-function createWindow(){
-  mainWindow = new BrowserWindow({
+// Nom d'hôte des pages d'une fenêtre (sa://<hôte>/…) : il dit à quelle
+// fenêtre, donc à quelle analyse, s'adresse une requête du protocole
+// (cf. resolveRequestPath). Première fenêtre : « app » (données de la
+// page — position des panneaux… — inchangées) ; les suivantes : app2…
+function freeHost(){
+  for ( let n = 1 ; ; ++n ) {
+    const h = n == 1 ? 'app' : `app${n}`
+    if ( !contexts.some(c => alive(c) && c.host == h) ) return h
+  }
+}
+
+/**
+ * Nouvelle fenêtre (« Analyse > Nouvelle table d'analyse », #515), avec
+ * l'analyse de dossier +folder+ (ou aucune)
+ */
+function createWindow(folder){
+  const ctx = new WinContext()
+  ctx.host = freeHost()
+  ctx.viewerHost = ctx.host == 'app' ? 'viewer' : ctx.host.replace('app', 'viewer')
+  contexts.push(ctx)
+  winStore.run(ctx, () => buildWindow(ctx, folder))
+  return ctx
+}
+function buildWindow(ctx, folder){
+  setCurrent(folder)
+  // (nouvelle fenêtre : un peu décalée de la fenêtre active)
+  const other = contexts.find(c => c !== ctx && alive(c))
+  const pos = other ? (([x, y]) => ({x: x + 30, y: y + 30}))(other.window.getPosition()) : {}
+  W().window = new BrowserWindow({
+      ...pos,
       width:  1400
     , height: 1000
     , show:   !SMOKE || !!process.env.SA_SMOKE_SHOW
@@ -264,39 +343,49 @@ function createWindow(){
         , sandbox:          true
       }
   })
-  mainWindow.loadURL('sa://app/index.html')
+  const win = W().window
+  win.loadURL(`sa://${ctx.host}/index.html`)
   // Barre de titre sans titre (le <title> de la page ne s'y affiche pas)
-  mainWindow.on('page-title-updated', (e) => e.preventDefault())
+  win.on('page-title-updated', (e) => e.preventDefault())
 
-  mainWindow.on('close', (e) => {
-    if ( closeAllowed || SMOKE ) return
+  win.on('close', inWin(ctx, (e) => {
+    if ( W().closeAllowed || SMOKE ) return
     e.preventDefault()
-    mainWindow.webContents.send('app:will-close')
+    W().window.webContents.send('app:will-close')
     // Sécurité : si le renderer ne répond pas, on ferme quand même
-    clearTimeout(closeTimer)
-    closeTimer = setTimeout(() => { closeAllowed = true ; mainWindow && mainWindow.close() }, 5000)
+    clearTimeout(W().closeTimer)
+    W().closeTimer = setTimeout(() => { W().closeAllowed = true ; W().window && W().window.close() }, 5000)
+  }))
+  win.on('closed', () => {
+    ctx.window = null ; ctx.split = null ; ctx.current = null
+    contexts.splice(contexts.indexOf(ctx), 1)
+    lastFocused === ctx && (lastFocused = null)
+    // (fenêtre cachée de la commande vocale : fermée avec la dernière)
+    !contexts.some(alive) && voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close()
+    contexts.some(alive) && buildMenu()
   })
-  mainWindow.on('closed', () => {
-    mainWindow = null ; split = null
-    // (fenêtre cachée de la commande vocale : fermée avec l'application)
-    voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close()
-  })
+  // Fenêtre active : les menus sont les siens
+  win.on('focus', inWin(ctx, () => { lastFocused = ctx ; buildMenu() }))
+  lastFocused = ctx
   // Fenêtre scindée : vues replacées ; refermée au rechargement de la
   // page (autre analyse, rechargement…)
-  mainWindow.on('resize', layoutSplit)
+  win.on('resize', inWin(ctx, layoutSplit))
   // Spectateur d'un partage : même partie de l'analyse que l'analyste
-  mainWindow.on('resize', () => Partage.applyView())
-  mainWindow.webContents.on('did-start-loading', () => split && closeSplit())
+  win.on('resize', inWin(ctx, () => Partage.applyView()))
+  win.webContents.on('did-start-loading', inWin(ctx, () => W().split && closeSplit()))
 
   if ( SMOKE ) {
-    mainWindow.webContents.on('console-message', (e) => {
+    win.webContents.on('console-message', (e) => {
       console.log(`[renderer:${e.level}] ${e.message}  (${e.sourceId}:${e.lineNumber})`)
     })
+  }
+  // (script, capture et arrêt : première fenêtre seulement, #515)
+  if ( SMOKE && ctx.host == 'app' ) {
     // Script de contrôle éventuel, joué dans le renderer après chargement
     if ( process.env.SA_SMOKE_JS ) {
-      mainWindow.webContents.on('did-finish-load', () => {
+      win.webContents.on('did-finish-load', () => {
         setTimeout(() => {
-          mainWindow.webContents.executeJavaScript(fs.readFileSync(process.env.SA_SMOKE_JS, 'utf8'))
+          win.webContents.executeJavaScript(fs.readFileSync(process.env.SA_SMOKE_JS, 'utf8'))
             .catch(err => console.log('[smoke] ERREUR', err.message))
         }, 1500)
       })
@@ -304,11 +393,11 @@ function createWindow(){
     const duree = Number(process.env.SA_SMOKE) * 1000 || 6000
     // Capture de la fenêtre (PNG) juste avant l'arrêt
     process.env.SA_SMOKE_SHOT && setTimeout(() => {
-      mainWindow.webContents.capturePage()
+      win.webContents.capturePage()
         .then(img => fs.writeFileSync(process.env.SA_SMOKE_SHOT, img.toPNG()))
         .catch(err => console.log('[smoke] ERREUR capture', err.message))
       // Fenêtre scindée : vue du bas dans <capture>-bas.png
-      split && split.view.webContents.capturePage()
+      ctx.split && ctx.split.view.webContents.capturePage()
         .then(img => fs.writeFileSync(process.env.SA_SMOKE_SHOT.replace(/(\.png)?$/, '-bas.png'), img.toPNG()))
         .catch(err => console.log('[smoke] ERREUR capture', err.message))
     }, duree - 800)
@@ -327,24 +416,24 @@ function createWindow(){
  */
 const ZOOM_STEPS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2]
 function applyZoom(){
-  if ( !mainWindow ) return 1
-  if ( Partage.spectator ) return mainWindow.webContents.getZoomFactor()
-  const zoom = fitZoom * userZoom
-  mainWindow.webContents.setZoomFactor(zoom)
-  split && split.view.webContents.setZoomFactor(fitZoom * VIEWER_ZOOM)
-  mainWindow.webContents.send('window:zoom', {zoom, userZoom})
+  if ( !W().window ) return 1
+  if ( Partage.spectator ) return W().window.webContents.getZoomFactor()
+  const zoom = W().fitZoom * W().userZoom
+  W().window.webContents.setZoomFactor(zoom)
+  W().split && W().split.view.webContents.setZoomFactor(W().fitZoom * VIEWER_ZOOM)
+  W().window.webContents.send('window:zoom', {zoom, userZoom: W().userZoom})
   layoutSplit()
   return zoom
 }
 // +sens+ : 1 (augmenter) ou -1 (diminuer)
 function changeZoom(sens){
-  const i = ZOOM_STEPS.findIndex(z => Math.abs(z - userZoom) < 0.001)
+  const i = ZOOM_STEPS.findIndex(z => Math.abs(z - W().userZoom) < 0.001)
   const next = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, (i < 0 ? ZOOM_STEPS.indexOf(1) : i) + sens))]
-  if ( next == userZoom ) return
-  userZoom = next
+  if ( next == W().userZoom ) return
+  W().userZoom = next
   applyZoom()
   // Gardé avec l'analyse
-  current && current.saveZoom(userZoom)
+  W().current && W().current.saveZoom(W().userZoom)
 }
 
 /* --- Fenêtre scindée --- */
@@ -362,15 +451,15 @@ const VIEWER_ZOOM = 0.75
 // Ouverture (+measure+ : numéro de la mesure à afficher en haut) ou
 // fermeture
 function toggleSplit(measure){
-  split ? closeSplit() : openSplit(measure)
+  W().split ? closeSplit() : openSplit(measure)
 }
 // Menu « Fenêtre > Scinder la fenêtre » : l'ouverture passe par la page
 // (demande du numéro de mesure, cf. Split.toggle)
 function menuToggleSplit(){
-  split ? closeSplit() : (mainWindow && mainWindow.webContents.send('menu', 'toggleSplit'))
+  W().split ? closeSplit() : (W().window && W().window.webContents.send('menu', 'toggleSplit'))
 }
 function openSplit(measure){
-  if ( !current || !mainWindow ) return
+  if ( !W().current || !W().window ) return
   const webPreferences = {
       preload:          path.join(APP_FOLDER, 'main', 'preload.cjs')
     , contextIsolation: true
@@ -380,54 +469,54 @@ function openSplit(measure){
   const view = new WebContentsView({webPreferences})
   const bar  = new WebContentsView({webPreferences})
   bar.setBackgroundColor('#00000000')
-  mainWindow.contentView.addChildView(view)
-  mainWindow.contentView.addChildView(bar)
+  W().window.contentView.addChildView(view)
+  W().window.contentView.addChildView(bar)
   // Le focus reste à la vue d'édition (p.e. pour refermer aussitôt
   // avec le même raccourci)
-  const keepFocus = () => mainWindow && mainWindow.webContents.focus()
+  const keepFocus = () => W().window && W().window.webContents.focus()
   ;[view, bar].forEach(v => ['focus', 'did-finish-load'].forEach(ev => v.webContents.on(ev, keepFocus)))
   SMOKE && view.webContents.on('console-message', (e) => console.log(`[mirror:${e.level}] ${e.message}  (${e.sourceId}:${e.lineNumber})`))
   // Lancement de contrôle : script joué dans la vue de visualisation
   SMOKE && process.env.SA_SMOKE_MIRROR_JS && view.webContents.on('did-finish-load', () => {
     setTimeout(() => view.webContents.executeJavaScript(fs.readFileSync(process.env.SA_SMOKE_MIRROR_JS, 'utf8')).catch(err => console.log('[smoke] ERREUR', err.message)), 1500)
   })
-  view.webContents.setZoomFactor(fitZoom * VIEWER_ZOOM)
+  view.webContents.setZoomFactor(W().fitZoom * VIEWER_ZOOM)
   // (autre hôte que la vue d'édition : zoom propre, cf. VIEWER_ZOOM)
-  view.webContents.loadURL('sa://viewer/index.html?mirror=1' + (measure ? `&measure=${Number(measure)}` : ''))
-  bar.webContents.loadURL('sa://app/splitter.html')
+  view.webContents.loadURL(`sa://${W().viewerHost || 'viewer'}/index.html?mirror=1` + (measure ? `&measure=${Number(measure)}` : ''))
+  bar.webContents.loadURL(`sa://${W().host || 'app'}/splitter.html`)
   // Vue d'édition plus grande
-  split = {view, bar, ratio: 0.48, dragging: false}
+  W().split = {view, bar, ratio: 0.48, dragging: false}
   layoutSplit()
   sendSplitState()
   keepFocus()
 }
 function closeSplit(){
-  if ( !split ) return
-  const {view, bar} = split
-  split = null
-  if ( mainWindow ) {
-    mainWindow.contentView.removeChildView(view)
-    mainWindow.contentView.removeChildView(bar)
+  if ( !W().split ) return
+  const {view, bar} = W().split
+  W().split = null
+  if ( W().window ) {
+    W().window.contentView.removeChildView(view)
+    W().window.contentView.removeChildView(bar)
   }
   view.webContents.close()
   bar.webContents.close()
-  mainWindow && mainWindow.webContents.send('split:inset', {inset: 0, zoom: 1})
+  W().window && W().window.webContents.send('split:inset', {inset: 0, zoom: 1})
   sendSplitState()
 }
 // Vue de visualisation (sous la bande supérieure de la page) et barre
 // placées selon split.ratio ; la page réserve en haut la place cachée
 function layoutSplit(){
-  if ( !split || !mainWindow ) return
-  const {width, height} = mainWindow.getContentBounds()
-  const zoom = mainWindow.webContents.getZoomFactor()
+  if ( !W().split || !W().window ) return
+  const {width, height} = W().window.getContentBounds()
+  const zoom = W().window.webContents.getZoomFactor()
   const band = Math.round(titlebarHeight * zoom)
-  const top = Math.round(Math.min(height - 120, Math.max(band + 60, height * split.ratio)))
-  split.view.setBounds({x: 0, y: band, width, height: Math.max(0, top - band)})
-  split.bar.setBounds(split.dragging ? {x: 0, y: 0, width, height} : {x: 0, y: top, width, height: SPLIT_BAR})
-  mainWindow.webContents.send('split:inset', {inset: top + SPLIT_BAR - band, zoom})
+  const top = Math.round(Math.min(height - 120, Math.max(band + 60, height * W().split.ratio)))
+  W().split.view.setBounds({x: 0, y: band, width, height: Math.max(0, top - band)})
+  W().split.bar.setBounds(W().split.dragging ? {x: 0, y: 0, width, height} : {x: 0, y: top, width, height: SPLIT_BAR})
+  W().window.webContents.send('split:inset', {inset: top + SPLIT_BAR - band, zoom})
 }
 function sendSplitState(){
-  mainWindow && mainWindow.webContents.send('split:state', {on: !!split})
+  W().window && W().window.webContents.send('split:state', {on: !!W().split})
   buildMenu()
 }
 
@@ -461,8 +550,8 @@ async function exitSmoke(code = 0){
  * (Paste.app et autres gestionnaires de presse-papier)
  */
 async function nativeEdit(ope){
-  if ( !mainWindow || !['cut', 'copy', 'paste'].includes(ope) ) return
-  const wc = mainWindow.webContents
+  if ( !W().window || !['cut', 'copy', 'paste'].includes(ope) ) return
+  const wc = W().window.webContents
   if ( !SMOKE ) return wc[ope]()
   if ( ope == 'paste' ) return smokeClipboard && wc.insertText(smokeClipboard)
   const sel = await wc.executeJavaScript(`(() => { const a = document.activeElement ; return a && 'selectionStart' in a && a.selectionStart != null ? a.value.slice(a.selectionStart, a.selectionEnd) : String(getSelection()) })()`)
@@ -480,7 +569,7 @@ let voiceOn = false
 let voiceMic = false
 
 function sendMenuCommand(command){
-  mainWindow && mainWindow.webContents.send('menu', command)
+  W().window && W().window.webContents.send('menu', command)
 }
 
 // Pas d'ouverture du Finder en lancement de contrôle
@@ -581,7 +670,7 @@ async function autoCheckVersion(){
   try { res = await checkVersion(APP_VERSION) } catch(err) { return console.warn('[version]', err.message) }
   if ( !res.different ) return
   const T = (k, d) => t(`ui.prefs_version.${k}`, d)
-  const {response} = await dialog.showMessageBox(mainWindow, {
+  const {response} = await dialog.showMessageBox(W().window, {
       type: 'info'
     , message: T('dialog_message', res)
     , detail:  T('dialog_detail', res)
@@ -592,7 +681,7 @@ async function autoCheckVersion(){
 }
 
 function reloadWindow(){
-  mainWindow && mainWindow.webContents.reload()
+  W().window && W().window.webContents.reload()
 }
 
 /* --- Menu de l'application --- */
@@ -608,12 +697,6 @@ function chooseLanguage(code){
   app.quit()
 }
 
-// Nombre de marques sélectionnées (couper, copier) et copiées (coller),
-// cf. renderer MarksClipboard
-let marksCount = {cut: 0, copy: 0, paste: 0}
-// Portions de la forme (menu « Forme > Aller à la portion », #354) :
-// {label, first, last}
-let formPortions = []
 
 // Sous-types de forme proposés : bornes, cadres (#280). Jamais aucun :
 // le dernier coché le reste
@@ -625,7 +708,7 @@ function setFormMarks(kind, checked){
   if ( !marks.bounds && !marks.frames ) marks[kind] = true
   AppPrefs.set({form_marks: marks})
   buildMenu()
-  mainWindow && mainWindow.webContents.send('forme:marks', marks)
+  W().window && W().window.webContents.send('forme:marks', marks)
 }
 
 function buildMenu(){
@@ -647,12 +730,15 @@ function buildMenu(){
     {
       label: t('ui.menu.file'),
       submenu: [
-          {label: t('ui.menu.new_analyse'),     accelerator: 'CmdOrCtrl+N', click: () => sendMenuCommand('newAnalyse')}
+          // Nouvelle fenêtre, avec sa propre analyse (#515)
+          {label: t('ui.menu.new_window'),      accelerator: 'CmdOrCtrl+Shift+N', click: () => createWindow(null)}
+        , {type: 'separator'}
+        , {label: t('ui.menu.new_analyse'),     accelerator: 'CmdOrCtrl+N', click: () => sendMenuCommand('newAnalyse')}
         , {label: t('ui.menu.open_analyse'),    accelerator: 'CmdOrCtrl+O', click: () => sendMenuCommand('openAnalyse')}
         , recentItem()
         // Épinglage de l'analyse courante dans les récentes (#511)
-        , {label: t('ui.menu.pin_analyse'),   id: 'pinAnalyse',   enabled: !!current && !isPinned(current.path), click: () => pinCurrent(true)}
-        , {label: t('ui.menu.unpin_analyse'), id: 'unpinAnalyse', enabled: !!current && isPinned(current.path),  click: () => pinCurrent(false)}
+        , {label: t('ui.menu.pin_analyse'),   id: 'pinAnalyse',   enabled: !!W().current && !isPinned(W().current.path), click: () => pinCurrent(true)}
+        , {label: t('ui.menu.unpin_analyse'), id: 'unpinAnalyse', enabled: !!W().current && isPinned(W().current.path),  click: () => pinCurrent(false)}
         , {label: t('ui.menu.reload_analyse'),  accelerator: 'CmdOrCtrl+R', click: () => sendMenuCommand('reloadAnalyse')}
         , {label: t('ui.menu.close_analyse'),   id: 'closeAnalyse', accelerator: 'CmdOrCtrl+W', registerAccelerator: false, click: byClick(() => sendMenuCommand('closeAnalyse'))}
         , {type: 'separator'}
@@ -663,7 +749,7 @@ function buildMenu(){
         , {label: t('ui.menu.history'),         accelerator: 'CmdOrCtrl+J', registerAccelerator: false, click: byClick(() => sendMenuCommand('history'))}
         , {type: 'separator'}
         , {label: t('ui.menu.export'),          accelerator: 'CmdOrCtrl+E', click: () => sendMenuCommand('export')}
-        , {label: t('ui.menu.show_in_finder'),  click: () => current && showInFinder(current.path, true)}
+        , {label: t('ui.menu.show_in_finder'),  click: () => W().current && showInFinder(W().current.path, true)}
         , {type: 'separator'}
         , {label: t('ui.menu.help'), submenu: [
               {label: t('ui.menu.help_manual'), accelerator: 'CmdOrCtrl+Shift+H', registerAccelerator: false, click: openManualPref}
@@ -693,16 +779,16 @@ function buildMenu(){
                   // Raccourci : marques gérées par le renderer, au
                   // relâchement ; sur macOS, le menu y répond quand même
                   // (texte des champs de saisie, cf. MarksClipboard)
-                , {label: t(marksCount[ope] > 1 ? 'ui.menu.edit_marks' : 'ui.menu.edit_mark')
+                , {label: t(W().marksCount[ope] > 1 ? 'ui.menu.edit_marks' : 'ui.menu.edit_mark')
                   , accelerator: `CmdOrCtrl+${{cut: 'X', copy: 'C', paste: 'V'}[ope]}`, registerAccelerator: false
-                  , click: (item, win, event) => mainWindow && mainWindow.webContents.send(event && event.triggeredByAccelerator ? 'menu:editKey' : 'menu:marks', ope)}
+                  , click: (item, win, event) => W().window && W().window.webContents.send(event && event.triggeredByAccelerator ? 'menu:editKey' : 'menu:marks', ope)}
               ]
           }))
         , {role: 'selectAll', label: t('ui.menu.select_all')}
         , ...dynamicSubmenus('edit')
       ]
     },
-    ...dynamicMenus.filter(m => !m.parent).map(m => ({
+    ...W().dynamicMenus.filter(m => !m.parent).map(m => ({
         label:   m.label
       , submenu: [...dynamicItems(m), ...dynamicSubmenus(m.id)]
     })),
@@ -711,9 +797,9 @@ function buildMenu(){
       submenu: [
           {label: t('ui.menu.goto_measure'),    accelerator: 'Alt+G', click: () => sendMenuCommand('gotoMeasure')}
         , {label: t('ui.menu.goto_portion'),    submenu: portionsSubmenu()}
-        , {label: t('ui.menu.show_form'),       type: 'checkbox', checked: formShown, enabled: formEnabled, click: (item) => {
-              formShown = item.checked
-              sendMenuCommand(formShown ? 'showForm' : 'hideForm')
+        , {label: t('ui.menu.show_form'),       type: 'checkbox', checked: W().formShown, enabled: W().formEnabled, click: (item) => {
+              W().formShown = item.checked
+              sendMenuCommand(W().formShown ? 'showForm' : 'hideForm')
           }}
         , {label: t('ui.menu.form_marks'), submenu: ['bounds', 'frames'].map(kind => ({
               label: t(`ui.menu.form_${kind}`), type: 'checkbox', checked: formMarks()[kind] !== false
@@ -739,7 +825,7 @@ function buildMenu(){
           ]}
         , {label: t('ui.menu.variable'),        submenu: variablesSubmenu()}
         , {label: t('ui.menu.partage'),         submenu: [
-              {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!current && !Partage.spectator, click: () => sendMenuCommand('partageInvite')}
+              {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!W().current && !Partage.spectator, click: () => sendMenuCommand('partageInvite')}
             , {label: t('ui.menu.partage_stop'),   enabled: !!Partage.sharing, click: () => Partage.stop()}
             , {label: t('ui.menu.partage_takeback'), enabled: !!(Partage.sharing && Partage.sharing.given), click: () => Partage.takeback()}
             , {type: 'separator'}
@@ -764,14 +850,14 @@ function buildMenu(){
           , {role: 'togglefullscreen', label: t('ui.menu.fullscreen')}
           , {type: 'separator'}
           , {label: t('ui.menu.zoom_menu'), submenu: [
-                {label: t('ui.menu.zoom_in'),  id: 'zoomIn', enabled: !!current, accelerator: 'CmdOrCtrl+Plus', click: () => changeZoom(1)}
-              , {label: t('ui.menu.zoom_out'), id: 'zoomOut', enabled: !!current, accelerator: 'CmdOrCtrl+-',    click: () => changeZoom(-1)}
+                {label: t('ui.menu.zoom_in'),  id: 'zoomIn', enabled: !!W().current, accelerator: 'CmdOrCtrl+Plus', click: () => changeZoom(1)}
+              , {label: t('ui.menu.zoom_out'), id: 'zoomOut', enabled: !!W().current, accelerator: 'CmdOrCtrl+-',    click: () => changeZoom(-1)}
                 // (claviers où « + » demande Maj)
-              , {label: t('ui.menu.zoom_in'),  id: 'zoomIn2', enabled: !!current, accelerator: 'CmdOrCtrl+=', visible: false, click: () => changeZoom(1)}
+              , {label: t('ui.menu.zoom_in'),  id: 'zoomIn2', enabled: !!W().current, accelerator: 'CmdOrCtrl+=', visible: false, click: () => changeZoom(1)}
             ]}
           , {type: 'separator'}
-          , {label: t('ui.menu.split_window'), id: 'splitWindow', type: 'checkbox', checked: !!split, enabled: !!current, accelerator: splitAccel, registerAccelerator: false, click: byClick(menuToggleSplit)}
-          , {label: t('ui.menu.refresh_view'), enabled: !!split, click: () => split && split.view.webContents.send('split:refresh')}
+          , {label: t('ui.menu.split_window'), id: 'splitWindow', type: 'checkbox', checked: !!W().split, enabled: !!W().current, accelerator: splitAccel, registerAccelerator: false, click: byClick(menuToggleSplit)}
+          , {label: t('ui.menu.refresh_view'), enabled: !!W().split, click: () => W().split && W().split.view.webContents.send('split:refresh')}
           , ...(isMac ? [{type: 'separator'}, {role: 'front', label: t('ui.menu.front')}] : [{role: 'close', label: t('ui.menu.close_window'), accelerator: 'Alt+F4'}])
         ]
     }
@@ -786,8 +872,8 @@ function buildMenu(){
  * presse-papier (par le renderer, cf. Variables.copy)
  */
 function variablesSubmenu(){
-  const item = name => ({label: name, click: () => mainWindow && mainWindow.webContents.send('menu:variable', name)})
-  const {general, custom = [], motifs} = variableNames
+  const item = name => ({label: name, click: () => W().window && W().window.webContents.send('menu:variable', name)})
+  const {general, custom = [], motifs} = W().variableNames
   // Panneau des variables personnalisées (#399)
   const panel = [{label: t('ui.menu.variables'), accelerator: 'CmdOrCtrl+Alt+V', registerAccelerator: false, click: byClick(() => sendMenuCommand('variables'))}, {type: 'separator'}]
   if ( !general.length && !custom.length && !motifs.length ) return [...panel, {label: t('ui.menu.no_variable'), enabled: false}]
@@ -799,9 +885,9 @@ function variablesSubmenu(){
  * début et sa fin (#354)
  */
 function portionsSubmenu(){
-  if ( !formPortions.length ) return [{label: t('ui.menu.no_portion'), enabled: false}]
-  const go = num => () => mainWindow && mainWindow.webContents.send('forme:gotoMeasure', num)
-  return formPortions.map(p => ({label: p.label, submenu: [
+  if ( !W().formPortions.length ) return [{label: t('ui.menu.no_portion'), enabled: false}]
+  const go = num => () => W().window && W().window.webContents.send('forme:gotoMeasure', num)
+  return W().formPortions.map(p => ({label: p.label, submenu: [
       {label: t('ui.menu.portion_start'), click: go(p.first)}
     , {label: t('ui.menu.portion_end'),   click: go(p.last)}
   ]}))
@@ -812,7 +898,7 @@ function dynamicItems(m){
   return m.items.map(item => {
     // Sous-menu placé à cet endroit (et non à la fin, cf. dynamicSubmenus)
     if ( item.submenu ) {
-      const sub = dynamicMenus.find(d => d.id == item.submenu)
+      const sub = W().dynamicMenus.find(d => d.id == item.submenu)
       return sub && {label: sub.label, submenu: dynamicItems(sub)}
     }
     return item.type ? item : {
@@ -821,15 +907,15 @@ function dynamicItems(m){
       // Raccourci affiché à droite, géré par le renderer
       , ...(item.accelerator ? {accelerator: item.accelerator, registerAccelerator: false} : {})
       , ...(item.checkbox ? {type: 'checkbox', checked: item.checked} : {})
-      , click:   byClick(() => mainWindow && mainWindow.webContents.send('menu:dynamic', {id: m.id, index: item.index}))
+      , click:   byClick(() => W().window && W().window.webContents.send('menu:dynamic', {id: m.id, index: item.index}))
       }
   }).filter(item => item)
 }
 
 // Menus du renderer placés en sous-menus de +parent+ (après un séparateur)
 function dynamicSubmenus(parent){
-  const placed = new Set(dynamicMenus.flatMap(m => m.items.filter(i => i.submenu).map(i => i.submenu)))
-  const subs = dynamicMenus.filter(m => m.parent == parent && !placed.has(m.id))
+  const placed = new Set(W().dynamicMenus.flatMap(m => m.items.filter(i => i.submenu).map(i => i.submenu)))
+  const subs = W().dynamicMenus.filter(m => m.parent == parent && !placed.has(m.id))
   if ( !subs.length ) return []
   return [{type: 'separator'}, ...subs.map(m => ({label: m.label, submenu: dynamicItems(m)}))]
 }
@@ -840,13 +926,13 @@ function updateMenu(){
   if ( !menu ) return
   ;['closeAnalyse', 'cutScore', 'renumberMeasures', 'numberScore', 'removeBlanks', 'splitWindow', 'zoomIn', 'zoomOut', 'zoomIn2'].forEach(id => {
     const item = menu.getMenuItemById(id)
-    if ( item ) item.enabled = !!current
+    if ( item ) item.enabled = !!W().current
   })
   const invite = menu.getMenuItemById('partageInvite')
-  if ( invite ) invite.enabled = !!current && !Partage.spectator
-  const pinned = !!current && isPinned(current.path)
+  if ( invite ) invite.enabled = !!W().current && !Partage.spectator
+  const pinned = !!W().current && isPinned(W().current.path)
   const pin = menu.getMenuItemById('pinAnalyse')
-  if ( pin ) pin.enabled = !!current && !pinned
+  if ( pin ) pin.enabled = !!W().current && !pinned
   const unpin = menu.getMenuItemById('unpinAnalyse')
   if ( unpin ) unpin.enabled = pinned
 }
@@ -856,7 +942,7 @@ function updateMenu(){
 async function showOpenDialog(options){
   const last = AppPrefs.get('last_dialog_folder')
   if ( !options.defaultPath && last && fs.existsSync(last) ) options.defaultPath = last
-  const res = await dialog.showOpenDialog(mainWindow, options)
+  const res = await dialog.showOpenDialog(W().window, options)
   if ( !res.canceled && res.filePaths.length ) {
     AppPrefs.set({last_dialog_folder: path.dirname(res.filePaths[0])})
   }
@@ -872,7 +958,9 @@ async function showOpenDialog(options){
 function handle(channel, method){
   ipcMain.handle(channel, async (e, args) => {
     try {
-      return {ok: true, data: await method(args || {})}
+      // (contexte de la fenêtre qui envoie la requête, #515)
+      const ctx = ctxOfSender(e.sender)
+      return {ok: true, data: await (ctx ? winStore.run(ctx, () => method(args || {})) : method(args || {}))}
     } catch(err) {
       console.error(`[${channel}]`, err)
       return {ok: false, error: err.message}
@@ -890,7 +978,7 @@ function registerIpc(){
       const p = path.join(requireCurrent().path, rel)
       return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null
     })
-    handle('test:windowTitle', () => mainWindow && mainWindow.getTitle())
+    handle('test:windowTitle', () => W().window && W().window.getTitle())
     // Partition rapide : LilyPond rendu introuvable (#328)
     handle('test:noLilypond', ({on}) => setLilypondMissingForTests(!!on))
     // Commande vocale : modèle (téléchargé une fois par machine, dans un
@@ -914,11 +1002,11 @@ function registerIpc(){
     handle('test:noGhostscript', ({on}) => setGhostscriptMissingForTests(!!on))
     // Dossier de l'analyse courante renommé (#320), hors de l'application
     handle('test:renameAnalyseFolder', ({name}) => {
-      const to = path.join(path.dirname(current.path), name)
-      fs.renameSync(current.path, to)
-      return {from: current.path, to}
+      const to = path.join(path.dirname(W().current.path), name)
+      fs.renameSync(W().current.path, to)
+      return {from: W().current.path, to}
     })
-    handle('test:currentPath', () => current && current.path)
+    handle('test:currentPath', () => W().current && W().current.path)
     handle('test:exists', ({path: p}) => fs.existsSync(p))
     handle('test:fileHead', ({path: p, n = 8}) => fs.existsSync(p) ? fs.readFileSync(p).subarray(0, n).toString('latin1') : null)
     handle('test:fileSize', ({path: p}) => fs.existsSync(p) ? fs.statSync(p).size : null)
@@ -932,12 +1020,12 @@ function registerIpc(){
       ;(set || pinned) && buildMenu()
       const m = Menu.getApplicationMenu()
       const item = m.getMenuItemById('recentAnalyses')
-      return {saved: AppPrefs.get('recent_analyses'), pinned: AppPrefs.get('pinned_analyses'), current: current && current.path, enabled: item.enabled, menu: item.submenu ? item.submenu.items.map(i => i.type == 'separator' ? '---' : i.label) : null, pinEnabled: m.getMenuItemById('pinAnalyse').enabled, unpinEnabled: m.getMenuItemById('unpinAnalyse').enabled}
+      return {saved: AppPrefs.get('recent_analyses'), pinned: AppPrefs.get('pinned_analyses'), current: W().current && W().current.path, enabled: item.enabled, menu: item.submenu ? item.submenu.items.map(i => i.type == 'separator' ? '---' : i.label) : null, pinEnabled: m.getMenuItemById('pinAnalyse').enabled, unpinEnabled: m.getMenuItemById('unpinAnalyse').enabled}
     })
     // Clic « réel » (chaîne d'entrée de Chromium : focus, mousedown,
     // mouseup, click) au point (x, y) de la fenêtre
     handle('test:realDrag', async ({x, y, dx, dy, modifiers = []}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       wc.sendInputEvent({type: 'mouseMove', x, y, modifiers})
       wc.sendInputEvent({type: 'mouseDown', x, y, button: 'left', clickCount: 1, modifiers})
       for ( let i = 1 ; i <= 5 ; ++i ) wc.sendInputEvent({type: 'mouseMove', x: Math.round(x + dx * i / 5), y: Math.round(y + dy * i / 5), button: 'left', modifiers})
@@ -953,14 +1041,14 @@ function registerIpc(){
     handle('test:editMenuClick', ({path: labels, accel}) => {
       let item, menu = editMenu()
       for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }
-      item.click(accel ? {triggeredByAccelerator: true} : {}, mainWindow, mainWindow.webContents)
+      item.click(accel ? {triggeredByAccelerator: true} : {}, W().window, W().window.webContents)
     })
     // Menu de l'application : élément au chemin de libellés (cliqué si
     // +click+), {label, checked}
     handle('test:appMenu', ({path: labels, click}) => {
       let item, menu = Menu.getApplicationMenu()
       for ( const l of labels ) { item = menu.items.find(i => i.label == l) ; menu = item && item.submenu }
-      click && item.click({}, mainWindow, mainWindow.webContents)
+      click && item.click({}, W().window, W().window.webContents)
       return {label: item.label, checked: item.checked, accelerator: item.accelerator}
     })
     // Libellés des éléments du menu de l'application au chemin +path+
@@ -970,7 +1058,7 @@ function registerIpc(){
       return menu.items.map(i => i.label)
     })
     handle('test:realWheel', async ({x, y, dy}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       wc.sendInputEvent({type: 'mouseMove', x, y})
       for ( let i = 0 ; i < 5 ; ++i ) wc.sendInputEvent({type: 'mouseWheel', x, y, deltaX: 0, deltaY: -dy / 5, canScroll: true})
       await new Promise(r => setTimeout(r, 300))
@@ -978,7 +1066,7 @@ function registerIpc(){
     // Souris tenue +ms+ millisecondes au même endroit (défilement des
     // valeurs, cf. holdRepeat)
     handle('test:realHold', async ({x, y, ms = 1000}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       wc.sendInputEvent({type: 'mouseMove', x, y})
       wc.sendInputEvent({type: 'mouseDown', x, y, button: 'left', clickCount: 1})
       await new Promise(r => setTimeout(r, ms))
@@ -986,11 +1074,11 @@ function registerIpc(){
       await new Promise(r => setTimeout(r, 150))
     })
     handle('test:realMove', async ({x, y}) => {
-      mainWindow.webContents.sendInputEvent({type: 'mouseMove', x, y})
+      W().window.webContents.sendInputEvent({type: 'mouseMove', x, y})
       await new Promise(r => setTimeout(r, 100))
     })
     handle('test:realClick', async ({x, y, clickCount = 1, modifiers = []}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       for ( let n = 1 ; n <= clickCount ; ++n ) {
         wc.sendInputEvent({type: 'mouseMove', x, y, modifiers})
         wc.sendInputEvent({type: 'mouseDown', x, y, button: 'left', clickCount: n, modifiers})
@@ -1001,7 +1089,7 @@ function registerIpc(){
     // Touche « réelle » (appui puis relâchement), +cmd+ : ⌘ sur macOS,
     // Ctrl ailleurs
     handle('test:realKey', async ({key, cmd = false, modifiers = []}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       const mods = [...modifiers, ...(cmd ? [process.platform == 'darwin' ? 'meta' : 'control'] : [])]
       wc.sendInputEvent({type: 'keyDown', keyCode: key, modifiers: mods})
       wc.sendInputEvent({type: 'keyUp', keyCode: key, modifiers: mods})
@@ -1009,7 +1097,7 @@ function registerIpc(){
     })
     // Texte tapé (caractères), dans l'élément qui a le focus
     handle('test:realType', async ({text}) => {
-      const wc = mainWindow.webContents
+      const wc = W().window.webContents
       for ( const ch of String(text) ) wc.sendInputEvent({type: 'char', keyCode: ch})
       await new Promise(r => setTimeout(r, 150))
     })
@@ -1054,6 +1142,18 @@ function registerIpc(){
       const p = path.join(requireCurrent().path, rel || '')
       return fs.existsSync(p) ? fs.readdirSync(p) : null
     })
+    // Fenêtres (#515) : liste {host, path, focused}, nouvelle fenêtre,
+    // code joué dans une fenêtre, fermeture
+    handle('test:cloneAnalyse', () => {
+      const dest = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tba-clone-')), path.basename(requireCurrent().path) + '-2')
+      fs.cpSync(requireCurrent().path, dest, {recursive: true})
+      return dest
+    })
+    handle('test:windows', () => contexts.filter(alive).map(c => ({host: c.host, path: c.current ? c.current.path : null, focused: c === lastFocused})))
+    handle('test:newWindow', ({folder}) => createWindow(folder || null).host)
+    handle('test:windowEval', ({host, js}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.executeJavaScript(js) : null })
+    handle('test:closeWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; if ( c ) { c.closeAllowed = true ; c.window.close() } return !!c })
+    handle('test:focusWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; c && (lastFocused = c) ; return !!c })
     handle('test:done', ({results}) => {
       fs.writeFileSync(process.env.SA_TEST, JSON.stringify(results, null, 2))
       setTimeout(() => exitSmoke(0), 100)
@@ -1069,35 +1169,36 @@ function registerIpc(){
    * émettrice.
    */
   const splitHandle = (channel, method) => ipcMain.handle(channel, (e, args) => {
-    try { return {ok: true, data: method(e.sender, args || {})} }
+    const ctx = ctxOfSender(e.sender)
+    try { return {ok: true, data: ctx ? winStore.run(ctx, () => method(e.sender, args || {})) : method(e.sender, args || {})} }
     catch(err) { return {ok: false, error: err.message} }
   })
   splitHandle('split:toggle', (wc, {measure}) => toggleSplit(measure))
   // Vue de visualisation : zoom de la vue d'édition (cf. window:fitWidth)
-  splitHandle('split:zoom', (wc) => { const z = fitZoom * VIEWER_ZOOM ; wc.setZoomFactor(z) ; return z })
+  splitHandle('split:zoom', (wc) => { const z = W().fitZoom * VIEWER_ZOOM ; wc.setZoomFactor(z) ; return z })
   // Vue de visualisation : données enregistrées de l'analyse, sans les
   // opérations de l'ouverture (copie de sauvegarde, numéros de mesure
   // importés)
-  splitHandle('split:getCurrent', () => current ? new Analyse(current.path).allDataForClient() : null)
+  splitHandle('split:getCurrent', () => W().current ? new Analyse(W().current.path).allDataForClient() : null)
   // Hauteur (px de la page) de la bande supérieure de la vue d'édition
   splitHandle('split:titlebar', (wc, {height}) => { titlebarHeight = Number(height) || titlebarHeight ; layoutSplit() })
-  splitHandle('split:dragStart', () => { if ( split ) { split.dragging = true ; layoutSplit() } })
+  splitHandle('split:dragStart', () => { if ( W().split ) { W().split.dragging = true ; layoutSplit() } })
   splitHandle('split:drag', (wc, {y}) => {
-    if ( !split || !mainWindow ) return
-    split.ratio = y / mainWindow.getContentBounds().height
+    if ( !W().split || !W().window ) return
+    W().split.ratio = y / W().window.getContentBounds().height
     layoutSplit()
   })
-  splitHandle('split:dragEnd', () => { if ( split ) { split.dragging = false ; layoutSplit() } })
+  splitHandle('split:dragEnd', () => { if ( W().split ) { W().split.dragging = false ; layoutSplit() } })
 
   handle('analyse:getCurrent', () => {
-    if ( !current ) return null
+    if ( !W().current ) return null
     // Instance vierge pour relire les fichiers (rechargement de la page)
-    current = new Analyse(current.path)
-    current.makeBackup()
+    W().current = new Analyse(W().current.path)
+    W().current.makeBackup()
     // (numéros importés : distance après leur ligne appliquée par le renderer)
-    const imported = current.importMeasures()
-    const data = Object.assign(current.allDataForClient(), {just_cut: justCut, measures_imported: imported})
-    justCut = false
+    const imported = W().current.importMeasures()
+    const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported})
+    W().justCut = false
     // Analyse suivie (spectateur d'un partage) : lecture seule
     data.partage = Partage.readOnlyInfo
     written()
@@ -1107,8 +1208,8 @@ function registerIpc(){
   // Variables personnalisées de l'analyse (#399) : variables.yaml, liste
   // de {name, value}
   handle('analyse:getVariables', () => {
-    if ( !current ) return []
-    const f = path.join(current.path, 'variables.yaml')
+    if ( !W().current ) return []
+    const f = path.join(W().current.path, 'variables.yaml')
     return fs.existsSync(f) ? (loadYAML(f, []) || []) : []
   })
   handle('analyse:saveVariables', ({variables}) => {
@@ -1123,8 +1224,8 @@ function registerIpc(){
   // credits.yaml, liste de {key, name, value} ; logo copié dans le
   // dossier de l'analyse (credits/logo.<ext>)
   handle('analyse:getCredits', () => {
-    if ( !current ) return null
-    const f = path.join(current.path, 'credits.yaml')
+    if ( !W().current ) return null
+    const f = path.join(W().current.path, 'credits.yaml')
     return fs.existsSync(f) ? (loadYAML(f, null) || null) : null
   })
   handle('analyse:saveCredits', ({credits}) => {
@@ -1135,7 +1236,7 @@ function registerIpc(){
   })
   handle('analyse:chooseLogo', async () => {
     const analyse = requireCurrent()
-    const res = await dialog.showOpenDialog(mainWindow, {
+    const res = await dialog.showOpenDialog(W().window, {
         title:       t('ui.dialogs.choose_logo')
       , defaultPath: analyse.path
       , properties:  ['openFile']
@@ -1154,18 +1255,18 @@ function registerIpc(){
   // Fichier inclus dans un texte (#477) : chemin relatif au dossier de
   // l'analyse (« ../ » permis), jamais absolu. Contenu, ou null
   handle('analyse:readInclude', ({rel}) => {
-    if ( !current ) return null
+    if ( !W().current ) return null
     rel = String(rel || '').trim()
     if ( !rel || path.isAbsolute(rel) || /^~|^[a-z]:/i.test(rel) ) return null
-    const f = path.resolve(current.path, rel)
+    const f = path.resolve(W().current.path, rel)
     if ( !fs.existsSync(f) || !fs.statSync(f).isFile() ) return null
     return fs.readFileSync(f, 'utf8').replace(/\r\n?/g, '\n')
   })
 
   // Feuille de styles des textes longs de l'analyse (#397) : styles.css
   handle('analyse:getTextStyles', () => {
-    if ( !current ) return ''
-    const f = path.join(current.path, 'styles.css')
+    if ( !W().current ) return ''
+    const f = path.join(W().current.path, 'styles.css')
     return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''
   })
   handle('analyse:saveTextStyles', ({css}) => {
@@ -1177,8 +1278,8 @@ function registerIpc(){
 
   // Polices du dossier « fonts » de l'analyse (#390) : noms des fichiers
   handle('analyse:fonts', () => {
-    if ( !current ) return []
-    const dir = path.join(current.path, 'fonts')
+    if ( !W().current ) return []
+    const dir = path.join(W().current.path, 'fonts')
     if ( !fs.existsSync(dir) ) return []
     return fs.readdirSync(dir).filter(n => /\.(ttf|otf|woff2?)$/i.test(n) && !n.startsWith('.')).sort()
   })
@@ -1265,7 +1366,7 @@ function registerIpc(){
     } else {
       await runCutter({mode: 'numerotation', folder: analyse.systemsFolder, images: analyse.systemsInFolder, out: analyse.systemsFolder, countFirst})
     }
-    justCut = true
+    W().justCut = true
     setCurrent(folder)
     setTimeout(reloadWindow, 10)
     return folder
@@ -1275,7 +1376,7 @@ function registerIpc(){
   // touché) : retour à la table vide
   handle('analyse:close', () => {
     setCurrent(null)
-    mainWindow && mainWindow.setTitle(t('ui.app.untitled'))
+    W().window && W().window.setTitle(t('ui.app.untitled'))
     // Pas de réouverture au prochain lancement
     AppPrefs.set({last_analyse_path: null})
     setTimeout(reloadWindow, 10)
@@ -1291,7 +1392,7 @@ function registerIpc(){
   handle('analyse:checkNew', async ({folder, id}) => {
     const error = newAnalyseError(folder, id)
     if ( !error || !canUseExistingFolder(folder, id) ) return error ? {error} : null
-    const ask = null !== testUseExistingAnswer ? {response: testUseExistingAnswer} : await dialog.showMessageBox(mainWindow, {
+    const ask = null !== testUseExistingAnswer ? {response: testUseExistingAnswer} : await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.dialogs.use_existing_folder')
       , buttons:   [t('ui.buttons.answer_no'), t('ui.buttons.answer_yes')]
@@ -1307,7 +1408,7 @@ function registerIpc(){
    * comptée)
    */
   handle('dialog:newAnalyseScore', async () => {
-    const ask = await dialog.showMessageBox(mainWindow, {
+    const ask = await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.dialogs.new_score')
       , detail:    t('ui.dialogs.new_score_detail')
@@ -1322,7 +1423,7 @@ function registerIpc(){
       , filters:    [{name: t('ui.dialogs.pdf_filter'), extensions: ['pdf']}]
     })
     if ( res.canceled || !res.filePaths.length ) return null
-    const cut = await dialog.showMessageBox(mainWindow, {
+    const cut = await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.dialogs.cut_now')
       , detail:    t('ui.dialogs.cut_now_detail')
@@ -1347,7 +1448,7 @@ function registerIpc(){
       try {
         await runCutter({pdf: data.score, out, dpi: 300, quality: 90, countFirst: data.countFirst})
         analyse.replaceSystems(out)
-        justCut = true
+        W().justCut = true
       } finally {
         fs.rmSync(out, {recursive: true, force: true})
       }
@@ -1362,7 +1463,7 @@ function registerIpc(){
    */
   handle('analyse:chooseScorePdf', async () => {
     const analyse = requireCurrent()
-    const res = await dialog.showOpenDialog(mainWindow, {
+    const res = await dialog.showOpenDialog(W().window, {
         title:       t('ui.dialogs.choose_pdf')
       , defaultPath: analyse.path
       , properties:  ['openFile']
@@ -1370,7 +1471,7 @@ function registerIpc(){
     })
     if ( res.canceled || !res.filePaths.length ) return null
     if ( analyse.systemsInFolder.length ) {
-      const {response} = await dialog.showMessageBox(mainWindow, {
+      const {response} = await dialog.showMessageBox(W().window, {
           type:      'warning'
         , message:   t('ui.dialogs.replace_systems')
         , detail:    t('ui.dialogs.replace_systems_detail', {count: analyse.systemsInFolder.length})
@@ -1393,7 +1494,7 @@ function registerIpc(){
     try {
       await runCutter({pdf, out, dpi: 300, quality: 90, countFirst})
       analyse.replaceSystems(out)
-      justCut = true
+      W().justCut = true
     } finally {
       fs.rmSync(out, {recursive: true, force: true})
     }
@@ -1445,7 +1546,7 @@ function registerIpc(){
   handle('aspects:get', () => AppPrefs.get('mark_aspects') || {})
   handle('aspects:save', ({aspects}) => AppPrefs.set({mark_aspects: aspects}))
   handle('aspects:confirmReplace', async ({name}) => {
-    const {response} = await dialog.showMessageBox(mainWindow, {
+    const {response} = await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.dialogs.replace_aspect', {name})
       , buttons:   [t('ui.dialogs.replace'), t('ui.buttons.cancel')]
@@ -1455,7 +1556,7 @@ function registerIpc(){
     return response == 0
   })
   handle('liaisons:confirmReplace', async ({name}) => {
-    const {response} = await dialog.showMessageBox(mainWindow, {
+    const {response} = await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.dialogs.replace_liaison', {name})
       , buttons:   [t('ui.dialogs.replace'), t('ui.buttons.cancel')]
@@ -1477,7 +1578,7 @@ function registerIpc(){
     if ( voiceWindow && !voiceWindow.isDestroyed() ) return true
     await ensureModel(app.getPath('userData'), {
         fetchFn: url => net.fetch(url)
-      , onProgress: p => mainWindow && mainWindow.webContents.send('voice:progress', p)
+      , onProgress: p => W().window && W().window.webContents.send('voice:progress', p)
     })
     if ( !test && process.platform == 'darwin' && !(await systemPreferences.askForMediaAccess('microphone')) ) {
       throw new Error(t('errors.voice.no_microphone'))
@@ -1504,7 +1605,7 @@ function registerIpc(){
     // Fenêtre de reconnaissance perdue (plantage, chargement raté) : signalé
     const lost = (why) => {
       fs.appendFile(logFile, `${new Date().toISOString()} ${why}\n`, () => {})
-      mainWindow && mainWindow.webContents.send('voice:status', {error: t('errors.voice.crashed')})
+      W().window && W().window.webContents.send('voice:status', {error: t('errors.voice.crashed')})
     }
     voiceWindow.webContents.on('render-process-gone', (e, d) => d.reason != 'clean-exit' && lost(`render-process-gone ${d.reason} ${d.exitCode}`))
     voiceWindow.webContents.on('did-fail-load', (e, code, desc) => code != -3 && lost(`did-fail-load ${code} ${desc}`))
@@ -1516,12 +1617,12 @@ function registerIpc(){
   handle('menu:voice', ({on, mic}) => { voiceOn = !!on ; voiceMic = !!mic ; buildMenu() ; return true })
   handle('voice:stop', () => { voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close() ; voiceWindow = null ; return true })
   // (depuis la fenêtre cachée)
-  handle('voice:heard', ({text, id}) => { mainWindow && mainWindow.webContents.send('voice:heard', {text, id}) ; return true })
-  handle('voice:speech', ({id}) => { mainWindow && mainWindow.webContents.send('voice:speech', {id}) ; return true })
+  handle('voice:heard', ({text, id}) => { W().window && W().window.webContents.send('voice:heard', {text, id}) ; return true })
+  handle('voice:speech', ({id}) => { W().window && W().window.webContents.send('voice:speech', {id}) ; return true })
   handle('voice:status', (data) => {
     data && data.errorKey && (data = {error: t(`errors.voice.${data.errorKey}`)})
     data && data.error && fs.appendFile(path.join(app.getPath('userData'), 'voice', 'voice.log'), `${new Date().toISOString()} ${data.error}\n`, () => {})
-    mainWindow && mainWindow.webContents.send('voice:status', data)
+    W().window && W().window.webContents.send('voice:status', data)
     return true
   })
 
@@ -1534,7 +1635,7 @@ function registerIpc(){
   })
 
   // Aperçu de la partition rapide (#333) : jamais de boite de dialogue
-  handle('tools:previewImage', ({code}) => previewQuickScore(current, code))
+  handle('tools:previewImage', ({code}) => previewQuickScore(W().current, code))
 
   // Partition rapide (#328) : LilyPond introuvable → le télécharger ou
   // indiquer où il se trouve (puis nouvel essai)
@@ -1551,7 +1652,7 @@ function registerIpc(){
       }
       if ( SMOKE ) return {ok: false, lilypond_missing: true}
       const L = k => t(`ui.lilypond.${k}`)
-      const {response} = await dialog.showMessageBox(mainWindow, {
+      const {response} = await dialog.showMessageBox(W().window, {
           type: 'warning', message: L('missing'), detail: L('missing_detail')
         , buttons: [L('download'), L('choose'), t('ui.buttons.cancel')], defaultId: 0, cancelId: 2
       })
@@ -1582,7 +1683,7 @@ function registerIpc(){
         , {label: t('ui.system_menu.show_image'),  click: () => showInFinder(file, true)}
       ])
       // La fermeture du menu peut précéder le clic sur un de ses items
-      menu.popup({window: mainWindow, callback: () => setTimeout(() => resolve(null), 200)})
+      menu.popup({window: W().window, callback: () => setTimeout(() => resolve(null), 200)})
     })
   })
 
@@ -1650,7 +1751,7 @@ function registerIpc(){
         , ...(undefined === item.checked ? {} : {type: 'checkbox', checked: !!item.checked})
       }))
       // La fermeture du menu peut précéder le clic sur un de ses items
-      menu.popup({window: mainWindow, callback: () => setTimeout(() => resolve(null), 200)})
+      menu.popup({window: W().window, callback: () => setTimeout(() => resolve(null), 200)})
     })
   })
 
@@ -1665,33 +1766,33 @@ function registerIpc(){
 
   handle('menu:marksCount', ({selected, copied}) => {
     const n = {cut: selected | 0, copy: selected | 0, paste: copied | 0}
-    if ( ['cut', 'copy', 'paste'].every(k => n[k] == marksCount[k]) ) return
-    marksCount = n
+    if ( ['cut', 'copy', 'paste'].every(k => n[k] == W().marksCount[k]) ) return
+    W().marksCount = n
     buildMenu()
   })
 
   handle('menu:portions', ({portions}) => {
-    formPortions = Array.isArray(portions) ? portions : []
+    W().formPortions = Array.isArray(portions) ? portions : []
     buildMenu()
   })
 
   handle('menu:formShown', ({shown, enabled}) => {
-    if ( formShown == !!shown && formEnabled == !!enabled ) return
-    formShown = !!shown
-    formEnabled = !!enabled
+    if ( W().formShown == !!shown && W().formEnabled == !!enabled ) return
+    W().formShown = !!shown
+    W().formEnabled = !!enabled
     buildMenu()
   })
 
   // Variables des textes (cf. renderer Variables.updateMenus)
   handle('menu:variables', ({general, custom, motifs}) => {
-    variableNames = {general: general || [], custom: custom || [], motifs: motifs || []}
+    W().variableNames = {general: general || [], custom: custom || [], motifs: motifs || []}
     buildMenu()
   })
 
   handle('clipboard:write', ({text}) => writeClipboard(String(text)))
 
   handle('menu:setDynamic', ({menus}) => {
-    dynamicMenus = menus || []
+    W().dynamicMenus = menus || []
     buildMenu()
   })
 
@@ -1722,12 +1823,12 @@ function registerIpc(){
     buildMenu()
   })
   handle('window:setTitle', ({title}) => {
-    mainWindow && mainWindow.setTitle(String(title || '').trim() || t('ui.app.untitled'))
+    W().window && W().window.setTitle(String(title || '').trim() || t('ui.app.untitled'))
   })
   handle('window:setSize', ({width, height}) => {
     // (analyse suivie : taille de la fenêtre de l'analyste ignorée)
     if ( Partage.spectator || Partage.following ) return
-    if ( mainWindow && width && height ) mainWindow.setSize(Math.round(width), Math.round(height))
+    if ( W().window && width && height ) W().window.setSize(Math.round(width), Math.round(height))
   })
 
   /**
@@ -1737,13 +1838,13 @@ function registerIpc(){
    * @return le zoom de l'affichage
    */
   handle('window:fitWidth', ({width, zoom: chosen, sidebar}) => {
-    if ( !mainWindow ) return 1
+    if ( !W().window ) return 1
     // Spectateur : zoom réglé sur la fenêtre de l'analyste (cf. Partage.applyView)
-    if ( Partage.spectator ) return mainWindow.webContents.getZoomFactor()
+    if ( Partage.spectator ) return W().window.webContents.getZoomFactor()
     // Zoom choisi enregistré avec l'analyse
-    if ( chosen ) userZoom = Number(chosen) || 1
-    const bounds = mainWindow.getBounds()
-    const [contentW] = mainWindow.getContentSize()
+    if ( chosen ) W().userZoom = Number(chosen) || 1
+    const bounds = W().window.getBounds()
+    const [contentW] = W().window.getContentSize()
     const chrome = bounds.width - contentW
     const area = screen.getDisplayMatching(bounds).workArea
     // Barre latérale du partage (#229) : place en plus, à droite
@@ -1752,11 +1853,11 @@ function registerIpc(){
     if ( contentW < width + sidebar ) {
       const outer = Math.min(width + sidebar + chrome, area.width)
       const x = Math.max(area.x, Math.min(bounds.x, area.x + area.width - outer))
-      mainWindow.setBounds({x, y: bounds.y, width: outer, height: bounds.height})
+      W().window.setBounds({x, y: bounds.y, width: outer, height: bounds.height})
       const available = outer - chrome - sidebar
       if ( available < width ) zoom = available / width
     }
-    fitZoom = zoom
+    W().fitZoom = zoom
     return applyZoom()
   })
 
@@ -1765,8 +1866,8 @@ function registerIpc(){
   handle('app:openManual', ({anchor}) => openManualAt(anchor))
 
   handle('app:confirmClose', async () => {
-    clearTimeout(closeTimer)
-    const {response} = await dialog.showMessageBox(mainWindow, {
+    clearTimeout(W().closeTimer)
+    const {response} = await dialog.showMessageBox(W().window, {
         type:      'warning'
       , message:   t('ui.dialogs.unsaved')
       , detail:    t('ui.dialogs.unsaved_detail')
@@ -1792,7 +1893,7 @@ function registerIpc(){
   handle('partage:askAutosave', async () => {
     // Lancement de contrôle : réponse imposée (SA_SMOKE_DIALOG=oui|non)
     if ( SMOKE && process.env.SA_SMOKE_DIALOG ) return process.env.SA_SMOKE_DIALOG == 'oui'
-    const {response} = await dialog.showMessageBox(mainWindow, {
+    const {response} = await dialog.showMessageBox(W().window, {
         type:      'question'
       , message:   t('ui.partage.autosave_question')
       , detail:    t('ui.partage.autosave_detail')
@@ -1833,8 +1934,8 @@ function registerIpc(){
   })
 
   handle('app:closeReady', () => {
-    closeAllowed = true
-    setTimeout(() => mainWindow && mainWindow.close(), 10)
+    W().closeAllowed = true
+    setTimeout(() => W().window && W().window.close(), 10)
   })
 }
 
@@ -1849,7 +1950,7 @@ async function proposeAnalyseHere(folder){
   const images = fs.existsSync(systemsDir) ? fs.readdirSync(systemsDir).filter(isSystemImage) : []
   const pdfs = images.length ? [] : fs.readdirSync(folder).filter(n => n.toLowerCase().endsWith('.pdf') && !n.startsWith('.'))
   if ( !images.length && !pdfs.length ) throw new Error(t('errors.not_an_analyse_folder'))
-  const {response} = await dialog.showMessageBox(mainWindow, {
+  const {response} = await dialog.showMessageBox(W().window, {
       type:      'question'
     , message:   t('ui.dialogs.make_here')
     , detail:    images.length
@@ -1864,7 +1965,7 @@ async function proposeAnalyseHere(folder){
   if ( !images.length ) {
     pdf = path.join(folder, pdfs[0])
     if ( pdfs.length > 1 ) {
-      const res = await dialog.showOpenDialog(mainWindow, {
+      const res = await dialog.showOpenDialog(W().window, {
           title:       t('ui.dialogs.choose_pdf')
         , defaultPath: folder
         , properties:  ['openFile']
@@ -1882,7 +1983,7 @@ async function proposeAnalyseHere(folder){
 // Compter et numéroter la première mesure (non : anacrouse) ?
 // @return true, false ou null (annulation)
 async function askCountFirstMeasure(){
-  const {response} = await dialog.showMessageBox(mainWindow, {
+  const {response} = await dialog.showMessageBox(W().window, {
       type:      'question'
     , message:   t('ui.dialogs.count_first')
     , detail:    t('ui.dialogs.count_first_detail')
@@ -1894,6 +1995,13 @@ async function askCountFirstMeasure(){
 }
 
 /* --- Démarrage --- */
+
+// Fenêtre du partage à distance (#220) : celle dont l'analyse est
+// partagée ou suivie, sinon la fenêtre concernée (#515)
+function partageCtx(){
+  const folder = (Partage.sharing && Partage.sharing.folder) || (Partage.following && Partage.following.folder)
+  return (folder && ctxWithAnalyse(folder)) || W()
+}
 
 app.whenReady().then(() => {
   // Lancement de contrôle (tests) sans fenêtre : jamais au premier plan,
@@ -1907,14 +2015,13 @@ app.whenReady().then(() => {
   registerProtocol()
   registerIpc()
   buildMenu()
-  setCurrent(findStartAnalyse())
-  createWindow()
+  createWindow(findStartAnalyse())
   SMOKE || autoCheckVersion()
   Partage.init({
-      window:     () => mainWindow
-    , current:    () => current
-    , openFolder: (folder) => { setCurrent(folder) ; setTimeout(reloadWindow, 10) }
-    , reload:     () => setTimeout(reloadWindow, 10)
+      window:     () => partageCtx().window
+    , current:    () => partageCtx().current
+    , openFolder: (folder) => winStore.run(partageCtx(), () => { setCurrent(folder) ; setTimeout(reloadWindow, 10) })
+    , reload:     () => winStore.run(partageCtx(), () => setTimeout(reloadWindow, 10))
     , menu:       () => buildMenu()
   })
 })

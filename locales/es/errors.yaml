@@ -1,6 +1,7 @@
 # Mensajes de error
 # Variables: %{nombre}
 
+analyse_already_open: "Este análisis ya está abierto en otra ventana (%{path})."
 no_analyse_open: "No hay ningún análisis abierto."
 need_analyse_first: "Primero hay que abrir un análisis."
 need_analyse_to_save: "Hay que abrir o crear un análisis para guardarlo."

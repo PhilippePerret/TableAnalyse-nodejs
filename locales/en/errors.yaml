@@ -1,6 +1,7 @@
 # Error messages
 # Variables: %{name}
 
+analyse_already_open: "This analysis is already open in another window (%{path})."
 no_analyse_open: "No analysis is open."
 need_analyse_first: "You must open an analysis first."
 need_analyse_to_save: "You must open or create an analysis to save it."

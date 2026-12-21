@@ -1,6 +1,7 @@
 # 错误消息
 # 变量：%{名称}
 
+analyse_already_open: "此分析已在另一个窗口中打开（%{path}）。"
 no_analyse_open: "没有打开的分析。"
 need_analyse_first: "请先打开一个分析。"
 need_analyse_to_save: "需要打开或创建分析才能保存。"

@@ -12,6 +12,7 @@ decimal_separator: ","
 
 menu:
   file:             "Análisis"
+  new_window:       "Nueva mesa de análisis"
   new_analyse:      "Nuevo análisis…"
   open_analyse:     "Abrir análisis…"
   recent_analyses:  "Análisis recientes"

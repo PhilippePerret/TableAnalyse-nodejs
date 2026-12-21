@@ -12,6 +12,7 @@ decimal_separator: "."
 
 menu:
   file:             "分析"
+  new_window:       "新建分析台"
   new_analyse:      "新建分析…"
   open_analyse:     "打开分析…"
   recent_analyses:  "最近的分析"
