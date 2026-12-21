@@ -64,6 +64,8 @@ export const TYPES_NOTES = {
   , 'db': {name:t('ui.marks.notes.db')   , value:'db', autocontent:'DB'  , shortcut:'d'}
   , 'dc': {name:t('ui.marks.notes.dc')   , value:'dc', autocontent:'DC'  , shortcut:'D', full:t('ui.marks.notes_full.dc')}
   , 'ec': {name:t('ui.marks.notes.ec')          , value:'ec', autocontent:'E'   , shortcut:'e'}
+  // (#527)
+  , 'at': {name:t('ui.marks.notes.at')          , value:'at', autocontent:'ANT' , shortcut:'c'}
   , 'in': {name:t('ui.marks.notes.in')    , value:'in', autocontent:'NN'  , shortcut:'n'}
   , 'an': {name:t('ui.marks.notes.an')         , value:'an', autocontent:'AN'  , shortcut:'s'}
   , 'df': {name:t('ui.marks.notes.df')         , value:'df', autocontent:'≠'   , shortcut:'≠'}

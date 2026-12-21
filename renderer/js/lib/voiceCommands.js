@@ -280,7 +280,7 @@ const SUBTYPES = {
     , [['appogiature', 'chromatique'], 'ac'], [['appogiature'], 'ap']
     , [['double', 'broderie', 'chromatique'], 'dc'], [['double', 'broderie'], 'db']
     , [['broderie', 'chromatique'], 'bc'], [['broderie'], 'br']
-    , [['retard'], 're'], [['échappée'], 'ec'], [['naturelle'], 'in'], [['anacrouse'], 'an'], [['différence'], 'df']
+    , [['retard'], 're'], [['échappée'], 'ec'], [['anticipation'], 'at'], [['naturelle'], 'in'], [['anacrouse'], 'an'], [['différence'], 'df']
   ],
   frm: [
       [['fin', 'de', 'partie'], 'fparz'], [['fin', 'partie'], 'fparz']
