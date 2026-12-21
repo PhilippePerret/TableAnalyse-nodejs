@@ -11,6 +11,15 @@ Si vous voulez ouvrir une autre analyse :
 ** choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique `⌘ + o` (`Ctrl + o` sous Windows), 
 ** choisissez le dossier de l'analyse que vous voulez ouvrir.
 
+[[analyse-multi]]
+==== Multi-fenêtrage ====
+
+Vous pouvez ouvrir l'analyse dans une nouvelle fenêtre d'application, ce qui permet d'ouvrir plusieurs analyses en même temps, par exemple pour les comparer. Pour ce faire :
+
+* activez le menu « Analyse > Nouvelle table d'analyse,
+* puis ouvrez l'analyse ou créez-en une nouvelle.
+
+[[analyse-open-in-finder]]
 ==== Ouvrir le dossier de l'analyse dans le finder ====
 
 Pour ouvrir le dossier de l'analyse sur votre bureau : 

@@ -35,10 +35,12 @@ Pour ajouter un texte sur la table d'analyse :
 
 NOTE: Notez que pour un texte, le raccourci-clavier du bouton « OK » demande la touche `⌘`. Tout simplement parce que la touche `Entrée` seule produit un retour chariot dans le texte.
 
+Pour définir le contenu du texte, vous pouvez voir comment <<references-mesures, formater un texte quelconque>>.
+
 [[tags-numero-mesure]]
 ===== Numéros de mesure =====
 
-Normalement, il n'y a pas de raisons d'ajouter manuelle des numéros de mesure, mais si vous désirez le faire, un type de texte le permet :
+Normalement, il n'y a pas de raisons d'ajouter manuellement des numéros de mesure, mais si vous désirez le faire, un type de texte le permet :
 
 * cliquez à l'endroit voulu avec la touche `t` appuyée,
 * choisissez « Numéro de mesure » ou pressez la touche `n`

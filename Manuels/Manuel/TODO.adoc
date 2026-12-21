@@ -1,5 +1,6 @@
 ////
-MANUEL :
+AJOUT MANUEL :
+  * plusieurs fenêtres
   
 TUTORIEL : La notation des notes et accords
   * Batave ou Italien / saisie et écriture

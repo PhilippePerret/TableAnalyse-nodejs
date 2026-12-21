@@ -1,7 +1,7 @@
 [[long-texts]]
-== Les Textes longs ==
+== Les Textes ==
 
-Les textes longs, qui permettent de commenter en profondeur une analyse, méritent une attention toute __particulière__ puisqu'un soin __particulier__ a été mis à les rendre parfaitement bien.
+Les textes — et particulièrement les textes longs qui permettent de commenter en profondeur une analyse –, méritent une attention toute __particulière__ puisqu'un soin __particulier__ a été mis à les rendre parfaitement bien.
 
 ****
 * <<long-texts-aspect>>
@@ -133,6 +133,15 @@ Il vous suffit ensuite de mettre un texte contenant par exemple :
 ....
 Il existe {sensible-count} sensibles de tonalités mineures dans cet extrait, aux mesures {sensible-mesures}. Entourez-les.
 ....
+
+[[references-mesures]]
+=== Références aux mesures ===
+
+On peut faire référence à des mesures dans les textes en utilisant le code `{mX}` (par exemple `{m12}`).
+
+L'avantage de le formater de cette manière est qu'on peut rejoindre les mesures en question simplement en cliquant sur le texte `mesure x`.
+
+NOTE: Le fait de marquer « mesure » ou « mes. » dépend du choix dans les <<prefs, préférences>>.
 
 [[long-texts-css]]
 ==== Styles CSS ====
