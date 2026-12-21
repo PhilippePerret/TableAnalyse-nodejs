@@ -6,6 +6,7 @@ import path from 'node:path'
 import { Analyse, MEASURES_FILE, isSystemImage } from './Analyse.js'
 import { APP_FOLDER, ASSETS_FOLDER } from './paths.js'
 import { t } from './i18n.js'
+import { writeConventions } from './conventions.js'
 
 /**
  * Erreur (message) du dossier +folder+ et du nom +id+ du dossier d'une
@@ -83,6 +84,9 @@ function initAnalyse(analysePath, data, appVersion){
   copySystems(data.systems_source, analyse.systemsFolder)
 
   fs.existsSync(analyse.preferencesPath) || fs.copyFileSync(path.join(ASSETS_FOLDER, 'models', 'preferences.yaml'), analyse.preferencesPath)
+  // Conventions choisies à la création (#528) : propres à l'analyse
+  // (chiffrage des accords) ou fixées pour elle (cadenas)
+  data.conventions && writeConventions(analyse.preferencesPath, data.conventions)
 
   const now = Math.round(Date.now() / 1000)
   // (dossier qui avait déjà des infos : elles sont gardées)
@@ -107,3 +111,4 @@ function initAnalyse(analysePath, data, appVersion){
   }
   return analyse
 }
+

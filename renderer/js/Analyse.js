@@ -5,7 +5,8 @@
  *        d'instance.
  *
  */
-import { DCreate, DGet } from './dom.js'
+import { DCreate, DGet, listen } from './dom.js'
+import { ColumnsMenu } from './ColumnsMenu.js'
 import { TextStyles } from './TextStyles.js'
 import { Fonts } from './Fonts.js'
 import { not, isNil } from './lib/common.js'
@@ -665,7 +666,7 @@ checkSystems(){
       const res = await this.askNewAnalyseId(folder)
       if ( !res ) return
       const score = await invoke('dialog:newAnalyseScore')
-      const data = {folder, analyse_id: res.id, use_existing: res.use_existing}
+      const data = {folder: res.folder || folder, analyse_id: res.id, use_existing: res.use_existing, conventions: res.conventions}
       score && Object.assign(data, {score: score.pdf, cut: score.cut, countFirst: score.countFirst})
       data.cut && Sablier.show(t('messages.cutting_score'))
       await invoke('analyse:create', data)
@@ -676,41 +677,88 @@ checkSystems(){
   }
 
   /**
-   * Nom du dossier de la nouvelle analyse (dans +folder+), redemandé
-   * tant qu'il n'est pas valide (erreur affichée sous le champ)
-   * @return {id, use_existing} (dossier existant utilisé, #432), ou null
-   * (renoncement)
+   * Panneau « Nouvelle analyse » (#528) : identifiant (seuls caractères
+   * permis : lettres, chiffres, tiret, trait plat), dossier choisi
+   * (« Modifier… »), puis conventions de l'analyse, choisies une fois
+   * pour toutes (valeurs par défaut : celles des préférences). Redemandé
+   * tant que l'identifiant n'est pas valide (erreur sous le cadre).
+   * @return {id, use_existing, folder, conventions} (dossier existant
+   * utilisé, #432), ou null (renoncement)
    */
   static askNewAnalyseId(folder){
     return new Promise(resolve => {
+      const D = k => t(`ui.dialogs.${k}`)
       const field  = DCreate('INPUT', {type: 'text', id: 'new_analyse_id'})
+      // (caractères non permis : jamais entrés)
+      listen(field, 'input', () => {
+        const pos = field.selectionStart, clean = field.value.replace(/[^a-zA-Z0-9_\-]/g, '')
+        if ( clean != field.value ) { const lost = field.value.length - clean.length ; field.value = clean ; field.selectionStart = field.selectionEnd = Math.max(0, pos - lost) }
+        error.textContent = ''
+      })
+      const pathSpan = DCreate('SPAN', {class: 'new-analyse-path', text: folder})
+      const btnModify = DCreate('BUTTON', {class: 'btn-modify-folder', text: D('new_analyse_modify')})
+      listen(btnModify, 'click', async () => {
+        const f = await invoke('dialog:chooseFolder', {title: D('new_analyse_folder')})
+        if ( f ) { folder = f ; pathSpan.textContent = f ; pathSpan.title = f ; error.textContent = '' }
+      })
+      pathSpan.title = folder
       const error  = DCreate('DIV', {class: 'error'})
+      // Conventions (valeurs des préférences par défaut)
+      const select = (key, values) => {
+        const s = DCreate('SELECT', {id: `new-${key}`, inner: values.map(v => DCreate('OPTION', {value: v.value, text: v.name}))})
+        s.value = Preferences.get(key)
+        return s
+      }
+      const valuesOf = key => { const v = PreferencesAppData[key].values ; return 'function' == typeof v ? v() : v }
+      const conv = select('chord_convention', valuesOf('chord_convention'))
+      const C = PreferencesAppData.chord_convention
+      const convMenu = new ColumnsMenu(conv, {heads: C.columns, rows: Object.fromEntries(valuesOf('chord_convention').map(v => [v.value, v.cols]))})
+      const fields = {
+          notation_input:   select('notation_input', valuesOf('notation_input'))
+        , notation_display: select('notation_display', valuesOf('notation_display'))
+        , harmony_system:   select('harmony_system', valuesOf('harmony_system'))
+        , chord_convention: conv
+      }
+      const row = (label, el) => [DCreate('LABEL', {text: label}), DCreate('DIV', {inner: [el]})]
       const btnOK  = DCreate('BUTTON', {class: 'btn-default', text: t('ui.buttons.create_analyse')})
       const btnNo  = DCreate('BUTTON', {class: 'btn-close', text: t('ui.buttons.renounce'), style: 'float:left;'})
       const box = DCreate('DIV', {id: 'new_analyse_box', inner: [
-          DCreate('LABEL', {for: 'new_analyse_id', text: t('ui.dialogs.new_analyse_id')})
-        , field
-        , DCreate('DIV', {class: 'hint', text: t('ui.dialogs.new_analyse_id_hint')})
+          DCreate('DIV', {class: 'na-box na-identity', inner: [
+              DCreate('LABEL', {for: 'new_analyse_id', text: D('new_analyse_id')})
+            , field
+            , DCreate('DIV', {class: 'na-path', inner: [pathSpan, btnModify]})
+          ]})
         , error
+        , DCreate('DIV', {class: 'na-gname', text: D('new_analyse_conventions')})
+        , DCreate('DIV', {class: 'na-box', inner: [
+              DCreate('P', {class: 'na-text', text: D('new_analyse_conventions_text')})
+            , DCreate('DIV', {class: 'na-grid', inner: [
+                  ...row(D('new_analyse_input'), fields.notation_input)
+                , ...row(D('new_analyse_display'), fields.notation_display)
+                , ...row(D('new_analyse_harmony'), fields.harmony_system)
+                , ...row(D('new_analyse_case'), convMenu.obj)
+              ]})
+          ]})
         , DCreate('DIV', {class: 'buttons', inner: [btnNo, btnOK]})
       ]})
       Message.hideMessage()
       document.body.appendChild(box)
       const close = (value) => { box.remove() ; resolve(value) }
-      addPanelHead(box, {title: t('ui.dialogs.new_analyse_title'), onClose: () => close(null)})
+      addPanelHead(box, {title: D('new_analyse_title'), onClose: () => close(null)})
       btnNo.addEventListener('click', () => close(null))
       btnOK.addEventListener('click', async () => {
         const id = field.value.trim()
         const res = await invoke('analyse:checkNew', {folder, id})
-        if ( !res || res.use_existing ) return close({id, use_existing: !!(res && res.use_existing)})
+        const conventions = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]))
+        if ( !res || res.use_existing ) return close({id, use_existing: !!(res && res.use_existing), folder, conventions})
         error.textContent = res.error
         field.focus()
         field.select()
       })
-      field.addEventListener('input', () => error.textContent = '')
       field.focus()
     })
   }
+
 
   /**
    * Pour créer une nouvelle analyse
