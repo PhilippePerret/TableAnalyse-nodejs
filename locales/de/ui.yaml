@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "Anzeige der Akkordnoten"}
   notation_input:         {label: "Eingabe der Akkordnoten"}
   note_char:              {label: "Präfix im Text"}
-  chord_convention:       {label: "Akkordkonvention"}
+  chord_convention:       {label: "Konvention"}
+  harmony_system:         {label: "Akkordbezifferung"}
   harmony_values:         {label: "Standardwerte der Harmonien"}
   reglette_hideable:      {label: "Einklappbare Leiste"}
   reglette_aspect:        {label: "Aussehen"}
@@ -960,6 +961,10 @@ chord_convention:
   lower:   "Kleinbuchstaben"
   classic: ["Akkord", "Einzelne Note"]
   minor:   ["Durakkord", "Mollakkord"]
+
+harmony_system:
+  degrees: "Römisch und Chailley"
+  figured: "Harmonielehre oder Generalbass"
 
 form_position:
   before: "Vor der Partitur"
@@ -1236,6 +1241,7 @@ prefs_titles:
   notation_display: "Notation, in der die Akkordnoten angezeigt werden"
   note_char: "Zeichen vor einer Note in einem Text, um sie als Note zu schreiben (z. B. „_F“)"
   chord_convention: "Bedeutung von Groß- und Kleinbuchstaben in Harmonien"
+  harmony_system: "Schreibsystem der Harmonien: Stufen und Umkehrungen (*) oder Generalbassbezifferung"
   lock_systems: "Systeme unbeweglich, um Markierungen zu setzen, ohne sie zu verschieben"
   systeme_width: "Breite der Systeme auf dem Tisch"
   top_first_system: "Abstand über dem ersten System"

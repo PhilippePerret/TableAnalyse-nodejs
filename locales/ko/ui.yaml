@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "코드 음이름 표시"}
   notation_input:         {label: "코드 음이름 입력"}
   note_char:              {label: "텍스트 내 접두사"}
-  chord_convention:       {label: "화음 표기 규칙"}
+  chord_convention:       {label: "표기 규칙"}
+  harmony_system:         {label: "화음 표기"}
   harmony_values:         {label: "화성 기본값"}
   reglette_hideable:      {label: "숨길 수 있는 막대"}
   reglette_aspect:        {label: "모양"}
@@ -959,6 +960,10 @@ chord_convention:
   lower:   "소문자"
   classic: ["화음", "단음"]
   minor:   ["장화음", "단화음"]
+
+harmony_system:
+  degrees: "로마 숫자와 Chailley"
+  figured: "화성 또는 통주저음"
 
 form_position:
   before: "악보 앞"
@@ -1235,6 +1240,7 @@ prefs_titles:
   notation_display: "화음의 음을 표시하는 표기법"
   note_char: "텍스트에서 음으로 쓰기 위해 음 앞에 붙이는 기호 (예: “_F”)"
   chord_convention: "화성 표기에서 대문자와 소문자의 의미"
+  harmony_system: "화성 표기 체계: 도수와 전위(*) 또는 숫자 저음"
   lock_systems: "표시를 놓을 때 움직이지 않도록 단을 고정합니다"
   systeme_width: "테이블 위 단의 너비"
   top_first_system: "첫 단 위의 여백"

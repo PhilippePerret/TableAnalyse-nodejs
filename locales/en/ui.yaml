@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "Chord note display"}
   notation_input:         {label: "Chord note input"}
   note_char:              {label: "Prefix in text"}
-  chord_convention:       {label: "Chord convention"}
+  chord_convention:       {label: "Convention"}
+  harmony_system:         {label: "Chord figures"}
   harmony_values:         {label: "Default harmony values"}
   reglette_hideable:      {label: "Retractable strip"}
   reglette_aspect:        {label: "Appearance"}
@@ -960,6 +961,10 @@ chord_convention:
   lower:   "Lower case"
   classic: ["Chord", "Single note"]
   minor:   ["Major chord", "Minor chord"]
+
+harmony_system:
+  degrees: "Roman and Chailley"
+  figured: "Harmony or figured bass"
 
 form_position:
   before: "Before the score"
@@ -1236,6 +1241,7 @@ prefs_titles:
   notation_display: "Notation in which chord notes are displayed"
   note_char: "Sign to put before a note in a text to write it as a note (e.g. “_F”)"
   chord_convention: "Meaning of capitals and lowercase letters in harmonies"
+  harmony_system: "Writing system for harmonies: degrees and inversions (*) or figured bass"
   lock_systems: "Systems fixed, to place marks without moving them"
   systeme_width: "Width of the systems on the table"
   top_first_system: "Space left above the first system"

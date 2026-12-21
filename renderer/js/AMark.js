@@ -30,6 +30,7 @@ import { Aspect } from './Aspect.js'
 import { Variables } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
 import { emit } from './events.js'
+import { figuredHtml } from './lib/figuredBass.js'
 
 // Trait transparent (#402) : invisible à l'export, pointillé léger sur
 // la table (variables posées par la classe .invisible-line, #407, #409)
@@ -711,6 +712,8 @@ get formated_content(){
     // Exposants (« 1^er^ »), sauf dans les marques en police PhilNote
     // (accords, harmonies…), où « ^ » appartient au chiffrage (#236) ;
     // notes signalées par le caractère de note (#250)
+    // Harmonie en basse chiffrée : chiffres superposés (cf. figuredBass.js)
+    if ( this.type == 'har' && content && pref('harmony_system') == 'figured' ) return figuredHtml(content)
     return content && (TYPES_PHILHARMONIEFONT.includes(this.type) ? escapeLt(content) : supize(this.tunize(escapeLt(content))))
   }
 }

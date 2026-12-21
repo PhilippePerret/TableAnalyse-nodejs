@@ -30,7 +30,7 @@ import { isCleanRelease } from './KeyRelease.js'
 import { setModified } from './Current.js'
 import { message, erreur } from './lib/Message.js'
 import { t } from './i18n.js'
-import { parseCommand, setChordConvention } from './lib/voiceCommands.js'
+import { parseCommand, setChordConvention, setHarmonySystem } from './lib/voiceCommands.js'
 import { Preferences, pref } from './Preferences.js'
 
 // Délai maximal entre les parties d'une commande, en ms (préférence
@@ -92,7 +92,7 @@ export const Voice = {
     this.updateUI()
     try {
       if ( this.on ) {
-        const res = await invoke('voice:start', {muted: this.muted})
+        const res = await invoke('voice:start', {muted: this.muted, system: pref('harmony_system')})
         if ( res === false ) throw new Error('voice')
         message(t('messages.voice.loading'))
       } else {
@@ -179,6 +179,8 @@ export const Voice = {
     const pos = this.takeSpeechMouse(id)
     // Convention pour les accords (« deux mineur » → « ii », #504)
     setChordConvention(pref('chord_convention'))
+    // Système des harmonies (basse chiffrée : « quarte et sixte » → « 46 »)
+    setHarmonySystem(pref('harmony_system'))
     // Supprimer, annuler, annuler la commande : toujours seules
     const ctl = parseCommand(text)
     if ( ctl && ['delete', 'undo', 'cancel'].includes(ctl.kind) ) return this.control(ctl.kind, now)

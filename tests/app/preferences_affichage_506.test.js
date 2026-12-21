@@ -1,5 +1,5 @@
 // Panneau Préférences (#506) : « Écriture des notes », « Préfixe dans
-// texte » (menu « _ », « + note » après), « Convention accords » en menu
+// texte » (menu « _ », « + note » après), « Convention » en menu
 // à colonnes (« Majuscules », « Minuscules » au-dessus, valeurs dessous)
 const { Preferences } = await T.imp('Preferences')
 const { PreferencesPanel } = await T.imp('PreferencesPanel')
@@ -25,7 +25,7 @@ T.test('libellés et menu du préfixe', async () => {
     T.eq([...document.querySelectorAll('#pref-note_char option')].map(o => o.textContent), ['_', ':', '!', '^'], 'menu sans parenthèses')
     T.eq(row.querySelector('span.pref-unit').textContent, '+ note', '« + note » après le menu')
     const lab = sel().closest('.div-data').querySelector('label')
-    T.eq(lab.textContent.trim(), 'Convention accords', 'libellé de la convention')
+    T.eq(lab.textContent.trim(), 'Convention', 'libellé de la convention (sous-libellé de « Chiffrage accords »)')
   } finally { PreferencesPanel.toggle() }
 })
 

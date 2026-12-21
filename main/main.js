@@ -1574,7 +1574,7 @@ function registerIpc(){
   // propres, cf. renderer/voice.html). +test+ : fichier son de contrôle
   // (dossier voice des données) au lieu du micro.
   handle('voice:hasModel', () => hasModel(app.getPath('userData')))
-  handle('voice:start', async ({words, test, log, muted} = {}) => {
+  handle('voice:start', async ({words, test, log, muted, system} = {}) => {
     if ( voiceWindow && !voiceWindow.isDestroyed() ) return true
     await ensureModel(app.getPath('userData'), {
         fetchFn: url => net.fetch(url)
@@ -1590,7 +1590,7 @@ function registerIpc(){
       , autoplayPolicy: 'no-user-gesture-required'
     }})
     // (sans +words+ : phrases des commandes, cf. lib/voiceCommands.js)
-    const q = new URLSearchParams({...(words ? {words: JSON.stringify(words)} : {}), ...(test ? {test} : {}), ...(log ? {log: String(log)} : {}), ...(muted ? {muted: '1'} : {})})
+    const q = new URLSearchParams({...(words ? {words: JSON.stringify(words)} : {}), ...(test ? {test} : {}), ...(log ? {log: String(log)} : {}), ...(muted ? {muted: '1'} : {}), ...(system ? {system} : {})})
     voiceWindow.loadURL(`sa://app/voice.html?${q}`)
     voiceWindow.on('closed', () => voiceWindow = null)
     // Journal de la fenêtre cachée (voice/voice.log des données), refait

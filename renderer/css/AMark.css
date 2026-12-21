@@ -1090,3 +1090,71 @@ div.amark.ntx.n span.content { white-space: nowrap; position: relative; top: var
 div.amark.ntx.n span.content::before { content: "["; position: relative; top: calc(-1 * var(--num-dy, 0em)); }
 div.amark.ntx.n span.content::after  { content: "]"; position: relative; top: calc(-1 * var(--num-dy, 0em)); }
 div.amark.ntx span.content { padding: 0; }
+
+/* Harmonies en basse chiffrée (cf. lib/figuredBass.js) : une colonne par
+   accord (succession), chiffres superposés, le plus grand en haut */
+span.fb {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .3em;
+  font-variant-ligatures: none;
+  vertical-align: top;
+}
+span.fb-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+span.fb-fig {
+  display: block;
+  font-size: .9em;
+  line-height: .62;
+  white-space: nowrap;
+}
+span.fb-num { position: relative; display: inline-block; }
+/* Chiffres de PhilNote de tailles et de hauteurs inégales : ramenés à la
+   hauteur du 5, bas alignés ; 7 moins large */
+span.fb-d { position: relative; display: inline-block; }
+span.fb-d-0 { font-size: .99em; top: .005em; }
+span.fb-d-1 { font-size: 1.022em; top: .009em; }
+span.fb-d-2 { font-size: 1.016em; top: .008em; }
+span.fb-d-3 { font-size: 1.035em; top: .002em; }
+span.fb-d-4 { font-size: .959em; top: -.024em; }
+span.fb-d-6 { font-size: .957em; top: -.017em; }
+span.fb-d-7 { font-size: .974em; top: .005em; transform: scaleX(.92); }
+span.fb-d-8 { font-size: 1.037em; top: -.002em; }
+span.fb-d-9 { font-size: .939em; top: -.011em; }
+/* Barre du chiffre barré : trait incliné (angle depuis la verticale) */
+span.fb-bar {
+  position: absolute;
+  left: 55%;
+  top: var(--fb-bar-top, 22%);
+  width: .07em;
+  height: var(--fb-bar-len, .7em);
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(var(--fb-bar-angle, 50deg));
+}
+/* (angle depuis l’horizontale, choix de Phil : 5 à 30°, 7 à 20°) */
+span.fb-barred-5 > span.fb-bar { --fb-bar-angle: 60deg; height: .6em; }
+span.fb-barred-7 > span.fb-bar { --fb-bar-angle: 70deg; height: .42em; }
+span.fb-plus {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: .72em;
+  font-weight: 300;
+  position: relative;
+  top: -.32em;
+}
+span.fb-acc { margin-right: .04em; }
+/* Signes devant un chiffre (« +6 », « #4 ») : en marge à gauche, hors de
+   l'axe des chiffres ; place réservée dans la colonne */
+span.fb-pre { position: absolute; right: 100%; top: 0; white-space: nowrap; }
+span.fb-col:has(span.fb-pre) { padding-left: .55em; }
+/* Sensible sous le chiffre (« 7+ ») : au centre d’un chiffre inférieur (« 5 » de « 65 ») */
+span.fb-plus-below { margin-top: -.2em; }
+span.fb-plus-below > span.fb-plus { top: .03em; }
+/* Vraies lignes superposées (choix de Phil) : pas constant, chiffres et
+   signes centrés sur leur ligne */
+span.fb-fig + span.fb-fig:not(.fb-plus-below) { margin-top: .1em; }
+span.fb-blank { visibility: hidden; }
+/* Bémol : plus près du chiffre ; pointe du bas au niveau du bas du chiffre */
+span.fb-pre > span.fb-acc-b { margin-right: var(--fb-b-gap, -.06em); position: relative; top: -.115em; }

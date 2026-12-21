@@ -31,10 +31,12 @@ T.test('préférence : libellé, choix, défaut, explication, section « Écritu
   try {
     T.ok(field(), 'dans le panneau')
     const label = field().closest('.div-data').querySelector('label')
-    T.eq(label.textContent.replace(/\s*:\s*$/, '').trim(), 'Convention accords', 'libellé')
+    T.eq(label.textContent.replace(/\s*:\s*$/, '').trim(), 'Convention', 'libellé')
     T.ok(label.title, 'explication au survol')
     const row = field().closest('.div-data')
-    T.ok(row.previousElementSibling && row.previousElementSibling.querySelector('#pref-note_char'), 'après « Préfixe dans texte »')
+    // (sous-libellé de « Chiffrage accords », basse chiffrée)
+    T.ok(row.previousElementSibling && row.previousElementSibling.querySelector('#pref-harmony_system'), 'après « Chiffrage accords »')
+    T.ok(row.classList.contains('pref-indent') && row.classList.contains('pref-sub'), 'sous-libellé, en retrait')
     // Libellé sur une seule ligne, sans déborder
     const lr = label.getBoundingClientRect()
     T.ok(lr.height < 30, `libellé sur une ligne (${Math.round(lr.height)} px)`)

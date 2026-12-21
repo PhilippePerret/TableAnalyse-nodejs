@@ -14,6 +14,7 @@ import { Preferences } from './Preferences.js'
 import { Forme } from './Forme.js'
 import { t } from './i18n.js'
 import { Variables } from './Variables.js'
+import { splitHarmonyValues } from './lib/figuredBass.js'
 /**
  * AMark_Editor
  * ------------
@@ -523,7 +524,7 @@ static suggestionsFor(type, subtype){
   if ( mode == 'none' ) return null
   if ( [type, subtype].some(v => NO_SUGGESTIONS.includes(v)) ) return null
   // Harmonies : valeurs fixes des préférences (#307)
-  if ( type == 'har' ) return AMark_Editor.suggestionData(type, mode, Preferences.get('harmony_values').split(/\s+/).filter(v => v))
+  if ( type == 'har' ) return AMark_Editor.suggestionData(type, mode, splitHarmonyValues(Preferences.get('harmony_values'), Preferences.get('harmony_system')))
   let marks = AObjet.select(ao => ao.type == type && (undefined === subtype || ao.subtype == subtype))
   const inScoreOrder = [type, subtype].some(v => SUGGESTIONS_IN_SCORE_ORDER.includes(v))
   inScoreOrder && (marks = Forme.sorted(marks))
@@ -541,6 +542,8 @@ static suggestionsFor(type, subtype){
 static suggestionData(type, mode, values){
   // Valeurs affichées comme sur la table (police PhilNote)
   return {mode, values: [...new Set(values)], philnote: TYPES_PHILHARMONIEFONT.includes(type), digits: !NO_DIGIT_CHOICE.includes(type)
+    // Harmonie en basse chiffrée : chiffres superposés
+    , figured: type == 'har' && Preferences.get('harmony_system') == 'figured'
     // Accords : texte du menu dans la notation d'entrée ; valeur choisie
     // mise dans le champ sous une forme qui redonne la valeur enregistrée
     , menuText: v => contentForField(type, v)

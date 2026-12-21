@@ -64,7 +64,7 @@ section#preferences-panel span.pref-unit { font-size: 14px; color: #777; min-wid
 section#preferences-panel div.type-valeur > select { width: auto; justify-self: start; }
 section#preferences-panel div.type-valeur input[type="text"] { width: 50px; text-align: center; }
 section#preferences-panel div.type-valeur input[id$="_font"] { width: 120px; text-align: left; }
-section#preferences-panel div.type-valeur input#pref-harmony_values { width: 230px; text-align: left; }
+section#preferences-panel div.type-valeur input#pref-harmony_values { width: 150px; text-align: left; }
 section#preferences-panel div.type-valeur input[id^="pref-color_"] { width: 80px; }
 section#preferences-panel input.pref-color { width: 34px; height: 28px; padding: 0 2px; border: 1px solid #c8c8c8; border-radius: 6px; background: white; cursor: pointer; }
 /* Vraie case à cocher (#306) */
@@ -135,3 +135,13 @@ section#preferences-panel span.pref-field:has(> label.sub.inline) { gap: 6px; }
 section#preferences-panel div.type-valeur span.pref-pair input[id^="pref-color_"] { width: 62px; }
 /* Nom d'un second réglage sur la ligne (gouttière, #507) : sans largeur fixe */
 section#preferences-panel span.pref-field > label.sub.inline { width: auto; }
+
+/* Réglage sans objet (p.e. convention des accords en basse chiffrée) :
+   désactivé */
+section#preferences-panel div.div-data.pref-off > label,
+section#preferences-panel div.div-data.pref-off span.cm-head,
+section#preferences-panel div.div-data.pref-off button.cm-button { opacity: .45; }
+section#preferences-panel button.cm-button:disabled { cursor: default; }
+/* Sous-libellé d'un réglage (« Convention » sous « Chiffrage accords ») :
+   en retrait, discret (#458) */
+section#preferences-panel div.div-data.pref-sub > label:first-child { font-weight: normal; color: #666; font-size: 16px; }

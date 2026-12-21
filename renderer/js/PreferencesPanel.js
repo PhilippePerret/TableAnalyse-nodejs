@@ -6,13 +6,14 @@
 */
 import { DCreate, DGet, listen, stopEvent } from './dom.js'
 import { isBool } from './lib/common.js'
-import { erreur } from './lib/Message.js'
+import { erreur, message } from './lib/Message.js'
 import { Current } from './Current.js'
 import { draggable } from './lib/interact.js'
 import { Panneau } from './Panneau.js'
 import { Preferences } from './Preferences.js'
 import { ColumnsMenu } from './ColumnsMenu.js'
 import { PreferencesAppData, BORDER_INTENSITY, HARMONY_VALUES, harmonyValuesFor } from './Preferences_AppData.js'
+import { FIGURED_VALUES } from './lib/figuredBass.js'
 import { Grid } from './Grid.js'
 import { Systeme } from './Systeme.js'
 import { UI } from './UI.js'
@@ -78,8 +79,8 @@ const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglet
 const LONG_TEXT_KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color'].map(k => `long_text_${k}`)
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
-  , {id: 'mark_values', keys: ['mark_creation_click', 'harmony_values', 'marks_suggestions']}
-  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char', 'chord_convention']}
+  , {id: 'mark_values', keys: ['mark_creation_click', 'marks_suggestions']}
+  , {id: 'notation', keys: ['notation_input', 'notation_display', 'note_char', 'harmony_system', 'chord_convention', 'harmony_values']}
   , {id: 'grid',     keys: ['adjust_same_mark', 'snap_for_adjust_pos', 'grid_horizontal_space', 'grid_vertical_space']}
   , {id: 'voice',    keys: ['voice_mic_open', 'voice_delay']}
   , {id: 'measures', keys: ['measure_line_offset', 'distance_after_measure_line', 'marque_measure', 'color_mesure', 'measure_in_texts']}
@@ -99,6 +100,7 @@ class PreferencesPanelClass {
 
 toggle(){
   this.panneau.toggle.call(this.panneau)
+  this.obj && this.updateHarmonySystemState()
   isSpectator() && this.obj && this.lockAnalysePrefs()
 }
 
@@ -231,12 +233,46 @@ onChange_notation_display(){
 onChange_chord_convention(){
   const conv = Preferences.getValueOf('chord_convention')
   Preferences.saveData('chord_convention', conv)
+  this.defaultHarmonyValues()
+}
+// Harmonies proposées par défaut suivant la convention et le système des
+// harmonies, sauf si l'utilisateur a redéfini les siennes
+defaultHarmonyValues(){
+  const vals = harmonyValuesFor(Preferences.get('chord_convention'), Preferences.get('harmony_system'))
   const field = document.querySelector('#pref-harmony_values')
   const cur = String(field ? field.value : Preferences.get('harmony_values') || '').trim()
-  if ( !Object.values(HARMONY_VALUES).includes(cur) ) return
-  Preferences.set('harmony_values', harmonyValuesFor(conv))
-  Preferences.saveData('harmony_values', harmonyValuesFor(conv))
-  field && (field.value = harmonyValuesFor(conv))
+  if ( ![...Object.values(HARMONY_VALUES), FIGURED_VALUES].includes(cur) ) return
+  Preferences.set('harmony_values', vals)
+  Preferences.saveData('harmony_values', vals)
+  field && (field.value = vals)
+  Reglette.refresh && Reglette.refresh()
+}
+// Système des harmonies (degrés ou basse chiffrée) : aucune conversion ;
+// harmonies existantes : alerte (chiffrages à corriger) ; convention des
+// minuscules sans objet en basse chiffrée
+onChange_harmony_system(){
+  Preferences.saveData('harmony_system', Preferences.getValueOf('harmony_system'))
+  this.hasHarmonies() && message(t('messages.harmony_system_change'))
+  // (harmonies affichées suivant le système, cf. AMark#formated_content)
+  AObjet.items.forEach(m => m.type == 'har' && m.contentSpan && (m.contentSpan.innerHTML = m.formated_content))
+  this.defaultHarmonyValues()
+  this.updateHarmonySystemState()
+}
+hasHarmonies(){
+  return AObjet.items.some(o => o.type == 'har')
+}
+updateHarmonySystemState(){
+  const sel = document.querySelector('#pref-harmony_system')
+  if ( !sel ) return
+  // (menu à colonnes : son bouton, cf. ColumnsMenu)
+  const off  = sel.value == 'figured'
+  const conv = document.querySelector('#pref-chord_convention')
+  if ( conv ) {
+    conv.disabled = off
+    const btn = conv.closest('span.cm-menu')?.querySelector('button.cm-button')
+    btn && (btn.disabled = off)
+    conv.closest('div.div-data')?.classList.toggle('pref-off', off)
+  }
 }
 // Caractère de note : textes des marques réécrits (#250)
 onChange_note_char(){
@@ -415,6 +451,8 @@ build(){
     prefs.forEach(dp => {
       this.buildPref(o, dp)
       dp.id == 'auto_update' && o.appendChild(this.buildVersionRow())
+      // Convention des accords : sous-libellé de « Chiffrage accords »
+      dp.id == 'chord_convention' && o.lastElementChild.classList.add('pref-indent', 'pref-sub')
     })
   })
 

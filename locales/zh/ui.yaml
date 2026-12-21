@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "和弦音名显示"}
   notation_input:         {label: "和弦音名输入"}
   note_char:              {label: "文本中的前缀"}
-  chord_convention:       {label: "和弦约定"}
+  chord_convention:       {label: "约定"}
+  harmony_system:         {label: "和弦标记"}
   harmony_values:         {label: "和声的默认值"}
   reglette_hideable:      {label: "可隐藏的标尺"}
   reglette_aspect:        {label: "外观"}
@@ -959,6 +960,10 @@ chord_convention:
   lower:   "小写"
   classic: ["和弦", "单音"]
   minor:   ["大三和弦", "小三和弦"]
+
+harmony_system:
+  degrees: "罗马数字与Chailley"
+  figured: "和声或通奏低音"
 
 form_position:
   before: "乐谱之前"
@@ -1235,6 +1240,7 @@ prefs_titles:
   notation_display: "显示和弦音符所用的记谱法"
   note_char: "在文本中将音符写成音符时放在其前面的符号（例如“_F”）"
   chord_convention: "和声记号中大写与小写的含义"
+  harmony_system: "和声的书写体系：级数与转位（*）或数字低音"
   lock_systems: "固定谱行，放置标记时不会移动"
   systeme_width: "桌面上谱行的宽度"
   top_first_system: "第一个谱行上方的空间"

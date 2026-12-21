@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "Visualización de las notas de los acordes"}
   notation_input:         {label: "Entrada de las notas de los acordes"}
   note_char:              {label: "Prefijo en texto"}
-  chord_convention:       {label: "Convención acordes"}
+  chord_convention:       {label: "Convención"}
+  harmony_system:         {label: "Cifrado acordes"}
   harmony_values:         {label: "Valores predeterminados de las armonías"}
   reglette_hideable:      {label: "Regleta ocultable"}
   reglette_aspect:        {label: "Aspecto"}
@@ -960,6 +961,10 @@ chord_convention:
   lower:   "Minúsculas"
   classic: ["Acorde", "Nota simple"]
   minor:   ["Acorde mayor", "Acorde menor"]
+
+harmony_system:
+  degrees: "Romano y Chailley"
+  figured: "Armonía o bajo continuo"
 
 form_position:
   before: "Antes de la partitura"
@@ -1236,6 +1241,7 @@ prefs_titles:
   notation_display: "Notación en la que se muestran las notas de los acordes"
   note_char: "Signo que se pone delante de una nota en un texto para escribirla como nota (p. ej. «_F»)"
   chord_convention: "Significado de mayúsculas y minúsculas en las armonías"
+  harmony_system: "Sistema de escritura de las armonías: grados e inversiones (*) o bajo cifrado"
   lock_systems: "Sistemas inmóviles, para colocar las marcas sin moverlos"
   systeme_width: "Anchura de los sistemas en la mesa"
   top_first_system: "Espacio dejado encima del primer sistema"

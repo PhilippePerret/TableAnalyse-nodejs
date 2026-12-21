@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "コードの音名の表示"}
   notation_input:         {label: "コードの音名の入力"}
   note_char:              {label: "テキスト内の接頭辞"}
-  chord_convention:       {label: "和音の表記法"}
+  chord_convention:       {label: "表記法"}
+  harmony_system:         {label: "和音記号"}
   harmony_values:         {label: "和声の既定値"}
   reglette_hideable:      {label: "自動的に隠すバー"}
   reglette_aspect:        {label: "外観"}
@@ -959,6 +960,10 @@ chord_convention:
   lower:   "小文字"
   classic: ["和音", "単音"]
   minor:   ["長和音", "短和音"]
+
+harmony_system:
+  degrees: "ローマ数字とChailley"
+  figured: "和声または通奏低音"
 
 form_position:
   before: "楽譜の前"
@@ -1235,6 +1240,7 @@ prefs_titles:
   notation_display: "和音の音を表示する表記"
   note_char: "テキスト内で音として書くために音の前に付ける記号（例：「_F」）"
   chord_convention: "和声記号での大文字と小文字の意味"
+  harmony_system: "和声の表記体系：度数と転回（*）または数字付き低音"
   lock_systems: "マークを置くときに動かないよう段を固定します"
   systeme_width: "テーブル上の段の幅"
   top_first_system: "最初の段の上の余白"

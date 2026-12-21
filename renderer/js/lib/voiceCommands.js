@@ -149,6 +149,65 @@ function readInversion(w, i){
 let convention = 'classic'
 export function setChordConvention(conv){ convention = conv == 'minor' ? 'minor' : 'classic' }
 
+// Système des harmonies : 'figured' (basse chiffrée) → les harmonies
+// dites sont des chiffrages (« quarte et sixte » → « 46 », « sixte
+// sensible » → « +6 », « quarte tierce » → « 4 3 »)
+let harmonySystem = 'degrees'
+export function setHarmonySystem(sys){ harmonySystem = sys == 'figured' ? 'figured' : 'degrees' }
+
+const FIGURE_WORDS = {
+    seconde: '2', tierce: '3', quarte: '4', quinte: '5', sixte: '6', septième: '7', octave: '8'
+  , neuvième: '9', dixième: '10', onzième: '11', douzième: '12', treizième: '13'
+}
+const FIGURE_ACC = {dièse: '#', bémol: 'b', bécarre: 'c'}
+const FIGURED_WORDS = [...Object.keys(FIGURE_WORDS), ...Object.keys(FIGURE_ACC), 'et', 'sensible', 'diminuée', 'diminué', 'de', 'dominante', 'triton']
+
+// Chiffre dit en w[i] (altération, intervalle, qualificatifs) : {text,
+// next}, {partial} ou null
+function readFigure(w, i){
+  let acc = ''
+  if ( FIGURE_ACC[w[i]] ) {
+    acc = FIGURE_ACC[w[i]]
+    // (altération seule : tierce altérée)
+    if ( !FIGURE_WORDS[w[i + 1]] && w[i + 1] != 'triton' ) return {text: acc, next: i + 1}
+    ++i
+  }
+  if ( w[i] == 'triton' ) return {text: acc + '+4', next: i + 1}
+  const fig = FIGURE_WORDS[w[i]]
+  if ( !fig ) return null
+  let j = i + 1
+  // (« sixte dièse » : altération dite après l'intervalle)
+  if ( !acc && FIGURE_ACC[w[j]] && !FIGURE_WORDS[w[j + 1]] && w[j + 1] != 'triton' ) acc = FIGURE_ACC[w[j++]]
+  let text = acc + fig
+  if ( w[j] == 'sensible' ) { text = '+' + text ; ++j }
+  else if ( ['diminuée', 'diminué'].includes(w[j]) ) { text += '/' ; ++j }
+  else if ( w[j] == 'de' ) {
+    if ( j + 1 == w.length ) return {partial: true}
+    if ( w[j + 1] == 'dominante' ) { text += '+' ; j += 2 }
+  }
+  return {text, next: j}
+}
+
+// Chiffrage à partir de w[i] : chiffres liés par « et » superposés,
+// successions séparées par une espace ; {content, next}, {partial} ou null
+function readFigured(w, i){
+  const cols = []
+  let col = '', j = i
+  for (;;) {
+    const f = readFigure(w, j)
+    if ( !f ) break
+    if ( f.partial ) return f
+    col += f.text ; j = f.next
+    if ( w[j] == 'et' ) {
+      if ( j + 1 == w.length ) return {partial: true}
+      if ( readFigure(w, j + 1) ) { ++j ; continue }
+    }
+    cols.push(col) ; col = ''
+  }
+  if ( !cols.length ) return null
+  return {content: cols.join(' '), next: j}
+}
+
 // Degré +roman+ suivi, en w[j], de « mineur » (convention minuscules) et
 // d'un renversement : {content, next}, {partial} ou null
 function minorDegree(roman, w, j){
@@ -161,6 +220,7 @@ function minorDegree(roman, w, j){
 
 // Harmonie à partir de w[i] : {content, next}, {partial} ou null
 function readHarmony(w, i){
+  if ( harmonySystem == 'figured' ) return readFigured(w, i)
   if ( matchAt(w, i, ['napolitaine']) ) return {content: 'N', next: i + 1}
   // Convention minuscules : « un mineur » … « sept mineur » (#504)
   if ( convention == 'minor' && ROMAN_OF[w[i]] ) {
@@ -381,7 +441,7 @@ export function parseCommand(txt){
 }
 
 export const COMMAND_WORDS = [...new Set([
-    ...NOTE_WORDS, ...CHORD_TAIL, ...HARMONY_WORDS, ...NUMBER_WORDS
+    ...NOTE_WORDS, ...CHORD_TAIL, ...HARMONY_WORDS, ...FIGURED_WORDS, ...NUMBER_WORDS
   , ...TYPES.flatMap(([ws]) => ws), ...Object.values(SUBTYPES).flat().flatMap(([ws]) => ws)
   , ...DIRECT.flatMap(([ws]) => ws), ...PLACES.flatMap(([ws]) => ws)
   , 'type', 'en', 'diviser', 'la', 'fenêtre', 'aller', 'à', 'mesure', 'supprimer', 'annuler', 'commande'
@@ -447,6 +507,12 @@ export function commandPhrases(maxMeasure = 400){
   })
   ;['cinq', 'sept'].forEach(a => ['deux', 'quatre', 'cinq', 'six'].forEach(b => INV.forEach(i => marks.push(`${a} de ${b}${i}`))))
   marks.push('napolitaine', 'sixte augmentée', 'harmonie napolitaine', 'harmonie cinq de cinq')
+  // Harmonies en basse chiffrée (seulement dans ce système : sinon,
+  // phrases sans commande, qui troublent la reconnaissance)
+  harmonySystem == 'figured' && ['quinte', 'sixte', 'quarte et sixte', 'septième', 'septième de dominante', 'sixte et quinte diminuée'
+  , 'sixte sensible', 'triton', 'sixte et quinte', 'quarte et tierce', 'seconde', 'neuvième', 'neuvième de dominante'
+  , 'quarte tierce', 'neuvième octave', 'septième sixte', 'dièse', 'bémol', 'bécarre', 'sixte dièse', 'dièse sixte'
+  , 'bémol septième', 'quinte diminuée', 'quarte sensible', 'onzième', 'treizième'].forEach(f => marks.push(f, `harmonie ${f}`))
   // Types, sous-types
   TYPES.forEach(([ws, type]) => {
     const tp = ws.join(' ')

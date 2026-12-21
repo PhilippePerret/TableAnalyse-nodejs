@@ -10,7 +10,8 @@
     const params = new URLSearchParams(location.search)
     // Grammaire : mots donnés (contrôles) ou phrases des commandes
     // (cf. lib/voiceCommands.js)
-    const words = params.has('words') ? JSON.parse(params.get('words')) : (await import(new URL('js/lib/voiceCommands.js', location.href).href)).commandPhrases()
+    // (système des harmonies : basse chiffrée, ses phrases)
+    const words = params.has('words') ? JSON.parse(params.get('words')) : await import(new URL('js/lib/voiceCommands.js', location.href).href).then(m => { m.setHarmonySystem(params.get('system')) ; return m.commandPhrases() })
     const model = await Vosk.createModel(new URL('/voice/vosk-fr.tar.gz', location.href).href, Number(params.get('log') || 0))
     // (sans mots : tout le vocabulaire du modèle)
     const rec = words.length ? new model.KaldiRecognizer(16000, JSON.stringify([...words, '[unk]'])) : new model.KaldiRecognizer(16000)

@@ -7,6 +7,7 @@ import { AMARQUES_TYPES } from './Constants.js'
 import { on } from './events.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
+import { figuredHtml } from './lib/figuredBass.js'
 
 /**
  * Reglette — réglette des accords et des harmonies (#309, cf.
@@ -244,7 +245,9 @@ export const Reglette = {
   buildTile(type, {content, data, pinned}){
     const tile = DCreate('DIV', {class: `rg-tile rg-${type}${pinned ? ' pinned' : ''}`, title: content})
     tile.rgPinned = !!pinned
-    tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: escapeLt(content)}))
+    // (harmonie en basse chiffrée : chiffres superposés)
+    const figured = type == 'har' && Preferences.get('harmony_system') == 'figured'
+    tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: figured ? figuredHtml(content) : escapeLt(content)}))
     tile.rgData = data
     tile.rgType = type
     return tile

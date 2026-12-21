@@ -2,6 +2,7 @@ import { t, cmdText } from './i18n.js'
 import { NOTE_CHARS } from './lib/notation.js'
 // (import circulaire : Preferences n'est lu qu'à l'appel, cf. harmony_values)
 import { Preferences } from './Preferences.js'
+import { FIGURED_VALUES } from './lib/figuredBass.js'
 
 /**
  * Préférences propres à l'application
@@ -14,7 +15,10 @@ export const HARMONY_VALUES = {
     classic: 'I I46 I* V V7 V* V** IV II II* II7 VII V/V VII/V'
   , minor:   'I I46 I* V V7 V* V** IV ii ii* ii7 iii vi vii° V/V vii°/V'
 }
-export function harmonyValuesFor(convention){ return HARMONY_VALUES[convention] || HARMONY_VALUES.classic }
+export function harmonyValuesFor(convention, system){
+  if ( system == 'figured' ) return FIGURED_VALUES
+  return HARMONY_VALUES[convention] || HARMONY_VALUES.classic
+}
 
 export const PreferencesAppData = {
     theme                   :{type:'select'       ,typeV:'string'   ,default:null, values: null /* défini par Preferences */}
@@ -240,7 +244,13 @@ export const PreferencesAppData = {
     }
   // Valeurs proposées pour les harmonies, séparées par une espace (#307) ;
   // par défaut, suivant la convention pour les accords (#504)
-  , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,get default(){ return harmonyValuesFor(Preferences.get('chord_convention')) }}
+  // Système des harmonies : 'degrees' (degrés et renversements « * ») ou
+  // 'figured' (basse chiffrée, cf. lib/figuredBass.js). Aucune conversion :
+  // choisi pour l'analyse, figé dès qu'elle a une harmonie.
+  , harmony_system          :{type:'select'       ,typeV:'string'   ,default:'degrees', analyse:true
+      , values: () => ['degrees', 'figured'].map(value => ({value, name: t(`ui.harmony_system.${value}`)}))
+    }
+  , harmony_values          :{type:'inputtext'    ,typeV:'string'   ,get default(){ return harmonyValuesFor(Preferences.get('chord_convention'), Preferences.get('harmony_system')) }}
   // Réglette des accords et des harmonies (#309, cf. Reglette.js) : même
   // position (sauf « none ») = une seule réglette
   , reglette_position_acc   :{type:'select'       ,typeV:'string'   ,default:'left', values: () => ['left', 'right', 'bottom', 'none'].map(v => ({name: t(`ui.reglette.${v}`), value: v}))}

@@ -8,6 +8,7 @@ import { AMark_Editor } from './AMark_Editor.js'
 import { AMARQUES_TYPES, typeHasSubtype } from './Constants.js'
 import { supize, plainSup } from './lib/exposants.js'
 import { emit } from './events.js'
+import { figuredHtml } from './lib/figuredBass.js'
 /**
  * Classe Editeur
  * --------------
@@ -289,7 +290,7 @@ export class Editeur {
         const letter = i < LETTERS.length ? LETTERS[i] : ''
         this.suggestList.appendChild(DCreate('DIV', {class:'suggestion', 'data-index':String(i), inner:[
             DCreate('SPAN', {class:'letter', text:letter})
-          , DCreate('SPAN', {class:'value',  text:sug.philnote ? escapeLt(displayedValue(v)) : supize(escapeLt(displayedValue(v)))})
+          , DCreate('SPAN', {class:'value',  text:sug.figured ? figuredHtml(v) : (sug.philnote ? escapeLt(displayedValue(v)) : supize(escapeLt(displayedValue(v))))})
         ]}))
       })
       this.suggestList.scrollTop = 0

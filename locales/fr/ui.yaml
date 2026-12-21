@@ -717,7 +717,8 @@ prefs:
   notation_display:       {label: "Affichage des notes"}
   notation_input:         {label: "Saisie des notes"}
   note_char:              {label: "Préfixe dans texte"}
-  chord_convention:       {label: "Convention accords"}
+  chord_convention:       {label: "Convention"}
+  harmony_system:         {label: "Chiffrage accords"}
   harmony_values:         {label: "Harmonies par défaut"}
   reglette_hideable:      {label: "Réglette escamotable"}
   reglette_aspect:        {label: "Aspect"}
@@ -961,6 +962,10 @@ chord_convention:
   lower:   "Minuscules"
   classic: ["Accord", "Simple note"]
   minor:   ["Accord majeur", "Accord mineur"]
+
+harmony_system:
+  degrees: "Romain et Chaillez"
+  figured: "Harmonie ou basse continue"
 
 form_position:
   before: "Avant la partition"
@@ -1237,6 +1242,7 @@ prefs_titles:
   notation_display: "Notation dans laquelle les notes des accords sont affichées"
   note_char: "Signe à placer devant une note dans un texte pour l’écrire comme une note (p.e. « _F »)"
   chord_convention: "Sens des capitales et des minuscules dans les harmonies"
+  harmony_system: "Système d’écriture des harmonies : degrés et renversements (*) ou basse chiffrée"
   lock_systems: "Systèmes immobiles, pour poser les marques sans les déplacer"
   systeme_width: "Largeur des systèmes sur la table"
   top_first_system: "Espace laissé au-dessus du premier système"
