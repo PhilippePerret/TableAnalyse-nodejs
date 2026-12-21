@@ -20,6 +20,14 @@ import { on } from './events.js'
 export class QuickScore {
 
   static toggle(){this.panneau.toggle.call(this.panneau)}
+  /**
+   * Menu « Outils > Partition rapide… » et ⌘/Ctrl + Maj + p : panneau
+   * ouvert avec un code toujours vide (#518)
+   */
+  static toggleFresh(){
+    this.toggle()
+    this.panneau.isOpened && this.reset()
+  }
   static get panneau(){return this._pano || (this._pano = new Panneau(this))}
   static get panneauId(){return 'panneau_partition_rapide'}
   static get panneauTitle(){return t('ui.panels.quick_score.title')}
@@ -101,7 +109,14 @@ export class QuickScore {
     try {
       const code = this.menuAssistantCode.value
       if ( code == '\\break' ) this.insertAtCursor(code)
-      else this.musCodeField.value = code + "\n" + this.musCodeField.value
+      else {
+        // (option sans valeur par défaut, « --time  » : curseur après,
+        // pour la valeur, #517)
+        const f = this.musCodeField
+        f.value = code + "\n" + f.value
+        f.focus()
+        f.selectionStart = f.selectionEnd = code.length
+      }
       this.schedulePreview()
     } catch(err) {
       erreur(err.message)
