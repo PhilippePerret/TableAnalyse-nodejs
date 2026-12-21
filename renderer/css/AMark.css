@@ -1158,3 +1158,19 @@ span.fb-fig + span.fb-fig:not(.fb-plus-below) { margin-top: .1em; }
 span.fb-blank { visibility: hidden; }
 /* Bémol : plus près du chiffre ; pointe du bas au niveau du bas du chiffre */
 span.fb-pre > span.fb-acc-b { margin-right: var(--fb-b-gap, -.06em); position: relative; top: -.115em; }
+
+/* Renversements (« * », « ** », « *** ») sous l'accord, quand la police
+   ne les dessine pas (cf. lib/inversions.js, #525, #526) */
+span.inv-head { position: relative; display: inline-block; }
+span.inv-stars {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  transform: translateX(-50%);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  font-size: .44em;
+  line-height: 1;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}

@@ -31,6 +31,7 @@ import { Variables } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
 import { emit } from './events.js'
 import { figuredHtml } from './lib/figuredBass.js'
+import { inversionsHtml } from './lib/inversions.js'
 import { Split } from './Split.js'
 
 // Trait transparent (#402) : invisible à l'export, pointillé léger sur
@@ -719,6 +720,9 @@ get formatedContentRaw(){
     // notes signalées par le caractère de note (#250)
     // Harmonie en basse chiffrée : chiffres superposés (cf. figuredBass.js)
     if ( this.type == 'har' && content && pref('harmony_system') == 'figured' ) return figuredHtml(content)
+    // Renversements des accords et des harmonies : astérisques sous
+    // l'accord (#525, #526)
+    if ( ['har', 'acc'].includes(this.type) && content ) return inversionsHtml(escapeLt(content))
     return content && (TYPES_PHILHARMONIEFONT.includes(this.type) ? escapeLt(content) : supize(this.tunize(escapeLt(content))))
   }
 }

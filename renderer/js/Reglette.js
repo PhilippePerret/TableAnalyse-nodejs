@@ -8,6 +8,7 @@ import { on } from './events.js'
 import { invoke } from './api.js'
 import { t } from './i18n.js'
 import { figuredHtml } from './lib/figuredBass.js'
+import { inversionsHtml } from './lib/inversions.js'
 
 /**
  * Reglette — réglette des accords et des harmonies (#309, cf.
@@ -247,7 +248,7 @@ export const Reglette = {
     tile.rgPinned = !!pinned
     // (harmonie en basse chiffrée : chiffres superposés)
     const figured = type == 'har' && Preferences.get('harmony_system') == 'figured'
-    tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: figured ? figuredHtml(content) : escapeLt(content)}))
+    tile.appendChild(DCreate('SPAN', {class: 'rg-value philnote', text: figured ? figuredHtml(content) : inversionsHtml(escapeLt(content))}))
     tile.rgData = data
     tile.rgType = type
     return tile
