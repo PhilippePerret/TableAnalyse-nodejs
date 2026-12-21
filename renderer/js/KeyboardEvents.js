@@ -202,7 +202,7 @@ export function onKeyDownUniversel(e){
         // Partition rapide : ⌘/Ctrl + Maj + p (#333) ; ⌘ et Maj encore
         // tenus : panneau ouvert sans attendre leur relâchement (#421)
         if ( !e.shiftKey || e.altKey ) return null
-        return onRelease(e, () => QuickScore.toggle(), {maxWait: 200})
+        return onRelease(e, () => QuickScore.toggleFresh(), {maxWait: 200})
       case 'a':
         // Animation : ⌘/Ctrl + Maj + a (#357)
         if ( !e.shiftKey || e.altKey ) return null

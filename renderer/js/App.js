@@ -125,7 +125,7 @@ class AppClass {
       case 'credits':       return Analyse.current && CreditsPanel.toggle()
       case 'export':        return Exporter.ask()
       case 'toolsPanel':    return Tools.toggle()
-      case 'quickScore':    return QuickScore.toggle()
+      case 'quickScore':    return QuickScore.toggleFresh()
       case 'voiceToggle':   return Voice.toggle()
       case 'voiceMic':      return Voice.toggleMute()
       case 'gotoMeasure':   return Forme.gotoMeasure()
