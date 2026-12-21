@@ -1163,6 +1163,8 @@ function registerIpc(){
     handle('test:viewerEval', ({js}) => W().split ? W().split.view.webContents.executeJavaScript(js) : null)
     handle('test:windowEval', ({host, js}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.executeJavaScript(js) : null })
     handle('test:closeWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; if ( c ) { c.closeAllowed = true ; c.window.close() } return !!c })
+    handle('test:setZoomFactor', ({host, zoom}) => { const c = contexts.find(x => alive(x) && x.host == host) ; c && c.window.webContents.setZoomFactor(zoom) ; return !!c })
+    handle('test:zoomFactor', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.getZoomFactor() : null })
     handle('test:focusWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; c && (lastFocused = c) ; return !!c })
     handle('test:done', ({results}) => {
       fs.writeFileSync(process.env.SA_TEST, JSON.stringify(results, null, 2))
@@ -1204,7 +1206,9 @@ function registerIpc(){
   splitHandle('split:dragEnd', () => { if ( W().split ) { W().split.dragging = false ; layoutSplit() } })
 
   handle('analyse:getCurrent', () => {
-    if ( !W().current ) return null
+    // Sans analyse : affichage à 100 % (zoom d'une fenêtre précédente de
+    // même adresse, gardé par Chromium, sinon appliqué à la bande, #523)
+    if ( !W().current ) { W().window && W().window.webContents.setZoomFactor(1) ; return null }
     // Instance vierge pour relire les fichiers (rechargement de la page)
     W().current = new Analyse(W().current.path)
     W().current.makeBackup()
