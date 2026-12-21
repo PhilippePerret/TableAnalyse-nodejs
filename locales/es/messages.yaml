@@ -17,6 +17,7 @@ systems_position_adjusted: "Se ha ajustado la posición de los sistemas. Guarde 
 nothing_to_cancel: "Ninguna operación que deshacer."
 nothing_to_redo: "Ninguna operación que rehacer."
 prop_of: "%{prop} de #%{id}"
+removal_of: "Supresión de %{count} marca(s)"
 move_of: "Desplazamiento de %{count} marca(s)"
 no_same_type_mark: "Ninguna marca del mismo tipo en este sistema."
 no_harmony_mark: "Ninguna marca de armonía."

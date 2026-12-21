@@ -142,6 +142,43 @@ export class AMark extends AObjet {
   }
 
 /**
+ * Suppression par l'utilisateur des marques +aos+ (et des liaisons qui
+ * les relient) : annulable, une seule annulation pour toutes (#513).
+ * Annulée : marques recréées à l'identique (mêmes identifiants, donc
+ * mêmes liaisons, groupes, variables).
+ */
+static removeMarks(aos){
+  aos = aos.filter(ao => ao && !ao.destroyed && AObjet.get(ao.id))
+  if ( !aos.length ) return
+  const ids = aos.map(ao => ao.id)
+  const links = AObjet.select(ao => ao instanceof Liaison && !aos.includes(ao) && (ids.includes(ao.data.from) || ids.includes(ao.data.to)))
+  // (liaisons d'abord : sans leurs marques, elles se suppriment seules)
+  const all = [...links, ...aos]
+  const datas = all.map(ao => JSON.parse(JSON.stringify(ao.data)))
+  const removeAll = () => {
+    all.forEach(ao => { const cur = AObjet.get(ao.id) ; cur && (cur instanceof Liaison ? cur.remove() : AObjet.remove(cur)) })
+    setModified()
+  }
+  removeAll()
+  Cancel.z({
+      name:   t('messages.removal_of', {count: aos.filter(ao => !(ao instanceof Liaison)).length || aos.length})
+    , method: () => {
+        // (marques avant les liaisons, qui les visent)
+        const back = datas.slice().sort((a, b) => (a.type == 'lia') - (b.type == 'lia')).map(d => {
+          const m = AMark.instanciate(Current.analyse, JSON.parse(JSON.stringify(d)))
+          m.build_and_observe()
+          return m
+        })
+        back.some(m => m.subtype == 'mes' && m.data.line) && (Systeme.placeMeasureNumbers(), Systeme.renumberMeasures())
+        back.some(m => m.data.variable) && Variables.refresh()
+        back.filter(m => m instanceof Liaison).forEach(l => l.draw())
+        setModified()
+      }
+    , redo: removeAll
+  })
+}
+
+/**
  * @return l'instance de marque (AMark ou AMImage) pour les données
  * +data+
  */
@@ -1193,7 +1230,7 @@ onContextChoice(choice){
       targets.filter(m => m.isForme && FORME_CADRE_BORNE[m.subtype] && m.isBorne == toFrame).forEach(m => m.changeType('frm', FORME_CADRE_BORNE[m.subtype]))
       break
     case 'delete':
-      targets.forEach(m => AObjet.remove(m))
+      AObjet.removeMarks(targets)
       AObjet.deselectAll()
       setModified()
       break
@@ -2846,3 +2883,7 @@ export function longMarkup(str){
   }).join('')
 }
 
+
+// Suppression des marques par l’utilisateur : annulable (#513, cf.
+// AMark.removeMarks)
+AObjet.removeMarks = aos => AMark.removeMarks(aos)

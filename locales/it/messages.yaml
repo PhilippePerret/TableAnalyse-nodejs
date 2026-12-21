@@ -17,6 +17,7 @@ systems_position_adjusted: "La posizione dei sistemi è stata adattata. Salvate 
 nothing_to_cancel: "Nessuna operazione da annullare."
 nothing_to_redo: "Nessuna operazione da ripristinare."
 prop_of: "%{prop} di #%{id}"
+removal_of: "Eliminazione di %{count} segno/i"
 move_of: "Spostamento di %{count} segno/i"
 no_same_type_mark: "Nessun segno dello stesso tipo in questo sistema."
 no_harmony_mark: "Nessun segno d'armonia."

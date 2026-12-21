@@ -218,7 +218,7 @@ export const Voice = {
   control(kind, now){
     clearTimeout(this.timer)
     if ( kind == 'delete' ) {
-      Liaison.selected ? Liaison.selected.remove() : AObjet.removeCurrentSelection()
+      Liaison.selected ? AObjet.removeMarks([Liaison.selected]) : AObjet.removeCurrentSelection()
       return
     }
     const prev = this.pending && now - this.pending.time < voiceDelay() ? this.pending : null

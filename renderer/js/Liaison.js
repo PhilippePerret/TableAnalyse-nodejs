@@ -195,6 +195,9 @@ export class Liaison extends AObjet {
   }
 
   remove(){
+    // (une seule fois : la fermeture de l'éditeur la redessine, #513)
+    if ( this.removing ) return
+    this.removing = true
     Liaison.selected === this && Liaison.deselect()
     LiaisonEditor.liaison === this && LiaisonEditor.close()
     AObjet.remove(this)

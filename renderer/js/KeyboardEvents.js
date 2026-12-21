@@ -114,7 +114,7 @@ export function onKeyUpOnAnalyse(e){
     case 'Backspace':
     case 'Delete':
       // Liaison sélectionnée : supprimée seule
-      Liaison.selected ? Liaison.selected.remove() : AObjet.removeCurrentSelection()
+      Liaison.selected ? AObjet.removeMarks([Liaison.selected]) : AObjet.removeCurrentSelection()
       break
   }
 }

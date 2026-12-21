@@ -17,6 +17,7 @@ systems_position_adjusted: "段の位置を調整しました。新しいデー�
 nothing_to_cancel: "取り消す操作はありません。"
 nothing_to_redo: "やり直す操作はありません。"
 prop_of: "#%{id} の %{prop}"
+removal_of: "%{count} 個のマークの削除"
 move_of: "%{count} 個のマークの移動"
 no_same_type_mark: "この段には同じ種類のマークがありません。"
 no_harmony_mark: "和声記号がありません。"

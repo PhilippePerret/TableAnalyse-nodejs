@@ -17,6 +17,7 @@ systems_position_adjusted: "La position des systèmes a été ajustée. Enregist
 nothing_to_cancel: "Aucune opération à annuler."
 nothing_to_redo: "Aucune opération à rétablir."
 prop_of: "%{prop} de #%{id}"
+removal_of: "Suppression de %{count} marque(s)"
 move_of: "Déplacement de %{count} marque(s)"
 no_same_type_mark: "Pas de marque de même type dans ce système."
 no_harmony_mark: "Pas de marque d'harmonie."

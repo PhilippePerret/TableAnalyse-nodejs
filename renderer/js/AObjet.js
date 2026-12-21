@@ -204,9 +204,16 @@ export class AObjet {
    */
   static removeCurrentSelection(){
     if ( this.selection && this.selection.length ) {
-      this.selection.forEach(this.remove.bind(this))
+      this.removeMarks(this.selection.slice())
       this.resetSelection()
     }
+  }
+  /**
+   * Suppression par l'utilisateur des objets +aos+ : une seule annulation
+   * pour tous (#513, cf. AMark.removeMarks, qui remplace cette méthode)
+   */
+  static removeMarks(aos){
+    aos.forEach(ao => this.remove(ao))
   }
 
   static setSelection(aobjet){
