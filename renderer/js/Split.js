@@ -98,6 +98,15 @@ export class Split {
     if ( isNaN(num) ) return
     this.open(num)
   }
+  /**
+   * Mesure +num+ cliquée dans la forme (parties, sections, mesures) :
+   * fenêtre scindée, montrée dans la vue de visualisation (en haut), la
+   * forme restant affichée en bas ; sinon sur la table (#521)
+   */
+  static gotoMeasureFromForm(num){
+    if ( this.on && !IS_MIRROR ) return invoke('split:gotoMeasure', {num}).catch(err => erreur(err.message))
+    return Forme.gotoMeasureNumber(num)
+  }
   static open(measure, {restore = false} = {}){
     // (état et mesure gardés avec l'analyse, fenêtre scindée remise à son
     // ouverture ; seulement à la demande de l'utilisateur, #441)
@@ -153,6 +162,8 @@ export class Split {
     })
     // Menu « Fenêtre > Actualiser la visualisation »
     onMain('split:refresh', this.refresh.bind(this))
+    // Mesure cliquée dans la forme de la vue d'édition (#521)
+    onMain('split:gotoMeasure', num => Forme.gotoMeasureNumber(num, /* afterGap = */ true))
     on('systems:loaded', () => requestAnimationFrame(this.placeViewer.bind(this)))
   }
 

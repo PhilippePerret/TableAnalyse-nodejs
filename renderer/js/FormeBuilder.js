@@ -6,6 +6,7 @@ import { Systeme } from './Systeme.js'
 import { pref, Preferences } from './Preferences.js'
 import { setModified } from './Current.js'
 import { Forme } from './Forme.js'
+import { Split } from './Split.js'
 import { UI } from './UI.js'
 import { TYPES_FORME } from './Constants.js'
 import { t } from './i18n.js'
@@ -129,7 +130,7 @@ export class FormeBuilder {
         box.style.left  = px((p.from - from) * unit)
         box.style.width = px((end - p.from) * unit)
         // Clic : première mesure de la portion dans la partition (#355)
-        p.empty || listen(box, 'click', (e) => { e.stopPropagation() ; Forme.gotoMeasureNumber(p.from + 1) })
+        p.empty || listen(box, 'click', (e) => { e.stopPropagation() ; Split.gotoMeasureFromForm(p.from + 1) })
         return box
       })}))
     })
@@ -236,7 +237,7 @@ export class FormeBuilder {
       const span = DCreate('SPAN', {class: 'fnum' + css, text: m.text})
       span.style.left = px(m.x)
       // Clic : la mesure dans la partition
-      listen(span, 'click', (e) => { e.stopPropagation() ; Forme.gotoMeasureNumber(Number(m.text)) })
+      listen(span, 'click', (e) => { e.stopPropagation() ; Split.gotoMeasureFromForm(Number(m.text)) })
       row.appendChild(span)
       prev = m.x
     })

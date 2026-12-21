@@ -1151,6 +1151,7 @@ function registerIpc(){
     })
     handle('test:windows', () => contexts.filter(alive).map(c => ({host: c.host, path: c.current ? c.current.path : null, focused: c === lastFocused})))
     handle('test:newWindow', ({folder}) => createWindow(folder || null).host)
+    handle('test:viewerEval', ({js}) => W().split ? W().split.view.webContents.executeJavaScript(js) : null)
     handle('test:windowEval', ({host, js}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.executeJavaScript(js) : null })
     handle('test:closeWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; if ( c ) { c.closeAllowed = true ; c.window.close() } return !!c })
     handle('test:focusWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; c && (lastFocused = c) ; return !!c })
@@ -1174,6 +1175,9 @@ function registerIpc(){
     catch(err) { return {ok: false, error: err.message} }
   })
   splitHandle('split:toggle', (wc, {measure}) => toggleSplit(measure))
+  // Forme de la vue d'édition : mesure cliquée montrée dans la vue de
+  // visualisation (en haut, #521)
+  splitHandle('split:gotoMeasure', (wc, {num}) => { if ( !W().split ) return false ; W().split.view.webContents.send('split:gotoMeasure', Number(num)) ; return true })
   // Vue de visualisation : zoom de la vue d'édition (cf. window:fitWidth)
   splitHandle('split:zoom', (wc) => { const z = W().fitZoom * VIEWER_ZOOM ; wc.setZoomFactor(z) ; return z })
   // Vue de visualisation : données enregistrées de l'analyse, sans les
