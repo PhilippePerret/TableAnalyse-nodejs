@@ -31,6 +31,7 @@ import { Variables } from './Variables.js'
 import { heightMm, heightText, mmPerTablePx } from './Exporter.js'
 import { emit } from './events.js'
 import { figuredHtml } from './lib/figuredBass.js'
+import { Split } from './Split.js'
 
 // Trait transparent (#402) : invisible à l'export, pointillé léger sur
 // la table (variables posées par la classe .invisible-line, #407, #409)
@@ -697,6 +698,10 @@ changeTextAlignement(css){
 }
 
 get formated_content(){
+  // (liens vers des mesures, #522)
+  return Variables.linkify(this.formatedContentRaw)
+}
+get formatedContentRaw(){
   // Saut de page, délimitation : leur nom (et la hauteur)
   if ( this.isLayoutLine ) {
     return supize(escapeLt(TYPES_MISE_EN_PAGE[this.subtype].name + (this.content ? ` : ${this.content}` : '')))
@@ -1114,6 +1119,10 @@ memoriseTailleAvantResize(widthOnly){
 }
 
 onClick(e){
+  // Lien vers une mesure (« {m12} », #522) ; fenêtre scindée : dans la
+  // vue du haut
+  const link = e.target instanceof Element && e.target.closest('span.goto-measure')
+  if ( link ) { Split.gotoMeasureFromForm(Number(link.dataset.measure)) ; return stopEvent(e) }
   // Marque verrouillée : le clic remonte jusqu'à la table (création)
   if ( this.isLocked ) return
   if ( this.justMoved ) {
@@ -2696,7 +2705,7 @@ setLegend(v){
 }
 renderLegend(){
   if ( !this.legendSpan ) return
-  this.legendSpan.innerHTML = Variables.replaceIn(escapeLt(this.legend))
+  this.legendSpan.innerHTML = Variables.linkify(Variables.replaceIn(escapeLt(this.legend)))
   this.legendSpan.classList.toggle('hidden', !this.hasText)
 }
 get hasText(){ return '' !== this.legend.trim() }

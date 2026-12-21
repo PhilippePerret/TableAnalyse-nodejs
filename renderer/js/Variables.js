@@ -47,6 +47,12 @@ export const INCLUDE_REG = /\{\s*include\(\s*([^)]+?)\s*\)(?:\s+(no-num|num))?\s
 // d'une ou plusieurs marques (#401), sinon note de texte (« a » : lettre
 // dans un cercle, « 1 » : numéro entre crochets, #465)
 const REF_REG = /\{\s*(mesures?|syst[eè]mes?|pages?)\(\s*([\p{L}\p{N}_\-]+)\s*\)\s*\}/gu
+// Liens vers des mesures (#522) : « {m12} », « {m12-20} » seulement
+// (« {mesure(1)} » : mesure de la note de texte 1, #465)
+const MEASURE_LINK_REG = /\{\s*m(\d+)(?:-(\d+))?\s*\}/gu
+// (lien : marqueurs, mis en forme après l'échappement du texte, cf.
+// Variables.linkify)
+const LINK_OPEN = '\uE000', LINK_MID = '\uE001', LINK_CLOSE = '\uE002'
 const REF_KIND = w => w.startsWith('mes') ? 'measure' : (w.startsWith('page') ? 'page' : 'system')
 
 export class Variables {
@@ -203,6 +209,10 @@ export class Variables {
    * @return null si aucune marque +ref+ ; undefined si la mesure n'est pas
    * (encore) connue
    */
+  // Liens vers des mesures (#522) : marqueurs → <span class="goto-measure">
+  static linkify(html){
+    return String(html ?? '').replace(new RegExp(`${LINK_OPEN}(\\d+)${LINK_MID}(.*?)${LINK_CLOSE}`, 'gs'), '<span class="goto-measure" data-measure="$1">$2</span>')
+  }
   static measureRef(ref){
     const marks = this.marksOfRef(ref)
     if ( !marks.length ) return null
@@ -300,6 +310,11 @@ export class Variables {
       if ( !this.includes.has(key) ) { this.loadInclude(key) ; return tout }
       const content = this.includes.get(key)
       return null === content || !this.expandIncludes ? tout : content
+    })
+    str = String(str).replace(MEASURE_LINK_REG, (tout, a, b) => {
+      const first = Number(a), last = Number(b || first)
+      const text = this.refText('measure', first == last ? String(first) : `${first}-${last}`, first != last)
+      return `${LINK_OPEN}${first}${LINK_MID}${text}${LINK_CLOSE}`
     })
     str = String(str).replace(REF_REG, (tout, w, ref) => ({measure: () => this.measureRef(ref), system: () => this.systemRef(ref), page: () => this.pageRef(ref)})[REF_KIND(w)]() ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {

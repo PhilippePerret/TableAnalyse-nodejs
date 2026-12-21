@@ -691,6 +691,8 @@ div#historique_annulations > div:hover:before {
 
 /* Liens vers une autre marque ([#id] dans les textes) */
 span.goto-tag { cursor: pointer; }
+/* Lien vers une mesure (« {m12} », #522) */
+span.goto-measure { cursor: pointer; }
 
 /* Sablier des opérations longues (découpe, numérotation) */
 div#sablier {
