@@ -209,6 +209,18 @@ export class QuickScore {
    * visible de la table (#333). Image déjà sur la table (même fichier) :
    * actualisée, avec son nouveau code, sans nouvelle marque.
    */
+  /**
+   * Rapport de la largeur de l'image +m+ sur la table à sa largeur
+   * d'impression (1 : jamais redimensionnée), #524. Largeur d'impression :
+   * celle de la dernière construction, sinon celle du fichier (mm)
+   */
+  static userScaleOf(m, k){
+    let natural = Number(m.data.natural_width)
+    if ( !natural && m.img && m.img.naturalWidth ) natural = m.img.naturalWidth * 25.4 / 96 * k
+    const w = Number(m.data.width)
+    return natural > 0 && w > 0 ? w / natural : 1
+  }
+
   static placeImages(images, sizes, code){
     const k = 1 / mmPerTablePx()
     const GAP = 40
@@ -221,12 +233,15 @@ export class QuickScore {
     images.forEach((name, i) => {
       const existing = AObjet.items.filter(m => m.type == 'img' && m.content == name && m.obj)
       if ( existing.length ) {
-        // (taille de la nouvelle image, jamais celle de l'ancienne, #422)
+        // (taille de la nouvelle image, jamais celle de l'ancienne, #422 ;
+        // image redimensionnée sur la table : même rapport à sa taille
+        // d'impression, #524)
         const size = sizes[i] || {}
         existing.forEach(m => {
           m.data.mus = code
-          if ( size.width ) { m.data.width = Math.round(size.width * k) ; m._right = undefined ; m.setWidth(m.data.width) }
-          if ( size.height && m.data.height ) { m.data.height = m._height = Math.round(size.height * k) ; m.setHeight(m.data.height) }
+          const ratio = this.userScaleOf(m, k)
+          if ( size.width ) { m.data.natural_width = Math.round(size.width * k) ; m.data.width = Math.round(size.width * k * ratio) ; m._right = undefined ; m.setWidth(m.data.width) }
+          if ( size.height && m.data.height ) { m.data.height = m._height = Math.round(size.height * k * ratio) ; m.setHeight(m.data.height) }
           m.img && (m.img.src = `${m.srcPath}?v=${Date.now()}`)
           AObjet.addToSelection(m)
         })
@@ -237,7 +252,7 @@ export class QuickScore {
       const width = size.width ? Math.round(size.width * k) : null
       const left = Math.round(window.scrollX + Math.max(0, (window.innerWidth - (width || 0)) / 2))
       const params = {type: 'img', content: name, top, left, mus: code}
-      width && (params.width = width)
+      width && (params.width = width, params.natural_width = width)
       const mark = AMark.createNew(null, params)
       if ( !mark ) return
       AObjet.addToSelection(mark)
