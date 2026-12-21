@@ -62,7 +62,17 @@ export function parseColumn(str){
     }
   }
   flushAlone()
-  // Le plus grand en haut (chiffres inconnus : en bas, dans l'ordre)
+  // « +4b32 » (9e mineure de dominante, 3e renversement, #529) : la tierce
+  // altérée entre la quarte et la seconde, dessinée par son altération
+  // seule
+  if ( figs.some(f => f.num == 4 && !f.alone) && figs.some(f => f.num == 2 && !f.alone) ) {
+    figs.forEach(f => { f.num == 3 && f.acc && !f.alone && !f.barred && (f.alone = true) })
+  }
+  // Chiffre suivi du chiffre supérieur sensible (« 5+6 », « 5+64 »,
+  // « 3+4 », « 3+42 », #529) : ordre de la saisie gardé ; sinon le plus
+  // grand en haut (chiffres inconnus : en bas, dans l'ordre)
+  const keepOrder = [...str.matchAll(/([0-9])\+[#bc]?([0-9])/g)].some(m => Number(m[2]) == Number(m[1]) + 1)
+  if ( keepOrder ) return figs.map((f, i) => ({...f, i}))
   return figs.map((f, i) => ({...f, i})).sort((a, b) => (b.num - a.num) || (a.i - b.i))
 }
 

@@ -110,7 +110,7 @@ Ensuite, la convention d'écriture est simple (vous pouvez aussi passer directem
 
 | État fondamental | septième diminuée | `7/` ^| image:images/chiffrages/7dim.png[7/, height=16]
 | 1^er^ renversement |  | `+65/` ou `5/+6` ^| image:images/chiffrages/plus65dim.png[+65/, height=34]
-| 2^e^ renversement |  | `+43` ou `3+4` ^| image:images/chiffrages/plus43.png[+43, height=34]
+| 2^e^ renversement |  | `+43` ^| image:images/chiffrages/plus43.png[+43, height=34]
 | 3^e^ renversement |  | `2+` ^| image:images/chiffrages/2plus.png[2+, height=31]
 
 4+| **Autres septièmes**
@@ -124,6 +124,14 @@ Ensuite, la convention d'écriture est simple (vous pouvez aussi passer directem
 | 3^e^ renversement | seconde | `2` ^| image:images/chiffrages/2.png[2, height=16]
 | 3^e^ renversement | complet | `642` (ordre indifférent) ^| image:images/chiffrages/642.png[642, height=52]
 | Septième diminuée et quarte |  | `7/4` ou `47/` ^| image:images/chiffrages/7dim4.png[7/4, height=34]
+| Septième mineure | état fondamental | `b7b` ^| image:images/chiffrages/bemol7bemol.png[b7b, height=37]
+| Septième mineure | 1^er^ renversement | `6b5` ^| image:images/chiffrages/6bemol5.png[6b5, height=37]
+| Septième mineure | 2^e^ renversement | `b643` ^| image:images/chiffrages/bemol643.png[b643, height=55]
+| Septième mineure | 3^e^ renversement | `b42` ^| image:images/chiffrages/bemol42.png[b42, height=34]
+| Septième demi-diminuée | état fondamental | `b7b5b` ^| image:images/chiffrages/bemol7bemol5bemol.png[b7b5b, height=57]
+| Septième demi-diminuée | 1^er^ renversement | `6b5b` ^| image:images/chiffrages/6bemol5bemol.png[6b5b, height=57]
+| Septième demi-diminuée | 2^e^ renversement | `b64b3` ^| image:images/chiffrages/bemol64bemol3.png[b64b3, height=55]
+| Septième demi-diminuée | 3^e^ renversement | `b6b42` ^| image:images/chiffrages/bemol6bemol42.png[b6b42, height=54]
 
 4+| **Neuvièmes**
 
@@ -131,7 +139,21 @@ Ensuite, la convention d'écriture est simple (vous pouvez aussi passer directem
 | Neuvième | et sensible | `9+` ^| image:images/chiffrages/9plus.png[9+, height=31]
 | Neuvième | et septième | `97` ou `79` ^| image:images/chiffrages/97.png[97, height=34]
 | Neuvième de dominante |  | `97+` ou `7+9` ^| image:images/chiffrages/97plus.png[97+, height=49]
+| Neuvième de dominante | 1^er^ renversement | `965/` ^| image:images/chiffrages/965dim.png[965/, height=54]
+| Neuvième de dominante | 2^e^ renversement (6 sous le 5) | `5+64` ^| image:images/chiffrages/5plus64.png[5+64, height=54]
+| Neuvième de dominante | 3^e^ renversement | `3+42` ^| image:images/chiffrages/3plus42.png[3+42, height=55]
 | Neuvième | complet | `975` (ordre indifférent) ^| image:images/chiffrages/975.png[975, height=52]
+| Neuvième mineure de dominante | état fondamental | `b97+` ^| image:images/chiffrages/bemol97plus.png[b97+, height=51]
+| Neuvième mineure de dominante | 1^er^ renversement | `7/65/` ^| image:images/chiffrages/7dim65dim.png[7/65/, height=54]
+| Neuvième mineure de dominante | 2^e^ renversement | `+65/4` ^| image:images/chiffrages/plus65dim4.png[+65/4, height=54]
+| Neuvième mineure de dominante | 3^e^ renversement (bémol seul entre le 4 et le 2 : s’écrit `+4b32`) | `+4b32` ^| image:images/chiffrages/plus4bemol32.png[+4b32, height=54]
+| Neuvième mineure de dominante | 3^e^ renversement | `+432` ^| image:images/chiffrages/plus432.png[+432, height=55]
+| Neuvième majeure de dominante sans fondamentale | état fondamental | `75/` ^| image:images/chiffrages/75dim.png[75/, height=34]
+| Neuvième majeure de dominante sans fondamentale | 1^er^ renversement | `5+6` ^| image:images/chiffrages/5plus6.png[5+6, height=34]
+| Neuvième majeure de dominante sans fondamentale | 2^e^ renversement | `3+4` ^| image:images/chiffrages/3plus4.png[3+4, height=34]
+| Neuvième majeure de dominante sans fondamentale | 3^e^ renversement | `4+2` ^| image:images/chiffrages/4plus2.png[4+2, height=34]
+| Neuvième mineure de dominante sans fondamentale | septième diminuée, 3^e^ renversement (comme `+43`) | `+4b` ^| image:images/chiffrages/plus4bemol.png[+4b, height=37]
+| Neuvième mineure de dominante sans fondamentale | septième diminuée, 4^e^ renversement | `+2` ^| image:images/chiffrages/plus2.png[+2, height=14]
 
 4+| **Retards**
 
