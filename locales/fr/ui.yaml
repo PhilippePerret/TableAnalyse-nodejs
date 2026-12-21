@@ -1114,6 +1114,14 @@ prefs_long_text:
   orphans:          "orphelines"
   traits:           "Traits"
   color:            "Couleur"
+  full_width: "Pleine largeur"
+  intensity: "Intensité"
+  intensity_sub: "intensité"
+  indent_sub: "indentation"
+  widows_label: "Veuves"
+  group_text: "texte"
+  group_layout: "mise en page"
+  group_traits: "traits"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1288,6 +1296,11 @@ prefs_titles:
   long_text_orphans: "Nombre minimal de lignes isolées en bas d’une colonne"
   long_text_line: "Type et épaisseur du trait autour des textes longs (0 : aucun)"
   long_text_color: "Couleur des textes longs"
+  long_text_intensity: "Intensité du texte des textes longs"
+  long_text_border_intensity: "Intensité des traits des textes longs"
+  long_text_style: "Style du texte des textes longs (gras, italique, souligné)"
+  long_text_full_width: "Textes longs sur toute la largeur des systèmes"
+  long_text_sides: "Côtés tracés autour des textes longs"
   window_width: "Largeur de la fenêtre à l’ouverture (vide : ajustée aux systèmes)"
   window_height: "Hauteur de la fenêtre à l’ouverture"
   last_scroll: "Défilement appliqué à l’ouverture"

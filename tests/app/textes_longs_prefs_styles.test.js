@@ -9,7 +9,7 @@ const { PreferencesPanel } = await T.imp('PreferencesPanel')
 const { TextStyles } = await T.imp('TextStyles')
 const { Stage } = await T.imp('Exporter')
 
-const KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color'].map(k => `long_text_${k}`)
+const KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color', 'intensity', 'border_intensity', 'style', 'full_width', 'sides'].map(k => `long_text_${k}`)
 const saved = Object.fromEntries(KEYS.map(k => [k, Preferences.get(k)]))
 const restore = () => { Object.entries(saved).forEach(([k, v]) => { Preferences.set(k, v) ; Preferences.saveData(k, v) }) ; PreferencesPanel.updateStylesInHead() }
 const span = m => m.contentSpan
@@ -19,6 +19,8 @@ const center = el => { const r = el.getBoundingClientRect() ; return {x: Math.ro
 const prefsPanel = () => document.querySelector('#preferences-panel')
 const ltRowIn = () => [...document.querySelectorAll('#preferences-panel div.lt-row')].find(r => r.querySelector('label').textContent == 'Marges')
 const ltRow = label => [...prefsPanel().querySelectorAll('div.lt-row')].find(r => r.querySelector('label').textContent == label)
+// (ligne de l'alignement, sans libellé, #516)
+const alignRow = () => document.querySelector('input[name="pref-long_text_align"]').closest('div.lt-row')
 
 T.test('préférences : section « Textes longs », lignes, sans curseur, cadenas', async () => {
   try {
@@ -27,18 +29,19 @@ T.test('préférences : section « Textes longs », lignes, sans curseur, cadena
     const title = [...prefsPanel().querySelectorAll('div.pref-group')].find(g => g.textContent == 'Textes longs')
     T.ok(title, 'section « Textes longs »')
     const labels = [...prefsPanel().querySelectorAll('div.lt-row > label:first-child')].map(l => l.textContent)
-    T.eq(labels, ['Police', '', 'Interlignage', 'Alignement', 'Indentation première ligne', 'Césures', 'Marges', 'Colonnes', 'Veuves et orphelines', '', 'Traits', 'Couleur'], 'lignes (taille, orphelines à la ligne, #440 ; gouttière sur la ligne des colonnes, #507)')
+    T.eq(labels, ['Police', '', '', 'Interlignage', 'Césures', 'Pleine largeur', 'Colonnes', 'Veuves', 'Marges', '', 'Intensité'], 'lignes, en trois groupes (#516)')
+    T.eq([...prefsPanel().querySelectorAll('div.lt-block > div.lt-gname')].map(g => g.textContent), ['texte', 'mise en page', 'traits'], 'groupes (#516)')
     T.no(prefsPanel().querySelector('div.lt-row input[type="range"]'), 'aucun curseur')
-    T.ok(ltRow('Police').querySelector('select') && document.querySelector('#pref-long_text_size').closest('div.lt-row') === ltRow('Police').nextElementSibling, 'taille sur la ligne sous la police')
-    T.eq(ltRow('Alignement').querySelectorAll('svg.align-picto').length, 4, 'alignement : pictos')
-    T.eq(ltRow('Alignement').querySelector('span.pref-field').textContent.trim(), '', 'alignement : sans mot')
+    T.ok(ltRow('Police').querySelector('select') && document.querySelector('#pref-long_text_size').closest('div.lt-row') === ltRow('Police'), 'taille sur la ligne de la police (#516)')
+    T.ok(document.querySelector('#pref-long_text_style').closest('div.lt-row') === ltRow('Police'), 'style sur la ligne de la police (#516)')
+    T.eq(alignRow().querySelectorAll('svg.align-picto').length, 4, 'alignement : pictos')
+    T.eq(alignRow().querySelector('span.pref-field').textContent.trim(), '', 'alignement : sans mot')
     T.eq([...ltRow('Marges').querySelectorAll('span.multi-name')].map(n => n.textContent), ['haut', 'droite', 'bas', 'gauche'], 'marges : 4 champs nommés')
     T.eq(ltRow('Marges').querySelectorAll('button.range-step').length, 0, 'marges : ni « < » ni « > » (#440)')
     T.eq(document.querySelector('#pref-long_text_gutter').closest('div.lt-row').querySelector('label.sub.inline').textContent, 'gouttière', 'gouttière : nommée, sur la ligne des colonnes')
-    T.eq(ltRow('Veuves et orphelines').querySelector('label.sub').textContent, 'veuves', 'veuves : nommées')
     T.eq(document.querySelector('#pref-long_text_orphans').closest('div.lt-row').querySelector('label.sub').textContent, 'orphelines', 'orphelines : nommées, à la ligne')
-    T.no(/lignes/.test(ltRow('Veuves et orphelines').textContent), 'pas d’unité « lignes »')
-    T.eq(prefsPanel().querySelectorAll('div.lt-row label.pref-lock').length, 12, 'un cadenas par ligne')
+    T.no(/lignes/.test(ltRow('Veuves').textContent), 'pas d’unité « lignes »')
+    T.eq(prefsPanel().querySelectorAll('div.lt-row label.pref-lock').length, 11, 'un cadenas par ligne')
     // Cadenas d'une ligne : son réglage fixé pour l'analyse
     const lock = ltRow('Colonnes').querySelector('input.lock-cb')
     lock.checked = true ; lock.dispatchEvent(new Event('change'))
@@ -63,7 +66,7 @@ T.test('valeurs par défaut des textes longs : Times, justifié, marges 20 px ; 
     const c = document.querySelector('#pref-long_text_columns'), g = document.querySelector('#pref-long_text_gutter')
     c.value = '2' ; c.dispatchEvent(new Event('input'))
     g.value = '24' ; g.dispatchEvent(new Event('input'))
-    const left = ltRow('Alignement').querySelector('input[value="left"]') ; left.checked = true ; left.dispatchEvent(new Event('change'))
+    const left = alignRow().querySelector('input[value="left"]') ; left.checked = true ; left.dispatchEvent(new Event('change'))
     PreferencesPanel.toggle()
     T.eq(parseFloat(cs(long).lineHeight) / parseFloat(cs(long).fontSize), 2, 'interlignage 2')
     T.eq([cs(long).columnCount, cs(long).columnGap], ['2', '24px'], 'colonnes')

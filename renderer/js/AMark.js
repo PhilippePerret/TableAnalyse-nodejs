@@ -1422,7 +1422,9 @@ get textLayout(){
   const res = {}
   AMark.TEXT_LAYOUT_PROPS.forEach(k => {
     const pv = this.textLayoutPreview
-    const v = pv && k in pv ? pv[k] : this.data[k]
+    let v = pv && k in pv ? pv[k] : this.data[k]
+    // (texte long : pleine largeur des préférences, sauf réglage propre, #516)
+    k == 'full_width' && null == v && this.isLongText && (v = !!pref('long_text_full_width'))
     null != v && false !== v && '' !== v && (res[k] = v)
   })
   return res
@@ -1512,7 +1514,10 @@ previewTextLayout(values){
 confirmTextLayout(){
   const pv = this.textLayoutPreview
   if ( !pv ) return
-  Object.entries(pv).forEach(([k, v]) => null == v || false === v || '' === v ? delete this.data[k] : (this.data[k] = v))
+  // (texte long sans pleine largeur alors que la préférence la demande :
+  // gardé, #516)
+  const keepFalse = k => k == 'full_width' && this.isLongText && !!pref('long_text_full_width')
+  Object.entries(pv).forEach(([k, v]) => false === v && keepFalse(k) ? (this.data[k] = false) : (null == v || false === v || '' === v ? delete this.data[k] : (this.data[k] = v)))
   delete this.textLayoutPreview
   this.applyTextLayout()
   setModified()

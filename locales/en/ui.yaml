@@ -1113,6 +1113,14 @@ prefs_long_text:
   orphans:          "orphans"
   traits:           "Lines"
   color:            "Color"
+  full_width: "Full width"
+  intensity: "Intensity"
+  intensity_sub: "intensity"
+  indent_sub: "indent"
+  widows_label: "Widows"
+  group_text: "text"
+  group_layout: "layout"
+  group_traits: "lines"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1287,6 +1295,11 @@ prefs_titles:
   long_text_orphans: "Minimum number of lines left alone at the bottom of a column"
   long_text_line: "Type and thickness of the line around long texts (0: none)"
   long_text_color: "Color of long texts"
+  long_text_intensity: "Intensity of long text"
+  long_text_border_intensity: "Intensity of the lines around long texts"
+  long_text_style: "Style of long text (bold, italic, underline)"
+  long_text_full_width: "Long texts across the full width of the systems"
+  long_text_sides: "Sides drawn around long texts"
   window_width: "Window width at opening (empty: fitted to the systems)"
   window_height: "Window height at opening"
   last_scroll: "Scroll applied at opening"

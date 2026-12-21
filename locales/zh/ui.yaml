@@ -1112,6 +1112,14 @@ prefs_long_text:
   orphans:          "孤行"
   traits:           "线条"
   color:            "颜色"
+  full_width: "全宽"
+  intensity: "强度"
+  intensity_sub: "强度"
+  indent_sub: "缩进"
+  widows_label: "寡行"
+  group_text: "文字"
+  group_layout: "版面"
+  group_traits: "线条"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1286,6 +1294,11 @@ prefs_titles:
   long_text_orphans: "栏底部单独留下的最少行数"
   long_text_line: "长文本周围线条的类型和粗细（0：无）"
   long_text_color: "长文本的颜色"
+  long_text_intensity: "长文本文字的强度"
+  long_text_border_intensity: "长文本线条的强度"
+  long_text_style: "长文本的样式（粗体、斜体、下划线）"
+  long_text_full_width: "长文本占满系统的全宽"
+  long_text_sides: "长文本周围绘制的边"
   window_width: "打开时的窗口宽度（空：适应谱行）"
   window_height: "打开时的窗口高度"
   last_scroll: "打开时应用的滚动"

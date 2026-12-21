@@ -76,7 +76,7 @@ const CURRENT_VALUES = {
 const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglette_hideable', 'reglette_aspect', 'reglette_transparency', 'reglette_size', 'reglette_min_rate']
 // Textes longs (#390) : valeurs par défaut (cf. buildLongTextRows,
 // longTextCss)
-const LONG_TEXT_KEYS = ['font', 'size', 'leading', 'align', 'indent', 'hyphens', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'color'].map(k => `long_text_${k}`)
+const LONG_TEXT_KEYS = ['font', 'size', 'style', 'leading', 'align', 'indent', 'hyphens', 'full_width', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'sides', 'border_intensity', 'color', 'intensity'].map(k => `long_text_${k}`)
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
   , {id: 'mark_values', keys: ['mark_creation_click', 'marks_suggestions']}
@@ -588,11 +588,11 @@ subRow(o, key, main, sub){
 // « Définir comme préférence » d'un texte long)
 refreshLongTextRows(){
   if ( !this.obj ) return
-  const rows = [...this.obj.querySelectorAll('div.lt-row')]
-  if ( !rows.length ) return
+  const block = this.obj.querySelector('div.lt-block')
+  if ( !block ) return
   const box = DCreate('DIV')
   this.buildLongTextRows(box)
-  rows.forEach((r, i) => r.replaceWith(box.children[0]))
+  block.replaceWith(box.children[0])
 }
 buildLongTextRows(o){
   const L = k => t(`ui.prefs_long_text.${k}`)
@@ -624,15 +624,8 @@ buildLongTextRows(o){
     }
     return DCreate('SPAN', {class: 'range-stepper', inner: [btn('<', -1), field, btn('>', +1)]})
   }
-  // (suite d'une ligne, réglage nommé en tête de la colonne des réglages,
-  // comme « taille » dans « Mise en page », #440)
-  const sub = n => DCreate('LABEL', {class: 'sub', text: n})
   // (nom d'un second réglage sur la ligne, sans largeur fixe, #507)
   const inlineSub = n => DCreate('LABEL', {class: 'sub inline', text: n})
-  const row = (label, keys, items) => DCreate('DIV', {class: 'div-data type-valeur lt-row own-lock', inner: [
-      DCreate('LABEL', {text: label}), DCreate('SPAN', {class: 'pref-field', inner: items})
-    , this.buildLock(keys.map(k => `long_text_${k}`))
-  ]})
   // Police
   const font = DCreate('SELECT', {id: 'pref-long_text_font'})
   const fillFonts = fams => {
@@ -671,21 +664,60 @@ buildLongTextRows(o){
   const colorField = DCreate('INPUT', {type: 'text', id: 'pref-long_text_color', value: String(P('color')).replace(/^#/, ''), style: 'width:5em;text-align:center'})
   listen(picker, 'input', () => { colorField.value = picker.value.slice(1).toUpperCase() ; set('color', colorField.value) })
   listen(colorField, 'input', () => { /^#?[0-9a-f]{6}$/i.test(colorField.value) && (picker.value = hex(colorField.value), set('color', colorField.value.replace(/^#/, ''))) })
-  ;[
-      row(L('font'), ['font'], [font])
-    , row('', ['size'], [sub(L('size')), stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}}), unit('pt')])
-    , row(L('leading'), ['leading'], [stepper('leading', {min: 0.5, max: 5, step: 0.1, width: '2.8em'})])
-    , row(L('align'), ['align'], aligns)
-    , row(L('indent'), ['indent'], [stepper('indent', {max: 300}), unit('px')])
-    , row(L('hyphens'), ['hyphens'], [hyphens])
-    , row(L('margins'), ['padding'], [padding.obj, unit('px')])
-    // (gouttière sur la ligne des colonnes, #507)
-    , row(L('columns'), ['columns', 'gutter'], [stepper('columns', {min: 1, max: 12, width: '2em'}), inlineSub(L('gutter')), stepper('gutter', {max: 200, width: '2em'}), unit('px')])
-    , row(L('widows_orphans'), ['widows'], [sub(L('widows')), stepper('widows', {min: 1, max: 9, width: '2em'})])
-    , row('', ['orphans'], [sub(L('orphans')), stepper('orphans', {min: 1, max: 9, width: '2em'})])
-    , row(L('traits'), ['line', 'border'], [line, stepper('border', {max: 20, width: '2em'}), unit('px')])
-    , row(L('color'), ['color'], [picker, colorField])
-  ].forEach(r => o.appendChild(r))
+  // Style (gras, italique, souligné, #516)
+  const styleOf = () => String(P('style') || '').split(/\s+/).filter(Boolean)
+  const styleBox = DCreate('SPAN', {id: 'pref-long_text_style', class: 'lt-styles', inner: ['bold', 'italic', 'underline'].map(k => {
+    const input = DCreate('INPUT', {type: 'checkbox', value: k})
+    input.checked = styleOf().includes(k)
+    listen(input, 'change', () => set('style', [...styleBox.querySelectorAll('input:checked')].map(i => i.value).join(' ')))
+    return DCreate('LABEL', {class: 'align-choice lt-style', title: t(`ui.panels.border.style_${k}`), inner: [input, DCreate('SPAN', {class: `style-letter style-${k}`, text: t(`ui.panels.border.style_letter_${k}`)})]})
+  })})
+  // Pleine largeur (#516)
+  const full = DCreate('INPUT', {type: 'checkbox', id: 'pref-long_text_full_width'})
+  full.checked = !!P('full_width')
+  listen(full, 'change', () => { set('full_width', full.checked) ; AObjet.items.forEach(m => m.isLongText && m.applyTextLayout()) })
+  // Côtés des traits (#516) : chaque côté cliqué est tracé ou retiré
+  const SIDES4 = ['top', 'right', 'bottom', 'left']
+  const sidesOf = () => String(P('sides') ?? '').split(/\s+/).filter(d => SIDES4.includes(d))
+  const sides = DCreate('DIV', {id: 'pref-long_text_sides', class: 'sides-box', inner: SIDES4.map(d => DCreate('SPAN', {class: `side side-${d}`, 'data-side': d}))})
+  const drawSides = () => SIDES4.forEach(d => sides.querySelector(`.side-${d}`).classList.toggle('off', !sidesOf().includes(d)))
+  listen(sides, 'click', e => {
+    const d = e.target.closest('span.side') && e.target.closest('span.side').dataset.side
+    if ( !d ) return
+    const cur = sidesOf()
+    set('sides', SIDES4.filter(x => x == d ? !cur.includes(x) : cur.includes(x)).join(' '))
+    drawSides()
+  })
+  drawSides()
+  // (nom d'un réglage sur la ligne, avec son champ)
+  const named = (n, ...items) => DCreate('SPAN', {class: 'lt-named', inner: [inlineSub(n), ...items]})
+  // Groupes (texte, mise en page, traits), libellés à droite, collés à
+  // leurs réglages (#516)
+  const R = (label, keys, items) => DCreate('DIV', {class: 'lt-row', inner: [
+      DCreate('LABEL', {class: 'lt-lab', text: label}), DCreate('SPAN', {class: 'pref-field lt-f', inner: items})
+    , this.buildLock(keys.map(k => `long_text_${k}`))
+  ]})
+  const group = (name, rows) => [DCreate('DIV', {class: 'lt-gname', text: name}), DCreate('DIV', {class: 'lt-box', inner: rows})]
+  const sizeStep = stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}})
+  o.appendChild(DCreate('DIV', {class: 'lt-block', inner: [
+      ...group(L('group_text'), [
+          R(L('font'), ['font', 'size', 'style'], [font, sizeStep, unit('pt'), styleBox])
+        , R('', ['align'], aligns)
+        , R('', ['color', 'intensity'], [picker, colorField, named(L('intensity_sub'), stepper('intensity', {max: 100, width: '2.4em'}), unit('%'))])
+        , R(L('leading'), ['leading', 'indent'], [stepper('leading', {min: 0.5, max: 5, step: 0.1, width: '2.8em'}), named(L('indent_sub'), stepper('indent', {max: 300}), unit('px'))])
+        , R(L('hyphens'), ['hyphens'], [hyphens])
+      ])
+    , ...group(L('group_layout'), [
+          R(L('full_width'), ['full_width'], [full])
+        , R(L('columns'), ['columns', 'gutter'], [stepper('columns', {min: 1, max: 12, width: '2em'}), named(L('gutter'), stepper('gutter', {max: 200, width: '2em'}), unit('px'))])
+        , R(L('widows_label'), ['widows', 'orphans'], [stepper('widows', {min: 1, max: 9, width: '2em'}), named(L('orphans'), stepper('orphans', {min: 1, max: 9, width: '2em'}))])
+        , R(L('margins'), ['padding'], [padding.obj, unit('px')])
+      ])
+    , ...group(L('group_traits'), [
+          R('', ['line', 'border', 'sides'], [line, stepper('border', {max: 20, width: '2em'}), sides])
+        , R(L('intensity'), ['border_intensity'], [stepper('border_intensity', {max: 100, width: '2.4em'}), unit('%')])
+      ])
+  ]}))
 }
 
 /**
@@ -732,7 +764,7 @@ applyTitles(o){
     if ( el.htmlFor ) return el.htmlFor.replace(/^pref-/, '')
     // (nom d'un second réglage sur la ligne : celui du champ qui le suit)
     if ( el.classList.contains('inline') ) { const f = el.nextElementSibling && el.nextElementSibling.querySelector('[id^="pref-"]') ; return f ? f.id.replace(/^pref-/, '') : null }
-    const box = el.closest('span.pref-named') || el.parentNode
+    const box = el.closest('span.pref-named, span.lt-named') || el.parentNode
     let f = box.querySelector('[id^="pref-"]')
     if ( !f ) { const r = box.querySelector('input[type="radio"][name^="pref-"]') ; return r ? r.name.replace(/^pref-/, '') : null }
     return f.id.replace(/^pref-/, '')
@@ -1200,12 +1232,23 @@ function marginsOfText(v){
 }
 const decimal = v => String(v).replace('.', t('ui.decimal_separator'))
 
+// Couleur +hex+ (« 112233 ») à l'intensité +intensity+ (0 blanc à 100,
+// cf. AMark.colorAt)
+const hex6 = v => /^#?[0-9a-f]{6}$/i.test(String(v || '')) ? String(v).replace(/^#/, '') : '000000'
+function colorAt(hex, intensity){
+  const k = Math.max(0, Math.min(100, null == intensity || '' === intensity ? 100 : Number(intensity))) / 100
+  const [r, g, b] = [0, 2, 4].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * k))
+  return `rgb(${r}, ${g}, ${b})`
+}
+
 // Règles CSS des textes longs (valeurs par défaut, #390, #396)
 export function longTextCss(){
   const P = k => Preferences.get(`long_text_${k}`)
   const S = 'div.amark.txt.long span.content'
   const cols = Number(P('columns')) || 1
   const border = Number(P('border')) || 0
+  const st = String(P('style') || '').split(/\s+/)
+  const sides = String(P('sides') ?? '').split(/\s+/)
   const rules = [
       `font-family:"${P('font')}"`
     , `font-size:${Number(P('size'))}pt`
@@ -1214,10 +1257,14 @@ export function longTextCss(){
     , `hyphens:${P('hyphens') ? 'auto' : 'manual'}`
     , `widows:${Number(P('widows'))}`
     , `orphans:${Number(P('orphans'))}`
-    , `color:#${String(P('color')).replace(/^#/, '')}`
+    , `color:${colorAt(hex6(P('color')), P('intensity'))}`
+    // (style, #516)
+    , ...(st.includes('italic') ? ['font-style:italic'] : []), ...(st.includes('bold') ? ['font-weight:bold'] : []), ...(st.includes('underline') ? ['text-decoration:underline'] : [])
     , ...(cols > 1 ? ['display:block', `column-count:${cols}`, `column-gap:${Number(P('gutter'))}px`] : [])
     // (trait transparent : invisible, sa place gardée, #402)
-    , ...(border > 0 ? [P('line') == 'transparent' ? `border:${border}px solid transparent` : `border:${border}px ${P('line')} currentColor`] : [])
+    , ...(border > 0 ? [P('line') == 'transparent' ? `border:${border}px solid transparent` : `border:${border}px ${P('line')} ${colorAt(hex6(P('color')), P('border_intensity'))}`] : [])
+    // (côtés tracés, #516)
+    , ...(border > 0 ? [`border-width:${['top', 'right', 'bottom', 'left'].map(d => sides.includes(d) ? border + 'px' : '0').join(' ')}`] : [])
   ]
   return [
       `${S} {${rules.join(';')}}`

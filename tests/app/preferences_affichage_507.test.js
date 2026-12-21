@@ -10,7 +10,7 @@ const { Variables } = await T.imp('Variables')
 const { grayHex } = await T.imp('Analyse')
 
 const P = () => document.querySelector('#preferences-panel')
-const rowOf = id => document.querySelector(`#pref-${id}`).closest('.div-data')
+const rowOf = id => document.querySelector(`#pref-${id}`).closest('.div-data, div.lt-row')
 const labelOf = id => rowOf(id).querySelector('label').textContent.trim()
 const rgb = hex => `rgb(${[0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
 
@@ -89,9 +89,7 @@ T.test('libellés des systèmes et des formes ; gouttière sur la ligne des colo
     T.ok(row === rowOf('long_text_gutter'), 'gouttière sur la ligne des colonnes')
     T.eq(row.querySelector('label.sub.inline').textContent, 'gouttière', 'nommée')
     T.eq(row.querySelector('label.sub.inline').title, 'Espace entre les colonnes', 'explication de la gouttière')
-    const cols = row.querySelector('span.pref-field').getBoundingClientRect().width
-    const marges = document.querySelector('#pref-long_text_padding').closest('span.pref-field').getBoundingClientRect().width
-    T.ok(cols <= marges + 8, `dans la largeur des réglages (${Math.round(cols)})`)
+    // (largeur : section « Textes longs » en groupes, hors largeur étalon, #516)
   } finally { PreferencesPanel.toggle() }
 })
 

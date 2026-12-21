@@ -1113,6 +1113,14 @@ prefs_long_text:
   orphans:          "Schusterjungen"
   traits:           "Linien"
   color:            "Farbe"
+  full_width: "Volle Breite"
+  intensity: "Intensität"
+  intensity_sub: "Intensität"
+  indent_sub: "Einzug"
+  widows_label: "Hurenkinder"
+  group_text: "Text"
+  group_layout: "Layout"
+  group_traits: "Linien"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1287,6 +1295,11 @@ prefs_titles:
   long_text_orphans: "Mindestzahl einzelner Zeilen unten in einer Spalte"
   long_text_line: "Art und Stärke der Linie um lange Texte (0: keine)"
   long_text_color: "Farbe langer Texte"
+  long_text_intensity: "Intensität des Textes langer Texte"
+  long_text_border_intensity: "Intensität der Linien um lange Texte"
+  long_text_style: "Stil langer Texte (fett, kursiv, unterstrichen)"
+  long_text_full_width: "Lange Texte über die volle Breite der Systeme"
+  long_text_sides: "Gezeichnete Seiten um lange Texte"
   window_width: "Fensterbreite beim Öffnen (leer: an die Systeme angepasst)"
   window_height: "Fensterhöhe beim Öffnen"
   last_scroll: "Beim Öffnen angewendeter Bildlauf"

@@ -129,6 +129,12 @@ export const PreferencesAppData = {
   , long_text_line          :{type:'custom'       ,typeV:'string'   ,default:'solid'}
   , long_text_border        :{type:'custom'       ,typeV:'number'   ,default:0       ,unite:'px'}
   , long_text_color         :{type:'custom'       ,typeV:'color'    ,default:'000000'}
+  // (#516 : intensités, style, pleine largeur, côtés des traits)
+  , long_text_intensity     :{type:'custom'       ,typeV:'number'   ,default:100}
+  , long_text_border_intensity:{type:'custom'     ,typeV:'number'   ,default:100}
+  , long_text_style         :{type:'custom'       ,typeV:'string'   ,default:''}
+  , long_text_full_width    :{type:'custom'       ,typeV:'boolean'  ,default:false}
+  , long_text_sides         :{type:'custom'       ,typeV:'string'   ,default:'top right bottom left'}
   , export_systems_gap      :{type:'inputtext'    ,typeV:'number'   ,default:20         ,unite:'pt'}
   , export_type             :{type:'inputtext'    ,typeV:'string'   ,default:'pdf'      ,hidden:true}
   , export_document         :{type:'inputtext'    ,typeV:'string'   ,default:'normal'   ,hidden:true}

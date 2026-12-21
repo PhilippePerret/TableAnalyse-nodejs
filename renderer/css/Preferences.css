@@ -12,7 +12,9 @@ section#preferences-panel {
   /* Deux colonnes (#306) : libellés (largeur du plus long, jamais sur deux
      lignes), réglages fer à gauche ; largeur figée par le contenu */
   display: grid;
-  grid-template-columns: max-content max-content max-content;
+  /* (colonne des cadenas souple : la section « Textes longs », plus large,
+     l'élargit sans écarter les réglages de leurs libellés, #516) */
+  grid-template-columns: max-content max-content 1fr;
   justify-content: start;
   width: max-content;
   /* Réglages collés aux libellés (#431) */
@@ -145,3 +147,34 @@ section#preferences-panel button.cm-button:disabled { cursor: default; }
 /* Sous-libellé d'un réglage (« Convention » sous « Chiffrage accords ») :
    en retrait, discret (#458) */
 section#preferences-panel div.div-data.pref-sub > label:first-child { font-weight: normal; color: #666; font-size: 16px; }
+
+/* Section « Textes longs » (#516) : trois groupes entourés (texte, mise
+   en page, traits), nom en petit au-dessus ; libellés à droite, collés à
+   leurs réglages ; cadenas à droite */
+section#preferences-panel div.lt-block { grid-column: 1 / -1; display: grid; grid-template-columns: max-content max-content 1fr; column-gap: 14px; align-items: center; margin-top: 4px; }
+section#preferences-panel div.lt-block > div.lt-gname { grid-column: 1 / -1; font-size: 13px; color: #888; margin: 8px 0 9px 0; }
+section#preferences-panel div.lt-block > div.lt-box { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 12px; align-items: center; border: 1px solid #d6d6d6; border-radius: 8px; padding: 12px 14px; margin-right: -15px; }
+/* (cadenas alignés sur ceux des autres sections : groupe débordant à droite) */
+section#preferences-panel div.lt-row { display: contents; }
+section#preferences-panel div.lt-row > label.lt-lab { justify-self: end; white-space: nowrap; }
+section#preferences-panel div.lt-row > span.lt-f { gap: 14px; }
+section#preferences-panel div.lt-row > label.pref-lock { justify-self: end; }
+section#preferences-panel span.lt-named { display: inline-flex; align-items: center; gap: 8px; }
+section#preferences-panel span.lt-named > label.sub.inline { width: auto; font-size: 14px; color: #777; font-weight: normal; }
+section#preferences-panel span.lt-f span.pref-unit { margin-left: -8px; }
+section#preferences-panel span.lt-named span.pref-unit { margin-left: -2px; }
+/* (marges : noms au-dessus des champs, de l'air au-dessus de la ligne) */
+section#preferences-panel div.lt-row:has(#pref-long_text_padding) > * { margin-top: 4px; }
+section#preferences-panel span.lt-styles { display: inline-flex; gap: 10px; }
+section#preferences-panel label.lt-style { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+section#preferences-panel span.style-letter { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; color: #444; min-width: 10px; }
+section#preferences-panel span.style-letter.style-italic    { font-style: italic; }
+section#preferences-panel span.style-letter.style-bold      { font-weight: bold; }
+section#preferences-panel span.style-letter.style-underline { text-decoration: underline; }
+section#preferences-panel div.sides-box { position: relative; flex: none; width: 44px; height: 24px; background-color: #f3f3f3; cursor: pointer; }
+section#preferences-panel div.sides-box span.side { position: absolute; border: 0 solid #222; }
+section#preferences-panel div.sides-box span.side-top    { left: 0; right: 0; top: 0;    height: 7px; border-top-width: 3px; }
+section#preferences-panel div.sides-box span.side-bottom { left: 0; right: 0; bottom: 0; height: 7px; border-bottom-width: 3px; }
+section#preferences-panel div.sides-box span.side-left   { top: 0; bottom: 0; left: 0;   width: 7px;  border-left-width: 3px; }
+section#preferences-panel div.sides-box span.side-right  { top: 0; bottom: 0; right: 0;  width: 7px;  border-right-width: 3px; }
+section#preferences-panel div.sides-box span.side.off { border-color: #b4b4b4; }

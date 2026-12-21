@@ -429,7 +429,7 @@ class BorderEditorClass {
       input.checked = !!checked
       return {input, label: DCreate('LABEL', {class: 'color-choice', inner: [input, span(text)]})}
     }
-    const full = cb(B('full_width'), m0.data.full_width, 'full-width')
+    const full = cb(B('full_width'), m0.isFullWidth, 'full-width')
     listen(full.input, 'change', () => each(m => m.previewTextLayout({full_width: full.input.checked})))
     // Colonnes et gouttière (px)
     const columns = new RangeField({min: 1, max: 12, value: Number(m0.data.columns) || 1, slider: false, onInput: v => v >= 1 && each(m => m.previewTextLayout({columns: v}))})
@@ -480,7 +480,7 @@ class BorderEditorClass {
       alignValue = m0.defaultTextAlign ; alignTouched = true ; previewAlign(null)
       radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == alignValue })
       { const c = getComputedStyle(m0.contentSpan) ; padding.values = ['Top', 'Right', 'Bottom', 'Left'].map(k => Math.round(parseFloat(c[`padding${k}`]) || 0)) }
-      full.input.checked = false
+      full.input.checked = !!(m0.isLongText && Preferences.get('long_text_full_width'))
       columns.value = 1 ; gutter.value = 20
       const b = m0.border ; line.value = b.line ; width.value = b.width
       sidesBox.refresh()
@@ -490,7 +490,7 @@ class BorderEditorClass {
       intensity.value = m0.textIntensity ; strokeIntensity.value = m0.border.intensity ; rotation.value = 0
     })
     Fonts.systemFamilies().then(fams => this._families = fams)
-    const btnPrefs = toPrefsButton(() => this.textToPrefs(fromExportPt(size.value), {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value}))
+    const btnPrefs = toPrefsButton(() => this.textToPrefs(fromExportPt(size.value), {font: font.value, align: alignValue, padding: padding.values, columns: columns.value, gutter: gutter.value, line: line.value, border: width.value, color: picker.value, intensity: intensity.value, border_intensity: strokeIntensity.value, style: textStyle.value.join(' '), full_width: full.input.checked, sides: Object.entries(m0.sides).filter(([, on]) => on).map(([d]) => d).join(' ')}))
     // Texte long : feuille de styles de l'analyse (#397)
     const btnStyles = marks.every(m => m.isLongText) && DCreate('BUTTON', {class: 'btn-styles', text: t('ui.text_styles.button')})
     btnStyles && listen(btnStyles, 'click', () => TextStyles.open())
@@ -559,11 +559,14 @@ class BorderEditorClass {
         , padding: pads.every(v => v == pads[0]) ? pads[0] : pads.join(' ')
         , columns: values.columns, gutter: values.gutter, line: values.line, border: values.border
         , color: String(values.color || '#000000').replace(/^#/, '').toUpperCase()
+        // (#516 : tout l'aspect, sauf la rotation)
+        , intensity: values.intensity, border_intensity: values.border_intensity, style: values.style
+        , full_width: values.full_width, sides: values.sides
       }
       Object.entries(set).forEach(([k, v]) => { if ( undefined === v ) return ; Preferences.set(`long_text_${k}`, v) ; Preferences.saveData(`long_text_${k}`, v) })
       PreferencesPanel.updateStylesInHead()
       PreferencesPanel.refreshLongTextRows()
-      this.marks.forEach(m => { m.previewTextSize(null) ; m.previewTextLayout({font: null, padding: null, columns: null, gutter: null}) ; m.previewBorder({width: null, line: null, color: null}) ; m.previewTextColor(null) })
+      this.marks.forEach(m => { m.previewTextSize(null) ; m.previewTextLayout({font: null, padding: null, columns: null, gutter: null, full_width: null}) ; m.previewBorder({width: null, line: null, color: null, intensity: null}) ; m.previewTextColor(null) ; m.previewTextIntensity(null) ; m.previewTextStyle(null) ; m.previewNaturalSides() })
       return panelMessage(this.panel, t('messages.long_text_to_prefs'))
     }
     const keys = [...new Set(this.marks.map(m => /^size[1-4]$/.test(m.subtype) && `marque_texte_size_${m.subtype.slice(4)}`).filter(Boolean))]

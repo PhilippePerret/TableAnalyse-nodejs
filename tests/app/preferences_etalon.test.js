@@ -11,14 +11,14 @@ T.test('Textes longs : marges sans « < » ni « > », taille, gouttière et orp
     const marges = document.querySelector('#pref-long_text_padding')
     T.eq(marges.querySelectorAll('button').length, 0, 'marges : ni « < » ni « > »')
     const rowOf = id => document.querySelector(`#${id}`).closest('div.lt-row')
-    T.ok(rowOf('pref-long_text_font') !== rowOf('pref-long_text_size'), 'taille : ligne à part')
+    T.ok(rowOf('pref-long_text_font') === rowOf('pref-long_text_size'), 'taille : sur la ligne de la police (#516)')
     T.ok(rowOf('pref-long_text_columns') === rowOf('pref-long_text_gutter'), 'gouttière : sur la ligne des colonnes (#507)')
-    T.ok(rowOf('pref-long_text_widows') !== rowOf('pref-long_text_orphans'), 'orphelines : ligne à part')
-    T.eq(rowOf('pref-long_text_size').querySelector('label.sub').textContent, 'taille', 'nom « taille »')
-    T.eq(rowOf('pref-long_text_orphans').querySelector('label.sub').textContent, 'orphelines', 'nom « orphelines »')
+    T.ok(rowOf('pref-long_text_widows') === rowOf('pref-long_text_orphans'), 'orphelines : sur la ligne des veuves (#516)')
+    T.eq(document.querySelector('#pref-long_text_orphans').closest('span.lt-named').querySelector('label.sub').textContent, 'orphelines', 'nom « orphelines »')
     // Largeur étalon : aucune colonne de réglages plus large que « Marges »
+    // (hors section « Textes longs », en groupes, #516)
     const ref = marges.closest('span.pref-field').getBoundingClientRect().width
-    const wider = [...document.querySelectorAll('#preferences-panel span.pref-field')].filter(f => f.getBoundingClientRect().width > ref + 8)
+    const wider = [...document.querySelectorAll('#preferences-panel span.pref-field')].filter(f => !f.closest('div.lt-block') && f.getBoundingClientRect().width > ref + 8)
     T.eq(wider.map(f => f.closest('.div-data').querySelector('label').textContent), [], `aucun réglage plus large que « Marges » (${Math.round(ref)} px)`)
     T.ok(document.querySelector('#pref-harmony_values').getBoundingClientRect().width <= ref, 'harmonies par défaut : dans la largeur')
   } finally { PreferencesPanel.panneau.isOpened && PreferencesPanel.toggle() }

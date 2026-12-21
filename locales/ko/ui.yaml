@@ -1112,6 +1112,14 @@ prefs_long_text:
   orphans:          "고아"
   traits:           "선"
   color:            "색"
+  full_width: "전체 너비"
+  intensity: "강도"
+  intensity_sub: "강도"
+  indent_sub: "들여쓰기"
+  widows_label: "과부"
+  group_text: "텍스트"
+  group_layout: "레이아웃"
+  group_traits: "선"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1286,6 +1294,11 @@ prefs_titles:
   long_text_orphans: "단의 아래에 홀로 남는 줄의 최소 수"
   long_text_line: "긴 텍스트를 둘러싼 선의 종류와 두께 (0: 없음)"
   long_text_color: "긴 텍스트의 색"
+  long_text_intensity: "긴 텍스트의 글자 강도"
+  long_text_border_intensity: "긴 텍스트 선의 강도"
+  long_text_style: "긴 텍스트의 스타일(굵게, 기울임, 밑줄)"
+  long_text_full_width: "긴 텍스트를 시스템 전체 너비로"
+  long_text_sides: "긴 텍스트 주위에 그리는 변"
   window_width: "열 때 창 너비 (비움: 단에 맞춤)"
   window_height: "열 때 창 높이"
   last_scroll: "열 때 적용되는 스크롤"

@@ -1112,6 +1112,14 @@ prefs_long_text:
   orphans:          "オーファン"
   traits:           "線"
   color:            "色"
+  full_width: "全幅"
+  intensity: "濃さ"
+  intensity_sub: "濃さ"
+  indent_sub: "字下げ"
+  widows_label: "ウィドウ"
+  group_text: "テキスト"
+  group_layout: "レイアウト"
+  group_traits: "線"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1286,6 +1294,11 @@ prefs_titles:
   long_text_orphans: "段組の下に孤立する行の最小数"
   long_text_line: "長いテキストを囲む線の種類と太さ（0：なし）"
   long_text_color: "長いテキストの色"
+  long_text_intensity: "長いテキストの文字の濃さ"
+  long_text_border_intensity: "長いテキストの線の濃さ"
+  long_text_style: "長いテキストのスタイル（太字・斜体・下線）"
+  long_text_full_width: "長いテキストを段の全幅に"
+  long_text_sides: "長いテキストの周りに引く辺"
   window_width: "開くときのウィンドウの幅（空：段に合わせる）"
   window_height: "開くときのウィンドウの高さ"
   last_scroll: "開くときに適用するスクロール"

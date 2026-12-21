@@ -1113,6 +1113,14 @@ prefs_long_text:
   orphans:          "orfane"
   traits:           "Linee"
   color:            "Colore"
+  full_width: "Larghezza piena"
+  intensity: "Intensità"
+  intensity_sub: "intensità"
+  indent_sub: "rientro"
+  widows_label: "Vedove"
+  group_text: "testo"
+  group_layout: "impaginazione"
+  group_traits: "tratti"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1287,6 +1295,11 @@ prefs_titles:
   long_text_orphans: "Numero minimo di righe isolate in fondo a una colonna"
   long_text_line: "Tipo e spessore del tratto attorno ai testi lunghi (0: nessuno)"
   long_text_color: "Colore dei testi lunghi"
+  long_text_intensity: "Intensità del testo dei testi lunghi"
+  long_text_border_intensity: "Intensità dei tratti dei testi lunghi"
+  long_text_style: "Stile dei testi lunghi (grassetto, corsivo, sottolineato)"
+  long_text_full_width: "Testi lunghi su tutta la larghezza dei sistemi"
+  long_text_sides: "Lati tracciati intorno ai testi lunghi"
   window_width: "Larghezza della finestra all’apertura (vuoto: adattata ai sistemi)"
   window_height: "Altezza della finestra all’apertura"
   last_scroll: "Scorrimento applicato all’apertura"
