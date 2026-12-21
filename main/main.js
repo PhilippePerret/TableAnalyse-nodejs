@@ -128,12 +128,13 @@ function setCurrent(folder){
     other.window.show() ; other.window.focus()
     throw new Error(t('errors.analyse_already_open', {path: folder}))
   }
+  const wasPartage = inPartage()
   W().current = folder ? new Analyse(folder) : null
   if ( W().current ) {
     AppPrefs.set({last_analyse_path: W().current.path})
     addRecentAnalyse(W().current.path)
   }
-  Partage.onCurrentChanged(W().current && W().current.path)
+  wasPartage && Partage.onCurrentChanged(W().current && W().current.path)
   updateMenu()
 }
 
@@ -419,7 +420,7 @@ function buildWindow(ctx, folder){
 const ZOOM_STEPS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2]
 function applyZoom(){
   if ( !W().window ) return 1
-  if ( Partage.spectator ) return W().window.webContents.getZoomFactor()
+  if ( spectatorHere() ) return W().window.webContents.getZoomFactor()
   const zoom = W().fitZoom * W().userZoom
   W().window.webContents.setZoomFactor(zoom)
   W().split && W().split.view.webContents.setZoomFactor(W().fitZoom * VIEWER_ZOOM)
@@ -1153,6 +1154,11 @@ function registerIpc(){
     })
     handle('test:windows', () => contexts.filter(alive).map(c => ({host: c.host, path: c.current ? c.current.path : null, focused: c === lastFocused})))
     handle('test:newWindow', ({folder}) => createWindow(folder || null).host)
+    // Suivi d'un partage simulé (spectateur de l'analyse +folder+), ou fin (#530)
+    handle('test:fakeFollowing', ({folder}) => {
+      Partage.following = folder ? {id: 'essai', pseudo: 'Analyste', titre: 'Essai', folder, ready: true, changed: new Set(), ownerPresent: true} : null
+      return true
+    })
     handle('test:windowButtons', () => W().window && W().window.getWindowButtonPosition ? W().window.getWindowButtonPosition() : null)
     handle('test:viewerEval', ({js}) => W().split ? W().split.view.webContents.executeJavaScript(js) : null)
     handle('test:windowEval', ({host, js}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.executeJavaScript(js) : null })
@@ -1207,7 +1213,7 @@ function registerIpc(){
     const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported})
     W().justCut = false
     // Analyse suivie (spectateur d'un partage) : lecture seule
-    data.partage = Partage.readOnlyInfo
+    data.partage = inPartage() ? Partage.readOnlyInfo : null
     written()
     return data
   })
@@ -1293,7 +1299,7 @@ function registerIpc(){
 
   handle('analyse:saveInfos', ({infos}) => {
     const analyse = requireCurrent()
-    if ( Partage.spectator ) return
+    if ( spectatorHere() ) return
     // (dossier et identifiant : ceux de l'emplacement réel, #320)
     analyse.infos = Object.assign({}, infos, {updated_at: Math.round(Date.now() / 1000), folder: path.dirname(analyse.path), analyse_id: path.basename(analyse.path)})
     analyse.saveInfos()
@@ -1302,20 +1308,20 @@ function registerIpc(){
 
   handle('analyse:savePreferences', ({preferences}) => {
     const analyse = requireCurrent()
-    if ( Partage.spectator ) return
+    if ( spectatorHere() ) return
     analyse.preferences = preferences
     analyse.savePreferences()
     written()
   })
 
   handle('analyse:saveWindowSize', ({width, height}) => {
-    if ( Partage.spectator || Partage.following ) return
+    if ( spectatorHere() || followingHere() ) return
     requireCurrent().saveWindowSize(Math.round(width), Math.round(height))
   })
 
   handle('analyse:saveTags', ({tags}) => {
     const analyse = requireCurrent()
-    if ( Partage.spectator ) return
+    if ( spectatorHere() ) return
     analyse.tags = tags
     analyse.saveTags()
     written()
@@ -1834,7 +1840,7 @@ function registerIpc(){
   })
   handle('window:setSize', ({width, height}) => {
     // (analyse suivie : taille de la fenêtre de l'analyste ignorée)
-    if ( Partage.spectator || Partage.following ) return
+    if ( spectatorHere() || followingHere() ) return
     if ( W().window && width && height ) W().window.setSize(Math.round(width), Math.round(height))
   })
 
@@ -1847,7 +1853,7 @@ function registerIpc(){
   handle('window:fitWidth', ({width, zoom: chosen, sidebar}) => {
     if ( !W().window ) return 1
     // Spectateur : zoom réglé sur la fenêtre de l'analyste (cf. Partage.applyView)
-    if ( Partage.spectator ) return W().window.webContents.getZoomFactor()
+    if ( spectatorHere() ) return W().window.webContents.getZoomFactor()
     // Zoom choisi enregistré avec l'analyse
     if ( chosen ) W().userZoom = Number(chosen) || 1
     const bounds = W().window.getBounds()
@@ -1886,7 +1892,7 @@ function registerIpc(){
   })
 
   /* Partage à distance (cf. Partage.js) */
-  handle('partage:state',    () => Partage.state())
+  handle('partage:state',    () => Partage.state(inPartage() || !partageFolder()))
   // Page chargée : fin de partage à annoncer
   handle('partage:ended',    () => Partage.takeEnded())
   handle('partage:identify', (data) => Partage.identify(data))
@@ -1920,9 +1926,9 @@ function registerIpc(){
   handle('partage:deny',     ({email}) => Partage.deny({email}))
   handle('partage:takeback', () => Partage.takeback())
   handle('partage:say',      ({text}) => Partage.say({text: String(text || '')}))
-  handle('partage:view',     (v) => Partage.view(v))
+  handle('partage:view',     (v) => inPartage() && Partage.view(v))
   // Page du spectateur chargée : partie visible de l'analyste
-  handle('partage:ready',    () => Partage.applyView())
+  handle('partage:ready',    () => inPartage() && Partage.applyView())
   // Analyse d'un partage terminé enregistrée dans un dossier choisi
   handle('partage:saveAs', async () => {
     const analyse = requireCurrent()
@@ -2005,10 +2011,21 @@ async function askCountFirstMeasure(){
 
 // Fenêtre du partage à distance (#220) : celle dont l'analyse est
 // partagée ou suivie, sinon la fenêtre concernée (#515)
+function partageFolder(){
+  return (Partage.sharing && Partage.sharing.folder) || (Partage.following && Partage.following.folder) || (Partage.pendingStart && Partage.pendingStart.folder) || null
+}
 function partageCtx(){
-  const folder = (Partage.sharing && Partage.sharing.folder) || (Partage.following && Partage.following.folder)
+  const folder = partageFolder()
   return (folder && ctxWithAnalyse(folder)) || W()
 }
+// La fenêtre +ctx+ est-elle celle du partage ? Les autres fenêtres
+// l'ignorent (#530)
+function inPartage(ctx = W()){
+  const folder = partageFolder()
+  return !!(folder && ctx && ctx.current && path.resolve(ctx.current.path) == path.resolve(folder))
+}
+function spectatorHere(){ return Partage.spectator && inPartage() }
+function followingHere(){ return !!Partage.following && inPartage() }
 
 app.whenReady().then(() => {
   // Lancement de contrôle (tests) sans fenêtre : jamais au premier plan,

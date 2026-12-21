@@ -108,7 +108,9 @@ class PartageClass {
     this.send('partage:state', this.state())
     this.hooks.menu()
   }
-  state(){
+  // +here+ faux : fenêtre étrangère au partage (#530), sans partage ni suivi
+  state(here = true){
+    if ( !here ) return Object.assign(this.state(), {sharing: null, following: null, sender: false, autosave: false, requests: []})
     return {
         identity:  this.identity
       , pseudo:    AppPrefs.get('partage_pseudo') || ''
