@@ -334,7 +334,9 @@ function buildWindow(ctx, folder){
     // macOS : bande supérieure dessinée par la page (#titlebar), avec les
     // boutons de la fenêtre du système. Windows, Linux : barre de titre
     // du système, sans laquelle la barre des menus n'est pas affichée
-    , ...(process.platform == 'darwin' ? {titleBarStyle: 'hiddenInset'} : {})
+    // (boutons centrés dans la bande de 28 px, à la même distance du bord
+    // gauche que du bord haut, #523)
+    , ...(process.platform == 'darwin' ? {titleBarStyle: 'hidden', trafficLightPosition: {x: 10, y: 8}} : {})
     , icon:   path.join(ASSETS_FOLDER, 'icons', 'icon.png')
     , webPreferences: {
           preload:          path.join(APP_FOLDER, 'main', 'preload.cjs')
@@ -1151,6 +1153,7 @@ function registerIpc(){
     })
     handle('test:windows', () => contexts.filter(alive).map(c => ({host: c.host, path: c.current ? c.current.path : null, focused: c === lastFocused})))
     handle('test:newWindow', ({folder}) => createWindow(folder || null).host)
+    handle('test:windowButtons', () => W().window && W().window.getWindowButtonPosition ? W().window.getWindowButtonPosition() : null)
     handle('test:viewerEval', ({js}) => W().split ? W().split.view.webContents.executeJavaScript(js) : null)
     handle('test:windowEval', ({host, js}) => { const c = contexts.find(x => alive(x) && x.host == host) ; return c ? c.window.webContents.executeJavaScript(js) : null })
     handle('test:closeWindow', ({host}) => { const c = contexts.find(x => alive(x) && x.host == host) ; if ( c ) { c.closeAllowed = true ; c.window.close() } return !!c })
