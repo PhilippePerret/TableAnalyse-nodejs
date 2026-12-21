@@ -11,6 +11,7 @@ Ensuite :
 * activez le menu « Analyse > Nouvelle analyse… »,
 * choisissez le dossier dans lequel placer l'analyse,
 * choisissez le nom (l'_identifiant__) à donner au dossier,
+* choisissez les <<analyse-conventions, conventions à adopter>> pour cette nouvelle analyse.
 
 L'opération suivante va consister à découper la partition en ses systèmes pour permettre procéder confortablement à son analyse. Pour ce faire, il existe un outil puissant : la <<score-preparation, découpe de partition>>. Le plus simple est de le faire tout de suite.
 
@@ -27,6 +28,19 @@ Bravo, votre partition est prête à être analysée !
 ==== Création dans un dossier existant ====
 
 Si vous choisissez un dossier contenant déjà un dossier `systems` avec ses systèmes, l'application vous demande s'il faut transformer ce dossier en analyse et le fait si vous répondez positivement.
+
+[[analyse-conventions]]
+==== Conventions adoptées pour l'analyse ====
+
+Maintenant que plusieurs conventions sont applicables et s'excluent l'une l'autre, il est nécessaire de choisir celles qui seront appliquées dans une nouvelle analyse. Ces conventions concernent les paramètres ci-dessous.
+
+|===
+| **Saisie des notes** | Il faut décider une fois pour toutes la convention de la saisie de notes, entre **batave** (système allemand avec les lettres — A, B, C…) et **italienne** (Do, Ré, Mi…). +
+Notez que ce choix ne concerne **que** la saisie des notes. Leur affichage peut-être dans l'autre convention.
+| **Affichage des notes** | Ce choix affecte l'affichage des notes sur la table d'analyse (et les documents exportés) quelle que soit la convention utilisée pour saisir les notes. +
+__Stricto sensu__, ce paramètre-là peut être modifié en cours de route. On peut commencer par afficher les notes en batave puis passer à la notation italienne sans rien modifié (voir les <<prefs, préférences>>).
+| **Convention de chiffrage** | Les accords (par leur nom, mais leur affichage) peut adopter la __notation par degrés__ (chiffre romain et astérisques pour les renversements), convention utilisée en analyse musicale ou la __notation par intervalles__ chère à l'Harmonie ou la basse continue.
+|===
 
 [[analyse-infos]]
 === Informations de l'analyse ===

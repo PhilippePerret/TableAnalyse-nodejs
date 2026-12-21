@@ -783,6 +783,9 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <li>
 <p>choisissez le nom (l'<em>identifiant_</em>) à donner au dossier,</p>
 </li>
+<li>
+<p>choisissez les <a href="#analyse-conventions">conventions à adopter</a> pour cette nouvelle analyse.</p>
+</li>
 </ul>
 </div>
 <div class="paragraph">
@@ -818,6 +821,34 @@ Vous pouvez l&#8217;obtenir facilement sur le site <a href="https://imslp.org" c
 <div class="paragraph">
 <p>Si vous choisissez un dossier contenant déjà un dossier <code>systems</code> avec ses systèmes, l&#8217;application vous demande s&#8217;il faut transformer ce dossier en analyse et le fait si vous répondez positivement.</p>
 </div>
+</div>
+<div class="sect3">
+<h4 id="analyse-conventions">Conventions adoptées pour l&#8217;analyse</h4>
+<div class="paragraph">
+<p>Maintenant que plusieurs conventions sont applicables et s&#8217;excluent l&#8217;une l&#8217;autre, il est nécessaire de choisir celles qui seront appliquées dans une nouvelle analyse. Ces conventions concernent les paramètres ci-dessous.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Saisie des notes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Il faut décider une fois pour toutes la convention de la saisie de notes, entre <strong>batave</strong> (système allemand avec les lettres — A, B, C…) et <strong>italienne</strong> (Do, Ré, Mi…).<br>
+Notez que ce choix ne concerne <strong>que</strong> la saisie des notes. Leur affichage peut-être dans l&#8217;autre convention.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Affichage des notes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ce choix affecte l&#8217;affichage des notes sur la table d&#8217;analyse (et les documents exportés) quelle que soit la convention utilisée pour saisir les notes.<br>
+<em>Stricto sensu</em>, ce paramètre-là peut être modifié en cours de route. On peut commencer par afficher les notes en batave puis passer à la notation italienne sans rien modifié (voir les <a href="#prefs">préférences</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Convention de chiffrage</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Les accords (par leur nom, mais leur affichage) peut adopter la <em>notation par degrés</em> (chiffre romain et astérisques pour les renversements), convention utilisée en analyse musicale ou la <em>notation par intervalles</em> chère à l&#8217;Harmonie ou la basse continue.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect2">
@@ -3631,7 +3662,7 @@ Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d&#8217;un acco
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement</p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+43</code> ou <code>3+4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+43</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus43.png" alt="+43" width="23" height="34"></span></p></td>
 </tr>
 <tr>
@@ -3698,6 +3729,54 @@ Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d&#8217;un acco
 <td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/7dim4.png" alt="7/4" width="14" height="34"></span></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième mineure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">état fondamental</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b7b</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol7bemol.png" alt="b7b" width="20" height="37"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième mineure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1<sup>er</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6b5</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/6bemol5.png" alt="6b5" width="20" height="37"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième mineure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b643</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol643.png" alt="b643" width="21" height="55"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième mineure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b42</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol42.png" alt="b42" width="21" height="34"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième demi-diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">état fondamental</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b7b5b</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol7bemol5bemol.png" alt="b7b5b" width="22" height="57"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième demi-diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1<sup>er</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6b5b</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/6bemol5bemol.png" alt="6b5b" width="22" height="57"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième demi-diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b64b3</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol64bemol3.png" alt="b64b3" width="21" height="55"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Septième demi-diminuée</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b6b42</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol6bemol42.png" alt="b6b42" width="21" height="54"></span></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Neuvièmes</strong></p></td>
 </tr>
 <tr>
@@ -3725,10 +3804,94 @@ Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d&#8217;un acco
 <td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/97plus.png" alt="97+" width="13" height="49"></span></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1<sup>er</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>965/</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/965dim.png" alt="965/" width="15" height="54"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement (6 sous le 5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5+64</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/5plus64.png" alt="5+64" width="26" height="54"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3+42</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/3plus42.png" alt="3+42" width="26" height="55"></span></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">complet</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>975</code> (ordre indifférent)</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/975.png" alt="975" width="13" height="52"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">état fondamental</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b97+</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/bemol97plus.png" alt="b97+" width="21" height="51"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1<sup>er</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7/65/</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/7dim65dim.png" alt="7/65/" width="16" height="54"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+65/4</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus65dim4.png" alt="+65/4" width="26" height="54"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement (bémol seul entre le 4 et le 2 : s’écrit <code>+4b32</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+4b32</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus4bemol32.png" alt="+4b32" width="26" height="54"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+432</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus432.png" alt="+432" width="26" height="55"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième majeure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">état fondamental</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>75/</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/75dim.png" alt="75/" width="16" height="34"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième majeure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1<sup>er</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5+6</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/5plus6.png" alt="5+6" width="26" height="34"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième majeure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3+4</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/3plus4.png" alt="3+4" width="25" height="34"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième majeure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4+2</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/4plus2.png" alt="4+2" width="25" height="34"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">septième diminuée, 3<sup>e</sup> renversement (comme <code>+43</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+4b</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus4bemol.png" alt="+4b" width="26" height="37"></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neuvième mineure de dominante sans fondamentale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">septième diminuée, 4<sup>e</sup> renversement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>+2</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="image"><img src="images/chiffrages/plus2.png" alt="+2" width="26" height="14"></span></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>Retards</strong></p></td>
