@@ -564,7 +564,7 @@ class BorderEditorClass {
       PreferencesPanel.updateStylesInHead()
       PreferencesPanel.refreshLongTextRows()
       this.marks.forEach(m => { m.previewTextSize(null) ; m.previewTextLayout({font: null, padding: null, columns: null, gutter: null}) ; m.previewBorder({width: null, line: null, color: null}) ; m.previewTextColor(null) })
-      return panelMessage(this.panel, t('messages.border_to_prefs'))
+      return panelMessage(this.panel, t('messages.long_text_to_prefs'))
     }
     const keys = [...new Set(this.marks.map(m => /^size[1-4]$/.test(m.subtype) && `marque_texte_size_${m.subtype.slice(4)}`).filter(Boolean))]
     for ( const key of keys ) {
@@ -575,7 +575,7 @@ class BorderEditorClass {
       await PreferencesPanel.apply(key, old)
     }
     this.marks && this.marks.forEach(m => m.previewTextSize(null))
-    panelMessage(this.panel, t('messages.border_to_prefs'))
+    panelMessage(this.panel, t('messages.text_size_to_prefs'))
   }
 
   /**

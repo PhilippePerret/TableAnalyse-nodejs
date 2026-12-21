@@ -271,7 +271,7 @@ T.test('intensité, rotation ; Valeurs par défaut ; Définir comme préférence
     setField(sizeField(), 10)
     await btn('Définir comme préférence').click()
     await T.until(() => Number(Preferences.get('marque_texte_size_2')) == fromExportPt(10), 'préférence : 10 pt d’export')
-    T.includes(P().querySelector('div.panneau-msg').textContent, 'préférences', 'message dans le panneau')
+    T.includes(P().querySelector('div.panneau-msg').textContent, 'Taille définie comme préférence.', 'message dans le panneau (#516)')
     BorderEditor.close()
     T.eq(cs(txt).fontSize, pxOf(10), 'texte à la taille des préférences')
   } finally {
