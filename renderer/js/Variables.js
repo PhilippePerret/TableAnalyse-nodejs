@@ -269,16 +269,37 @@ export class Variables {
     before !== content && this.refreshMarks()
   }
   static loadingIncludes = new Set()
+  // true pendant la fabrication de l'export : fichiers inclus remplacés
+  // par leur texte (#514)
+  static expandIncludes = false
+  // @return le code HTML du contenu de +mark+, fichiers inclus remplacés
+  // par leur texte (export, #514)
+  static expandedContentOf(mark){
+    this.expandIncludes = true
+    try { return mark.formated_content } finally { this.expandIncludes = false }
+  }
+  static hasInclude(str){ return new RegExp(INCLUDE_REG.source, 'i').test(String(str || '')) }
+  // Copie +copy+ de la table (export) : textes incluant un fichier
+  // remplacés par le texte du fichier (#514)
+  static expandIncludesIn(copy){
+    AObjet.each(ao => {
+      if ( !ao.isMark || !ao.obj || !this.hasInclude(ao.content) ) return
+      const span = copy.querySelector(`#${ao.obj.id} span.content`)
+      span && (span.innerHTML = this.expandedContentOf(ao))
+    })
+  }
   static includeErrors = new Set()
 
   // @return +str+ dont les variables connues sont remplacées
   static replaceIn(str){
     if ( !str || !String(str).includes('{') ) return str
+    // (fichier inclus : sur la table, seul le code apparaît ; texte
+    // ajouté seulement à l'export, cf. expandIncludes, #514)
     str = String(str).replace(INCLUDE_REG, (tout, rel) => {
       const key = rel.trim()
       if ( !this.includes.has(key) ) { this.loadInclude(key) ; return tout }
       const content = this.includes.get(key)
-      return null === content ? tout : content
+      return null === content || !this.expandIncludes ? tout : content
     })
     str = String(str).replace(REF_REG, (tout, w, ref) => ({measure: () => this.measureRef(ref), system: () => this.systemRef(ref), page: () => this.pageRef(ref)})[REF_KIND(w)]() ?? tout)
     return String(str).replace(VARIABLE_REG, (tout, name) => {

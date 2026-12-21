@@ -22,7 +22,7 @@ import { FormeBuilder } from './FormeBuilder.js'
 import { Pagination } from './Pagination.js'
 import { emit } from './events.js'
 import { CreditsPanel } from './CreditsPanel.js'
-import { INCLUDE_REG } from './Variables.js'
+import { INCLUDE_REG, Variables } from './Variables.js'
 import { Credits } from './Credits.js'
 import { Sablier } from './Sablier.js'
 /**
@@ -947,6 +947,9 @@ export class Stage {
     // le texte, etc.)
     this.holder = DCreate('DIV', {style: `position:absolute;left:-${table.scrollWidth + 50000}px;top:0;width:${table.scrollWidth}px;`})
     this.content = table.cloneNode(true)
+    // (textes incluant un fichier : sur la table, seul le code ; à
+    // l'export, le texte du fichier, #514)
+    Variables.expandIncludesIn(this.content)
     // (repères de l'écran : jamais à l'export, p.e. colonnes des textes
     // longs, #393)
     this.content.querySelectorAll('.col-guides').forEach(e => e.remove())

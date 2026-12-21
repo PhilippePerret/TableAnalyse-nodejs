@@ -739,6 +739,8 @@ static async exportCurrentToHtml(){
   Sablier.show(t('messages.exporting_html'))
   try {
     const content = DGet('section#content').cloneNode(true)
+    // (fichiers inclus : leur texte, seulement à l'export, #514)
+    Variables.expandIncludesIn(content)
     /*
     |  On épure le code en retirant toutes les poignées de
     |  redimensionnement
