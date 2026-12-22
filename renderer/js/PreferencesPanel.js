@@ -4,7 +4,7 @@
   ------------------------------------
 
 */
-import { DCreate, DGet, listen, stopEvent } from './dom.js'
+import { DCreate, DGet, listen, stopEvent , IS_MAC } from './dom.js'
 import { isBool } from './lib/common.js'
 import { erreur, message } from './lib/Message.js'
 import { Current } from './Current.js'
@@ -63,7 +63,7 @@ const RANGES = {
     systeme_width: [200, 4000], window_width: [400, 5000], window_height: [300, 3000]
   , last_scroll: [0, 50000], animation_tempo: [10, 240], top_first_system: [0, 2000]
   , measure_line_offset: [0, 2000], distance_systemes: [0, 1000], reglette_transparency: [0, 100], reglette_min_rate: [10, 60]
-  , voice_delay: [0, 5]
+  , voice_delay: [0, 5], scroll_fine_step: [1, 200]
 }
 const rangeOf = dp => RANGES[dp.id] || (dp.id.startsWith('intensity_') ? [0, 100] : [0, Math.max(10, Math.ceil(Number(dp.default || 0) * 3))])
 // Valeurs courantes (boutons des préférences de la fenêtre, #248)
@@ -77,6 +77,10 @@ const REGLETTE_KEYS = ['reglette_position_acc', 'reglette_position_har', 'reglet
 // Textes longs (#390) : valeurs par défaut (cf. buildLongTextRows,
 // longTextCss)
 const LONG_TEXT_KEYS = ['font', 'size', 'style', 'leading', 'align', 'indent', 'hyphens', 'full_width', 'padding', 'columns', 'gutter', 'widows', 'orphans', 'line', 'border', 'sides', 'border_intensity', 'color', 'intensity'].map(k => `long_text_${k}`)
+// Fenêtre à l'ouverture (#532) : bloc « À l'ouverture », réglages propres
+// à l'analyse (cadenas fermé, inactif)
+const WINDOW_OPEN_KEYS = ['window_width', 'window_height', 'last_scroll']
+
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
   , {id: 'mark_values', keys: ['mark_creation_click', 'marks_suggestions']}
@@ -92,7 +96,7 @@ const PREFS_GROUPS = [
   , {id: 'layout',   keys: [1, 2, 3].flatMap(n => ['font', 'size', 'before', 'after'].map(k => `layout_title_${n}_${k}`))}
   , {id: 'lines',    keys: LINES_KEYS.flatMap(([, k]) => [k, BORDER_INTENSITY[k]])}
   , {id: 'colors',   keys: ['color_accords', 'color_harmonie', 'color_mark_parties', 'color_mark_sections', 'color_cellule', 'color_modulations', 'color_emprunts', 'color_segments']}
-  , {id: 'window',   keys: ['window_width', 'window_height', 'last_scroll']}
+  , {id: 'window',   keys: [...WINDOW_OPEN_KEYS, 'scroll_fine_step']}
   , {id: 'animation', keys: ['animate', 'animation_tempo']}
 ]
 
@@ -445,6 +449,7 @@ build(){
     o.appendChild(DCreate('DIV', {class:'pref-group', text: t(`ui.prefs_groups.${group.id}`)}))
     if ( group.id == 'layout' ) return this.buildLayoutRows(o)
     if ( group.id == 'long_texts' ) return this.buildLongTextRows(o)
+    if ( group.id == 'window' ) return this.buildWindowRows(o, prefs)
     if ( group.id == 'lines' )  return this.buildLinesRows(o)
     if ( group.id == 'marks' )  return this.buildMarksRows(o)
     if ( group.id == 'measures' ) return this.buildMeasuresRows(o, prefs)
@@ -462,11 +467,17 @@ build(){
   o.querySelectorAll('div.type-valeur:not(.own-lock)').forEach(row => {
     const field = row.querySelector('[id^="pref-"]')
     const key = field && field.id.replace(/^pref-/, '')
-    row.appendChild(key && Preferences.hasLockUI(key) ? this.buildLock(key) : DCreate('SPAN', {class: 'pref-lock-none'}))
+    row.appendChild(key && WINDOW_OPEN_KEYS.includes(key) ? this.buildLock(key, {fixed: true})
+      : key && Preferences.hasLockUI(key) ? this.buildLock(key) : DCreate('SPAN', {class: 'pref-lock-none'}))
   })
 
   // Explication de chaque libellé au survol (#467)
   this.applyTitles(o)
+  // (raccourci du défilement doux : Ctrl + Alt hors macOS, #532)
+  IS_MAC || o.querySelectorAll('#div-scroll_fine_step label').forEach(l => {
+    l.textContent = l.textContent.replace('⌘⌥', 'Ctrl+Alt+')
+    l.title && (l.title = l.title.replaceAll('⌘⌥', 'Ctrl+Alt+'))
+  })
 
   // Pied de page : « Réglages par défaut », « Enregistrer » (bouton par
   // défaut)
@@ -490,8 +501,9 @@ build(){
  * que pour l'analyse courante ; décoché, il reprend celui de
  * l'application
  */
-buildLock(keyOrKeys){
+buildLock(keyOrKeys, {fixed = false} = {}){
   // (plusieurs réglages sur une ligne : un seul cadenas pour tous)
+  // (+fixed+ : réglage propre à l'analyse, cadenas fermé et inactif, #532)
   const keys = [keyOrKeys].flat()
   const key = keys[0]
   const NS = 'http://www.w3.org/2000/svg'
@@ -507,11 +519,16 @@ buildLock(keyOrKeys){
     shackle.setAttribute('d', cb.checked ? 'M5.5 7V5a2.5 2.5 0 0 1 5 0v2' : 'M5.5 7V5a2.5 2.5 0 0 1 5 0v-0.5')
     lab.classList.toggle('locked', cb.checked)
   }
-  const lab = DCreate('LABEL', {class: 'pref-lock', for: cb.id, title: t('ui.prefs_lock.title'), inner: [cb]})
+  const lab = DCreate('LABEL', {class: 'pref-lock', for: cb.id, title: t(fixed ? 'ui.prefs_lock.fixed' : 'ui.prefs_lock.title'), inner: [cb]})
   lab.appendChild(svg)
   lab.appendChild(DCreate('SPAN', {text: t('ui.prefs_lock.label')}))
-  cb.checked = Preferences.isLocked(key)
+  cb.checked = fixed || Preferences.isLocked(key)
   draw()
+  if ( fixed ) {
+    cb.disabled = true
+    lab.classList.add('fixed')
+    return lab
+  }
   listen(cb, 'click', e => e.stopPropagation())
   listen(cb, 'change', () => {
     keys.forEach(key => {
@@ -594,6 +611,19 @@ refreshLongTextRows(){
   this.buildLongTextRows(box)
   block.replaceWith(box.children[0])
 }
+/**
+ * Section « Fenêtre » (#532) : bloc « À l'ouverture » (taille, défilement,
+ * propres à l'analyse), puis le pas du défilement doux
+ */
+buildWindowRows(o, prefs){
+  const box = DCreate('DIV', {class: 'lt-box'})
+  o.appendChild(DCreate('DIV', {class: 'lt-block win-block', inner: [DCreate('DIV', {class: 'lt-gname', text: t('ui.prefs_window.open')}), box]}))
+  prefs.forEach(dp => this.buildPref(WINDOW_OPEN_KEYS.includes(dp.id) ? box : o, dp))
+  // « pas de » devant le champ du défilement doux
+  const field = o.querySelector('#div-scroll_fine_step > span.pref-field')
+  field && field.prepend(DCreate('LABEL', {class: 'sub inline', for: 'pref-scroll_fine_step', text: t('ui.prefs_window.step')}))
+}
+
 buildLongTextRows(o){
   const L = k => t(`ui.prefs_long_text.${k}`)
   const P = k => Preferences.get(`long_text_${k}`)

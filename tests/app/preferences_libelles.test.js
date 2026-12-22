@@ -28,7 +28,7 @@ T.test('section « Taille des marques »', async () => {
 })
 
 T.test('ordre des sections (#493)', async () => {
-  T.eq(groups().map(e => e.textContent), ['Général', 'Marques', 'Écriture des notes', 'Grille et alignement', 'Commande vocale', 'Numéros de mesure', 'Réglette des accords et harmonies', 'Systèmes', 'Taille des marques', 'Forme', 'Textes longs', 'Mise en page', 'Traits', 'Couleurs', 'Fenêtre à l’ouverture', 'Animation'], 'sections')
+  T.eq(groups().map(e => e.textContent), ['Général', 'Marques', 'Écriture des notes', 'Grille et alignement', 'Commande vocale', 'Numéros de mesure', 'Réglette des accords et harmonies', 'Systèmes', 'Taille des marques', 'Forme', 'Textes longs', 'Mise en page', 'Traits', 'Couleurs', 'Fenêtre', 'Animation'], 'sections')
 })
 
 T.test('« Création d’une nouvelle marque » en tête de la section « Marques » (#352)', async () => {

@@ -2,6 +2,7 @@
 * Voir la classe UI qui définit ces raccourcis.
 */
 import { cmdKey, stopEvent } from './dom.js'
+import { Preferences } from './Preferences.js'
 import { VariablesPanel } from './VariablesPanel.js'
 import { Voice } from './Voice.js'
 import { Cancel } from './CancelManager.js'
@@ -55,6 +56,13 @@ export function onKeyDownOnAnalyse(e){
   if ( cmdKey(e) && !e.altKey && (e.key == 'ArrowDown' || e.key == 'ArrowUp') ) {
     const dy = (e.key == 'ArrowDown' ? 1 : -1) * window.innerHeight * (e.shiftKey ? 3 : 1)
     window.scrollBy({top: dy, behavior: 'instant'})
+    return stopEvent(e)
+  }
+  // Défilement doux : ⌘/Ctrl + Alt + ↓ ou ↑, du pas des préférences
+  // (#532 ; Maj sans effet)
+  if ( cmdKey(e) && e.altKey && (e.key == 'ArrowDown' || e.key == 'ArrowUp') ) {
+    const step = Math.max(1, Number(Preferences.get('scroll_fine_step')) || 10)
+    window.scrollBy({top: (e.key == 'ArrowDown' ? 1 : -1) * step, behavior: 'instant'})
     return stopEvent(e)
   }
 

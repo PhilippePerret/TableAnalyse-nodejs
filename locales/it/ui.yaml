@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "Larghezza della finestra"}
   window_height:          {label: "Altezza della finestra"}
   last_scroll:            {label: "Scorrimento"}
+  scroll_fine_step:       {label: "Scorrimento fine (⌘⌥↑/↓)"}
   color_mesure:           {label: "Colore"}
   measure_in_texts:       {label: "Scrittura nei testi"}
   measure_distance:       {label: "Distanza"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "analisi"
   title: "Selezionando questa casella, l’impostazione corrente, se diversa dal valore predefinito, si applica solo all’analisi corrente."
+  fixed: "Impostazione propria dell’analisi corrente"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "All’apertura"
+  step: "passo"
 prefs_current:
   width:  "Larghezza attuale"
   height: "Altezza attuale"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "Barra degli accordi e armonie"
   lines:                  "Linee"
   colors:                 "Colori"
-  window:                 "Finestra all'apertura"
+  window:                 "Finestra"
   others:                 "Altro"
   form:                   "Forma"
 
@@ -1125,9 +1131,9 @@ prefs_long_text:
   intensity_sub: "intensità"
   indent_sub: "rientro"
   widows_label: "Vedove"
-  group_text: "testo"
-  group_layout: "impaginazione"
-  group_traits: "tratti"
+  group_text: "Testo"
+  group_layout: "Impaginazione"
+  group_traits: "Tratti"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1311,6 +1317,7 @@ prefs_titles:
   window_width: "Larghezza della finestra all’apertura (vuoto: adattata ai sistemi)"
   window_height: "Altezza della finestra all’apertura"
   last_scroll: "Scorrimento applicato all’apertura"
+  scroll_fine_step: "Passo dello scorrimento con ⌘⌥↑ e ⌘⌥↓"
   animate: "Animazione avviata all’apertura dell’analisi"
   animation_tempo: "Velocità dell’animazione, indipendente dal tempo del brano"
   _size_mark: "Dimensione predefinita dei segni «%{label}»"

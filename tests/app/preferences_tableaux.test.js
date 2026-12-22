@@ -27,12 +27,13 @@ T.test('deux colonnes : libellés sur une ligne, réglages fer à gauche, largeu
   await open()
   try {
     const P = panel()
-    const labels = [...P.querySelectorAll('div.type-valeur > label:not(.pref-lock)')].filter(l => l.getClientRects().length)
+    // (hors blocs entourés, « À l'ouverture » de « Fenêtre », #532)
+    const labels = [...P.querySelectorAll('div.type-valeur > label:not(.pref-lock)')].filter(l => l.getClientRects().length && !l.closest('div.lt-box'))
     const lefts = new Set(labels.map(l => Math.round(l.getBoundingClientRect().left)))
     T.eq(lefts.size, 1, 'libellés alignés à gauche')
     const lineH = parseFloat(getComputedStyle(labels[0]).lineHeight) || 22
     T.eq(labels.filter(l => l.getBoundingClientRect().height > lineH * 1.5).map(l => l.textContent), [], 'aucun libellé sur deux lignes')
-    const fields = [...P.querySelectorAll('div.type-valeur > span.pref-field, div.type-valeur > select')].filter(f => f.getClientRects().length)
+    const fields = [...P.querySelectorAll('div.type-valeur > span.pref-field, div.type-valeur > select')].filter(f => f.getClientRects().length && !f.closest('div.lt-box'))
     const fl = new Set(fields.map(f => Math.round(f.getBoundingClientRect().left)))
     T.eq(fl.size, 1, `réglages fer à gauche (${[...fl].join(', ')})`)
     const gutter = Math.min(...fields.map(f => f.getBoundingClientRect().left)) - Math.max(...labels.map(l => { const r = document.createRange() ; r.selectNodeContents(l) ; return r.getBoundingClientRect().right }))

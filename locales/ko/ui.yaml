@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "윈도우 너비"}
   window_height:          {label: "윈도우 높이"}
   last_scroll:            {label: "스크롤"}
+  scroll_fine_step:       {label: "미세 스크롤 (⌘⌥↑/↓)"}
   color_mesure:           {label: "색"}
   measure_in_texts:       {label: "텍스트 내 표기"}
   measure_distance:       {label: "거리"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "분석"
   title: "이 상자를 선택하면 현재 설정(기본값과 다른 경우)이 현재 분석에만 적용됩니다."
+  fixed: "현재 분석 전용 설정"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "열 때"
+  step: "간격"
 prefs_current:
   width:  "현재 너비"
   height: "현재 높이"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "코드와 화성 막대"
   lines:                  "선"
   colors:                 "색"
-  window:                 "열 때 윈도우"
+  window:                 "윈도우"
   others:                 "기타"
   form:                   "형식"
 
@@ -1310,6 +1316,7 @@ prefs_titles:
   window_width: "열 때 창 너비 (비움: 단에 맞춤)"
   window_height: "열 때 창 높이"
   last_scroll: "열 때 적용되는 스크롤"
+  scroll_fine_step: "⌘⌥↑ 및 ⌘⌥↓ 스크롤 간격"
   animate: "분석을 열 때 애니메이션 시작"
   animation_tempo: "애니메이션 속도, 곡의 템포와 무관"
   _size_mark: "“%{label}” 표시의 기본 크기"

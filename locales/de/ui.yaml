@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "Fensterbreite"}
   window_height:          {label: "Fensterhöhe"}
   last_scroll:            {label: "Bildlauf"}
+  scroll_fine_step:       {label: "Feiner Bildlauf (⌘⌥↑/↓)"}
   color_mesure:           {label: "Farbe"}
   measure_in_texts:       {label: "Schreibweise in Texten"}
   measure_distance:       {label: "Abstand"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "Analyse"
   title: "Ist dieses Kästchen angekreuzt, gilt die aktuelle Einstellung, sofern sie vom Standardwert abweicht, nur für die aktuelle Analyse."
+  fixed: "Einstellung nur für die aktuelle Analyse"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "Beim Öffnen"
+  step: "Schritt"
 prefs_current:
   width:  "Aktuelle Breite"
   height: "Aktuelle Höhe"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "Leiste der Akkorde und Harmonien"
   lines:                  "Linien"
   colors:                 "Farben"
-  window:                 "Fenster beim Öffnen"
+  window:                 "Fenster"
   others:                 "Sonstiges"
   form:                   "Form"
 
@@ -1311,6 +1317,7 @@ prefs_titles:
   window_width: "Fensterbreite beim Öffnen (leer: an die Systeme angepasst)"
   window_height: "Fensterhöhe beim Öffnen"
   last_scroll: "Beim Öffnen angewendeter Bildlauf"
+  scroll_fine_step: "Schrittweite des Bildlaufs mit ⌘⌥↑ und ⌘⌥↓"
   animate: "Animation beim Öffnen der Analyse gestartet"
   animation_tempo: "Geschwindigkeit der Animation, unabhängig vom Tempo des Stücks"
   _size_mark: "Standardgröße der Markierungen „%{label}“"

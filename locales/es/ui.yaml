@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "Anchura de la ventana"}
   window_height:          {label: "Altura de la ventana"}
   last_scroll:            {label: "Desplazamiento"}
+  scroll_fine_step:       {label: "Desplazamiento suave (⌘⌥↑/↓)"}
   color_mesure:           {label: "Color"}
   measure_in_texts:       {label: "Escritura en textos"}
   measure_distance:       {label: "Distancia"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "análisis"
   title: "Al marcar esta casilla, el ajuste actual, si difiere del valor predeterminado, solo se aplicará al análisis actual."
+  fixed: "Ajuste propio del análisis actual"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "Al abrir"
+  step: "paso"
 prefs_current:
   width:  "Anchura actual"
   height: "Altura actual"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "Regleta de acordes y armonías"
   lines:                  "Trazos"
   colors:                 "Colores"
-  window:                 "Ventana al abrir"
+  window:                 "Ventana"
   others:                 "Otros"
   form:                   "Forma"
 
@@ -1125,9 +1131,9 @@ prefs_long_text:
   intensity_sub: "intensidad"
   indent_sub: "sangría"
   widows_label: "Viudas"
-  group_text: "texto"
-  group_layout: "diseño"
-  group_traits: "trazos"
+  group_text: "Texto"
+  group_layout: "Diseño"
+  group_traits: "Trazos"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1311,6 +1317,7 @@ prefs_titles:
   window_width: "Anchura de la ventana al abrir (vacío: ajustada a los sistemas)"
   window_height: "Altura de la ventana al abrir"
   last_scroll: "Desplazamiento aplicado al abrir"
+  scroll_fine_step: "Paso del desplazamiento con ⌘⌥↑ y ⌘⌥↓"
   animate: "Animación lanzada al abrir el análisis"
   animation_tempo: "Velocidad de la animación, independiente del tempo de la pieza"
   _size_mark: "Tamaño por defecto de las marcas «%{label}»"

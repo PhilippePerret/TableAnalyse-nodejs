@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "Window width"}
   window_height:          {label: "Window height"}
   last_scroll:            {label: "Scroll"}
+  scroll_fine_step:       {label: "Fine scrolling (⌘⌥↑/↓)"}
   color_mesure:           {label: "Color"}
   measure_in_texts:       {label: "Writing in texts"}
   measure_distance:       {label: "Distance"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "analysis"
   title: "When this box is checked, the current setting, if it differs from the default value, applies to the current analysis only."
+  fixed: "Setting specific to the current analysis"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "At opening"
+  step: "step"
 prefs_current:
   width:  "Current width"
   height: "Current height"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "Chord and harmony strip"
   lines:                  "Lines"
   colors:                 "Colors"
-  window:                 "Window at opening"
+  window:                 "Window"
   others:                 "Others"
   form:                   "Form"
 
@@ -1125,9 +1131,9 @@ prefs_long_text:
   intensity_sub: "intensity"
   indent_sub: "indent"
   widows_label: "Widows"
-  group_text: "text"
-  group_layout: "layout"
-  group_traits: "lines"
+  group_text: "Text"
+  group_layout: "Layout"
+  group_traits: "Lines"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1311,6 +1317,7 @@ prefs_titles:
   window_width: "Window width at opening (empty: fitted to the systems)"
   window_height: "Window height at opening"
   last_scroll: "Scroll applied at opening"
+  scroll_fine_step: "Scrolling step of ⌘⌥↑ and ⌘⌥↓"
   animate: "Animation started when the analysis opens"
   animation_tempo: "Speed of the animation, independent of the piece's tempo"
   _size_mark: "Default size of the “%{label}” marks"

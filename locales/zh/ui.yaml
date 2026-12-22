@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "窗口宽度"}
   window_height:          {label: "窗口高度"}
   last_scroll:            {label: "滚动位置"}
+  scroll_fine_step:       {label: "精细滚动 (⌘⌥↑/↓)"}
   color_mesure:           {label: "颜色"}
   measure_in_texts:       {label: "文本中的写法"}
   measure_distance:       {label: "距离"}
@@ -792,6 +793,11 @@ prefs_lines:
 prefs_lock:
   label: "分析"
   title: "勾选此框后，当前设置（若与默认值不同）只应用于当前分析。"
+  fixed: "仅用于当前分析的设置"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "打开时"
+  step: "步长"
 prefs_current:
   width:  "当前宽度"
   height: "当前高度"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "和弦与和声标尺"
   lines:                  "线条"
   colors:                 "颜色"
-  window:                 "打开时的窗口"
+  window:                 "窗口"
   others:                 "其他"
   form:                   "曲式"
 
@@ -1310,6 +1316,7 @@ prefs_titles:
   window_width: "打开时的窗口宽度（空：适应谱行）"
   window_height: "打开时的窗口高度"
   last_scroll: "打开时应用的滚动"
+  scroll_fine_step: "⌘⌥↑ 和 ⌘⌥↓ 的滚动步长"
   animate: "打开分析时启动动画"
   animation_tempo: "动画速度，与乐曲速度无关"
   _size_mark: "“%{label}”标记的默认大小"

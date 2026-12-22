@@ -72,7 +72,7 @@ T.test('préférences « Textes longs » : style, intensités, pleine largeur, c
   PreferencesPanel.toggle() ; await T.wait(150)
   try {
     const box = id => document.querySelector(`#${id}`).closest('div.lt-box')
-    const boxes = [...document.querySelectorAll('#preferences-panel div.lt-box')]
+    const boxes = [...document.querySelectorAll('#preferences-panel div.lt-block:not(.win-block) div.lt-box')]
     T.eq(boxes.length, 3, 'trois groupes')
     T.eq(box('pref-long_text_style'), boxes[0], 'style : groupe texte')
     T.eq(box('pref-long_text_intensity'), boxes[0], 'intensité du texte : groupe texte')

@@ -30,7 +30,7 @@ T.test('préférences : section « Textes longs », lignes, sans curseur, cadena
     T.ok(title, 'section « Textes longs »')
     const labels = [...prefsPanel().querySelectorAll('div.lt-row > label:first-child')].map(l => l.textContent)
     T.eq(labels, ['Police', '', '', 'Interlignage', 'Césures', 'Pleine largeur', 'Colonnes', 'Veuves', 'Marges', '', 'Intensité'], 'lignes, en trois groupes (#516)')
-    T.eq([...prefsPanel().querySelectorAll('div.lt-block > div.lt-gname')].map(g => g.textContent), ['texte', 'mise en page', 'traits'], 'groupes (#516)')
+    T.eq([...prefsPanel().querySelectorAll('div.lt-block:not(.win-block) > div.lt-gname')].map(g => g.textContent), ['Texte', 'Mise en page', 'Traits'], 'groupes (#516, capitales #532)')
     T.no(prefsPanel().querySelector('div.lt-row input[type="range"]'), 'aucun curseur')
     T.ok(ltRow('Police').querySelector('select') && document.querySelector('#pref-long_text_size').closest('div.lt-row') === ltRow('Police'), 'taille sur la ligne de la police (#516)')
     T.ok(document.querySelector('#pref-long_text_style').closest('div.lt-row') === ltRow('Police'), 'style sur la ligne de la police (#516)')

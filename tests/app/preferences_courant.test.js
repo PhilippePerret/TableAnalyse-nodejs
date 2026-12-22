@@ -8,7 +8,7 @@ const btnOf = key => document.querySelector(`#pref-${key}`).closest('.div-data')
 T.test('boutons à côté des champs, libellés', async () => {
   T.eq(btnOf('window_width') && btnOf('window_width').textContent, 'Largeur courante', 'largeur')
   T.eq(btnOf('window_height') && btnOf('window_height').textContent, 'Hauteur courante', 'hauteur')
-  T.eq(btnOf('last_scroll') && btnOf('last_scroll').textContent, 'Scroll courant', 'scroll')
+  T.eq(btnOf('last_scroll') && btnOf('last_scroll').textContent, 'Défilement actuel', 'scroll (#532)')
 })
 
 T.test('valeur courante mise dans le champ et enregistrée', async () => {

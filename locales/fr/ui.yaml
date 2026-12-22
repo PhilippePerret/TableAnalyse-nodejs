@@ -699,6 +699,7 @@ prefs:
   window_width:           {label: "Largeur de la fenêtre"}
   window_height:          {label: "Hauteur de la fenêtre"}
   last_scroll:            {label: "Scroll"}
+  scroll_fine_step:       {label: "Défilement doux (⌘⌥↑/↓)"}
   color_mesure:           {label: "Couleur"}
   measure_in_texts:       {label: "Écriture dans textes"}
   measure_distance:       {label: "Distance"}
@@ -792,10 +793,15 @@ prefs_lines:
 prefs_lock:
   label: "analyse"
   title: "En cochant cette case, le réglage courant, s’il diffère de la valeur par défaut, ne sera appliqué qu’à l’analyse courante."
+  fixed: "Réglage propre à l’analyse courante"
+# Section « Fenêtre » des préférences (#532)
+prefs_window:
+  open: "À l’ouverture"
+  step: "pas de"
 prefs_current:
   width:  "Largeur courante"
   height: "Hauteur courante"
-  scroll: "Scroll courant"
+  scroll: "Défilement actuel"
 
 reglette:
   left: "à gauche"
@@ -827,7 +833,7 @@ prefs_groups:
   reglette:               "Réglette des accords et harmonies"
   lines:                  "Traits"
   colors:                 "Couleurs"
-  window:                 "Fenêtre à l’ouverture"
+  window:                 "Fenêtre"
   others:                 "Autres"
   form:                   "Forme"
 
@@ -1126,9 +1132,9 @@ prefs_long_text:
   intensity_sub: "intensité"
   indent_sub: "indentation"
   widows_label: "Veuves"
-  group_text: "texte"
-  group_layout: "mise en page"
-  group_traits: "traits"
+  group_text: "Texte"
+  group_layout: "Mise en page"
+  group_traits: "Traits"
 
 # Styles des textes longs (#397)
 text_styles:
@@ -1312,6 +1318,7 @@ prefs_titles:
   window_width: "Largeur de la fenêtre à l’ouverture (vide : ajustée aux systèmes)"
   window_height: "Hauteur de la fenêtre à l’ouverture"
   last_scroll: "Défilement appliqué à l’ouverture"
+  scroll_fine_step: "Pas du défilement par ⌘⌥↑ et ⌘⌥↓"
   animate: "Animation lancée à l’ouverture de l’analyse"
   animation_tempo: "Vitesse de l’animation, indépendante du tempo de la pièce"
   _size_mark: "Taille par défaut des marques « %{label} »"
