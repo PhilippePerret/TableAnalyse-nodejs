@@ -1,0 +1,9 @@
+
+{
+    "balisage": null,
+    "encodage": null,
+    "filtreDocuments": {
+        "chainesExclues": "",
+        "exclureTypesDocumentsInconnus": true
+    }
+}

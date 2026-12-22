@@ -1,0 +1,12 @@
+
+{
+    "balisage": null,
+    "encodage": {
+        "Manuel.html": 0,
+        "images/README.md": 0
+    },
+    "filtreDocuments": {
+        "chainesExclues": "aHRtbA==",
+        "exclureTypesDocumentsInconnus": true
+    }
+}
