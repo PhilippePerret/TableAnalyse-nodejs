@@ -43,9 +43,17 @@ for EXT in dmg exe AppImage; do
   SOURCE=("$TMP"/*-$VERSION.$EXT(N))
   echo "  Table Analyse.$EXT…"
   scp -q "$SOURCE[1]" "$HEBERGEMENT:$DOSSIER/.envoi.$EXT" \
-    && ssh "$HEBERGEMENT" "mv -f '$DOSSIER/.envoi.$EXT' '$DOSSIER/Table Analyse.$EXT'" \
     || { echo "Envoi de Table Analyse.$EXT impossible." ; exit 1 }
+  # Fichier envoyé identique à celui de la Release (empreinte), avant d'être proposé
+  LOCAL=$(shasum -a 256 "$SOURCE[1]" | cut -d' ' -f1)
+  DISTANT=$(ssh "$HEBERGEMENT" "sha256sum '$DOSSIER/.envoi.$EXT'" | cut -d' ' -f1)
+  [[ -n "$LOCAL" && "$LOCAL" == "$DISTANT" ]] || { echo "Table Analyse.$EXT envoyé ≠ fichier de la Release." ; exit 1 }
+  ssh "$HEBERGEMENT" "mv -f '$DOSSIER/.envoi.$EXT' '$DOSSIER/Table Analyse.$EXT'" \
+    || { echo "Mise en place de Table Analyse.$EXT impossible." ; exit 1 }
+  [[ $(ssh "$HEBERGEMENT" "sha256sum '$DOSSIER/Table Analyse.$EXT'" | cut -d' ' -f1) == "$LOCAL" ]] \
+    || { echo "Table Analyse.$EXT sur le site ≠ fichier de la Release." ; exit 1 }
 done
 
 ssh "$HEBERGEMENT" "printf '%s\n' '$VERSION' > '$DOSSIER/version'" || { echo "Écriture de la version impossible." ; exit 1 }
+[[ $(ssh "$HEBERGEMENT" "cat '$DOSSIER/version'") == "$VERSION" ]] || { echo "Version écrite sur le site ≠ $VERSION." ; exit 1 }
 echo "Fichiers de la version $VERSION déposés sur le site."
