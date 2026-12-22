@@ -85,8 +85,24 @@ gh workflow run "$WORKFLOW" --ref main || fin "Lancement du workflow impossible.
 sleep 5
 RUN_ID=$(gh run list --workflow "$WORKFLOW" --limit 1 --json databaseId -q '.[0].databaseId')
 [[ -n "$RUN_ID" ]] || fin "Workflow introuvable."
-gh run watch "$RUN_ID" >/dev/null
-ECHECS=$(gh run view "$RUN_ID" --json jobs -q '.jobs[] | select(.conclusion != "success") | .name')
+# Fabrication ratée (ou annulée) : relancée, jusqu'à MAX_ECHECS échecs
+# consécutifs. Au-delà : arrêt, la nouvelle version n'est pas annoncée.
+MAX_ECHECS=10
+ECHEC=0
+while true; do
+  gh run watch "$RUN_ID" >/dev/null
+  ECHECS=$(gh run view "$RUN_ID" --json jobs -q '.jobs[] | select(.conclusion != "success") | .name')
+  [[ -z "$ECHECS" ]] && break
+  (( ECHEC++ ))
+  echo "Échec $ECHEC/$MAX_ECHECS :\n$ECHECS"
+  if (( ECHEC >= MAX_ECHECS )); then
+    osascript -e "display notification \"$MAX_ECHECS échecs de fabrication : version $VERSION NON annoncée.\" with title \"Table d’analyse\" sound name \"Basso\"" 2>/dev/null
+    fin "$MAX_ECHECS échecs consécutifs : version $VERSION NON annoncée, fichiers NON déposés sur le site (voir : gh run view $RUN_ID --log-failed)."
+  fi
+  echo "Relance de la fabrication ratée…"
+  gh run rerun "$RUN_ID" --failed || fin "Relance du workflow impossible."
+  sleep 10
+done
 
 echo "\nFichiers de la Release v$VERSION :"
 gh release view "v$VERSION" --json assets -q '.assets[].name' || fin "Release v$VERSION introuvable."
@@ -97,5 +113,4 @@ gh release view "v$VERSION" --json assets -q '.assets[].name' || fin "Release v$
 # Version proposée par la page de téléchargement du site
 [[ -f "$SITE/src/lib/site.ts" ]] && sed -i '' "s/^export const TABLE_ANALYSE_VERSION = .*/export const TABLE_ANALYSE_VERSION = '$VERSION';/" "$SITE/src/lib/site.ts"
 
-[[ -n "$ECHECS" ]] && fin "Fabrications ratées (voir : gh run view $RUN_ID --log-failed) :\n$ECHECS"
 fin "Terminé (version $VERSION)." 0

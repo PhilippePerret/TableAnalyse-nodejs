@@ -33,9 +33,14 @@ gh release download "v$VERSION" -D "$TMP" -p '*.dmg' -p '*.exe' -p '*.AppImage' 
 
 ssh "$HEBERGEMENT" "mkdir -p '$DOSSIER'" || { echo "Hébergement injoignable." ; exit 1 }
 
+# Tous les fichiers de la version, sinon rien n'est déposé
 for EXT in dmg exe AppImage; do
-  SOURCE=("$TMP"/*.$EXT(N))
-  if [[ -z "$SOURCE" ]]; then echo "  (aucun fichier .$EXT)" ; continue ; fi
+  SOURCE=("$TMP"/*-$VERSION.$EXT(N))
+  [[ -n "$SOURCE" ]] || { echo "Fichier .$EXT de la version $VERSION absent : rien n'est déposé." ; exit 1 }
+done
+
+for EXT in dmg exe AppImage; do
+  SOURCE=("$TMP"/*-$VERSION.$EXT(N))
   echo "  Table Analyse.$EXT…"
   scp -q "$SOURCE[1]" "$HEBERGEMENT:$DOSSIER/.envoi.$EXT" \
     && ssh "$HEBERGEMENT" "mv -f '$DOSSIER/.envoi.$EXT' '$DOSSIER/Table Analyse.$EXT'" \
