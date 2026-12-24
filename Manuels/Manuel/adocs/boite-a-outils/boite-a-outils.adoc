@@ -1,4 +1,4 @@
 [[toolbox]]
 == La Boite à outils ==
 
-Voir dans le menu « Outils » les nombreux outils très pratiques que propose l'application.
+Voir dans le menu « Outils » les nombreux outils très pratiques que propose l’application.

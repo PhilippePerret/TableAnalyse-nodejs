@@ -1,7 +1,7 @@
 [[tags-types]]
 === **Tous les types de marques** ===
 
-On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique sur la table d'analyse.
+On choisit le type de marque grâce à un panneau qui s’ouvre dès qu’on clique sur la table d’analyse.
 
 
 
@@ -16,11 +16,11 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 .18+| image:images/marques/panneau-type-marque.png[Panneau du choix du type de marque, width=280]
 
 | <<tags-accord, Accord>>
-| Nom et nature de l'accord, en général au-dessus du système.
+| Nom et nature de l’accord, en général au-dessus du système.
 | image:images/marques/accord.png[width="40"]
 
 | <<tags-chiffrage, Harmonie>>
-| Chiffre romain indiquant la fonction de l'accord dans l'harmonie courante 
+| Chiffre romain indiquant la fonction de l’accord dans l’harmonie courante 
 | image:images/marques/chiffrage.png[width="40"]
 
 | <<tags-modulation, Modulation>>
@@ -36,7 +36,7 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 | image:images/marques/cadence-faureenne.png[]
 
 | <<tags-note, Type de note>>
-| Marque d'indiquant la nature mélodique d'une note sur la partition.
+| Marque indiquant la nature mélodique d’une note sur la partition.
 | image:images/marques/note-passage.png[width="80%"]
 
 | <<tags-form, Forme>>
@@ -44,11 +44,11 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 | image:images/marques/marque-forme-fin-de-partie-borne.svg[]
 
 | <<tags-motifs, Motif>>
-| Marque mettant en exergue un motif, une dispositif, etc. en le nommant.
+| Marque mettant en exergue un motif, un dispositif, etc., en le nommant.
 | image:images/marques/motif.png[width="80%"]
 
 | <<tags-note-degree, Degré de note>>
-| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
+| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l’accord.
 | image:images/marques/degre-note.png[]
 
 | <<tags-segment, Segment>>
@@ -56,11 +56,11 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 | image:images/marques/segment.png[width="80%"]
 
 | <<tags-image, Image>>
-| Pour insérer une image quelconque dans l'analyse de la partition.
+| Pour insérer une image quelconque dans l’analyse de la partition.
 | image:images/marques/image.png[width="80%"]
 
 | <<tags-text, Texte>>
-| Pour insérer un texte quelconque dans l'analyse de la partition.
+| Pour insérer un texte quelconque dans l’analyse de la partition.
 | image:images/marques/texte.png[width="80%"]
 
 | <<tags-note-text, Note de Texte>>
@@ -68,15 +68,15 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 | image:images/marques/note-de-texte.png[width="80%"]
 
 | <<tags-pedal, Pédale>>
-| Pour indiquer l'usage d'une pédage, sous le système.
+| Pour indiquer l’usage d’une pédale, sous le système.
 | image:images/marques/marque-pedale.png[]
 
 | <<tags-circle, Cercle>>
-| Simple cercle pour mettre une note ou des notes en exergue. Note : dans l'exemple ci-contre, les flèches font partie de l'analyse (voir <<tags-link, liaison de marque>>).
+| Simple cercle pour mettre une note ou des notes en exergue. Note : dans l’exemple ci-contre, les flèches font partie de l’analyse (voir <<tags-link, liaison de marque>>).
 | image:images/marques/cercle.png[]
 
 | <<tags-mep, Mise en page>>
-| Marques permettant de gérer la mise en page de l'analyse à l'export.
+| Marques permettant de gérer la mise en page de l’analyse à l’export.
 | image:images/marques/saut-de-page.png[]
 
 | <<tags-extrait, Extrait de partition>>
@@ -84,13 +84,13 @@ On choisit le type de marque grâce à un panneau qui s'ouvre dès qu'on clique 
 | image:images/marques/extrait.png[width="100%"]
 
 | <<tags-cadre, Cadre>>
-| Ajout d'un cadre autour d'une partie de la partition.
+| Ajout d’un cadre autour d’une partie de la partition.
 | image:images/marques/cadre.png[]
 
 |===
 
 
 
-NOTE: Au début de l'utilisation de la table, on aura peut-être tendance à trop ouvrir involontairement ce panneau des types de marque en voulant par exemple désélectionner une marque ou fermer un panneau justement. Si ce réflexe devient trop gênant, on peut régler dans les <<prefs, préférences>> que c'est un double-clic sur la table qui ouvrira ce panneau plutôt qu'un simple click, comme c'est le cas par défaut.
+NOTE: Au début de l’utilisation de la table, on aura peut-être tendance à trop ouvrir involontairement ce panneau des types de marque en voulant par exemple désélectionner une marque ou fermer un panneau justement. Si ce réflexe devient trop gênant, on peut régler dans les <<prefs, préférences>> que c’est un doubleclic sur la table qui ouvrira ce panneau plutôt qu’un simple clic, comme c’est le cas par défaut.
 
-NOTE: Pour accélérer la pose des marques, on peut __bloquer__ un type (menu « Marques > Bloquer le type à … > ... ») et poser toutes les marques de ce type d'un coup. Par exemple, on peut poser toutes les marques d'accord d'un coup par ce biais, ce qui accélère considérablement l'analyse. Voir la description dans les <<best-practices, bonnes pratiques>>.
+NOTE: Pour accélérer la pose des marques, on peut __bloquer__ un type (menu « Marques > Bloquer le type à … > ... ») et poser toutes les marques de ce type d’un coup. Par exemple, on peut poser toutes les marques d’accord d’un coup par ce biais, ce qui accélère considérablement l’analyse. Voir la description dans les <<best-practices, bonnes pratiques>>.

@@ -1,15 +1,15 @@
 [[tags-extrait]]
 ==== Extrait de partition ====
 
-L'extrait de partition est très puissant dans **__Table d’Analyse__** pour en tirer des extraits.
+L’extrait de partition est très puissant dans **__Table d’Analyse__** pour en tirer des extraits.
 
 * demandez le type marque « Extrait de partition »
-* définissez les mesures à extraire (qu'elles soient sur le même système ou pas), qu'elles soient continues ou discontinues (`x-y,z`),
-* retouchez l'image pour l'affiner (en déplaçant les blocs de l'image à la souris),
+* définissez les mesures à extraire (qu’elles soient sur le même système ou pas), qu’elles soient continues ou discontinues (`x-y,z`),
+* retouchez l’image pour l’affiner (en déplaçant les blocs de l’image à la souris),
 * masquez les éléments à ne pas voir (en cliquant sur « Masque blanc »),
-* produisez l'extrait,
+* produisez l’extrait,
 * dimensionnez-le comme voulu.
 
-===== Et si je n'y arrive toujours pas ? =====
+===== Et si je n’y arrive toujours pas ? =====
 
-S'il est vraiment impossible de tirer un extrait de votre partition, il vous reste la possible de l'écrire en code MUS pour <<partition-rapide, le produire vous-même>>.
+S’il est vraiment impossible de tirer un extrait de votre partition, il vous reste la possible de l’écrire en code MUS pour <<partition-rapide, le produire vous-même>>.

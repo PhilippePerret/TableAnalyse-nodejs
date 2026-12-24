@@ -1,29 +1,29 @@
 [[prefs]]
 == Préférences ==
 
-Les « préférences » de l'application permettent de régler un grand nombre de paramètres de l'application pour lui affecter des valeurs par défaut, depuis le comportement de la souris jusqu'à la notation de l'analyse (italienne ou batave) en passant par tous les aspects par défaut des <<tags, marques>> ou des <<systems, systèmes>>.
+Les « préférences » de l’application permettent de régler un grand nombre de paramètres de l’application pour lui affecter des valeurs par défaut, depuis le comportement de la souris jusqu’à la notation de l’analyse (italienne ou batave) en passant par tous les aspects par défaut des <<tags, marques>> ou des <<systems, systèmes>>.
 
-Vous ouvrez le panneau des préférences en jouant ⌘+virgule sur MacOS (Ctrl+, sous Windows et Linux) ou en choissant le menu « Analyse > Préférences… ».
+Vous ouvrez le panneau des préférences en jouant ⌘+virgule sur macOS (Ctrl+, sous Windows et Linux) ou en choisissant le menu « Analyse > Préférences… ».
 
 Vous ouvrez alors un panneau qui contient ces éléments (certaines variantes peuvent exister entre votre version et celle de ce manuel).
 
-Les préférences de **__Table d’Analyse__** présentent une particularité par rapport à la plupart des applications : on peut y définir les valeurs qui seront communes à toutes les analyses, mais aussi __fixer__ certains réglages (ceux qu'on veut) pour l'analyse courante, quand c'est utile. Pour __fixer__ un réglage différent pour l'analyse courante, réglez-le puis cochez la case présentant un cadenas avec « Analyse ».
+Les préférences de **__Table d’Analyse__** présentent une particularité par rapport à la plupart des applications : on peut y définir les valeurs qui seront communes à toutes les analyses, mais aussi __fixer__ certains réglages (ceux qu’on veut) pour l’analyse courante, quand c’est utile. Pour __fixer__ un réglage différent pour l’analyse courante, réglez-le puis cochez la case présentant un cadenas avec « Analyse ».
 
 [[prefs-analyse-ou-appli]]
-=== Préférences d'application ou d'analyse ===
+=== Préférences d’application ou d’analyse ===
 
-Dans les préférences de l'application (`⌘ + ,` — ou `Ctrl` sous Windows), il faut faire une différence entre les **préférences de l'application** et les **préférences de l'analyse**.
+Dans les préférences de l’application (`⌘ + ,` — ou `Ctrl` sous Windows), il faut faire une différence entre les **préférences de l’application** et les **préférences de l’analyse**.
 
 [cols="1,1"]
 |====
-^| **Préférences de l'application**
-^| **Préférences de l'analyse**
+^| **Préférences de l’application**
+^| **Préférences de l’analyse**
 
-| Une préférence s'applique à l'application __donc aussi à toutes les analyses__ si le bouton image:images/pictos/pref-lock-analyse-off.png[] est décoché (grisé).
-| Une préférence s'applique à l'analyse __et seulement à l'analyse courante__ si l'on enclenche le bouton image:images/pictos/pref-lock-analyse-on.png[]. Les autres analyses conserveront les valeurs par défaut.
+| Une préférence s’applique à l’application __donc aussi à toutes les analyses__ si le bouton image:images/pictos/pref-lock-analyse-off.png[] est décoché (grisé).
+| Une préférence s’applique à l’analyse __et seulement à l’analyse courante__ si l’on enclenche le bouton image:images/pictos/pref-lock-analyse-on.png[]. Les autres analyses conserveront les valeurs par défaut.
 
-| C'est le cas par exemple du format de fichier d'aide à ouvrir de préférence.
-| C'est le cas par exemple et typiquement pour la sauvegarde automatique ou l'entrée des notes dans la notation batave.
+| C’est le cas par exemple du format de fichier d’aide à ouvrir de préférence.
+| C’est le cas par exemple et typiquement pour la sauvegarde automatique ou l’entrée des notes dans la notation batave.
 |====
 
 [[prefs-liste-parametres]]
@@ -35,27 +35,27 @@ Dans les préférences de l'application (`⌘ + ,` — ou `Ctrl` sous Windows), 
 
 2+| **Général**
 | __Sauvegarde automatique__
-| Cochée, la sauvegarde de l'analyse se fait automatiquement. Décochée, vous devez enregistrer manuellement l'analyse.
+| Cochée, la sauvegarde de l’analyse se fait automatiquement. Décochée, vous devez enregistrer manuellement l’analyse.
 
-| [[prefs-analyse-theme]]__Aspect de l'analyse__
-| Définit comment l'analyse doit s'afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que __clair de gris__ mais plus clair que __commun__). En mode « Gris » ou « Clair de gris », on peut __sortir__ la marque de ce mode grâce à l'item « Sortir du mode gris » de son <<tags-contextual, menu contextuel>>.
+| [[prefs-analyse-theme]]__Aspect de l’analyse__
+| Définit comment l’analyse doit s’afficher de façon générale. On trouve les thèmes « Clair de gris » (gris très clair), « Commun » (aucune atténuation), « Discret » (qui diminue la taille des marques et le affiche un peu grisées) ou encore « Gris » (plus foncé que __clair de gris__ mais plus clair que __commun__). En mode « Gris » ou « Clair de gris », on peut __sortir__ la marque de ce mode grâce à l’item « Sortir du mode gris » de son <<tags-contextual, menu contextuel>>.
 
 | __Mise à jour automatique__
-| Si cette case est cochée, l'application vérifie automatiquement si elle est à jour et vous propose, le cas échéant, d'actualiser sa version (cf. ci-dessous).
+| Si cette case est cochée, l’application vérifie automatiquement si elle est à jour et vous propose, le cas échéant, d’actualiser sa version (cf. ci-dessous).
 | __Vérifier la version__
 | Vous pouvez forcer la vérification de la version de votre application en cliquant sur ce bouton. Si une version plus récente existe, le bouton ci-dessous se débloquera.
 | __Actualiser maintenant__
-| Cliquez sur ce bouton pour actualiser votre application (c'est-à-dire télécharger la nouvelle version). Pour débloquer ce bouton, vous devez cliquer sur le bouton « Vérifier la version ».
+| Cliquez sur ce bouton pour actualiser votre application (c’est-à-dire télécharger la nouvelle version). Pour débloquer ce bouton, vous devez cliquer sur le bouton « Vérifier la version ».
 
 | __Aide `⌘ + ⇧ + h`__ 
-| Détermine le format du fichier à ouvrir quand vous jouez le raccourci pour ouvrir l'aide. Trois formats sont disponibles : `HTML`, `PDF` et `ePub`.
+| Détermine le format du fichier à ouvrir quand vous jouez le raccourci pour ouvrir l’aide. Trois formats sont disponibles : `HTML`, `PDF` et `ePub`.
 
 2+| [[pref-marques]]**Marques**
-| [[pref-create-tag]]__Création d'une nouvelle marque__
-| Définit la façon de créer une marque sur la table, par **simple clic** ou **double-clic** de souris. Si vous êtes une utilisatrice ou un utilisateur habitué(e) à cliquer sur un plan de travail pour désélectionner des éléments ou fermer une fenêtre flottante, le __simple clic__ pour créer la marque vous gênera dans le sens où il vous faudra fermer chaque fois le panneau des types qui s'ouvrira. Dans ce cas, préférez la création par double-clic de souris sur la table d'analyse.
+| [[pref-create-tag]]__Création d’une nouvelle marque__
+| Définit la façon de créer une marque sur la table, par **simple clic** ou **doubleclic** de souris. Si vous êtes une utilisatrice ou un utilisateur habitué(e) à cliquer sur un plan de travail pour désélectionner des éléments ou fermer une fenêtre flottante, le __simple clic__ pour créer la marque vous gênera dans le sens où il vous faudra fermer chaque fois le panneau des types qui s’ouvrira. Dans ce cas, préférez la création par doubleclic de souris sur la table d’analyse.
 
 | [[pref-default-harmonies]]__Valeurs par défaut des harmonies__
-| Liste des harmonies pour les valeurs suggérées. Notez qu'elle peut être propre à chaque analyse.
+| Liste des harmonies pour les valeurs suggérées. Notez qu’elle peut être propre à chaque analyse.
 
 | [[pref-tag-suggestion]]__Suggestions__
 | Les trois modes pour suggérer les valeurs : par menu, par panneau latéral ou pas de suggestions du tout (choisissez chaque mode pour en voir le résultat et choisir celui qui vous convient).
@@ -64,25 +64,25 @@ Dans les préférences de l'application (`⌘ + ,` — ou `Ctrl` sous Windows), 
 2+| **Notation des accords**
 
 | __Saisie des notes__
-| Définit la façon dont seront tapées les notes, soit en version italienne (Do, Ré, Mi…), soit en notation batave (A, B, C…). Ce paramètre n'a **aucun impact** sur l'écriture des notes sur la table d'analyse.
+| Définit la façon dont seront tapées les notes, soit en version italienne (Do, Ré, Mi…), soit en notation batave (A, B, C…). Ce paramètre n’a **aucun impact** sur l’écriture des notes sur la table d’analyse.
 
 | __Affichage des notes__
-| Définit la façon dont les notes seront marquées sur la partition pour l'analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n'a **aucun impact** sur la façon dont sont entrées (définies) les notes dans leur boite d'édition.
+| Définit la façon dont les notes seront marquées sur la partition pour l’analyse, soit en notation italienne (Do, Ré, Mi…) soit en notation batave (A, B, C…). Ce paramètre n’a **aucun impact** sur la façon dont sont entrées (définies) les notes dans leur boite d’édition.
 
 | __Préfixe dans texte__
-| Pour qu'il n'y ait pas de confusion dans les textes entre un « A » qui serait la lettre « A » et un « A » qui serait un accord (ou une note en minuscule), on ajoute un préfixe devant la lettre qui sera une note (« _A »). Vous pouvez choisir avec ce menu le préfixe à utiliser.
+| Pour qu’il n’y ait pas de confusion dans les textes entre un « A » qui serait la lettre « A » et un « A » qui serait un accord (ou une note en minuscule), on ajoute un préfixe devant la lettre qui sera une note (« _A »). Vous pouvez choisir avec ce menu le préfixe à utiliser.
 
 | [[prefs-chords-convention]]__Convention accords__
-| Le concepteur a permis de choisir une autre convention qui s'impose malheureusement, bien qu'il soit définitivement contre l'emploi des minuscules pour désigner des accords mineurs (« ii » = « II » mineur) — pourquoi ce régime de faveur pour ces accords-là alors 1) qu'il existe des accords de toute nature, quinte diminuée, quinte augmentés, sixte augmentée, 7^e^ de dominante etc. et 2) qu'il considère qu'un musicien(ne) bien formé(e) doit connaitre le genre d'un accord de tel degré dans telle ou telle tonalité, sans béquille de ce genre.
+| Le concepteur a permis de choisir une autre convention qui s’impose malheureusement, bien qu’il soit définitivement contre l’emploi des minuscules pour désigner des accords mineurs (« ii » = « II » mineur) — pourquoi ce régime de faveur pour ces accords-là alors 1) qu’il existe des accords de toute nature, quinte diminuée, quinte augmentés, sixte augmentée, 7^e^ de dominante, etc. et 2) qu’il considère qu’un musicien(ne) bien formé(e) doit connaitre le genre d’un accord de tel degré dans telle ou telle tonalité, sans béquille de ce genre.
 
 2+| [[prefs-magnet-tag]]**Grille et alignement**
-2+| __Il est question dans cette partie de tout ce qui concerne l'alignement des marques, pour obtenir l'aspect le plus esthétique possible très rapidement.__
+2+| __Il est question dans cette partie de tout ce qui concerne l’alignement des marques, pour obtenir l’aspect le plus esthétique possible très rapidement.__
 
 | __Alignement par type__ 
 | Si cette case est cochée, les marques de même type sont automatiquement alignées.
 
 | __Magnétisation__
-| Étendue de la magnétisation. Si une marque est proche de la hauteur d'une autre de moins que cette valeur, elle sera automatiquement alignée si la préférence __Alignement par type__ est cochée.
+| Étendue de la magnétisation. Si une marque est proche de la hauteur d’une autre de moins que cette valeur, elle sera automatiquement alignée si la préférence __Alignement par type__ est cochée.
 
 | __Pas horizontal de la grille__
 | Lorsque la grille est affichée (et donc activée) grâce aux options, les marques peuvent se déplacer horizontalement de cette valeur.
@@ -93,126 +93,155 @@ Dans les préférences de l'application (`⌘ + ,` — ou `Ctrl` sous Windows), 
 
 2+| **Commande vocale**
 | [[prefs-comvoc]]__Micro__
-| Définit si le micro est ouvert lorsque l'on active la commande vocale. Cocher la case « ouvert à l'activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le 
+| Définit si le micro est ouvert lorsque l’on active la commande vocale. Cocher la case « ouvert à l’activation » si vous souhaitez que le micro soit ouvert quand vous activez la commande vocale. Sinon, décochez-le 
 
 | __Délai entre parties__
-| Temps minimal, en seconde, pour considérer que la commande ou le mot de la commande est achevée. Si la valeur est de 3 secondes, l'application attendra 3 secondes de silence avant de considérer que la commande est énoncée et qu'il faut l'exécuter.
+| Temps minimal, en seconde, pour considérer que la commande ou le mot de la commande est achevée. Si la valeur est de 3 secondes, l’application attendra 3 secondes de silence avant de considérer que la commande est énoncée et qu’il faut l’exécuter.
 
 2+| **Numéros de mesure**
 2+| __Cette section traite de tout ce qui concerne les numéros de mesure.__
 
 | __Distance système ←→ numéros__
-| Pour régler la place sous le système, pour y poser les marques d'harmonie, les degrés harmoniques.
+| Pour régler la place sous le système, pour y poser les marques d’harmonie, les degrés harmoniques.
 
 | __Distance numéros ←→ système suivant__
 | Pour régler la distance qui va donc se trouver au-dessus du système pour poser le nom des accords (ou les segments et autres textes explicatifs)
 
 | __Taille__
-| Comme son nom l'indique on peut définir ici la grosseur, à l'affichage et à l'exportation, des numéros de mesure sur la partition.
+| Comme son nom l’indique on peut définir ici la grosseur, à l’affichage et à l’exportation, des numéros de mesure sur la partition.
 
 | __Couleur__
 | Couleur héxadécimale des numéros de mesure. Vous pouvez utiliser un service comme https://htmlcolorcodes.com/fr/[Code couleur HTML] pour trouver votre couleur.
 
 | __Écriture dans textes__
-| Détermine comment les mesures seront écrites quand des variables y font référence par exemple. Par exemple, si le texte contient `c'est {mesure(sensible)} qu'on trouve la sensible` et que le choix « mes. 12 » est fait ici, le texte sera transformé en « c'est mes. 113 qu'on trouve la sensible. »
+| Détermine comment les mesures seront écrites quand des variables y font référence par exemple. Par exemple, si le texte contient `c'est {mesure(sensible)} qu'on trouve la sensible` et que le choix « mes. 12 » est fait ici, le texte sera transformé en « c'est mes. 113 qu’on trouve la sensible. »
+
+
+
 
 2+| [[pref-reglette]]**Réglette des accords et harmonies**
 | __Réglette des accords__
-| Menu pour choisir la position de la réglette des accords. Si « Ne pas afficher » est choisi, la réglette n'est pas affichée
+| Menu pour choisir la position de la réglette des accords. Si « Ne pas afficher » est choisi, la réglette n’est pas affichée
 | __Réglette des harmonies__
-| Menu pour choisir la position de la réglette des harmonies. Si la valeur est la même que pour les accords, accords et harmonies sont mis dans la même réglette. Si « Ne pas afficher » est choisi, la réglette n'est pas affichée
+| Menu pour choisir la position de la réglette des harmonies. Si la valeur est la même que pour les accords, accords et harmonies sont mis dans la même réglette. Si « Ne pas afficher » est choisi, la réglette n’est pas affichée
 | __Réglette escamotable__
-| Si cochée, la réglette se masque dès qu'on ne la survole plus et apparait dès que la souris approche du bord où elle est placée (gauche, bas ou droite).
+| Si cochée, la réglette se masque dès qu’on ne la survole plus et apparait dès que la souris approche du bord où elle est placée (gauche, bas ou droite).
 | __Aspect__
 | Pour avoir une réglette sombre (bien visible) ou claire (discrète).
 | __Transparence__
 | Pour régler la transparence de la réglette.
 | __Taille des marques__
-| Réglage de la taille des marques sur la réglette. __Notez qu'il s'agit bien de la taille des marques sur la réglette seulement, pas sur l'analyse. Pour l'analyse, voir le paramètres ci-dessus, dans « Taille des marques ».__
+| Réglage de la taille des marques sur la réglette. __Notez qu’il s’agit bien de la taille des marques sur la réglette seulement, pas sur l’analyse. Pour l’analyse, voir les paramètres ci-dessus, dans « Taille des marques ».__
 | __Emploi minimal (%)__
-| Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu'on puisse la trouver dans la réglette.
+| Afin de ne pas engorger les réglettes, on peut définir un nombre de répétitions minimales de la marque avant qu’on puisse la trouver dans la réglette.
+
+
+
 
 2+| [[prefs-systems-distance]]**Systèmes**
 2+| Grosse section des paramètres gérant les systèmes, donc les ensembles de portées.
 
 | __Verrouiller les systèmes__
-| Afin de <<tags-pose, poser les marques>> plus confortablement, les systèmes sont verrouillés par défaut (on nen peut pas les bouger). On peut cependant les déverrouiller ponctuellement pour les ajuster.
+| Afin de <<tags-pose, poser les marques>> plus confortablement, les systèmes sont verrouillés par défaut (on ne peut pas les bouger). On peut cependant les déverrouiller ponctuellement pour les ajuster.
 
 | __Largeur des systèmes__
 | Définit la largeur total que prendront les systèmes. Le régler en fonction de votre écran.
 
 | __Hauteur premier système__
-| Définit l'espace à laisser tout en haut, avant le premier système. Il peut permettre d'ajouter le titre de l'œuvre, le compositeur, etc.
+| Définit l’espace à laisser tout en haut, avant le premier système. Il peut permettre d’ajouter le titre de l’œuvre, le compositeur, etc.
 
 | __Distance entre systèmes__
-| Définit la distance entre chaque système. [.small]#Attention, cette mesure se fait par rapport à l'image et non pas par rapport à la note la plus haute ou la première ligne de la première portée. D'où la nécessité de bien découper les iamges.#
+| Définit la distance entre chaque système. [.small]#Attention, cette mesure se fait par rapport à l’image et non pas par rapport à la note la plus haute ou la première ligne de la première portée. D'où la nécessité de bien découper les images.#
 
 | __Blanc maximal (table)__
-| Permet de ne jamais trop espacer les systèmes sur la table d'analyse (i.e. ce paramètre n'a aucun impact sur la sortie)
+| Permet de ne jamais trop espacer les systèmes sur la table d’analyse (i.e. ce paramètre n’a aucun impact sur la sortie)
 
 | __Blanc maximal (export)__
-| À l'export, tous les « blancs » sont réduits au maximum pour ne pas laisser de « trous » dans les documents. La hauteur maximale de « trou » tolérée est définie par cette valeur.
+| À l’export, tous les « blancs » sont réduits au maximum pour ne pas laisser de « trous » dans les documents. La hauteur maximale de « trou » tolérée est définie par cette valeur.
+
+
+
 
 2+|[[pref-tags-size]]**Taille des marques**
-2+| __Comme son nom l'indique, cette section permet de définir la taille par défaut de toutes les marques.__
+2+| __Comme son nom l’indique, cette section permet de définir la taille par défaut de toutes les marques.__
 |
 | Les libellés des préférences nous semblent assez explicatifs ici pour ne pas avoir à les détailler.
 
+
+
+
+
 2+| [[prefs-forme]]**Forme**
-2+| __Préférences concernant la forme, la structure de la pièce et sa construction sur la table d'analyse ainsi que l'aspect des marques au cours de la partition.
+2+| __Préférences concernant la forme, la structure de la pièce et sa construction sur la table d’analyse ainsi que l’aspect des marques au cours de la partition.
 
 | __Hauteur marques « Partie »__
-| Définit à quelle hauteur les marques de __Parties__ vont s'afficher par défaut. Si ce sont des portions type « cadres », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
+| Définit à quelle hauteur les marques de __Parties__ vont s’afficher par défaut. Si ce sont des portions type « cadres », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
 | __Hauteur marques « Section »__
-| Définit à quelle hauteur les marques de __Section__ vont s'afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
+| Définit à quelle hauteur les marques de __Section__ vont s’afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
 | __Hauteur marques « Segment »__
-| Définit à quelle hauteur des marques de __Segment__ vont s'afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
+| Définit à quelle hauteur des marques de __Segment__ vont s’afficher par défaut. Si ce sont des portions type « cadre », il est toujours possible de les déplacer ensuite. Seules les types « borne » restent toujours en place.
 | __Construction de la forme__
-| Détermine si la forme doit être construite avant l'analyse ou après. Notez qu'une fois construite, elle se construit toujours au même endroit ensuite. Pour la construire ailleurs, il faut détruire la construction présente.
+| Détermine si la forme doit être construite avant l’analyse ou après. Notez qu’une fois construite, elle se construit toujours au même endroit ensuite. Pour la construire ailleurs, il faut détruire la construction présente.
+
+
+
 
 2+| [[prefs-long-texts]]**Textes longs**
-2+| On peut régler dans cette partie l'aspect général des longs textes. Le propriétés sont suffisamment connues pour ne pas avoir à toutes les détailler.
+2+| On peut régler dans cette partie l’aspect général des longs textes. Les propriétés sont suffisamment connues pour ne pas avoir à toutes les détailler.
 | __Gouttière__
-| C'est l'espace horizontal entre deux colonnes.
-| __Césures__ | Concene les coupure des mots en fin de phrase. Souvent pour un meilleur aspect, il vaut mieux les décider manuellement.
+| C’est l’espace horizontal entre deux colonnes.
+| __Césures__ | Concene les coupures des mots en fin de phrase. Souvent pour un meilleur aspect, il vaut mieux les décider manuellement.
 | __Veuves et orphelines__ | Ligne qui se retrouve seule en haut (veuves) ou en bas (orphelines) de page.
-| __Traits__ | Détemine l'aspect du trait autour du texte, au besoin. Les marges permettent alors de définir la distance entre le texte et les traits.
+| __Traits__ | Détemine l’aspect du trait autour du texte, au besoin. Les marges permettent alors de définir la distance entre le texte et les traits.
+
+
+
 
 2+| **Mise en page**
-2+| __Préférence concernant l'aspect des titres sur la table et lors de l'exportation en PDF ou en SVG.
-2+| On peut régler dans cette partie les marques de type « Mise en forme » qui permettent d'écrire des titres sur la table d'analyse.
+2+| __Préférence concernant l’aspect des titres sur la table et lors de l’exportation en PDF ou en SVG.
+2+| On peut régler dans cette partie les marques de type « Mise en forme » qui permettent d’écrire des titres sur la table d’analyse.
 
-| Police        | Police utilisée pour écrire le titre. ELle doit exister sur le système d'exploitation.
+| Police        | Police utilisée pour écrire le titre. ELle doit exister sur le système d’exploitation.
 | Taille        | La grosseur à donner au titre.
-| Espace avant  | Espace blanc laissé au-dessus du titre, mais seulement à l'export en PDF ou SVG, pas sur la table d'analyse.
-| Espace après  | Espace blanc laissé au-dessous du titre, mais seulement à l'export en PDF ou SVG, pas sur la table d'analyse.
+| Espace avant  | Espace blanc laissé au-dessus du titre, mais seulement à l’export en PDF ou SVG, pas sur la table d’analyse.
+| Espace après  | Espace blanc laissé au-dessous du titre, mais seulement à l’export en PDF ou SVG, pas sur la table d’analyse.
+
+
+
 
 2+| **Traits**
-2+| __Préférences concernant tous les traits utilisables pour l'analyse, trait de cercle, trait de cadre simple, trait de cellule musicale, de cadre de texte, de cadre de motif, trait de segment, trait d'emprunt, trait de cadence, contour du type de note, trait de portion cadre, bordure de numéro de mesure et cercle autour de lettre dans une « note de texte ».__
+2+| __Préférences concernant tous les traits utilisables pour l’analyse, trait de cercle, trait de cadre simple, trait de cellule musicale, de cadre de texte, de cadre de motif, trait de segment, trait d’emprunt, trait de cadence, contour du type de note, trait de portion cadre, bordure de numéro de mesure et cercle autour de lettre dans une « note de texte ».__
 | __Épaisseur__   | Concerne la taille du bord, en épaisseur, en pixels. La valeur peut être ajustée ensuite ponctuellement.
 | __Intensité__   | Valeur de 0 à 100 permettant de définir précisément la « teinte » par défaut du trait, de 0 (blanc) à 100 (noir intense). La valeur peut être ajustée ensuite ponctuellement.
+
+
+
 
 2+| [[prefs-couleurs]]**Couleurs**
 2+| __Préférences pour régler la couleur de tous les éléments coloriables__
 2+| Lorsque des éléments sont mis en couleur, il ne faut pas oublier + 
-– d'activer l'option « Options > Version couleur » pour voir l'analyse en couleur +
-– de cocher la case « Export en couleur » dans le panneau de l'export pour que ces couleurs soient exportées si on le désire.
+– d’activer l’option « Options > Version couleur » pour voir l’analyse en couleur +
+– de cocher la case « Export en couleur » dans le panneau de l’export pour que ces couleurs soient exportées si l’on le désire.
 
-2+| **Fenêtre à l'ouverture**
-2+| __Pour définir le comportement de la fenêtre de la table d'analyse__
+
+
+
+2+| [[prefs-scroll-fin]]**Fenêtre**
+2+| __Pour définir le comportement de la fenêtre de la table d’analyse__
 | __Largeur de la fenêtre__
-| Pour définir explicitement la taille de la fenêtre quand on ouvre la table d'analyse. Par défaut (vide), la taille sera ajustée à la partition, à la largeur des systèmes. On peut appliquer la largeur actuelle en cliquant sur le bouton « Largeur actuelle ».
+| Pour définir explicitement la taille de la fenêtre quand on ouvre la table d’analyse. Par défaut (vide), la taille sera ajustée à la partition, à la largeur des systèmes. On peut appliquer la largeur actuelle en cliquant sur le bouton « Largeur actuelle ».
 | __Hauteur de la fenêtre__
-| Pour définir explicitement la hauteur de la fenêtre quand on ouvre la table d'analyse. Par défaut (vide), il n'y a pas de taille définie, c'est la taille « naturelle » qui est utilisées. On peut appliquer la hateur actuelle en cliquant sur le bouton « Hauteur actuelle ».
+| Pour définir explicitement la hauteur de la fenêtre quand on ouvre la table d’analyse. Par défaut (vide), il n’y a pas de taille définie, c’est la taille « naturelle » qui est utilisée. On peut appliquer la hauteur actuelle en cliquant sur le bouton « Hauteur actuelle ».
 | __Scroll__
-| On peut définir un scroll à appliquer à l'ouverture. On peut prendre la valeur actuelle en cliquant sur le bouton « Scroll actuel ».
+| On peut définir un scroll à appliquer à l’ouverture. On peut prendre la valeur actuelle en cliquant sur le bouton « Scroll actuel ».
+| __Défilement doux__ | Réglez le pas désiré lorsque vous faites `⌘ + ⌥ + ↑/↓` pour faire défiler la fenêtre de façon fine.
 
 2+| **Animation**
-2+| __Préférences pour tout ce qui relève de l'animation__
-| __Lancer à l'ouverture__
-| Si cette case est cochée, à l'ouverture de la table, l'animation se mettra toujours en action.
-| __Tempo de l'animation__
-| Définissez ici, par défaut, le rythme d'avancée de l'animation. Notez que cette valeur ne tient aucun compte de la métrique de la pièce analysée ou de son tempo indiqué. C'est juste une vitesse.
+2+| __Préférences pour tout ce qui relève de l’animation__
+| __Lancer à l’ouverture__
+| Si cette case est cochée, à l’ouverture de la table, l’animation se mettra toujours en action.
+| __Tempo de l’animation__
+| Définissez ici, par défaut, le rythme d’avancée de l’animation. Notez que cette valeur ne tient aucun compte de la métrique de la pièce analysée ou de son tempo indiqué. C’est juste une vitesse.
 
 |====
 

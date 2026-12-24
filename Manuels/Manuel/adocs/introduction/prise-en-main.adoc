@@ -1,43 +1,43 @@
 [[prise-en-main]]
-== Prise en main de l'application ==
+== Prise en main de l’application ==
 
 === Prérequis ===
 
-Vous pouvez télécharger l'app **__Table d’Analyse__** sur sa https://www.analyse-musicale.fr/table-analyse/[page de téléchargement^]. Il existe une version macOS, une version Windows et une version Unix.
+Vous pouvez télécharger l’app **__Table d’Analyse__** sur sa https://www.analyse-musicale.fr/table-analyse/[page de téléchargement^]. Il existe une version macOS, une version Windows et une version Unix.
 
-Débloquer l'application, sur MacOS avec le code fourni et sous Windows en la sortant de sa quarantaine dans votre antivirus.
+Débloquer l’application, sur macOS avec le code fourni et sous Windows en la sortant de sa quarantaine dans votre antivirus.
 
-À l'ouverture de l'application **__Table d’Analyse__**, aucune analyse n'est ouverte, il faut donc la créer.
+À l’ouverture de l’application **__Table d’Analyse__**, aucune analyse n’est ouverte, il faut donc la créer.
 
-Vous pouvez commencer par **choisir la langue** de l'interface dans le menu « Analyse > Langue > ... ». Si votre langue s'y trouve, choisissez-la.
+Vous pouvez commencer par **choisir la langue** de l’interface dans le menu « Analyse > Langue > ... ». Si votre langue s’y trouve, choisissez-la.
 
-// Note-lien vers la vidéo de prise en main si on préfère "voir"
+// Note-lien vers la vidéo de prise en main si l'on préfère "voir"
 
-Pour ce faire, vous avez juste besoin d'une partition au format PDF, c'est tout.
+Pour ce faire, vous avez juste besoin d’une partition au format PDF, c’est tout.
 
-NOTE: Vous pouvez télécharger rapidement une partition depuis la pages des https://www.analyse-musicale.fr/jeudis-analyse/[**Jeudis de l'analyse**^], en cliquant sur une session et en suivant le lien vers la partition étudiée.
+NOTE: Vous pouvez télécharger rapidement une partition depuis la page des https://www.analyse-musicale.fr/jeudis-analyse/[**Jeudis de l’analyse**^], en cliquant sur une session et en suivant le lien vers la partition étudiée.
 
-=== Création de l'analyse ===
+=== Création de l’analyse ===
 
-Ensuite, **créez l'analyse** en choisissant le menu « Analyse > Nouvelle analyse… » ou en jouant le raccourci traditionnel ⌘+n (Ctrl+n sous Windows).
+Ensuite, **créez l’analyse** en choisissant le menu « Analyse > Nouvelle analyse… » ou en jouant le raccourci traditionnel ⌘+n (Ctrl+n sous Windows).
 
-L'application vous demande alors de **choisir le dossier** dans lequel vous voulez placer cette analyse (son dossier). Choisissez une emplacement judicieux, dans `Documents` ou dans `Musique/Analyses` par exemple.
+L’application vous demande alors de **choisir le dossier** dans lequel vous voulez placer cette analyse (son dossier). Choisissez un emplacement judicieux, dans `Documents` ou dans `Musique/Analyses` par exemple.
 
-Vous devez ensuite définir **l'identifiant de cette analyse**, c'est-à-dire le nom du dossier qui sera créé dans le dossier/répertoire choisi précédemment. Ce nom ne doit comporter aucune espace et seulement des lettres a à z, des tirets et des traits plats.
+Vous devez ensuite définir **l’identifiant de cette analyse**, c’est-à-dire le nom du dossier qui sera créé dans le dossier/répertoire choisi précédemment. Ce nom ne doit comporter aucune espace et seulement des lettres a à z, des tirets et des traits plats.
 
-Vous pouvez ensuite choisir dès à présent **la partition de la pièce**, si vous l'avez chargée, afin qu'elle soit préparée pour l'application. La __préparation__ consiste 1) à la découper en systèmes, pour les écarter afin de permettre l'écriture de l'analyse et 2) à numéroter les mesures.
+Vous pouvez ensuite choisir dès à présent **la partition de la pièce**, si vous l’avez chargée, afin qu’elle soit préparée pour l’application. La __préparation__ consiste 1) à la découper en systèmes, pour les écarter afin de permettre l’écriture de l’analyse et 2) à numéroter les mesures.
 
 NOTE: Pour un bon numérotage des mesures, assurez-vous de faire le bon choix, de distinguer une partition qui commence par une __anacrouse__ (une ou quelques notes avant la première mesure) ou par une vraie mesure entière (si vous avez un doute, regardez comment cette partition est numérotée).
 
-=== Préparation de l'analyse ===
+=== Préparation de l’analyse ===
 
-Une fois ces informations acquises, l'application se charge de **découper la partition** et de **numéroter ses mesures**. C'est une opération qui, manuellement, vous aurez pris de une demi-heure à une heure pour une pièce longue…
+Une fois ces informations acquises, l’application se charge de **découper la partition** et de **numéroter ses mesures**. C’est une opération qui, manuellement, vous aurez pris de une demi-heure à une heure pour une pièce longue…
 
-Un petit __nettoyage__ peut être requis parfois, pour supprimer des systèmes des marques ou des « taches » intempestives. Nous vous conseillons de <<systems-preparation, le faire>> avant de commencer l'analyse, car une réduction des systèmes en hauteur pourrait poser problème plus tard (aucun problème si vous ne modifer pas cette hauteur).
+Un petit __nettoyage__ peut être requis parfois, pour supprimer des systèmes des marques ou des « taches » intempestives. Nous vous conseillons de <<systems-preparation, le faire>> avant de commencer l’analyse, car une réduction des systèmes en hauteur pourrait poser problème plus tard (aucun problème si vous ne modifiez pas cette hauteur).
 
-Vous êtes prêt ou prête, à présent, à **procéder à l'analyse de la pièce**.
+Vous êtes prêt ou prête, à présent, à **procéder à l’analyse de la pièce**.
 
-Ce que nous appelons « analyse », ici, consiste principalement à **poser des « <<tags, marques>>** au-dessus et au-dessous des systèmes qui ont été répartis, à <<prefs-systems-distance, distance suffisante>> sur la table d'analyse. Mais ces marques permettent aussi de poser tes <<tags-text, textes beaucoup plus longs>>. Elles permettent, en d'autres termes, de réaliser une analyse complète sans sortir de l'application.
+Ce que nous appelons « analyse », ici, consiste principalement à **poser des « <<tags, marques>> »** au-dessus et au-dessous des systèmes qui ont été répartis, à <<prefs-systems-distance, distance suffisante>> sur la table d’analyse. Mais ces marques permettent aussi de poser tes <<tags-text, textes beaucoup plus longs>>. Elles permettent, en d’autres termes, de réaliser une analyse complète sans sortir de l’application.
 
 === Pose des premières marques ===
 
@@ -45,20 +45,20 @@ Avant de poser vos premières marques, vous devriez <<tags-prefs, définir les p
 
 Vous pouvez ensuite poser vos premières marques :
 
-* cliquez à l'endroit voulu, au-dessus de la partition => le panneau du type de marque s'ouvre,
-* tapez « a » ou choisissez le menu « Accord » => un panneau pour donner le nom de l'accord s'ouvre,
-* si vous êtes en notation batave, tapez l'accord en majuscule et sa nature, par exemple « Am75- » (en notation italienne, tapez `Lam75-`),
+* cliquez à l’endroit voulu, au-dessus de la partition => le panneau du type de marque s’ouvre,
+* tapez « a » ou choisissez le menu « Accord » => un panneau pour donner le nom de l’accord s’ouvre,
+* si vous êtes en notation batave, tapez l’accord en majuscule et sa nature, par exemple « Am75- » (en notation italienne, tapez `Lam75-`),
 * tapez Entrée.
 
-La marque d'accord se place à l'endroit voulu. Vous pouvez la déplacer à l'aide de la souris.
+La marque d’accord se place à l’endroit voulu. Vous pouvez la déplacer à l’aide de la souris.
 
-* Cliquez (ou double-cliquez) sous la partition pour produire une nouvelle marque,
+* Cliquez (ou doublecliquez) sous la partition pour produire une nouvelle marque,
 * tapez « h » ou choisissez sur le menu « Harmonie »,
-* indiquez l'harmonie, par exemple « II** » (2^e^ renversement de l'accord du 2^e^ degré),
+* indiquez l’harmonie, par exemple « II** » (2^e^ renversement de l’accord du 2^e^ degré),
 * cliquez sur « Entrée » ou pressez le bouton « OK ».
 
-La marque d'harmonie se pose sous le système. Vous pouvez presser tout de suite la touche « Entrée » pour modifier la valeur de l'harmonie, par exemple corriger avec « VII** ».
+La marque d’harmonie se pose sous le système. Vous pouvez presser tout de suite la touche « Entrée » pour modifier la valeur de l’harmonie, par exemple corriger avec « VII** ».
 
 N'hésitez pas à essayer toutes les marques de cette façon pour vous en faire une idée. Et trouvez dans la section de ce manuel <<tags, tout ce qui concerne les marques>>.
 
-Vous venez de prendre ne main l'application **__Table d’Analyse__**, bravo à vous. Bonne découverte <<all-features, de toutes les fonctionnalité>> et surtout : bonnes analyses !
+Vous venez de prendre ne main l’application **__Table d’Analyse__**, bravo à vous. Bonne découverte <<all-features, de toutes les fonctionnalités>> et surtout : bonnes analyses !

@@ -1,7 +1,7 @@
 [[tags-text]]
 ==== Textes ====
 
-Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut être de la taille que l'on veut et être court comme long. Un long discours d'analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l'analyse.
+Pour insérer un texte quelconque dans l’analyse de la partition. Ce texte peut être de la taille que l’on veut et être court comme long. Un long discours d’analyse peut être rédigé, qui sera <<analyse-export, exporté>> en même temps que l’analyse.
 
 ****
 * <<tags-texte-add>>
@@ -11,38 +11,38 @@ Pour insérer un texte quelconque dans l'analyse de la partition. Ce texte peut 
 ****
 
 [[tags-texte-add]]
-===== Ajout d'un texte =====
+===== Ajout d’un texte =====
 
-Pour ajouter un texte dans l'analyse, que ce soit un court sur ou dans la partition ou un long qui décrit ou commente l'analyse de façon générale, vous pouvez utiliser une <<tags-pose, méthode classique de pose de marque>>.
+Pour ajouter un texte dans l’analyse, que ce soit un court sur ou dans la partition ou un long qui décrit ou commente l’analyse de façon générale, vous pouvez utiliser une <<tags-pose, méthode classique de pose de marque>>.
 
 
 [[tags-texte-types]]
 ===== Les types de texte =====
 
-Il existe fondamentalement deux types de texte, le court et <<long-texts, le long texte>>, même s'ils peuvent s'intervertir et se recouper en bien des pointss.
+Il existe fondamentalement deux types de texte, le court et <<long-texts, le long texte>>, même s’ils peuvent s’intervertir et se recouper en bien des points.
 
 [[tags-texte-court]]
 ===== Les textes courts =====
 
 Il existe **quatre tailles** de texte court : grand, moyen, petit, mini. Chacun définit sa taille par défaut dans les <<pref-tags-size, préférences>>.
 
-Pour ajouter un texte sur la table d'analyse :
+Pour ajouter un texte sur la table d’analyse :
 
-* cliquez à l'endroit voulu en tenant la touche `t` appuyée (« t » comme « texte »),
+* cliquez à l’endroit voulu en tenant la touche `t` appuyée (« t » comme « texte »),
 * choisissez une des tailles (`g`, `m`, `p` ou `x`),
 * entrez le texte voulu,
-* confirmez par le bouton « OK » ou jouez le raccourcis `⌘ + Entrée` (`Ctrl` sur Windows).
+* confirmez par le bouton « OK » ou jouez le raccourci `⌘ + Entrée` (`Ctrl` sur Windows).
 
-NOTE: Notez que pour un texte, le raccourci-clavier du bouton « OK » demande la touche `⌘`. Tout simplement parce que la touche `Entrée` seule produit un retour chariot dans le texte.
+NOTE: Notez que pour un texte, le raccourci-clavier du bouton « OK » demande la touche `⌘`. Tout simplement parce que la touche `Entrée` seule produit un retour charriot dans le texte.
 
 Pour définir le contenu du texte, vous pouvez voir comment <<references-mesures, formater un texte quelconque>>.
 
 [[tags-numero-mesure]]
 ===== Numéros de mesure =====
 
-Normalement, il n'y a pas de raisons d'ajouter manuellement des numéros de mesure, mais si vous désirez le faire, un type de texte le permet :
+Normalement, il n’y a pas de raisons d’ajouter manuellement des numéros de mesure, mais si vous désirez le faire, un type de texte le permet :
 
-* cliquez à l'endroit voulu avec la touche `t` appuyée,
+* cliquez à l’endroit voulu avec la touche `t` appuyée,
 * choisissez « Numéro de mesure » ou pressez la touche `n`
 * entrez le numéro de mesure,
 * confirmez avec « OK » ou la touche `Entrée`.
@@ -52,7 +52,7 @@ Normalement, il n'y a pas de raisons d'ajouter manuellement des numéros de mesu
 
 Pour écrire un texte qui restera toujours collé à la marge gauche, vous pouvez choisir le type « À la marge (index) ».
 
-NOTE: Le concepteur de l'application **__Table d’Analyse__** avoue humblement qu'il ne se souvient plus vraiment pourquoi il avait créé ce type de texte… Mais il le laisse, en souvenir.
+NOTE: Le concepteur de l’application **__Table d’Analyse__** avoue humblement qu’il ne se souvient plus vraiment pourquoi il avait créé ce type de texte… Mais il le laisse, en souvenir.
 
 [[tags-texte-long]]
 ===== Les textes longs =====

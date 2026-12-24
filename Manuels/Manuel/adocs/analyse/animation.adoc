@@ -1,31 +1,31 @@
 ---
 
 [[animation]]
-=== Animation de l'analyse ===
+=== Animation de l’analyse ===
 
-On peut lancer une __animation__ de l'analyse, c'est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l'ordre de leur entrée dans l'analyse).
+On peut lancer une __animation__ de l’analyse, c’est-à-dire un affichage progressif des marques au cours du morceau (quel que soit l’ordre de leur entrée dans l’analyse).
 
-Pour lancer l'analyse : 
+Pour lancer l’analyse : 
 
-* choisissez le menu « Outils > Lancer l'animation… ».
+* choisissez le menu « Outils > Lancer l’animation… ».
 
-Cela ouvre une boite de contrôle qui permet de contrôler l'animation. 
+Cela ouvre une boite de contrôle qui permet de contrôler l’animation. 
 
 [cols="5,1,4"]
 |====
 .4+| image:images/panneaux/animation/_boite.png[]
 | image:images/panneaux/animation/start.png[]
-| Pour lancer l'animation depuis le début ou la position de pause.
+| Pour lancer l’animation depuis le début ou la position de pause.
 
 | image:images/panneaux/animation/tempo-cursor.png[]
 image:images/panneaux/animation/tempo-value.png[]
-| Pour régler le rythme de l'animation, donc sa vitesse.
+| Pour régler le rythme de l’animation, donc sa vitesse.
 
 | image:images/panneaux/animation/quitter.png[]
-| Pour mettre un terme à l'animation et la quitter.
+| Pour mettre un terme à l’animation et la quitter.
 
 | image:images/panneaux/animation/pas-a-pas.png[]
-| Pour faire défiler l'animation de pas en pas de façon manuelle.
+| Pour faire défiler l’animation de pas en pas de façon manuelle.
 
 
 .3+| image:images/panneaux/animation/running.png[]
@@ -33,10 +33,10 @@ image:images/panneaux/animation/tempo-value.png[]
 | | **Animation en route**
 
 | image:images/panneaux/animation/pause.png[]
-| Pour mettre l'animation en pause.
+| Pour mettre l’animation en pause.
 
 | image:images/panneaux/animation/stop.png[]
-| Pour arrêter l'animation et revenir au début.
+| Pour arrêter l’animation et revenir au début.
 
 .4+| image:images/panneaux/animation/running-pas-a-pas.png[]
 
@@ -53,4 +53,4 @@ image:images/panneaux/animation/tempo-value.png[]
 
 |====
 
-La boite de l'animation (ci-dessus) disparait après un court instant (pour ne pas gêner la visualisation), vous pouvez la faire réapparaitre en glissant la souris vers le bas de la fenêtre.
+La boite de l’animation (ci-dessus) disparait après un court instant (pour ne pas gêner la visualisation), vous pouvez la faire réapparaitre en glissant la souris vers le bas de la fenêtre.

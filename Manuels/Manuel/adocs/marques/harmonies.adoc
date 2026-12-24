@@ -1,14 +1,14 @@
 [[tags-chiffrage]]
-==== Marque d'Harmonie (chiffrage) ====
+==== Marque d’Harmonie (chiffrage) ====
 
-Comme pour l'<<tags-accord, accord>>, on peut également tirer le bord droit de la marque pour obtenir une ligne de prolongation.
+Comme pour l’<<tags-accord, accord>>, on peut également tirer le bord droit de la marque pour obtenir une ligne de prolongation.
 
 Il est important de comprendre que **__Table d’Analyse__** peut travailler en deux modes : 
 
-* chiffrage harmonique à la Chaillez (chiffres romain, points pour les renversements — parfait pour l'analyse musicale)
+* chiffrage harmonique à la Chaillez (chiffres romains, points pour les renversements — parfait pour l’analyse musicale)
 * chiffrage par intervalles façon Harmonie ou basse continue.
 
-**Une fois un système adopté, et un chiffrage posé, il est impossible de changer de système sans avoir à réécrire toutes les marques d'harmonie.**
+**Une fois un système adopté, et un chiffrage posé, il est impossible de changer de système sans avoir à réécrire toutes les marques d’harmonie.**
 
 *****
 * <<harmonie-romain-chaillez>>
@@ -27,28 +27,28 @@ Pour passer dans ce système de notation (appliqué par défaut), réglez en tou
 | Dominante de dominante          | `V/V` ou `VII/V`
 | Dominante de deuxième degré     | `V/II` ou `VII/II`
 | Accord de sixte augmentée       | `VI6+`
-| Accord pivot                    | `<IV–IV>` (le trait n'est pas un tiret ou un moins, il s'obtient par ⌥-⇧-tiret)
+| Accord pivot                    | `<IV–IV>` (le trait n’est pas un tiret ou un moins, il s’obtient par ⌥-⇧-tiret)
 | Accord de tonique en quarte et sixte | `I46`
-| Accord de tonique __dominantisé__ | `I7` — marque particulière du système d'harmonisation de Philippe Perret pour indiquer un phénomène classique : la dominantisation provisoire de la tonique pour appeler la sous-dominante sans pourtant moduler.
+| Accord de tonique __dominantisé__ | `I7` — marque particulière du système d’harmonisation de Philippe Perret pour indiquer un phénomène classique : la dominantisation provisoire de la tonique pour appeler la sous-dominante sans pourtant moduler.
 |====
 
 ===== aligner une harmonie à son accord =====
 
-Les marques d'harmonie sont régis par les <<tags-align, règles d'alignement>> de toutes les autres marques, mais elles peuvent en plus être alignées à leur fonction accord au-dessus de la portée. Pour aligner l'harmonie à son accord :
+Les marques d’harmonie sont régies par les <<tags-align, règles d’alignement>> de toutes les autres marques, mais elles peuvent en plus être alignées à leur fonction accord au-dessus de la portée. Pour aligner l’harmonie à son accord :
 
-* choisissez l'item « Aligner sur l'accord » de son <<tags-contextual, menu contextuel>>.
+* choisissez l’item « Aligner sur l’accord » de son <<tags-contextual, menu contextuel>>.
 
 [[harmonies-valeurs-defaut]]
 ===== Valeurs par défaut des harmonies =====
 
-Contrairement aux <<tags-accord, accords>> dont les valeurs s'actualisent en fonction des accords employés dans l'analyse, la listes harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d'une espace.
+Contrairement aux <<tags-accord, accords>> dont les valeurs s’actualisent en fonction des accords employés dans l’analyse, la liste des harmonies est fixe et peut se redéfinir dans les <<prefs, préférences>>, dans le champ « Valeurs par défaut des harmonies » (section « Valeurs des marques ») en séparant chaque valeur d’une espace.
 
 [[convention-maj-min]]
 ===== Traitement des majuscules et des minuscules =====
 
-Bien que le concepteur de cette application s'inscrive contre cette convention qui 1) ne lui semble n'avoir aucune raison d'être et 2) distingue des accords par leur genre alors qu'ils sont différents par bien d'autres aspects, il a implémenté la possibilité de choisir l'écriture avec des lettres minuscules pour les accords mineurs (p.e. « iii ») et majuscules pour les accords majeurs. Cette convention se choisit dans les <<prefs-chords-convention, préférences>>.
+Bien que le concepteur de cette application s’inscrive contre cette convention qui 1) ne lui semble n’avoir aucune raison d’être et 2) distingue des accords par leur genre alors qu’ils sont différents par bien d’autres aspects, il a implémenté la possibilité de choisir l’écriture avec des lettres minuscules pour les accords mineurs (p.e. « iii ») et majuscules pour les accords majeurs. Cette convention se choisit dans les <<prefs-chords-convention, préférences>>.
 
-NOTE: Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d'un accord majeur et pas un accord de quinte diminuée, ou un accord de sixte augmentée, ou un accord de 7^e^ de dominante, etc. Cette discrimination par genre, en plus de ne pas être justifiée, me semble préjudiciable à la bonne formation de la musicienne ou du musicien — qui aurait plutôt profit à bien apprendre le genre des accords en fonction des tonalités. Et la lettre « m » viendrait tout naturellement offrir une possibilité de distinction dans les cas exceptionnels.
+NOTE: Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d’un accord majeur et pas un accord de quinte diminuée, ou un accord de sixte augmentée, ou un accord de 7^e^ de dominante, etc. Cette discrimination par genre, en plus de ne pas être justifiée, me semble préjudiciable à la bonne formation de la musicienne ou du musicien — qui aurait plutôt profit à bien apprendre le genre des accords en fonction des tonalités. Et la lettre « m » viendrait tout naturellement offrir une possibilité de distinction dans les cas exceptionnels.
 
 
 [[harmonie-basse-continue]]
@@ -56,7 +56,7 @@ NOTE: Pourquoi faudrait-il distinguer, à la graphie, un accord mineur d'un acco
 
 Pour passer dans ce système de notation, réglez en tout premier lieu vos <<prefs, préférences>>. Dans la section « Notation des notes », paramètre « Chiffrage accords », choisir « Harmonie ou basse continue ».
 
-Ensuite, la convention d'écriture est simple (vous pouvez aussi passer directement au <<all-chiffrage-basse-continue, tableau de tous les chiffrages>>) :
+Ensuite, la convention d’écriture est simple (vous pouvez aussi passer directement au <<all-chiffrage-basse-continue, tableau de tous les chiffrages>>) :
 
 [cols="2,2,1,1", options="header"]
 |===

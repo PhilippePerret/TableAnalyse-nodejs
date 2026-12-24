@@ -1,7 +1,7 @@
 [[long-texts]]
 == Les Textes ==
 
-Les textes — et particulièrement les textes longs qui permettent de commenter en profondeur une analyse –, méritent une attention toute __particulière__ puisqu'un soin __particulier__ a été mis à les rendre parfaitement bien.
+Les textes — et particulièrement les textes longs qui permettent de commenter en profondeur une analyse –, méritent une attention toute __particulière__ puisqu’un soin __particulier__ a été mis à les rendre parfaitement bien.
 
 ****
 * <<long-texts-aspect>>
@@ -18,17 +18,17 @@ Comme pour les autres marques, on peut régler de nombreux aspects du texte par 
 |====
 .4+| image:images/panneaux/texte/_boite.png[Panneau « texte long »]
 | image:images/panneaux/texte/police.png[]
-| Pour choisir la police de caractère à utiliser pour l'ensemble du texte. Elle pourra être redéfinie pontuellement grâce aux styles « en ligne ».
+| Pour choisir la police de caractère à utiliser pour l’ensemble du texte. Elle pourra être redéfinie ponctuellement grâce aux styles « en ligne ».
 
 | image:images/panneaux/texte/police-taille.png[]
 | Pour choisir la taille de la police à utiliser. Attention, elle doit être choisie « visuellement » par rapport à la partition.
 
 | image:images/panneaux/texte/alignement.png[]
-| Pour définir l'alignement global du texte.
+| Pour définir l’alignement global du texte.
 
 | image:images/panneaux/texte/marges-1.png[] +
 image:images/panneaux/texte/marges-2.png[]
-| Les marges, ici, ne concerne pas la page, mais la distance entre le bord et le texte. Particulièrement utile si l'on ajoute un cadre autour du texte (cf. ci-dessous).
+| Les marges, ici, ne concernent pas la page, mais la distance entre le bord et le texte. Particulièrement utile si l’on ajoute un cadre autour du texte (cf. ci-dessous).
 
 | image:images/panneaux/texte/pleine-largeur.png[]
 2+| Pour définir que le texte doit occuper toute la largeur de la page.
@@ -43,10 +43,10 @@ image:images/panneaux/texte/marges-2.png[]
 2+| Couleur des textes et/ou traits.
 
 | image:images/panneaux/texte/intensite.png[]
-2+| Réglage de l'intensité du texte (et ses bords), pour lui donner plus ou moins de présence.
+2+| Réglage de l’intensité du texte (et ses bords), pour lui donner plus ou moins de présence.
 
 | image:images/panneaux/texte/rotation.png[]
-2+| S'il faut mettre le texte de travers (et pourquoi pas ?…).
+2+| S’il faut mettre le texte de travers (et pourquoi pas ?…).
 
 | image:images/panneaux/texte/btn-styles.png[]
 2+| Ouvre le panneau pour définir les <<long-texts-css, styles CSS du texte>>.
@@ -55,17 +55,17 @@ image:images/panneaux/texte/marges-2.png[]
 2+| En cliquant sur ce bouton, vous remettez dans tous les champs les valeurs par défaut. Cf. <<prefs-long-texts, les préférences>>.
 
 | image:images/panneaux/texte/btn-define-as-prefs.png[]
-2+| Définit les valeurs courantes comme les valeurs par défaut de l'application, donc les réglages qui seront appliqués par défaut aux longs textes.
+2+| Définit les valeurs courantes comme les valeurs par défaut de l’application, donc les réglages qui seront appliqués par défaut aux longs textes.
 
 |====
 
 [[long-texts-prefs]]
 === Préférences des textes longs ===
 
-Toutes les valeurs définissables dans le <<long-texts-aspect, panneau de l'aspect>> peuvent presque toutes posséder des valeurs par défaut, qu'on peut fixer dans le panneau des <<prefs, préférences>>, dans la section « <<prefs-long-texts, Textes longs>> ».
+Toutes les valeurs définissables dans le <<long-texts-aspect, panneau de l’aspect>> peuvent presque toutes posséder des valeurs par défaut, qu’on peut fixer dans le panneau des <<prefs, préférences>>, dans la section « <<prefs-long-texts, Textes longs>> ».
 
 [[long-texts-mef]]
-=== Mises en forme ===
+=== Mise en forme ===
 
 Pour être mis en forme, les textes utilisent la puissante syntaxe asciidoc étendue aux sélecteurs CSS.
 
@@ -73,7 +73,7 @@ Pour être mis en forme, les textes utilisent la puissante syntaxe asciidoc éte
 |====
 | `= Niveau 1 =`       | Titre de niveau 1 (contrairement à du pur asciidoc, le **signe de fin est obligatoire**).
 | `== Niveau 2 ==`     | Titre de niveau 2 (idem : signes de fin obligatoires).
-| `======= Niveau 6`   | On peut aller jusqu'au titre de niveau 6.
+| `======= Niveau 6`   | On peut aller jusqu’au titre de niveau 6.
 | `\**gras**`           | Texte en gras (évitez toutefois le gras si vous devez imprimer un document sérieux).
 | `\__italiques__`      | Texte en italiques.
 | `\##surligné##`       | Texte surligné.
@@ -85,44 +85,44 @@ Pour être mis en forme, les textes utilisent la puissante syntaxe asciidoc éte
 [[long-texts-variables]]
 === Utilisation des variables ===
 
-La rédaction et la tenue à jour des textes peuvent être grandement facilités par l'utilisation des __variables__ (générales ou personnalisées). Vous pouvez même voir des <<long-texts-variables-usages, usages originaux>> de ces variables.
+La rédaction et la tenue à jour des textes peuvent être grandement facilités par l’utilisation des __variables__ (générales ou personnalisées). Vous pouvez même voir des <<long-texts-variables-usages, usages originaux>> de ces variables.
 
 |====
 2+| **VARIABLES GÉNÉRALES**
 | `{title}`
-| Inscription du titre de la pièce dans le texte. Voir les <<analyse-infos, informations générales de l'analyse>>.
+| Inscription du titre de la pièce dans le texte. Voir les <<analyse-infos, informations générales de l’analyse>>.
 
 | `{composer}` 
 | Inscription du compositeur dans le texte.
 
 | `{analysis-title}`
-| Pour écrire le titre de l'analyse dans le texte.
+| Pour écrire le titre de l’analyse dans le texte.
 
 | `{analyst}`
-| Pour écrire le nom de l'analyste dans le texte.
+| Pour écrire le nom de l’analyste dans le texte.
 
 2+| **VARIABLES PRÉDÉFINIES**
-2+| Les variables prédéfinies permettant d'obtenir principalement des informations sur les mesures (mesures des parties, mesure(s) d'un motif, etc.). Pour pouvoir les utiliser, il faut définir le champ `variable` des <<tags-variable, marques __varialisables__>>.
+2+| Les variables prédéfinies permettant d’obtenir principalement des informations sur les mesures (mesures des parties, mesure(s) d’un motif, etc.). Pour pouvoir les utiliser, il faut définir le champ `variable` des <<tags-variable, marques __varialisables__>>.
 | `<variable>-length`   | Longueur en nombre de mesures de la portion, du motif, etc.
-| `<variable>-count`    | Le nombre d'itérations pour les <<tags-multi-variable, variable multi-marque>>.
+| `<variable>-count`    | Le nombre d’itérations pour les <<tags-multi-variable, variables multi-marque>>.
 | `<variable>-start`    | Mesure de départ de la portion, du motif, etc. (note : sans unité, seulement le numéro).
 | `<variable>-end`      | Mesure de fin de la portion, du motif, etc. (note : sans unité, seulement le numéro).
-| `mesures(<variable)`  | Intervale de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <<tags-multi-variable, variable multi-marque>>.
+| `mesures(<variable)`  | Intervalle de mesures de la portion, du motif. Par exemple « mes. 12-23 ». Ou liste des mesures où on trouve la <<tags-multi-variable, variable multi-marque>>.
 
 2+| **VARIABLES PERSONNALISÉES**
-2+| Les variables personnalisées sont définies explicitement dans le panneau « Analyse > Variables… » ou « Outils > Variables… » et marque leur valeur dans un texte quand elles sont entourées d'accolades (`{variable}`).
+2+| Les variables personnalisées sont définies explicitement dans le panneau « Analyse > Variables… » ou « Outils > Variables… » et marque leur valeur dans un texte quand elles sont entourées d’accolades (`{variable}`).
 |====
 
-Obtenez le code de toutes les variables de l'analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple ⌘+v (Ctrl+v sous Windows) permet de les coller où l'on veut.
+Obtenez le code de toutes les variables de l’analyse courante grâce au menu « Outils > Variables > … ». Les variables formatées sont alors mises dans le presse-papier et un simple ⌘+v (Ctrl+v sous Windows) permet de les coller où l’on veut.
 
 [[long-texts-variables-usages]]
 ==== Usages originaux des variables ====
 
-Trouvez ci-dessous des usages des variables très pratiques pour l'analyse ou les commentaires sur une partition (quand on est prof d'instrument par exemple, ou pour un quiz).
+Trouvez ci-dessous des usages des variables très pratiques pour l’analyse ou les commentaires sur une partition (quand on est prof d’instrument par exemple, ou pour un quiz).
 
 ===== Relèves invisibles =====
 
-Imaginons que nous voulions, dans un texte de l'analyse, mentionner les endroits où une sensible de tonalité mineure est utilisée, dans pourtant que cette sensible soit mise en exergue dans la partition — par exemple pour un jeu qui consisterait à entourer ces sensibles. Voilà la démarche :
+Imaginons que nous voulions, dans un texte de l’analyse, mentionner les endroits où une sensible de tonalité mineure est utilisée, dans pourtant que cette sensible soit mise en exergue dans la partition — par exemple pour un jeu qui consisterait à entourer ces sensibles. Voilà la démarche :
 
 * mettez une marque de type « Cercle » autour de chaque sensible,
 * réglez le bord de ce cercle à « transparent »,
@@ -139,7 +139,7 @@ Il existe {sensible-count} sensibles de tonalités mineures dans cet extrait, au
 
 On peut faire référence à des mesures dans les textes en utilisant le code `{mX}` (par exemple `{m12}`).
 
-L'avantage de le formater de cette manière est qu'on peut rejoindre les mesures en question simplement en cliquant sur le texte `mesure x`.
+L’avantage de le formater de cette manière est qu’on peut rejoindre les mesures en question simplement en cliquant sur le texte `mesure x`.
 
 NOTE: Le fait de marquer « mesure » ou « mes. » dépend du choix dans les <<prefs, préférences>>.
 
@@ -183,4 +183,4 @@ Avec :
 
 NOTE: Notez les croisillons `#` qui entourent le texte à styliser.
 
-Vous trouverez facilement sur le web des informations sur le code CSS et vous pourrez même demander à un IA de vous écrire le code en lui expliquant la mise en forme que vous recherhez.
+Vous trouverez facilement sur le web des informations sur le code CSS et vous pourrez même demander à un IA de vous écrire le code en lui expliquant la mise en forme que vous recherchez.

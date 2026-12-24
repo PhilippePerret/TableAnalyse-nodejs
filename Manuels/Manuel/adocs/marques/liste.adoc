@@ -1,19 +1,19 @@
 [[tags-list]]
-=== Liste des marques de l'analyse ===
+=== Liste des marques de l’analyse ===
 
-Pour afficher la liste intégrale de toutes les marques de l'analyse courante : 
+Pour afficher la liste intégrale de toutes les marques de l’analyse courante : 
 
 * jouez le raccourci **`⌘ + ⇧ + m`** ou activez le menu **« Marques > Liste de marques… »**.
 
-En plus de permettre des opérations sur un grand nombre de marques, cette liste permet aussi de résoudre des problèmes insolubles sur la table d'analyse, comme par exemple la sélection de marques sous d'autres marque. Il suffit, ici, de la sélectionner dans le listing.
+En plus de permettre des opérations sur un grand nombre de marques, cette liste permet aussi de résoudre des problèmes insolubles sur la table d’analyse, comme la sélection de marques sous d’autres marque. Il suffit, ici, de la sélectionner dans le listing.
 
 [cols="1,1"]
 |===
 | image:images/panneaux/liste-marques/menu-type-marques.png[]
-| On peut filtrer la liste des marques à l'aide du menu supérieur. +
-Quand on clique un type, il s'affiche dans la liste. +
+| On peut filtrer la liste des marques à l’aide du menu supérieur. +
+Quand on clique un type, il s’affiche dans la liste. +
 En tenant la touche `⇧` appuyé, on peut sélectionner plusieurs types et les afficher. +
-Avec la touche `⇧` apppuyée, recliquez un type sélectionné pour le désélectionner.
+Avec la touche `⇧` appuyée, recliquez un type sélectionné pour le désélectionner.
 |===
 
 Une ligne indique le système contentant la marque. Ensuite viennent les lignes des marques contenant des pictos pour les manipuler.
@@ -32,13 +32,13 @@ Une ligne indique le système contentant la marque. Ensuite viennent les lignes 
 | Indication de la mesure où se trouve la marque.
 
 ^| image:images/panneaux/liste-marques/voir.png[]
-| En cliquant sur cet icône, on **sélectionne** la marque et on l'affiche.
+| En cliquant sur cette icône, on **sélectionne** la marque et on l’affiche.
 
 ^| image:images/panneaux/liste-marques/edit.png[]
 | Picto pour éditer la marque, donc changer sa **valeur**.
 
 ^| image:images/panneaux/liste-marques/aspect.png[]
-| Icône pour modifier l'**aspect** de la marque.
+| Icône pour modifier l’**aspect** de la marque.
 
 ^| image:images/panneaux/liste-marques/lock.png[]
 | Pour verrouiller ou déverrouiller la marque.

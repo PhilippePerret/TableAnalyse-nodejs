@@ -1,7 +1,7 @@
 [[tags-types-infos]]
 === Informations sur les types de marques ===
 
-NOTE: La « position » indiquée ci-dessous correspond à une position __naturelle__, par exemple lorsque la <<commande-vocale, commande vocale>> est utilisée, mais toutes les marques peuvent être déplacées à l'endroit voulu.
+NOTE: La « position » indiquée ci-dessous correspond à une position __naturelle__, par exemple lorsque la <<commande-vocale, commande vocale>> est utilisée, mais toutes les marques peuvent être déplacées à l’endroit voulu.
 
 [cols="2,5,2,1", options="header"]
 |====
@@ -77,13 +77,13 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | `m`
 
 | <<tags-note-degree, Degré de note>>
-| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l'accord.
+| Marque indiquant le degré de la note dans la tonalité courante ou par rapport à l’accord.
 | Dans la portée
 | `d`
 
 | <<tags-segment, Segment>>
 | Segment mis en exergue.
-| Suivant type, au-dessus, en dessous ou à l'intérieur.
+| Suivant type, au-dessus, en dessous ou à l’intérieur.
 | `s`
 
 | <<tags-image, Image>>
@@ -133,7 +133,7 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 |===
 
 .7+| <<tags-cadence, cadence>>
-| parfaite              | Enchainement V / I à l'état fondamental | `c` → `p`   
+| parfaite              | Enchainement V / I à l’état fondamental | `c` → `p`   
 | imparfaite            | V / I en renversement         | `c` → `n`
 | demi-cadence          | I / V                         | `c` → `d`
 | italienne             | II (ou IV) / V / I            | `c` → `i`
@@ -154,7 +154,7 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | Double-broderie           ^| --- | `n` → `d`
 | Dbl-broderie chromatique  | Double broderie avec une des notes chromatique | `n` → `⇧ d`
 | Échappée                  ^| --- | `n` → `e`
-| Note naturelle            | Note appartenant à l'accord qui la contient | `n` → `n`
+| Note naturelle            | Note appartenant à l’accord qui la contient | `n` → `n`
 | Anacrouse                 ^| --- | `n` → `s`
 | Différence                | Pour marquer une différence de note | `n` → `≠`
 
@@ -174,7 +174,7 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | À plat __sur__ la portée  | Mnémo : un « m » couvre le dessus.      | `s` → `m`
 | À plat __sous__ la portée | Mnémo : un « u » représente le segment. | `s` → `u`
 | Vertical trait à gauche   | Pour montrer une partie sur tout la hauteur du système, par le début. | `s` → `d`
-| Verticla trait à droite   | Idem, mais par la fin | `s` → `b`
+| Vertical trait à droite   | Idem, mais par la fin | `s` → `b`
 
 .7+| <<tags-text, Textes>>
 | Gros  |   | `t` → `g`
@@ -191,12 +191,12 @@ NOTE: La « position » indiquée ci-dessous correspond à une position __natu
 | Numéro de note            |   | `L` → `n`
 
 .3+| <<tags-mep, Mise en page>>
-| Saut de page | Pour forcer un saut de page à l'endroit de la marque. | `P` → `p`
+| Saut de page | Pour forcer un saut de page à l’endroit de la marque. | `P` → `p`
 | Délimiteur | Pour forcer un espace défini vertical. | `P` → `d`
 | Titre | Pour ajouter un titre avec la marque. | `P` → `t`
 
 .3+| <<tags-cadre, Cadre>>
 | Cellule | De type motif, un cadre nommé. |  `b` → `c`
 | Texte dans cadre | Pour obtenir directement un texte dans un cadre. |  `b` → `t`
-| Cadre simple | Juste un cadre, sans texte ni à l'intérieur ni à l'extérieur. |  `b` → `x`
+| Cadre simple | Juste un cadre, sans texte ni à l’intérieur ni à l’extérieur. |  `b` → `x`
 |===

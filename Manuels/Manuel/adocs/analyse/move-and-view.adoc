@@ -1,5 +1,5 @@
 [[analyse-move-view]]
-=== Se déplacer et voir l'analyse ===
+=== Se déplacer et voir l’analyse ===
 
 ****
 * <<scroll-fenetre>>
@@ -10,28 +10,31 @@
 ****
 
 [[scroll-fenetre]]
-==== Scroll par raccourci clavier ====
+==== Défilement de fenêtre (scroll) par raccourci-clavier ====
 
-Pour scroller la fenêtre, on peut utiliser l'ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad.
+Pour scroller la fenêtre (la faire défiler), on peut utiliser l’ascenseur ou le glissé du doigt sur une Magic Souris ou un trackpad (pavé tactile).
 
 Mais vous pouvez aussi :
 
 * utiliser le raccourci-clavier `⌘ + ↑/↓` (`Ctrl` sur Windows),
-* ajouter la touche `⇧` pour augmenter l'intensité du scroll.
+* ajouter la touche `⇧` pour augmenter l’intensité du défilement,
+* ajouter la touche `⌥` pour un défilement fin.
+
+NOTE: On peut définir le pas du défilement fin dans les <<prefs-scroll-fin, préférences>>.
 
 
 [[split-window]]
 ==== Diviser la fenêtre ====
 
-C'est une des fonctionnalités les plus pratiques de la **__Table d’Analyse__**, qui fait oublier qu'on n'utilise pas des feuilles de papier. Elle permet de __splitter__ (diviser) la fenêtre pour voir en même temps deux parties différentes de la partition. Idéal pour comparer l'exposition et la réexposition ou voir l'exploitation d'un motif mélodique.
+C’est une des fonctionnalités les plus pratiques de la **__Table d’Analyse__**, qui fait oublier qu’on n’utilise pas des feuilles de papier. Elle permet de __splitter__ (diviser) la fenêtre pour voir en même temps deux parties différentes de la partition. Idéal pour comparer l’exposition et la réexposition ou voir l’exploitation d’un motif mélodique.
 
 * Jouez le raccourci `⌘ + ⇧ + :` ou activez le menu « Options > Scinder la fenêtre… »,
-* indiquez le numéro de la mesure à afficher dans l'écran du haut,
+* indiquez le numéro de la mesure à afficher dans l’écran du haut,
 * cliquez le bouton « OK ».
 
 NOTE: Utilisez la barre séparant les deux vues pour **définir leur taille respective**.
 
-NOTE: À dessein et par mesure de sécurité, **aucune édition n'est possible dans la partie haute** de la fenêtre (qui n'est qu'une fenêtre de visualisation). C'est dans la partie basse que continue de se faire l'édition.
+NOTE: À dessein et par mesure de sécurité, **aucune édition n’est possible dans la partie haute** de la fenêtre (qui n’est qu’une fenêtre de visualisation). C’est dans la partie basse que continue de se faire l’édition.
 
 NOTE: Le menu « Scinder la fenêtre… » se trouve aussi **dans le menu principal « Fenêtre »**.
 
@@ -47,7 +50,7 @@ NOTE: Vous pouvez **appliquer le zoom** pour augmenter la partie visible (⌘ + 
 [[split-update-view]]
 ===== Actualisation de la visualisation =====
 
-Pour le moment, la vue du haut (visualisation) ne s'actualise pas automatiquement. Pour forcer cette actualisation : 
+Pour le moment, la vue du haut (visualisation) ne s’actualise pas automatiquement. Pour forcer cette actualisation : 
 
 * activez le menu « Fenêtre > Actualiser la visualisation ». 
 
@@ -58,16 +61,16 @@ Cf. la partie <<tags-form-goto>>.
 
 [[analyse-zoom]]
 ==== Zoom de fenêtre ====
-Par défaut, la fenêtre s'adapte à la taille de la partition sur la table d'analyse. Mais cette taille peut être trop grande pour votre écran.
+Par défaut, la fenêtre s’adapte à la taille de la partition sur la table d’analyse. Mais cette taille peut être trop grande pour votre écran.
 
-Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : 
+Vous pouvez alors modifier le zoom pour obtenir un affichage plus petit ou plus gros. Pour le modifier : 
 
 * utilisez les raccourcis `⌘ + "+"` ou `⌘ + "-"` (avec la touche `Control` sous Windows).
 
 [[analyse-couleur]]
 ==== Affichage en couleur ====
 
-On peut afficher l'analyse en couleur : 
+On peut afficher l’analyse en couleur : 
 
 * activez le menu « Options > Version couleur ».
 

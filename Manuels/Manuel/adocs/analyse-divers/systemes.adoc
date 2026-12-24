@@ -4,11 +4,11 @@
 [[score-preparation]]
 === Découpage de la partition ===
 
-Parmi les outils les plus puissants de l'application **__Table d'analyse__**, il y a sans conteste la **découpe automatique de la partition** en systèmes et la **numérotation des mesures** — qui font gagner un temps précieux et évite des efforts rébarbatifs.
+Parmi les outils les plus puissants de l’application **__Table d’analyse__**, il y a sans conteste la **découpe automatique de la partition** en systèmes et la **numérotation des mesures** — qui font gagner un temps précieux et évite des efforts rébarbatifs.
 
-NOTE: Ce seul outil peut justifier l'utilisation de l'application si vous voulez analyser confortablement une partition « sur la table », au crayon. Faites-la découper dans l'application puis exportez-la en PDF directement, sans aucune marque (ou ajoutant juste les titres et indication d'opus).
+NOTE: Ce seul outil peut justifier l’utilisation de l’application si vous voulez analyser confortablement une partition « sur la table », au crayon. Faites-la découper dans l’application puis exportez-la en PDF directement, sans aucune marque (ou ajoutant juste les titres et indication d’opus).
 
-Pour lancer la découpe de la partition — si vous ne l'avez pas demandé lors de la création de l'analyse — : 
+Pour lancer la découpe de la partition — si vous ne l’avez pas demandé lors de la création de l’analyse — : 
 
 * activez le menu « Outils > Découper la partition… ».
 
@@ -19,18 +19,18 @@ La numérotation se fait de façon automatique après le découpage des système
 
 Cette numérotation peut aussi se faire après découpage sans numérotation grâce au menu « Outils > Numéroter la partition ».
 
-TIP: Pour vérifier rapidement la bonne numérotation des mesures, allez en bout de partition et comparez le numéro généré par l'application et celui indiqué sur la partition. En cas de divergence, remontez les systèmes jusqu'à trouver le premier où les numéros étaient encore synchronisés. C'est ce système qui contient fatalement une erreur. Le corriger en utilisant une des deux méthodes ci-dessous.
+TIP: Pour vérifier rapidement la bonne numérotation des mesures, allez en bout de partition et comparez le numéro généré par l’application et celui indiqué sur la partition. En cas de divergence, remontez les systèmes jusqu’à trouver le premier où les numéros étaient encore synchronisés. C’est ce système qui contient fatalement une erreur. Le corriger en utilisant une des deux méthodes ci-dessous.
 
-===== Ajout d'un numéro manquant =====
+===== Ajout d’un numéro manquant =====
 
 Si un numéro de mesure manque, il suffit de : 
 
 * glissez le numéro précédent ou suivant en tenant la touche ⌥ (Option) pressée, pour faire une __duplication__ de la mesure (ajouter la touche ⇧ au cours du déplacement pour un alignement parfait),
 * activez le menu « Outils > Renuméroter les mesures » pour actualiser tous les nombres.
 
-NOTE: Il est aussi possible de changer le numéro à la main, ce qui renumérotera tous les numéros suivants..
+NOTE: Il est aussi possible de changer le numéro à la main, ce qui renumérotera tous les numéros suivants.
 
-===== Suppression d'un numéro excédent =====
+===== Suppression d’un numéro excédent =====
 
 Si un numéro de mesures est en trop :
 
@@ -42,10 +42,10 @@ NOTE: La numérotation se recalcule automatiquement.
 
 ==== Distance de la numérotation ====
 
-Vous pouvez définir manuellement la distance entre le système est sa **LNM** (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d'un passage, à l'aide d'un <<tags-extrait, extrait de partition>>. Pour régler cette distance :
+Vous pouvez définir manuellement la distance entre le système est sa **LNM** (Ligne de Numéros de Mesure) par exemple pour inscrire sous le système une analyse mélodique d’un passage, à l’aide d’un <<tags-extrait, extrait de partition>>. Pour régler cette distance :
 
 * choisissez « Distance avec la numérotation » dans le <<tags-contextual, menu contextuel du système>>,
-* définissez la distance à l'aide du curseur en pouvant suivre l'effet en direct sur la table d'analyses.
+* définissez la distance à l’aide du curseur en pouvant suivre l’effet en direct sur la table d’analyses.
 
 NOTE: La distance est automatiquement mémorisée.
 
@@ -71,7 +71,7 @@ Pour les remettre :
 
 ===== Importance du masquage des numéros =====
 
-Il est capital de comprendre que « ne pas numéroter les mesures » n'est pas identique à « masquer le numéro des mesures ».
+Il est capital de comprendre que « ne pas numéroter les mesures » n’est pas identique à « masquer le numéro des mesures ».
 
 [[systems-preparation]]
 === Nettoyage des systèmes ===
@@ -82,27 +82,27 @@ La __préparation des systèmes__ consiste surtout, après le découpage de la p
 
 * suppression des numéros de mesures,
 * suppression des taches éventuelles dues au scan de la partition,
-* suppression des notes ou indications d'un autre système, quand ils se chevauchent,
+* suppression des notes ou indications d’un autre système, quand ils se chevauchent,
 * indication de mouvement au début de la partition,
 * etc.
 
-Ce nettoyage se fait en choisissant « Corriger l'image » dans le <<tags-contextual, menu contextuel du système>> (ou le menu principal « Marques > Corriger l'image du système »). L'image du système s'ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ». 
+Ce nettoyage se fait en choisissant « Corriger l’image » dans le <<tags-contextual, menu contextuel du système>> (ou le menu principal « Marques > Corriger l’image du système »). L’image du système s’ouvre et vous pouvez appliquer des masques blancs sur les parties à « blanchir ». 
 
-Vous pouvez appliquer ses marques par rectangle ou par polyhèdre :
+Vous pouvez appliquer ses marques par rectangle ou par polyèdre :
 
 * cliquez sur le bouton « masque rectangulaire »,
-* placez-le à l'endroit voulu,
+* placez-le à l’endroit voulu,
 * adaptez sa taille à la __tache__ à masquer,
 * cliquez sur le bouton « Appliquer ».
 
-Par polyhèdre :
+Par polyèdre :
 
 * cliquez le bouton « Masque polygonal »,
 * cliquez pour définir point après point la forme du masque,
 * cliquez le bouton « Terminer le polygone » pour fermer la forme,
 * cliquez sur le bouton « Appliquer ».
 
-Le masque est alors appliqué et l'éditeur se referme.
+Le masque est alors appliqué et l’éditeur se referme.
 
 ==== Appliquer à tous les systèmes ====
 
@@ -110,23 +110,23 @@ Vous pouvez appliquer les masques définis à tous les systèmes en cochant la c
 
 ===== Revenir au système original =====
 
-Mais attention, cette __application__ n'est pas rigoureuse, car la découpe des systèmes contient par nature une dimension aléatoire (en fonction des indications de jeu, des notes supplémentaires, etc.). Aussi se peut-il qu'en cherchant à masquer tous les numéros de mesure avec un seul masque, ce masque tombe parfois à côté ou même sur le système.
+Mais attention, cette __application__ n’est pas rigoureuse, car la découpe des systèmes contient par nature une dimension aléatoire (en fonction des indications de jeu, des notes supplémentaires, etc.). Aussi se peut-il qu’en cherchant à masquer tous les numéros de mesure avec un seul masque, ce masque tombe parfois à côté ou même sur le système.
 
-Dans ce cas-là, on peut revenir facilement, pour un système donné, à son image originale en choisissant l'item « Revenir au système original » du <<tags-contextual, menu contextuel>> de ce système.
+Dans ce cas-là, on peut revenir facilement, pour un système donné, à son image originale en choisissant l’item « Revenir au système original » du <<tags-contextual, menu contextuel>> de ce système.
 
 [[systems-position]]
 === Positionnement des systèmes ===
 
-Vous pouvez définir des <<systems-default-positions, valeurs par défaut>> concernant les systèmes, afin de les répartir comme vous le voulez sur la table d'analyse.
+Vous pouvez définir des <<systems-default-positions, valeurs par défaut>> concernant les systèmes, afin de les répartir comme vous le voulez sur la table d’analyse.
 
-Vous pouvez aussi, individuellement, les <<systems-move-manu, déplacement manuellement>>.
+Vous pouvez aussi, individuellement, les <<systems-move-manu, déplacements manuellement>>.
 
 [[systems-default-positions]]
 ==== Positions par défaut des systèmes ====
 
 Les valeurs par défaut des systèmes se règlent dans les préférences.
 
-* Ouvrez le panneau des préférences (menu « Analyse > Préfences… », ou ⌘+,),
+* Ouvrez le panneau des préférences (menu « Analyse > Préférences… », ou ⌘+,),
 * réglez les préférences décrites ci-dessous,
 * cliquez sur les boutons « Appliquer » pour voir le réglage immédiatement pris en compte.
 * cliquez sur le bouton « Enregistrer » pour prendre en compte les définitions (ou « Fermer » pour les abandonner)
@@ -138,12 +138,12 @@ Les valeurs par défaut des systèmes se règlent dans les préférences.
 | Paramètre | Définition | Note
 
 | __Décalage haut du premier système__
-| L'intervalle entre le haut de la fenêtre (i.e. haut de la première page) et le premier système affiché.
+| L’intervalle entre le haut de la fenêtre (i.e. haut de la première page) et le premier système affiché.
 | Le haut du système correspond à peu près à sa note ou son indication la plus haute.
 
 | __Distance par défaut des systèmes__
-| Distance en pixels entre chaque système posé sur la table d'analyse.
-| Cette distance peut être <<systems-move-manu, ajuster manuellement>> système par système.
+| Distance en pixels entre chaque système posé sur la table d’analyse.
+| Cette distance peut être <<systems-move-manu, ajustée manuellement>> système par système.
 |====
 
 [[systems-move-manu]]
@@ -151,14 +151,14 @@ Les valeurs par défaut des systèmes se règlent dans les préférences.
 
 Pour déplacer manuellement un système :
 
-* choisissez l'item "Déverrouiller" de son <<tags-contextual, menu contextuel>>,
+* choisissez l’item "Déverrouiller" de son <<tags-contextual, menu contextuel>>,
 * cliquez sur le système pour le mettre en mouvement,
-* déplacez la souris (sans qu'elle soit appuyée) à l'endroit voulu,
-* cliquez sur le système pour le __fixer__ à l'endroit voulu.
+* déplacez la souris (sans qu’elle soit appuyée) à l’endroit voulu,
+* cliquez sur le système pour le __fixer__ à l’endroit voulu.
 
 NOTE: Après déplacement, si le système était verrouillé, il se verrouille à nouveau.
 
-Bien entendu, le déplacement d'un système entraine le déplacement de tous ses éléments (toutes ses marques) et le déplacement de tous les autres éléments de la partition qui le suit. Sauf si vous utilisez une des options suivantes.
+Bien entendu, le déplacement d’un système entraine le déplacement de tous ses éléments (toutes ses marques) et le déplacement de tous les autres éléments de la partition qui le suit. Sauf si vous utilisez une des options suivantes.
 
 **Options**
 
@@ -174,16 +174,16 @@ Bien entendu, le déplacement d'un système entraine le déplacement de tous ses
 [[delete-white-spaces]]
 ==== Suppression des blancs ====
 
-L'outil « Outils > Supprimer les blancs… » permet de ramener à leur valeur maximale tous les blancs sur la table afin d'obtenir un aspect esthétique correspondant au document qui sera exporté ou imprimé.
+L’outil « Outils > Supprimer les blancs… » permet de ramener à leur valeur maximale tous les blancs sur la table afin d’obtenir un aspect esthétique correspondant au document qui sera exporté ou imprimé.
 
-Cela permet d'écarter grandement les espaces entre les systèmes (ou autre) et, à un moment, tous les ramener à des proportions plus raisonnables.
+Cela permet d’écarter grandement les espaces entre les systèmes (ou autre) et, à un moment, les ramener tous à des proportions plus raisonnables.
 
 [[system-open-image]]
-==== Ouvrir l'image ====
+==== Ouvrir l’image ====
 
-On peut également ouvrir l'image du système dans le logiciel propre à l'ordinateur en choisissant l'item « Ouvrir l'image » du menu contextuel du système (clic-droit ou control+clic sur le système).
+On peut également ouvrir l’image du système dans le logiciel propre à l’ordinateur en choisissant l’item « Ouvrir l’image » du menu contextuel du système (clic droit ou control+clic sur le système).
 
 [[system-show-in-finder]]
 ==== Montrer dans le Finder ====
 
-On peut enfin montrer l'image du système dans le Finder (ou le bureau) en choisissant l'item « Montrer dans le Finder » du menu contextuel du système (clic-droit ou control+clic sur le système).
+On peut enfin montrer l’image du système dans le Finder (ou le bureau) en choisissant l’item « Montrer dans le Finder » du menu contextuel du système (clic droit ou control+clic sur le système).

@@ -25,7 +25,7 @@ TUTORIEL : toutes les façons de CRÉER UNE MARQUE
     - glissement avec ⌥/Option pour éditer tout de suite la valeur
   * blocage d'un type en particulier
   * production marque quelconque avec ALT/OPTION quand blocage
-  * lettre + clic : toujours click simple, même si double-click est défini dans préférence
+  * lettre + clic : toujours clic simple, même si doubleclic est défini dans préférence
   * glisser une marque avec ALT/OPTION (attention : pas depuis la réglette)
   * + tenue de la lettre ⇧ pour créer sur la même horizontale ou verticale
   * copier-coller une marque ou un groupe de marques (⌘+c)

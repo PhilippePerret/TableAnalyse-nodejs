@@ -1,6 +1,6 @@
 [[help]]
 == Aide ==
 
-Vous pouvez ouvrir le manuel à l'aide du raccourci `⌘ + ⇧ + h` (`Control + ⇧ + h` sous Windows — « h » comme « help », aide en anglais) ou en activant le menu « Analyse > Aide > Manuel ».
+Vous pouvez ouvrir le manuel à l’aide du raccourci `⌘ + ⇧ + h` (`Control + ⇧ + h` sous Windows — « h » comme « help », aide en anglais) ou en activant le menu « Analyse > Aide > Manuel ».
 
 Le manuel à ouvrir — HTML, PDF ou ePub — peut être défini dans les <<prefs, préférences>>.

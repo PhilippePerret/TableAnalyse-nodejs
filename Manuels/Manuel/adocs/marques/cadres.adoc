@@ -1,7 +1,7 @@
 [[tags-cadre]]
 ==== Cadre ====
 
-Pour entourer une partie de la partition par un cadre qui peut être ou non surmonté d'un texte.
+Pour entourer une partie de la partition par un cadre qui peut être ou non surmonté d’un texte.
 
 [width="50%", options="header"]
 |====
@@ -11,4 +11,4 @@ Pour entourer une partie de la partition par un cadre qui peut être ou non surm
 | `texte`   | image:images/marques/marque-cadre-texte.png[Cadre texte]
 |====
 
-En choisissant "Aspect…" dans le menu contextuel (ctrl-clic sur marque ou clic-droit), vous pouvez <<tags-aspect, définir l'aspect du cadre>>.
+En choisissant "Aspect…" dans le menu contextuel (ctrl-clic sur marque ou clic droit), vous pouvez <<tags-aspect, définir l’aspect du cadre>>.

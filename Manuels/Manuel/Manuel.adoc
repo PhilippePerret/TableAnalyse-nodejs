@@ -1,5 +1,6 @@
 = Manuel de Table d’analyse =
 :toc:
+:toc-title: Table des matières
 
 include::adocs/introduction/_main.adoc[]
 

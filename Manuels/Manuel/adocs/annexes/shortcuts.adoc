@@ -23,7 +23,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Format (HTML, PDF, ePub) choisi dans les préférences.
 
 | `⌘ + h`
-| Masque l'application
+| Masque l’application
 | macOS
 | 
 
@@ -33,7 +33,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | 
 
 | `⌘ + q`
-| Quitte l'application
+| Quitte l’application
 | macOS et Linux
 | Windows : menu « Analyse > Quitter ».
 
@@ -50,32 +50,32 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | 
 
 | `⌘ + r`
-| Recharge l'analyse
+| Recharge l’analyse
 | 
 | Par exemple après un problème ou un blocage.
 
 | `⌘ + w`
-| Ferme l'analyse
+| Ferme l’analyse
 | 
 | 
 
 | `⌘ + s`
-| Enregistre l'analyse
+| Enregistre l’analyse
 | 
-| Inutile si l'enregistrement automatique est activé.
+| Inutile si l’enregistrement automatique est activé.
 
 | `⌘ + ⇧ + i`
-| Informations de l'analyse
+| Informations de l’analyse
 | 
 | 
 
 | `⌘ + ⇧ + h`
-| Historique de l'analyse
+| Historique de l’analyse
 | 
 | 
 
 | `⌘ + e`
-| Exporte l'analyse
+| Exporte l’analyse
 | 
 | 
 
@@ -98,7 +98,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 | `⌘ + v`
 | Colle la ou les marques sous la souris
-| Table d'analyse
+| Table d’analyse
 | Dans un champ de saisie : collage du texte.
 
 | `⌘ + z`
@@ -119,8 +119,8 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 4+| **Fenêtre et navigation**
 
 | `⌘ + ↓ / ⌘ + ↑`
-| Fait défiler la table d'une hauteur de fenêtre vers le bas / le haut
-| Table d'analyse
+| Fait défiler la table d’une hauteur de fenêtre vers le bas / le haut
+| Table d’analyse
 | Avec ⇧ : trois hauteurs de fenêtre.
 
 | `⌥ + g`
@@ -171,7 +171,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | 
 
 | `⌘ + ⇧ + a`
-| Lance l'animation
+| Lance l’animation
 | Analyse ouverte
 | 
 
@@ -182,23 +182,23 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 4+| **Création des marques sur la table**
 
-| Clic (ou double-clic)
+| Clic (ou doubleclic)
 | Crée une marque (panneau des types)
-| Table d'analyse
-| Clic ou double-clic suivant la préférence « Création d'une nouvelle marque ».
+| Table d’analyse
+| Clic ou doubleclic suivant la préférence « Création d’une nouvelle marque ».
 
 | Lettre tenue + clic
 | Crée une marque du type de cette lettre (voir « Panneau des types de marque »)
-| Table d'analyse
+| Table d’analyse
 | Toujours un SIMPLE clic, même si la préférence demande le double-clic. Relâcher la lettre ensuite.
 
 | ⇧ + lettre tenue + clic
 | Crée une marque du type de la lettre majuscule (« M » modulation, « P » mise en page, « E » extrait)
-| Table d'analyse
+| Table d’analyse
 | 
 
-| ⌥ + clic (ou double-clic)
-| Crée une marque d'un autre type (panneau des types)
+| ⌥ + clic (ou doubleclic)
+| Crée une marque d’un autre type (panneau des types)
 | Type de marque bloqué (« Marques > Bloquer le type à… »)
 | 
 
@@ -209,17 +209,17 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 | `⌘ + v`
 | Colle la marque copiée sous la souris
-| Table d'analyse
+| Table d’analyse
 | 
 
 | `⌘ ⇧ k`
-| Pour la saisie rapide des marques, à l'aide d'un bout de clavier.
-| Table d'analyse
+| Pour la saisie rapide des marques, à l’aide d’un bout de clavier.
+| Table d’analyse
 |
 
 | `⌘ + ⇧ + v`
 | Activation de la commande vocale.
-| Table d'analyse
+| Table d’analyse
 | 
 
 4+| **Panneau des types de marque**
@@ -292,7 +292,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | `⇧ + l`
 | Note de texte
 | Panneau des types
-| Permet d'ajouter une marque de note de texte par lettre ou chiffre.
+| Permet d’ajouter une marque de note de texte par lettre ou chiffre.
 
 | `p`
 | Pédale
@@ -591,13 +591,13 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 4+| **Listes de choix (types, sous-types, valeurs)**
 
 | Lettre ou chiffre indiqué
-| Choisit l'élément
+| Choisit l’élément
 | Liste de choix ouverte
 | La lettre est affichée devant chaque élément.
 
 | `Entrée`
 | Valide la nouvelle valeur
-| Champ « nouvel élément » d'une liste
+| Champ « nouvel élément » d’une liste
 | 
 
 | `Échap`
@@ -614,7 +614,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 | `⌘ + Entrée`
 | Valide (OK)
-| Panneau de valeur d'un texte long
+| Panneau de valeur d’un texte long
 | Entrée seule : retour à la ligne.
 
 | `Échap`
@@ -676,7 +676,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 | `Échap`
 | Ferme les boites ouvertes et désélectionne tout
-| Table d'analyse
+| Table d’analyse
 | 
 
 | `⌘ + g`
@@ -744,7 +744,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | 
 
 | ⌥ + glisser
-| Pose la marque et l'édite aussitôt
+| Pose la marque et l’édite aussitôt
 | Marque de la réglette
 | ⌥ au départ ou au lâcher.
 
@@ -771,11 +771,11 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | 
 
 | ⌥ + ⇧ + clic
-| Fixe le système et déplace d'autant les systèmes suivants (sans les marques)
+| Fixe le système et déplace d’autant les systèmes suivants (sans les marques)
 | Système déverrouillé en mouvement
 | 
 
-4+| **Correction de l'image du système**
+4+| **Correction de l’image du système**
 
 | `Entrée`
 | Termine le polygone
@@ -787,10 +787,10 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 | Masque choisi
 | 
 
-4+| **Assemblage d'un extrait de partition**
+4+| **Assemblage d’un extrait de partition**
 
 | Flèches
-| Déplace d'un pixel
+| Déplace d’un pixel
 | Morceau ou masque choisi
 | 
 
@@ -818,7 +818,7 @@ Sous Windows et Linux, remplacez `⌘` par `Ctrl`. `⌥` correspond à la touche
 
 | `Entrée`
 | Valide la valeur
-| Champ numérique d'un curseur
+| Champ numérique d’un curseur
 | 
 
 | `Échap`

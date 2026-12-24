@@ -7,18 +7,18 @@
 | Fonctionnalité | Détail | Explication
 
 3+| **Analyses**
-2+| <<analyse-multi, Multi-fenêtrage>> | Possibilité d'ouvrir plusieurs analyses sur plusieurs table d'analyse.
-2+| <<score-preparation, Découpage automatique de la partition>> | La partition fournie (en PDF) est découpée afin de séparer chaque système, pour les écarter et permettre d'ajouter les marques de l'analyse.
+2+| <<analyse-multi, Multifenêtrage>> | Possibilité d’ouvrir plusieurs analyses sur plusieurs tables d’analyse.
+2+| <<score-preparation, Découpage automatique de la partition>> | La partition fournie (en PDF) est découpée afin de séparer chaque système, pour les écarter et permettre d’ajouter les marques de l’analyse.
 2+| <<score-numerotation, Numérotation des mesures>> | La numérotation des mesures se fait de façon **automatique**.
-2+| <<systems-preparation, Nettoyage des systèmes>> | Une édition de chaque système permet de les __nettoyer__, c'est-à-dire d'enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.
-2+| <<systems-position, Positionnement des systèmes>> | Les systèmes peuvent se positionner de façon très précise, de façon globale ou individuelle, afin de laisser l'espace nécessaire pour poser toutes les indications d'analyse nécessaires. 
+2+| <<systems-preparation, Nettoyage des systèmes>> | Une édition de chaque système permet de les __nettoyer__, c’est-à-dire d’enlever les taches ou les marques inutiles comme les numéros de mesure en début de système.
+2+| <<systems-position, Positionnement des systèmes>> | Les systèmes peuvent se positionner de façon très précise, de façon globale ou individuelle, afin de laisser l’espace nécessaire pour poser toutes les indications d’analyse nécessaires. 
 
 
 3+| **Marques**
-3+| __Toutes les fonctionnalités concernant les « Marques » d'analyse, accords, chiffrages, motifs, etc.__
-2+| Grand nombre de <<tags-types, types de marques>> | L'application permet, normalement, de dessiner tous les types de marques voulus nécessaires non seulement à l'analyse d'une partition, mais à beaucoup d'autres choses aussi (cours, interprétation, etc.).
+3+| __Toutes les fonctionnalités concernant les « Marques » d’analyse, accords, chiffrages, motifs, etc.__
+2+| Grand nombre de <<tags-types, types de marques>> | L’application permet, normalement, de dessiner tous les types de marques voulus nécessaires non seulement à l’analyse d’une partition, mais à beaucoup d’autres choses aussi (cours, interprétation, etc.).
 .19+| | <<tags-accord, Accord>>   | 
-| <<tags-chiffrage, Harmonie>>    | Chiffrage harmonique de l'accord courant
+| <<tags-chiffrage, Harmonie>>    | Chiffrage harmonique de l’accord courant
 | <<tags-modulation, Modulation>> | Tonalité de départ ou modulations au cours de la pièce.
 | <<tags-emprunt, Emprunt>>       | Emprunt tonal au cours de la pièce.
 | <<tags-cadence, Cadence>>       | Cadence de tout type.
@@ -26,54 +26,54 @@
 | <<tags-types, Type de note>>    | Pour désigner la nature des notes de tout type.
 | <<tags-form, Forme>>            | Pour définir la forme de la pièce (Partie, Section, Segment).
 | <<tags-motifs, Motif>>          | Pour mettre en exergue des motifs dans des cadres nommés.
-| <<tags-note-degree, Degré>>     | Pour indiquer le degré d'une note.
+| <<tags-note-degree, Degré>>     | Pour indiquer le degré d’une note.
 | <<tags-segment, Segment>>       | Pour placer un segment, nommé, permettant de définir marquer une portion de partition. Utilisé par exemple pour indiquer les marches harmoniques
 | <<tags-image, Image>>           | Pour placer une image quelconque.
 | <<tags-text, Texte>>            | Pour écrire un texte, de différentes taille, sur la table.
 | <<tags-note-text, Note de texte>> | Pour placer une « Note de texte » (lettre dans cercle ou chiffre entre crochets).
-| <<tags-pedal, Pédale>>          | Indication d'une pédale, avec son degré harmonique.
-| <<tags-circle, Cercle>>         | Un cercle permettant d'entourer quelque chose, une note, souvent.
-| <<tags-mep, Mise en page>>      | Éléments de mise en page pour l'exportation, comme des sauts de page, des titres, des délimitations.
+| <<tags-pedal, Pédale>>          | Indication d’une pédale, avec son degré harmonique.
+| <<tags-circle, Cercle>>         | Un cercle permettant d’entourer quelque chose, une note, souvent.
+| <<tags-mep, Mise en page>>      | Éléments de mise en page pour l’exportation, comme des sauts de page, des titres, des délimitations.
 | <<tags-extrait, Extrait>>       | Pour créer un extrait de la partition courante.
 | <<tags-link, Liaisons>>         | Pour créer un trait ou des flèches de liaison entre les marques.
 
 
-3+| **Affichage de l'analyse**
-2+| <<prefs, Réglage de tous les aspects>> | Dans le panneau des préférences, on trouve un réglage par défaut d'à peu près tous les paramètres de l'analyse, depuis la taille des numéros de mesure jusqu'à l'épaisse d'un cadre contenant un motif, en passant par la couleur des accords. Si un réglage utilse manque, n'hésitez pas à <<bug-issue, le signaler>>.
+3+| **Affichage de l’analyse**
+2+| <<prefs, Réglage de tous les aspects>> | Dans le panneau des préférences, on trouve un réglage par défaut d’à peu près tous les paramètres de l’analyse, depuis la taille des numéros de mesure jusqu’à l’épaisse d’un cadre contenant un motif, en passant par la couleur des accords. Si un réglage utile manque, n’hésitez pas à <<bug-issue, le signaler>>.
 2+| <<split-window, Division de la fenêtre>>
-| Fonctionnalité capitale pour l'analyse : la possitilité de __spliter__ (diviser) la fenêtre afin de voir en même temps deux parties différentes de la pièce.
+| Fonctionnalité capitale pour l’analyse : la possibilité de __spliter__ (diviser) la fenêtre afin de voir en même temps deux parties différentes de la pièce.
 2+| <<analyse-zoom, Zoom de fenêtre>>
-| Possibilité de zoomer dans les deux fenêtres d'édition et de visualisation.
+| Possibilité de zoomer dans les deux fenêtres d’édition et de visualisation.
 2+| Notation batave ou italienne | Que ce soit pour la saisie des notes ou leur affichage, on peut choisir entre la notation batave (A, B, C…) ou la notation italienne (Do, Ré, Mi…).
-2+| Chiffrage romain ou basse continue | Pour le chifffrage des accords (marques de type <<tags-chiffrage, harmonie>>), on peut choisir entre l'<<harmonie-romain-chaillez, écriture en chiffre romain>> ou l'<<harmonie-basse-continue, écriture par intervalles>> (Harmonie et basse continue).
+2+| Chiffrage romain ou basse continue | Pour le chiffrage des accords (marques de type <<tags-chiffrage, harmonie>>), on peut choisir entre l’<<harmonie-romain-chaillez, écriture en chiffre romain>> ou l’<<harmonie-basse-continue, écriture par intervalles>> (Harmonie et basse continue).
 2+| Utilisation des minuscules pour chiffrage mineurs
 | On peut régler les préférences pour utiliser la <<convention-maj-min, convention déconseillée>> qui consiste à mettre les accords mineurs en minuscules dans les chiffres romains.
 
 
-3+| **Forme/Structure de l'œuvre**
+3+| **Forme/Structure de l’œuvre**
 2+| <<form-building, Construction de la forme>>
 | La forme de la pièce (structure) peut se construire automatiquement à partir des indications des portions (parties) ainsi que des thèmes (sections ou segments), en respectant les proportions, pour donner une véritable image synthétique et juste de la pièce.
 
 
 3+| **Déplacements dans la partition**
-2+| <<analyse-move-view, Déplacement rapides>> | Tout est fait dans l'application pour se déplacer le plus rapidement dans la pièce.
+2+| <<analyse-move-view, Déplacement rapides>> | Tout est fait dans l’application pour se déplacer le plus rapidement dans la pièce.
 2+| <<move-to-measure, Rejoindre une mesure>> | Déplacement rapide à une mesure précise avec le raccourci `⌥ + g`.
 2+| Déplacement à partir de la forme | Depuis la forme construite, à partir des portions ou des mesures, on peut rejoindre les mesures correspondantes.
-2+| Déplacement à partir d'une marque de mesure | Si on utilise explicitement dans les textes des <<references-mesures, références de mesures>>, on peut les rejoindre directement.
-2+| Déplacement à partir d'une marque de Partie ou de Section | Quand on clique sur un début de partie ou de section, on peut rejoindre directement la fin, et inversement.
+2+| Déplacement à partir d’une marque de mesure | Si l’on utilise explicitement dans les textes des <<references-mesures, références de mesures>>, on peut les rejoindre directement.
+2+| Déplacement à partir d’une marque de Partie ou de Section | Quand on clique sur un début de partie ou de section, on peut rejoindre directement la fin, et inversement.
 
-3+| **Exploitation de l'analyse**
-2+| <<analyse-export, Exportation de l'analyse>> | L'analyse achevée peut être exportée au format `HTML`, `PDF` ou `SVG`.
-2+| <<animation, Animation de l'analyse>> | On peut animer l'analyse en faisant apparaitre les marques progressivement, au rythme des mesures, par exemple au cours d'une présentation publique de l'œuvre.
-2+| <<partage, Partage de l'analyse>> | Possibilité de partager une analyse avec une audience illimitée qui peut suivre l'analyse sans visio, juste avec l'application.
+3+| **Exploitation de l’analyse**
+2+| <<analyse-export, Exportation de l’analyse>> | L’analyse achevée peut être exportée au format `HTML`, `PDF` ou `SVG`.
+2+| <<animation, Animation de l’analyse>> | On peut animer l’analyse en faisant apparaitre les marques progressivement, au rythme des mesures, par exemple au cours d’une présentation publique de l’œuvre.
+2+| <<partage, Partage de l’analyse>> | Possibilité de partager une analyse avec une audience illimitée qui peut suivre l’analyse sans visio, juste avec l’application.
 
 
-2+| <<analyse-historique, Historique de l'analyse>>
-| Grâce à l'historique de l'analyse, supprimez des marques et déplacez-vous dans l'historique pour revoir l'analyse à différents stades.
+2+| <<analyse-historique, Historique de l’analyse>>
+| Grâce à l’historique de l’analyse, supprimez des marques et déplacez-vous dans l’historique pour revoir l’analyse à différents stades.
 
 3+| **Divers**
 
-2+| Annulation/Rétablissement  | Possibilité d'annuler la plupart des opérations ou de rétablir une annulation.
+2+| Annulation/Rétablissement  | Possibilité d’annuler la plupart des opérations ou de rétablir une annulation.
 
 
 |====

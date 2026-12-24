@@ -13,7 +13,7 @@ Quand on choisit cette marque, un nouveau panneau permet de choisir le type de s
 | Vertical trait droit | Pour un segment vertical avec le trait À DROITE ^| `b`
 |====
 
-Grâce au menu contextuel ou au menu « Marques », on peut __fermer__ (il l'est par défaut) ou __ouvrir__ le segment, c'est-à-dire supprimer la petite barre verticale à droite ou à gauche pour les segments horizontaux.
+Grâce au menu contextuel ou au menu « Marques », on peut __fermer__ (il l’est par défaut) ou __ouvrir__ le segment, c’est-à-dire supprimer la petite barre verticale à droite ou à gauche pour les segments horizontaux.
 
 NOTE: Les segments verticaux ne se ferment pas.
 

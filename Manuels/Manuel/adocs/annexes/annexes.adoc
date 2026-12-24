@@ -1,11 +1,11 @@
 [[bug-issue]]
-=== Signalement d'erreur ===
+=== Signalement d’erreur ===
 
-Si vous êtes confronté(e) à un bogue ou si vous souhaitez voir une nouvelle fonctionnalité intéressante, n'hésitez pas à déposer une __issue__ sur le dépôt Githug de l'application : https://github.com/PhilippePerret/TableAnalyse-nodejs/issues[ouvrir une nouvelle __issue__^]
+Si vous êtes confronté(e) à un bogue ou si vous souhaitez voir une nouvelle fonctionnalité intéressante, n’hésitez pas à déposer une __issue__ sur le dépôt Githug de l’application : https://github.com/PhilippePerret/TableAnalyse-nodejs/issues[ouvrir une nouvelle __issue__^]
 
 [[anacrouse]]
 === Anacrouse ===
 
-L'_anacrouse__, appelée aussi __levée__, est une note ou plus notes jouées avant le tout premier temps de la pièce. Par tradition, on ne compte pas, dans la numérotation des mesures, la mesure contenant ces premières notes.
+L’_anacrouse__, appelée aussi __levée__, est une note ou plus notes jouées avant le tout premier temps de la pièce. Par tradition, on ne compte pas, dans la numérotation des mesures, la mesure contenant ces premières notes.
 
-Le plus simple, si vous avez un doute sur la présence ou non d'une anacrouse, et que la partition originale est numérotée, est de regardre le premier numéro de mesure (souvent sur le système suivant, le deuxième). Remontez la numérotation en arrière et voyez quelle mesure est la première.
+Le plus simple, si vous avez un doute sur la présence ou non d’une anacrouse, et que la partition originale est numérotée, est de regarder le premier numéro de mesure (souvent sur le système suivant, le deuxième). Remontez la numérotation en arrière et voyez quelle mesure est la première.

@@ -1,45 +1,45 @@
 [[open-analyse]]
 === Ouvrir une analyse ===
 
-Par défaut, lorsque vous relancez l'application **__Table d’analyse__** après une première utilisation, l'application affiche votre dernière analyse.
+Par défaut, lorsque vous relancez l’application **__Table d’analyse__** après une première utilisation, l’application affiche votre dernière analyse.
 
 Si vous voulez ouvrir une autre analyse :
 
-* si vous avez <<analyse-spined, épinglé l'analyse>>, elle se trouve au sommet de la liste des analyses du menu « Analyse > Analyses récentes »,
-* si c'est une des **dix dernières analyses** que vous avez ouverte récemment, vous la trouvez aussi dans ce menu « Analyse > Analyses récentes > ».
+* si vous avez <<analyse-spined, épinglé l’analyse>>, elle se trouve au sommet de la liste des analyses du menu « Analyse > Analyses récentes »,
+* si c’est une des **dix dernières analyses** que vous avez ouvertes récemment, vous la trouvez aussi dans ce menu « Analyse > Analyses récentes > ».
 * sinon, retrouvez-la sur votre ordinateur : 
-** choisissez le menu « Analyse > Ouvrir analyse… » ou activez le raccourci classique `⌘ + o` (`Ctrl + o` sous Windows), 
-** choisissez le dossier de l'analyse que vous voulez ouvrir.
+** choisissez le menu « Analyse > Ouvrir l’analyse… » ou activez le raccourci classique `⌘ + o` (`Ctrl + o` sous Windows), 
+** choisissez le dossier de l’analyse que vous voulez ouvrir.
 
 [[analyse-multi]]
-==== Multi-fenêtrage ====
+==== Multifenêtrage ====
 
-Vous pouvez ouvrir l'analyse dans une nouvelle fenêtre d'application, ce qui permet d'ouvrir plusieurs analyses en même temps, par exemple pour les comparer. Pour ce faire :
+Vous pouvez ouvrir l’analyse dans une nouvelle fenêtre d’application, ce qui permet d’ouvrir plusieurs analyses en même temps, par exemple, pour les comparer. Pour ce faire :
 
-* activez le menu « Analyse > Nouvelle table d'analyse,
-* puis ouvrez l'analyse ou créez-en une nouvelle.
+* activez le menu « Analyse > Nouvelle table d’analyse,
+* puis ouvrez l’analyse ou créez-en une nouvelle.
 
 [[analyse-open-in-finder]]
-==== Ouvrir le dossier de l'analyse dans le finder ====
+==== Ouvrir le dossier de l’analyse dans le Finder ====
 
-Pour ouvrir le dossier de l'analyse sur votre bureau : 
+Pour ouvrir le dossier de l’analyse sur votre bureau : 
 
 * activez le menu « Analyse > Afficher sur le bureau » (ou nom équivalent).
 
 [[analyse-spined]]
-==== Épinglez l'analyse courante ====
+==== Épinglez l’analyse courante ====
 
-Vous pouvez épingler l'analyse courante en activant le menu « Analyse > Épingler l'analyse courante ». Cela vous permet de la retrouver à tout moment, et pour un temps indéfini, dans le menu « Analyse > Analyses récentes > ... ».
+Vous pouvez épingler l’analyse courante en activant le menu « Analyse > Épingler l’analyse courante ». Cela vous permet de la retrouver à tout moment, et pour un temps indéfini, dans le menu « Analyse > Analyses récentes > … ».
 
 Pour « désépingler » une analyse épinglée, ouvrez-la et sélectionnez le menu « Analyse > Ne plus épingler comme récente ».
 
-NOTE: Bien entendu, ce menu n'existe que si vous avez au préalable épinglé l'analyse en question.
+NOTE: Bien entendu, ce menu n’existe que si vous avez au préalable épinglé l’analyse en question.
 
 
 [[close-analyse]]
-=== Fermer l'analyse courante ===
+=== Fermer l’analyse courante ===
 
-On peut fermer une analyse :
+On peut fermer une analyse :
 
-* activez le menu « Analyse > Fermer l'analyse » ou le raccourci-clavier traditionnel `⌘ + w` (`ctrl` sous Windows).
+* activez le menu « Analyse > Fermer l’analyse » ou le raccourci-clavier traditionnel `⌘ + w` (`ctrl` sous Windows).
 
