@@ -127,6 +127,9 @@ export class AMark extends AObjet {
       params.variable && Variables.refresh()
       newMark.toggleFromSelection(/* keep_other = */ false)
       newMark.ajustePosition(newMark.left, newMark.top)
+      // Texte qui sort de la fenêtre à droite : largeur réduite (il passe
+      // sur plus de lignes), à la création seulement (#542)
+      newMark.fitInWindowAtCreation()
       // Marque de forme : à sa hauteur, au début (ou à la fin) de la
       // mesure cliquée
       if ( newMark.isBorne && undefined !== clickX ) {
@@ -2195,6 +2198,26 @@ get height(){
 set height(v){
   this.isPartie && this.setVerticalLineHeight(v)
   super.height = v
+}
+
+/**
+ * Marque de type texte tout juste créée (#542) : si elle dépasse le bord
+ * droit de la partie visible de la fenêtre (liste des marques ouverte
+ * exclue), sa largeur est réduite pour qu'elle tienne, son texte passant
+ * sur plus de lignes
+ */
+fitInWindowAtCreation(){
+  if ( this.type != 'txt' || !this.isTextAspect || !this.obj || this.isFullWidth ) return
+  const MARGIN = 10
+  const list = document.querySelector('#marks_list_panel')
+  const listLeft = list && list.checkVisibility() ? list.getBoundingClientRect().left : Infinity
+  const limit = Math.min(document.documentElement.clientWidth, listLeft) - MARGIN
+  const r = this.obj.getBoundingClientRect()
+  if ( r.right <= limit ) return
+  const w = Math.floor(limit - r.left)
+  if ( w < 40 ) return
+  this.data.width = w
+  this.applyWidth(w)
 }
 
 applyWidth(v) {

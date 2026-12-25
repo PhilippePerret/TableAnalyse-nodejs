@@ -31,12 +31,12 @@ T.test('texte long déplacé vers la droite puis la gauche (vrais événements, 
   }
 })
 
-T.test('texte long près du bord droit : même largeur sur la table et dans l’export', async () => {
-  const probe = await T.mark({type: 'txt', subtype: 'long', content, top: 1100, left: 100})
-  const w0 = probe.obj.offsetWidth
-  AObjet.remove(probe)
+T.test('texte long amené près du bord droit : même largeur sur la table et dans l’export', async () => {
+  // (création : dans la fenêtre, #542 ; amené ensuite près du bord)
+  const m = await T.mark({type: 'txt', subtype: 'long', content, top: 1100, left: 100})
+  const w0 = m.obj.offsetWidth
   const tableW = document.querySelector('section#content').clientWidth
-  const m = await T.mark({type: 'txt', subtype: 'long', content, top: 1100, left: tableW - Math.round(w0 / 2)})
+  m.left = tableW - Math.round(w0 / 2)
   try {
     T.eq(m.obj.offsetWidth, w0, 'table : largeur indépendante de la position')
     const stage = new Stage()
