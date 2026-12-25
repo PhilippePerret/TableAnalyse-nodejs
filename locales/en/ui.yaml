@@ -1007,6 +1007,7 @@ partage:
   banner_sharing: "Sharing · %{connected} of %{invited} viewer(s) connected"
   banner_following: "Following %{pseudo}'s analysis · read only"
   banner_locked: "Analysis open in another table · read only"
+  unlock: "Unlock"
   reconnecting: "Reconnecting…"
   owner_absent: "%{pseudo} is temporarily disconnected"
   quit: "Leave"

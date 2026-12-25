@@ -72,7 +72,7 @@ class WinContext {
   constructor(){
     this.window       = null
     this.current      = null    // {Analyse} analyse de la fenêtre
-    this.openedSeq    = 0       // ordre d'ouverture de l'analyse (cf. lockedHere, #534)
+    this.editing      = false   // analyse modifiable ici (autres fenêtres sur la même : lecture seule, cf. lockedHere, #534)
     this.closeAllowed = false
     this.closeTimer   = null
     this.justCut      = false   // la partition vient d'être découpée (message au rechargement)
@@ -109,20 +109,38 @@ function ctxOfSender(sender){
   return contexts.find(c => alive(c) && (c.window.webContents === sender || (c.split && (c.split.view.webContents === sender || c.split.bar.webContents === sender)))) || null
 }
 // Contexte d'une autre fenêtre où l'analyse de dossier +folder+ est
-// ouverte (la première où elle l'a été)
+// ouverte (celle où elle est modifiable, s'il y en a une)
 function ctxWithAnalyse(folder, except){
+  const list = ctxsWithAnalyse(folder, except)
+  return list.find(c => c.editing) || list[0] || null
+}
+function ctxsWithAnalyse(folder, except){
   const p = folder && path.resolve(folder)
-  const list = contexts.filter(c => c !== except && alive(c) && c.current && path.resolve(c.current.path) == p)
-  return list.sort((a, b) => a.openedSeq - b.openedSeq)[0] || null
+  return contexts.filter(c => c !== except && alive(c) && c.current && path.resolve(c.current.path) == p)
 }
-// Analyse de la fenêtre +ctx+ ouverte d'abord dans une autre fenêtre
-// encore ouverte : lecture seule, rien d'enregistré (#534)
+// Analyse de la fenêtre +ctx+ modifiable dans une autre fenêtre : lecture
+// seule, rien d'enregistré (#534)
 function lockedHere(ctx = W()){
-  if ( !ctx || !ctx.current ) return false
-  const first = ctxWithAnalyse(ctx.current.path)
-  return !!first && first !== ctx && first.openedSeq < ctx.openedSeq
+  return !!(ctx && ctx.current && !ctx.editing)
 }
-let openedSeq = 0
+// Plus aucune fenêtre où l'analyse +folder+ est modifiable : bouton
+// « Débloquer » dans les fenêtres où elle est bloquée (#534)
+function offerUnlock(folder){
+  if ( !folder ) return
+  const list = ctxsWithAnalyse(folder)
+  if ( list.some(c => c.editing) ) return
+  list.forEach(c => c.window.webContents.send('analyse:unlockable', true))
+}
+// Analyse de la fenêtre courante débloquée : modifiable ici, rechargée ;
+// bouton « Débloquer » retiré des autres fenêtres (#534)
+function unlockCurrent(){
+  const ctx = W()
+  if ( !ctx.current || ctx.editing ) return
+  if ( ctxsWithAnalyse(ctx.current.path, ctx).some(c => c.editing) ) return
+  ctx.editing = true
+  ctxsWithAnalyse(ctx.current.path, ctx).forEach(c => c.window.webContents.send('analyse:unlockable', false))
+  ctx.window.webContents.reload()
+}
 // Requêtes qui écrivent dans le dossier de l'analyse : ignorées dans une
 // fenêtre en lecture seule (#534)
 const LOCKED_IGNORED = /^(analyse:save|analyse:chooseLogo|analyse:cutScore|history:append|history:save|extract:save)/
@@ -137,9 +155,14 @@ protocol.registerSchemesAsPrivileged([{
 function setCurrent(folder){
   // (analyse déjà ouverte dans une autre fenêtre : lecture seule, #534)
   const wasPartage = inPartage()
-  const same = folder && W().current && path.resolve(W().current.path) == path.resolve(folder)
+  const old = W().current && W().current.path
+  const same = folder && old && path.resolve(old) == path.resolve(folder)
+  const wasEditing = W().editing
   W().current = folder ? new Analyse(folder) : null
-  same || (W().openedSeq = ++openedSeq)
+  if ( !same ) {
+    W().editing = !!folder && !ctxsWithAnalyse(folder, W()).some(c => c.editing)
+    wasEditing && offerUnlock(old)
+  }
   if ( W().current ) {
     AppPrefs.set({last_analyse_path: W().current.path})
     addRecentAnalyse(W().current.path)
@@ -370,8 +393,11 @@ function buildWindow(ctx, folder){
     W().closeTimer = setTimeout(() => { W().closeAllowed = true ; W().window && W().window.close() }, 5000)
   }))
   win.on('closed', () => {
-    ctx.window = null ; ctx.split = null ; ctx.current = null
+    const folder = ctx.editing && ctx.current && ctx.current.path
+    ctx.window = null ; ctx.split = null ; ctx.current = null ; ctx.editing = false
     contexts.splice(contexts.indexOf(ctx), 1)
+    // (analyse modifiable ici : « Débloquer » dans les autres fenêtres, #534)
+    offerUnlock(folder)
     lastFocused === ctx && (lastFocused = null)
     // (fenêtre cachée de la commande vocale : fermée avec la dernière)
     !contexts.some(alive) && voiceWindow && !voiceWindow.isDestroyed() && voiceWindow.close()
@@ -1216,6 +1242,8 @@ function registerIpc(){
   })
   splitHandle('split:dragEnd', () => { if ( W().split ) { W().split.dragging = false ; layoutSplit() } })
 
+  handle('analyse:unlock', () => unlockCurrent())
+
   handle('analyse:getCurrent', () => {
     // Sans analyse : affichage à 100 % (zoom d'une fenêtre précédente de
     // même adresse, gardé par Chromium, sinon appliqué à la bande, #523)
@@ -1227,7 +1255,9 @@ function registerIpc(){
     locked || W().current.makeBackup()
     // (numéros importés : distance après leur ligne appliquée par le renderer)
     const imported = locked ? false : W().current.importMeasures()
-    const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported, locked})
+    // (bloquée sans fenêtre où elle est modifiable : bouton « Débloquer »)
+    const unlockable = locked && !ctxsWithAnalyse(W().current.path, W()).some(c => c.editing)
+    const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported, locked, unlockable})
     W().justCut = false
     // Analyse suivie (spectateur d'un partage) : lecture seule
     data.partage = inPartage() ? Partage.readOnlyInfo : null

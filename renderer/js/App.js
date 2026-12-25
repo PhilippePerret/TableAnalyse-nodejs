@@ -56,7 +56,7 @@ class AppClass {
       // Analyse suivie (partage) : lecture seule
       data.partage && Partage.enterSpectator(data.partage)
       // Analyse ouverte d'abord dans une autre table : lecture seule (#534)
-      data.locked && !data.partage && Partage.enterSpectator({locked: true})
+      data.locked && !data.partage && Partage.enterSpectator({locked: true, unlockable: data.unlockable})
       Preferences.setValuesSaved(data.preferences)
       analyse.checkSystems()
       analyse.display()

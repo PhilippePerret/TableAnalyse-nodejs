@@ -43,6 +43,7 @@ class PartageClass {
     onMain('partage:state', this.setState.bind(this))
     onMain('partage:update', this.onUpdate.bind(this))
     onMain('partage:view', this.onView.bind(this))
+    onMain('analyse:unlockable', this.setUnlockable.bind(this))
     onMain('partage:ended', this.onEnded.bind(this))
     onMain('partage:message', ({error, notice}) => error ? erreur(error) : (notice && message(notice)))
     onMain('partage:event', ({text}) => this.logEvent(text))
@@ -295,7 +296,7 @@ class PartageClass {
     // propre permis
     const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' ']
     const scrolling = (e) => info.locked && (e.type == 'wheel' || (e.type.startsWith('key') && SCROLL_KEYS.includes(e.key)))
-    const allowed = (e) => scrolling(e) || e.target instanceof Element && e.target.closest('#partage-bandeau, #partage-notifs, #partage-sidebar, .panneau-ui')
+    const allowed = (e) => scrolling(e) || e.target instanceof Element && e.target.closest('#partage-bandeau, #partage-notifs, #partage-sidebar, .panneau-ui, #unlock-button')
       // « Demander la main » : ⌘/Ctrl + Maj + P (#258)
       || (e.type.startsWith('key') && (e.metaKey || e.ctrlKey) && e.shiftKey && String(e.key).toLowerCase() == 'p')
       || (e.type == 'keyup' && ['Meta', 'Control'].includes(e.key))
@@ -315,9 +316,28 @@ class PartageClass {
     })
     // Menus qui agissent sur l'analyse : inactifs (#512)
     MenusBar.update()
-    if ( info.locked ) return this.updateBanner()
+    if ( info.locked ) {
+      document.documentElement.classList.add('analyse-bloquee')
+      this.setUnlockable(!!info.unlockable)
+      return this.updateBanner()
+    }
     this.updateBanner()
     invoke('partage:ready').catch(() => {})
+  }
+
+  /**
+   * Analyse bloquée (#534), plus modifiable dans aucune autre table :
+   * bouton « Débloquer » dans la bande de titre (+on+ vrai), qui la
+   * rend modifiable ici et la recharge
+   */
+  setUnlockable(on){
+    let btn = DGet('#unlock-button')
+    if ( !on || !(this.spectator && this.spectator.locked) ) return btn && btn.remove()
+    if ( btn ) return
+    btn = DCreate('BUTTON', {id: 'unlock-button', text: T('unlock')})
+    listen(btn, 'click', () => invoke('analyse:unlock').catch(err => erreur(err.message)))
+    const band = DGet('#titlebar')
+    band.insertBefore(btn, band.firstChild)
   }
 
   // Même partie de l'analyse que l'analyste (zoom réglé par main)

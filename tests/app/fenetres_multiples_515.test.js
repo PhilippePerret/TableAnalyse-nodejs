@@ -56,3 +56,30 @@ T.test('même analyse dans une deuxième table : lecture seule, rien enregistré
   }
   await T.until(async () => (await T.invoke('test:windows')).length == 1, 'deuxième table fermée')
 })
+
+T.test('table modifiable fermée : « Débloquer » dans les tables bloquées ; cliqué : modifiable, retiré des autres (#534)', async () => {
+  const p = await T.invoke('test:cloneAnalyse')
+  const hostA = await T.invoke('test:newWindow', {folder: p})
+  const hostB = await T.invoke('test:newWindow', {folder: p})
+  const hostC = await T.invoke('test:newWindow', {folder: p})
+  const has = host => inWin(host, `!!document.querySelector('#titlebar button#unlock-button')`)
+  const locked = host => inWin(host, `document.documentElement.classList.contains('partage-spectateur')`)
+  try {
+    for ( const h of [hostA, hostB, hostC] ) await readyIn(h)
+    await T.until(async () => await locked(hostB) && await locked(hostC), 'B et C bloquées', 15000)
+    T.no(await locked(hostA), 'A modifiable')
+    T.no(await has(hostB), 'B : pas de bouton tant que A est ouverte')
+    T.no(await has(hostC), 'C : pas de bouton tant que A est ouverte')
+    await T.invoke('test:closeWindow', {host: hostA})
+    await T.until(async () => await has(hostB) && await has(hostC), 'bouton dans B et C', 10000)
+    T.eq(await inWin(hostB, `document.querySelector('#unlock-button').textContent`), 'Débloquer', 'libellé')
+    await inWin(hostB, `document.querySelector('#unlock-button').click()`)
+    await T.until(async () => !(await has(hostC)), 'bouton retiré de C', 10000)
+    await T.until(async () => { try { return await inWin(hostB, `document.readyState == 'complete' && !!document.querySelector('section#content') && !document.documentElement.classList.contains('partage-spectateur')`) } catch(e) { return false } }, 'B rechargée, modifiable', 15000)
+    T.no(await has(hostB), 'B : bouton retiré')
+    T.ok(await locked(hostC), 'C toujours bloquée')
+  } finally {
+    for ( const h of [hostA, hostB, hostC] ) { try { await T.invoke('test:closeWindow', {host: h}) } catch(e) {} }
+  }
+  await T.until(async () => (await T.invoke('test:windows')).length == 1, 'tables fermées', 10000)
+})

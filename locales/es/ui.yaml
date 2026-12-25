@@ -1007,6 +1007,7 @@ partage:
   banner_sharing: "Compartiendo · %{connected} de %{invited} espectador(es) conectado(s)"
   banner_following: "Siguiendo el análisis de %{pseudo} · solo lectura"
   banner_locked: "Análisis abierto en otra mesa · solo lectura"
+  unlock: "Desbloquear"
   reconnecting: "Reconectando…"
   owner_absent: "%{pseudo} está desconectado/a momentáneamente"
   quit: "Salir"

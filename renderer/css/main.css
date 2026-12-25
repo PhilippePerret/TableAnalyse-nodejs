@@ -140,6 +140,21 @@ div#voice-ear.hidden { display: none; }
 div#voice-ear svg { display: block; }
 div#voice-ear.muted { color: #9a9a9a; }
 div#voice-ear:not(.muted) line.slash { display: none; }
+/* Analyse bloquée (#534) : bande au-dessus du voile, bouton « Débloquer » */
+html.analyse-bloquee div#titlebar { z-index: 9050; }
+button#unlock-button {
+  height: 20px;
+  margin-right: 10px;
+  padding: 0 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  border: 1px solid #a0a0a0;
+  border-radius: 6px;
+  background-color: #f4f4f4;
+  -webkit-app-region: no-drag;
+}
+button#unlock-button:hover { background-color: #e4e4e4; }
 div#red-light {
   width: 12px;
   height: 12px;
