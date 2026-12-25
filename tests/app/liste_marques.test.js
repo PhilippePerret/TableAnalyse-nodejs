@@ -30,11 +30,9 @@ T.test('menu « Liste des marques… », ordre du système (#428)', async () => 
   await MarksListPanel.built
   const marks = [...P().querySelectorAll('tr.ml-row')].map(r => r.mark)
   const iA = marks.indexOf(A), iB = marks.indexOf(B), iC = marks.indexOf(C), iD = marks.indexOf(D)
-  // (ordre d'après le centre des marques, #536)
-  const cx = m => { const r = m.obj.getBoundingClientRect() ; return r.left + r.width / 2 }
-  const expected = [A, B, C, D].sort((a, b) => cx(a) - cx(b))
-  T.eq([iA, iB, iC, iD].every(i => i >= 0) && expected.map(m => marks.indexOf(m)).every((i, k, l) => !k || i > l[k - 1]), true, `ordre : centre de gauche à droite (${iC}, ${iA}, ${iB}, ${iD})`)
-  T.eq(Math.abs(iA - iB), 1, 'marque sous le système à côté de celle du dessus, au même endroit')
+  // (ordre par rangées, #536 : C et A au-dessus, puis B dessous)
+  T.ok([iA, iB, iC, iD].every(i => i >= 0) && iC < iA && iA < iB, `ordre : rangées de haut en bas, gauche à droite (${iC}, ${iA}, ${iB})`)
+  T.eq(iA - iC, 1, 'même rangée : à la suite')
   const sysRow = [...P().querySelectorAll('tr.ml-sys')].find(r => r.textContent == 'Système 3')
   T.ok(sysRow, 'bande « Système 3 »')
   T.eq([...P().querySelectorAll('th')].map(th => th.textContent), ['Marque', 'Type', 'Mes.', ''], 'colonnes')

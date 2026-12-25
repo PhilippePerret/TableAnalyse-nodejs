@@ -3,8 +3,8 @@
  * ------------------------
  * Tiroir sur le bord droit de la fenêtre, sur toute sa hauteur (sous la
  * bande du titre).
- * Toutes les marques de l'analyse, par système, de gauche à droite
- * d'après le centre de leur surface (au même endroit, de haut en bas) ;
+ * Toutes les marques de l'analyse, par système, par rangées (de haut en
+ * bas, chaque rangée de gauche à droite) ;
  * marques dans la surface d'un cadre (ou d'une marque plus grande) juste
  * sous lui (cf. orderBySurface, #536). Menu « Marque > Liste des
  * marques… ».
@@ -39,28 +39,63 @@ import { t } from './i18n.js'
 const T = (k, p) => t(`ui.marks_list.${k}`, p)
 
 /**
- * Marques d'un système dans l'ordre de la liste (#536) : de gauche à
- * droite d'après le centre de leur surface (au même endroit : de haut en
- * bas) ; toute marque dont le centre est dans la surface d'une marque
- * plus grande (un cadre…) listée juste sous la plus petite de celles-ci,
- * dans le même ordre
+ * Marques d'un système dans l'ordre de la liste (#536) : par rangées,
+ * comme on lit (rangée = marques dont les centres sont à moins de
+ * ROW_GAP px de hauteur l'un de l'autre, de proche en proche), rangées de
+ * haut en bas, marques de gauche à droite dans chaque rangée ; toute
+ * marque dont le centre est dans la surface d'une marque plus grande (un
+ * cadre…) listée juste sous la plus petite de celles-ci, dans le même
+ * ordre ; marque de forme : classée par son left seul (cf. byRows)
  */
-export function orderBySurface(marks){
-  const R = new Map(marks.map(m => {
-    const r = m.obj.getBoundingClientRect()
-    return [m, {x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, area: r.width * r.height}]
-  }))
+const ROW_GAP = 40
+const rectsOf = marks => new Map(marks.map(m => {
+  const r = m.obj.getBoundingClientRect()
+  return [m, {x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, area: r.width * r.height}]
+}))
+// Marques qui englobent (cadres, motifs, cercles) : jamais les accords,
+// modulations… dont le trait de prolongation dessine un grand rectangle
+const CONTAINER_TYPES = ['bbx', 'mot', 'cir']
+/**
+ * Englobante de chaque marque de +marks+ : le plus petit cadre (cf.
+ * CONTAINER_TYPES) plus grand dont la surface contient son centre (null :
+ * aucun)
+ */
+export function surfaceParents(marks, R = rectsOf(marks)){
   const inside = (a, b) => b.area > a.area && a.cx >= b.x && a.cx <= b.x + b.w && a.cy >= b.y && a.cy <= b.y + b.h
+  const containers = marks.filter(o => CONTAINER_TYPES.includes(o.type))
   const parent = new Map()
   marks.forEach(m => {
     const r = R.get(m)
     let best = null
-    marks.forEach(o => { if ( o !== m && inside(r, R.get(o)) && (!best || R.get(o).area < R.get(best).area) ) best = o })
+    containers.forEach(o => { if ( o !== m && inside(r, R.get(o)) && (!best || R.get(o).area < R.get(best).area) ) best = o })
     parent.set(m, best)
   })
-  const byCenter = (a, b) => R.get(a).cx - R.get(b).cx || R.get(a).cy - R.get(b).cy
+  return parent
+}
+export function orderBySurface(marks){
+  const R = rectsOf(marks)
+  const parent = surfaceParents(marks, R)
+  // Frères par rangées, puis de gauche à droite
+  const rowsOf = list => {
+    const sorted = list.slice().sort((a, b) => R.get(a).cy - R.get(b).cy)
+    const rows = []
+    sorted.forEach(m => {
+      const row = rows[rows.length - 1]
+      row && R.get(m).cy - R.get(row[row.length - 1]).cy <= ROW_GAP ? row.push(m) : rows.push([m])
+    })
+    return rows.flatMap(row => row.sort((a, b) => R.get(a).x - R.get(b).x || R.get(a).cy - R.get(b).cy))
+  }
+  // Marques de forme : seul leur left compte ; toute autre marque dont le
+  // left est avant le leur listée avant elles, quelle que soit sa hauteur
+  const byRows = list => {
+    const formes = list.filter(m => m.type == 'frm').sort((a, b) => R.get(a).x - R.get(b).x)
+    const segments = formes.map(() => [])
+    segments.push([])
+    list.forEach(m => { if ( m.type != 'frm' ) segments[formes.filter(f => R.get(f).x <= R.get(m).x).length].push(m) })
+    return segments.flatMap((seg, i) => i < formes.length ? [...rowsOf(seg), formes[i]] : rowsOf(seg))
+  }
   const res = []
-  const walk = p => marks.filter(m => parent.get(m) === p).sort(byCenter).forEach(m => { res.push(m) ; walk(m) })
+  const walk = p => byRows(marks.filter(m => parent.get(m) === p)).forEach(m => { res.push(m) ; walk(m) })
   walk(null)
   return res
 }
@@ -179,13 +214,19 @@ class MarksListPanelClass {
       window.addEventListener('resize', () => this.panel && this.setTop())
       // Clic sur une marque de la table (verrouillée comprise) : sa ligne
       // amenée dans la liste (#543)
-      window.addEventListener('click', (e) => {
-        if ( !this.panel || !(e.target instanceof Element) ) return
-        const el = e.target.closest('div.amark')
-        if ( !el || el.closest('#marks_list_panel') ) return
-        const m = AObjet.items.find(ao => ao.obj === el)
-        m && this.revealRow(m)
-      }, true)
+      // (dès l'appui, marque sous la souris même si l'élément cliqué
+      // n'est pas elle : intérieur d'un cadre…)
+      const reveal = (e) => {
+        if ( !this.panel || e.button !== 0 || !(e.target instanceof Element) || e.target.closest('#marks_list_panel') ) return
+        const el = e.target.closest('div.amark') || document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches('div.amark') && !x.closest('#marks_list_panel'))
+        const m = el && AObjet.items.find(ao => ao.obj === el)
+        if ( !m ) return
+        // (liste refaite juste après le clic : ligne de nouveau amenée)
+        this.toReveal = {mark: m, at: Date.now()}
+        this.revealRow(m)
+      }
+      window.addEventListener('mousedown', reveal, true)
+      window.addEventListener('click', reveal, true)
       // (zoom de l'interface changé après le redimensionnement, #473)
       new MutationObserver(() => this.panel && this.setTop()).observe(document.documentElement, {attributes: true, attributeFilter: ['style']})
     }
@@ -251,9 +292,12 @@ class MarksListPanelClass {
    */
   get marks(){
     const marks = AObjet.select(ao => !!(ao.isMark && ao.obj && ao.system && !(ao.type == 'txt' && ao.subtype == 'mes') && (!this.types.size || this.types.has(ao.type))))
-    const idx = m => Systeme.all.indexOf(m.system)
+    // (marque dans la surface d'une autre, un cadre… : dans le système de
+    // la plus petite qui l'englobe, #536)
+    const parent = surfaceParents(marks)
     const bySys = new Map()
-    marks.forEach(m => bySys.has(m.system) ? bySys.get(m.system).push(m) : bySys.set(m.system, [m]))
+    this.sysOf = new Map()
+    marks.forEach(m => { const sys = (parent.get(m) || m).system ; this.sysOf.set(m, sys) ; bySys.has(sys) ? bySys.get(sys).push(m) : bySys.set(sys, [m]) })
     return [...bySys.keys()].sort((a, b) => Systeme.all.indexOf(a) - Systeme.all.indexOf(b)).flatMap(sys => orderBySurface(bySys.get(sys)))
   }
 
@@ -277,8 +321,9 @@ class MarksListPanelClass {
       if ( token !== this.buildToken || !this.panel ) return
       const frag = document.createDocumentFragment()
       marks.slice(i, i + CHUNK).forEach((m, j) => {
-        if ( m.system !== sys ) {
-          sys = m.system
+        const msys = this.sysOf.get(m) || m.system
+        if ( msys !== sys ) {
+          sys = msys
           frag.appendChild(this.buildSysRow(sys))
         }
         const row = this.buildRow(m, nums[i + j])
@@ -291,6 +336,9 @@ class MarksListPanelClass {
     }
     body.scrollTop = scroll
     this.markSelection()
+    const r = this.toReveal
+    this.toReveal = null
+    r && Date.now() - r.at < 2000 && this.revealRow(r.mark)
   }
 
   // Ligne d'un système : un clic l'amène en haut de la fenêtre (#438)
@@ -362,7 +410,9 @@ class MarksListPanelClass {
     const br = body.getBoundingClientRect(), rr = row.getBoundingClientRect()
     const top = br.top + (head ? head.getBoundingClientRect().height : 0)
     if ( rr.top >= top && rr.bottom <= br.bottom ) return
-    body.scrollTop += rr.top - top - Math.max(0, (br.bottom - top - rr.height) / 2)
+    // (positions à l'écran ; défilement en px du tiroir, zoomé, #473)
+    const z = body.currentCSSZoom || 1
+    body.scrollTop += (rr.top - top - Math.max(0, (br.bottom - top - rr.height) / 2)) / z
   }
 
   // Point de départ de Maj + clic : dernière marque sélectionnée (encore
