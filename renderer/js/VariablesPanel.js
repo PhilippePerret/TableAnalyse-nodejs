@@ -1,4 +1,5 @@
 import { DCreate, listen } from './dom.js'
+import { copyPicto } from './CopyPicto.js'
 import { t } from './i18n.js'
 import { invoke } from './api.js'
 import { addPanelHead, panelMessage } from './Panneau.js'
@@ -15,14 +16,7 @@ import { AObjet } from './AObjet.js'
  * Ouvert par ⌘/Ctrl + Alt + v (#429), « Analyse > Variables… », « Outils >
  * Variable > Variables… ».
  */
-const NS = 'http://www.w3.org/2000/svg'
 
-function copyPicto(){
-  const svg = document.createElementNS(NS, 'svg')
-  svg.setAttribute('viewBox', '0 0 16 16') ; svg.setAttribute('width', '15') ; svg.setAttribute('height', '15')
-  svg.innerHTML = '<rect x="5" y="5" width="9" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V2.2A1.2 1.2 0 0 1 4.2 1H11" fill="none" stroke="currentColor" stroke-width="1.3"/>'
-  return svg
-}
 
 class VariablesPanelClass {
 

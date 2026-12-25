@@ -224,6 +224,7 @@ system_menu:
     linux:          "Im Dateimanager zeigen"
 
 buttons:
+  copy_error:       "Fehler kopieren"
   aspect:           "Aussehen…"
   edit_mus:         "Mus-Code bearbeiten"
   close:            "Schließen"

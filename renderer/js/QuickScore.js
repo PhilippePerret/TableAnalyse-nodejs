@@ -1,4 +1,5 @@
 import { DGet, DCreate, listen, cmdKey } from './dom.js'
+import { copyButton } from './CopyPicto.js'
 import { isBool } from './lib/common.js'
 import { erreur } from './lib/Message.js'
 import { invoke } from './api.js'
@@ -188,7 +189,8 @@ export class QuickScore {
       const msg = res && res.lilypond_missing ? t('ui.lilypond.missing') : String((res && res.error) || 'lilypond')
       const pre = DCreate('PRE', {class: 'qs-error'})
       pre.textContent = msg
-      this.previewBox.replaceChildren(pre)
+      // (picto pour copier l'erreur, #544)
+      this.previewBox.replaceChildren(DCreate('DIV', {class: 'qs-error-copy', inner: [copyButton(() => msg)]}), pre)
       this.previewDone = num
       return
     }

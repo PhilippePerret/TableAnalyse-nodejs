@@ -224,6 +224,7 @@ system_menu:
     linux:          "Mostrar en el gestor de archivos"
 
 buttons:
+  copy_error:       "Copiar el error"
   aspect:           "Aspecto…"
   edit_mus:         "Editar código Mus"
   close:            "Cerrar"

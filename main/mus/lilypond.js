@@ -56,8 +56,9 @@ export function formateTune(str, format = 'with_key'){
 }
 
 // « x » d'un rythme (#540) : note sans hauteur, seul ou suivi de sa durée
-const RHYTHM_X     = /(?:^|[\s{(\[~])x(?=[\d.\s~\[\](){}*]|$)/
-const RHYTHM_X_ALL = /(?<avant>^|[\s{(\[~])x(?=[\d.\s~\[\](){}*]|$)/g
+// (suivi de tout sauf une lettre : durée, point, articulation « _. »…)
+const RHYTHM_X     = /(?:^|[\s{(\[~<])x(?![a-zA-Z])/
+const RHYTHM_X_ALL = /(?<avant>^|[\s{(\[~<])x(?![a-zA-Z])/g
 
 export class Lilypond {
 
@@ -374,7 +375,8 @@ rhMark = \\markup {
     const lines = (Array.isArray(code) ? code : [code]).map(c => rubyToS(c)).filter(c => strip(c) !== '')
     if ( !lines.length ) return false
     const word = w => {
-      w = w.replace(/[\[\](){}~]/g, '')
+      // (articulations : « _. », « ^> », « -- »…)
+      w = w.replace(/[\[\](){}~]/g, '').replace(/[_^-](?:[.>^+!_\-]|"[^"]*")/g, '')
       return w === '' || /^\|+$/.test(w) || /^"[^"]*"$/.test(w) || /^\d+\.*$/.test(w) || /^\\[a-zA-Z]+$/.test(w) || /^\d+\/\d+$/.test(w) || /^[xrs](\d+\.*)?(\*\d+(\/\d+)?)?$/.test(w)
     }
     return lines.every(l => strip(l).split(/\s+/).every(word)) && lines.some(l => RHYTHM_X.test(l))

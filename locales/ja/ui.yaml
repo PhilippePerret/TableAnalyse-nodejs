@@ -224,6 +224,7 @@ system_menu:
     linux:          "ファイルマネージャーに表示"
 
 buttons:
+  copy_error:       "エラーをコピー"
   aspect:           "外観…"
   edit_mus:         "Mus コードを編集"
   close:            "閉じる"

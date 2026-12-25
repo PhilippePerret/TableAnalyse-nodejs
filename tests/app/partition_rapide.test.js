@@ -165,7 +165,7 @@ T.test('aperçu : erreur affichée à la place de l’image (#350)', async () =>
     setCode('-> pr-apercu\nc f xy c')
     await T.until(() => err(), 'erreur de LilyPond affichée', 30000)
     T.includes(err().textContent, 'xy', 'message de LilyPond')
-    T.eq(Array.from(box.children).map(c => c.tagName), ['PRE'], 'à la place de l’image')
+    T.eq(Array.from(box.children).map(c => c.tagName), ['DIV', 'PRE'], 'à la place de l’image (picto de copie, puis erreur, #544)')
     T.ok(err().offsetHeight > 0, 'visible')
     // Code corrigé : image de retour
     setCode('-> pr-apercu\nc4 d e f')

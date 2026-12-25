@@ -35,6 +35,12 @@ T.test('panneau « Liaison » : zone vide réservée, message sans mouvement', a
     T.no(globalMsg(), 'aucune fenêtre de message')
     T.eq(box(p), before, 'panneau : ni taille ni place changées')
     T.eq(box(zone), zb, 'zone : ni taille ni place changées')
+    // Erreur : picto pour la copier (#544)
+    const picto = zone.querySelector('span.copy-picto')
+    T.ok(picto, 'erreur : picto « Copier l’erreur »')
+    const pr = picto.getBoundingClientRect()
+    await T.invoke('test:realClick', {x: Math.round(pr.left + pr.width / 2), y: Math.round(pr.top + pr.height / 2)})
+    await T.until(async () => (await T.invoke('test:clipboard')).includes('nom'), 'erreur copiée')
     // Message long : reste sur une ligne
     panelMessage(p, 'Message très long '.repeat(20))
     T.eq(box(p), before, 'message long : panneau inchangé')

@@ -1182,3 +1182,12 @@ div#export_panel input.color-picker { -webkit-appearance: none; appearance: none
 div#export_panel input.color-picker::-webkit-color-swatch-wrapper { padding: 0; }
 div#export_panel input.color-picker::-webkit-color-swatch { border: 1px solid #555; border-radius: 0; }
 div#export_panel input.pls-hex { margin-left: -8px; }
+
+/* Picto « copier » des erreurs (#544) ; texte des erreurs sélectionnable */
+span.copy-picto { color: #999; cursor: pointer; display: inline-flex; vertical-align: middle; }
+span.copy-picto:hover { color: #444; }
+span.copy-picto.copied { color: #3a925e; }
+div#message div.msg-content, div.panneau-msg.error, pre.qs-error { user-select: text; }
+div#message div.msg-copy { text-align: right; }
+div.panneau-msg.error span.copy-picto { margin-left: 6px; }
+div#panneau_partition_rapide div#quick_score_preview div.qs-error-copy { float: right; margin-left: 6px; }

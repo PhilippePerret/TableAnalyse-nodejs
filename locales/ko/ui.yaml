@@ -224,6 +224,7 @@ system_menu:
     linux:          "파일 관리자에서 보기"
 
 buttons:
+  copy_error:       "오류 복사"
   aspect:           "모양…"
   edit_mus:         "Mus 코드 편집"
   close:            "닫기"

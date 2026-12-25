@@ -1,5 +1,6 @@
 import { DCreate, listen } from '../dom.js'
 import { t } from '../i18n.js'
+import { copyButton } from '../CopyPicto.js'
 /**
  * Class Message
  * --------------
@@ -60,6 +61,11 @@ class MessageClass {
     str = String(str).replace(/\n/g,'<br>')
     this.clearTimerMessage()
     this.divContent.innerHTML = str
+    // Erreur : picto pour la copier (#544)
+    if ( type === 'error' ) {
+      const text = this.divContent.innerText
+      this.divContent.appendChild(DCreate('DIV', {class: 'msg-copy', inner: [copyButton(() => text)]}))
+    }
     this.divTitle.innerHTML = t(`ui.message_titles.${type}`)
     this.panneauMessage.className = `panneau-ui ${type} ${this.position}`
     if ( type !== 'error' && !options.keep ) this.msgTimer = setTimeout(this.hideMessage.bind(this), options.duration || 20*1000)

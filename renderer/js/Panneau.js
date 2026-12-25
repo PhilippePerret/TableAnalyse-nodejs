@@ -1,4 +1,5 @@
 import { DCreate, DGet, listen } from './dom.js'
+import { copyButton } from './CopyPicto.js'
 import { onRelease } from './KeyRelease.js'
 import { draggable } from './lib/interact.js'
 import { raise, keepInView, moveBox, topInset } from './handies.js'
@@ -217,6 +218,8 @@ export function panelMessage(obj, text, {error = false, duration} = {}){
   clearTimeout(zone._timer)
   zone.innerHTML = text
   zone.title = zone.textContent
+  // (erreur : picto pour la copier, #544)
+  if ( error ) { const copied = zone.textContent ; zone.appendChild(copyButton(() => copied)) }
   zone.classList.add('on')
   zone.classList.toggle('error', !!error)
   zone._timer = setTimeout(() => {
