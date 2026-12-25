@@ -81,6 +81,7 @@ menu:
   input:            "Eingabe"
   adjust:           "Anpassen"
   selection:        "Auswahl"
+  same_type:        "Gleichen Typ auswählen"
   window:           "Fenster"
   minimize:
     darwin:         "Im Dock ablegen"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "Vertikal"
   cancel:           "Anpassung widerrufen"
 
+same_type_menu:
+  everywhere:       "Überall"
+  same_line:        "Gleiche Zeile"
+  window:           "Fenster"
+
 selection_menu:
   select_all:       "Markierungen auswählen…"
-  same_type:        "Gleichen Typ auswählen"
   goto_first:       "Zur ersten Auswahl"
   goto_next:        "Nächste Auswahl"
   goto_previous:    "Vorherige Auswahl"

@@ -3,6 +3,7 @@ import { AObjet } from './AObjet.js'
 import { MarksSelector } from './MarksSelector.js'
 import { DGet } from './dom.js'
 import { on } from './events.js'
+import { pref } from './Preferences.js'
 /**
 
   class SelectionTool
@@ -28,12 +29,11 @@ export class SelectionTool extends MenusTool {
 
   static get selection(){ return (AObjet.selection || []).filter(ao => ao.obj) }
 
-  // « Sélectionner même type » : une seule marque sélectionnée ; les
-  // autres : une sélection
+  // (« Sélectionner même type » : cf. SameTypeTool) ; les autres : une
+  // sélection
   static setMenusState(){
     const n = this.selection.length
     const opt = v => DGet(`option[value="${v}"]`, this.menu)
-    opt('selectSameType').disabled = n != 1
     ;['gotoFirst', 'gotoNext', 'gotoPrevious', 'deselectAll'].forEach(v => opt(v).disabled = n == 0)
   }
 
@@ -41,15 +41,6 @@ export class SelectionTool extends MenusTool {
 
   static onActivate_selectAll(){
     MarksSelector.show()
-  }
-
-  // Toutes les marques du type de la marque sélectionnée
-  static onActivate_selectSameType(){
-    const sel = this.selection
-    if ( sel.length != 1 ) return
-    const type = sel[0].type
-    AObjet.deselectAll()
-    AObjet.items.filter(ao => ao.obj && ao.type == type).forEach(ao => AObjet.addToSelection(ao))
   }
 
   static onActivate_deselectAll(){
@@ -78,4 +69,46 @@ export class SelectionTool extends MenusTool {
     window.scrollTo({top: Math.max(0, ao.top - 100), left: Math.max(0, ao.left - 100), behavior: 'instant'})
   }
 
+}
+
+/**
+ * Sous-menu « Sélection > Sélectionner même type » (#537) : marques du
+ * type de la marque sélectionnée (une seule), partout, sur la même ligne
+ * (hauteur à moins de deux fois la magnétisation) ou dans la fenêtre
+ */
+export class SameTypeTool extends MenusTool {
+
+  static get menuId(){ return 'same_type_menu' }
+
+  static init(){
+    super.init()
+    on('selection:changed', () => this.setMenusState())
+    this.setMenusState()
+  }
+
+  static setMenusState(){
+    const n = SelectionTool.selection.length
+    Array.from(this.menu.options).forEach(o => o.value && (o.disabled = n != 1))
+  }
+
+  static selectWhere(test){
+    const sel = SelectionTool.selection
+    if ( sel.length != 1 ) return
+    const ref = sel[0]
+    const marks = AObjet.items.filter(ao => ao.obj && ao.type == ref.type && test(ao, ref))
+    AObjet.deselectAll()
+    marks.forEach(ao => AObjet.addToSelection(ao))
+  }
+
+  static onActivate_everywhere(){ this.selectWhere(() => true) }
+  static onActivate_sameLine(){
+    const gap = 2 * (Number(pref('snap_for_adjust_pos')) || 0)
+    this.selectWhere((ao, ref) => ao === ref || Math.abs(ao.top - ref.top) <= gap)
+  }
+  static onActivate_window(){
+    this.selectWhere(ao => {
+      const r = ao.obj.getBoundingClientRect()
+      return r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight
+    })
+  }
 }

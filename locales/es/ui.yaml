@@ -81,6 +81,7 @@ menu:
   input:            "Entrada"
   adjust:           "Ajustar"
   selection:        "Selección"
+  same_type:        "Seleccionar mismo tipo"
   window:           "Ventana"
   minimize:
     darwin:         "Minimizar en el Dock"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "Verticalmente"
   cancel:           "Deshacer el ajuste"
 
+same_type_menu:
+  everywhere:       "En todas partes"
+  same_line:        "Misma línea"
+  window:           "Ventana"
+
 selection_menu:
   select_all:       "Seleccionar marcas…"
-  same_type:        "Seleccionar mismo tipo"
   goto_first:       "Ir a la primera selección"
   goto_next:        "Selección siguiente"
   goto_previous:    "Selección anterior"

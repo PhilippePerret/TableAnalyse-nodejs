@@ -81,6 +81,7 @@ menu:
   input:            "Input"
   adjust:           "Adjust"
   selection:        "Selection"
+  same_type:        "Select same type"
   window:           "Window"
   minimize:
     darwin:         "Minimize"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "Vertically"
   cancel:           "Undo Adjustment"
 
+same_type_menu:
+  everywhere:       "Everywhere"
+  same_line:        "Same line"
+  window:           "Window"
+
 selection_menu:
   select_all:       "Select Marks…"
-  same_type:        "Select same type"
   goto_first:       "Go to first selection"
   goto_next:        "Next selection"
   goto_previous:    "Previous selection"

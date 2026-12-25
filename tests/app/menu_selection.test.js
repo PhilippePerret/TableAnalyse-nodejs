@@ -1,5 +1,5 @@
-// Menu « Sélection » (#314) : « Sélectionner même type »
-// (une seule marque sélectionnée), « Aller à la première sélection »,
+// Menu « Sélection » (#314) : « Sélectionner même type > Partout /
+// Même ligne / Fenêtre » (une seule marque sélectionnée, #537), « Aller à la première sélection »,
 // « Sélection suivante », « Sélection précédente », « Tout désélectionner »
 const { AObjet } = await T.imp('AObjet')
 const { SelectionTool } = await T.imp('MenuSelection')
@@ -15,6 +15,7 @@ for ( const [type, content, top, left] of [['acc', 'C', 600, 300], ['acc', 'G7',
 const [c, g7, i, f, v] = marks
 
 T.test('menu principal « Sélection » : libellés exacts', async () => {
+  T.eq((await T.invoke('test:appMenuLabels', {path: ['Sélection', 'Sélectionner même type']})).filter(Boolean), ['Partout', 'Même ligne', 'Fenêtre'], 'sous-menu « Sélectionner même type »')
   for ( const label of ['Sélectionner les marques…', 'Sélectionner même type', 'Aller à la première sélection', 'Sélection suivante', 'Sélection précédente', 'Tout désélectionner'] ) {
     const it = await item(label)
     T.eq(it && it.label, label, label)
@@ -22,21 +23,49 @@ T.test('menu principal « Sélection » : libellés exacts', async () => {
   T.eq(await T.invoke('test:appMenu', {path: ['Marques', 'Sélection']}).catch(() => 'absent'), 'absent', 'pas dans le menu « Marques »')
 })
 
-T.test('« Sélectionner même type » : seulement avec une seule marque sélectionnée', async () => {
+T.test('« Sélectionner même type > … » : seulement avec une seule marque sélectionnée ; partout, même ligne, fenêtre (#537)', async () => {
   const state = () => [...document.querySelectorAll('#selection_tool option')].filter(o => o.value).map(o => [o.value, !o.disabled])
+  const same = () => [...document.querySelectorAll('#same_type_menu option')].filter(o => o.value).map(o => !o.disabled)
+  const sub = label => T.invoke('test:appMenu', {path: ['Sélection', 'Sélectionner même type', label], click: true})
   AObjet.deselectAll()
-  T.eq(Object.fromEntries(state()), {selectAll: true, selectSameType: false, gotoFirst: false, gotoNext: false, gotoPrevious: false, deselectAll: false}, 'sans sélection')
+  T.eq(Object.fromEntries(state()), {selectAll: true, gotoFirst: false, gotoNext: false, gotoPrevious: false, deselectAll: false}, 'sans sélection')
+  T.eq(same(), [false, false, false], 'même type : inactif sans sélection')
   AObjet.addToSelection(c) ; AObjet.addToSelection(i)
-  T.eq(Object.fromEntries(state()).selectSameType, false, 'deux marques : inactif')
+  T.eq(same(), [false, false, false], 'deux marques : inactif')
   AObjet.deselectAll() ; AObjet.addToSelection(c)
-  T.eq(Object.fromEntries(state()), {selectAll: true, selectSameType: true, gotoFirst: true, gotoNext: true, gotoPrevious: true, deselectAll: true}, 'une marque')
+  T.eq(same(), [true, true, true], 'une marque : actif')
+  T.eq(Object.fromEntries(state()), {selectAll: true, gotoFirst: true, gotoNext: true, gotoPrevious: true, deselectAll: true}, 'une marque')
   await T.wait(200)
-  await choose('Sélectionner même type')
-  const sel = AObjet.selection.slice()
+  await sub('Partout')
   const accs = AObjet.items.filter(m => m.obj && m.type == 'acc' && !m.isLocked)
-  T.eq(sel.length, accs.length, 'tous les accords')
-  T.ok(sel.every(m => m.type == 'acc'), 'seulement des accords')
+  T.eq(AObjet.selection.length, accs.length, 'partout : tous les accords')
+  T.ok(AObjet.selection.every(m => m.type == 'acc'), 'seulement des accords')
   T.ok([c, g7, f].every(m => m.isSelected) && !i.isSelected && !v.isSelected, 'sur la table')
+  // Même ligne : hauteur à moins de deux fois la magnétisation
+  const { Preferences } = await T.imp('Preferences')
+  const snap = Preferences.get('snap_for_adjust_pos')
+  Preferences.set('snap_for_adjust_pos', 30)
+  const near = await T.mark({type: 'acc', content: 'D', top: f.top + 45, left: 1300})
+  const far  = await T.mark({type: 'acc', content: 'E', top: f.top + 200, left: 1500})
+  const harNear = await T.mark({type: 'har', content: 'IV', top: f.top + 10, left: 1100})
+  try {
+    AObjet.deselectAll() ; AObjet.addToSelection(f)
+    await T.wait(200)
+    await sub('Même ligne')
+    T.eq(AObjet.selection.map(m => m.id).sort(), [f.id, near.id].sort(), 'même ligne : accords à moins de 60 px de hauteur')
+    // Fenêtre : marques visibles
+    window.scrollTo({top: Math.max(0, f.top - 200), behavior: 'instant'})
+    AObjet.deselectAll() ; AObjet.addToSelection(f)
+    await T.wait(200)
+    await sub('Fenêtre')
+    const visible = m => { const r = m.obj.getBoundingClientRect() ; return r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight }
+    const expected = AObjet.items.filter(m => m.obj && m.type == 'acc' && !m.isLocked && visible(m))
+    T.eq(AObjet.selection.map(m => m.id).sort(), expected.map(m => m.id).sort(), 'fenêtre : accords visibles')
+    T.ok(f.isSelected && near.isSelected && expected.length < AObjet.items.filter(m => m.obj && m.type == 'acc' && !m.isLocked).length, `fenêtre : ceux hors fenêtre exclus (${expected.length})`)
+  } finally {
+    Preferences.set('snap_for_adjust_pos', snap)
+    ;[near, far, harNear].forEach(m => AObjet.remove(m))
+  }
 })
 
 T.test('aller à la première sélection, suivante, précédente : défilement dans l’ordre de la table', async () => {

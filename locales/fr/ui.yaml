@@ -81,6 +81,7 @@ menu:
   input:            "Saisie"
   adjust:           "Ajuster"
   selection:        "Sélection"
+  same_type:        "Sélectionner même type"
   window:           "Fenêtre"
   minimize:
     darwin:         "Placer dans le Dock"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "Verticalement"
   cancel:           "Annuler l'ajustement"
 
+same_type_menu:
+  everywhere:       "Partout"
+  same_line:        "Même ligne"
+  window:           "Fenêtre"
+
 selection_menu:
   select_all:       "Sélectionner les marques…"
-  same_type:        "Sélectionner même type"
   goto_first:       "Aller à la première sélection"
   goto_next:        "Sélection suivante"
   goto_previous:    "Sélection précédente"

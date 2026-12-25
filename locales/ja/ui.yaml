@@ -81,6 +81,7 @@ menu:
   input:            "入力"
   adjust:           "調整"
   selection:        "選択"
+  same_type:        "同じ種類を選択"
   window:           "ウインドウ"
   minimize:
     darwin:         "Dock に入れる"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "縦方向"
   cancel:           "調整を取り消す"
 
+same_type_menu:
+  everywhere:       "すべて"
+  same_line:        "同じ行"
+  window:           "ウィンドウ"
+
 selection_menu:
   select_all:       "マークを選択…"
-  same_type:        "同じ種類を選択"
   goto_first:       "最初の選択へ移動"
   goto_next:        "次の選択"
   goto_previous:    "前の選択"

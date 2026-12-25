@@ -27,6 +27,7 @@ const MENUS = [
   , {id: 'adjust_menu',     label: 'adjust',    parent: 'amark_menu'}
   , {id: 'voice_menu',      label: 'voice',     parent: 'options_tool'}
   , {id: 'selection_tool',  label: 'selection'}
+  , {id: 'same_type_menu',  label: 'same_type', parent: 'selection_tool'}
 ]
 
 class MenusBarClass {
@@ -88,7 +89,7 @@ class MenusBarClass {
  * inactifs (marque, sélection, commande vocale ; dans « Options » : tout
  * sauf l'affichage)
  */
-const SPECTATOR_MENUS = ['amark_menu', 'lock_type_menu', 'input_menu', 'align_menu', 'text_align_menu', 'adjust_menu', 'voice_menu', 'selection_tool']
+const SPECTATOR_MENUS = ['amark_menu', 'lock_type_menu', 'input_menu', 'align_menu', 'text_align_menu', 'adjust_menu', 'voice_menu', 'selection_tool', 'same_type_menu']
 const SPECTATOR_OPTIONS = ['toggleGridV', 'toggleGridH', 'toggleColor', 'toggleHideMeasures', 'toggleCoordinates', 'toggleFormNames', 'help']
 export function spectatorBlocked(menuId, value){
   if ( !isSpectator() ) return false

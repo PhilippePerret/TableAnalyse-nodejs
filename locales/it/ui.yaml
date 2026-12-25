@@ -81,6 +81,7 @@ menu:
   input:            "Inserimento"
   adjust:           "Adatta"
   selection:        "Selezione"
+  same_type:        "Seleziona stesso tipo"
   window:           "Finestra"
   minimize:
     darwin:         "Contrai nel Dock"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "Verticalmente"
   cancel:           "Annulla l'adattamento"
 
+same_type_menu:
+  everywhere:       "Ovunque"
+  same_line:        "Stessa riga"
+  window:           "Finestra"
+
 selection_menu:
   select_all:       "Seleziona segni…"
-  same_type:        "Seleziona stesso tipo"
   goto_first:       "Vai alla prima selezione"
   goto_next:        "Selezione successiva"
   goto_previous:    "Selezione precedente"

@@ -12,7 +12,7 @@ import { Tools } from './Tools.js'
 import { QuickScore } from './QuickScore.js'
 import { Voice } from './Voice.js'
 import { Mouse } from './Mouse.js'
-import { SelectionTool } from './MenuSelection.js'
+import { SelectionTool, SameTypeTool } from './MenuSelection.js'
 import { OptionsTool, VoiceMenu } from './MenuOptions.js'
 import { AmarkMenu, TextAlignMenu, LockTypeMenu, InputMenu } from './MenuAMark.js'
 import { AlignMenu } from './MenuAligner.js'
@@ -67,6 +67,7 @@ export class UIClass {
 
     // Le menu du pied de page
     SelectionTool.init()
+    SameTypeTool.init()
 
     // Le menu "Bords" du pied de page
 

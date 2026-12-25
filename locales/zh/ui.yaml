@@ -81,6 +81,7 @@ menu:
   input:            "输入"
   adjust:           "调整"
   selection:        "选择"
+  same_type:        "选择相同类型"
   window:           "窗口"
   minimize:
     darwin:         "最小化到程序坞"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "垂直"
   cancel:           "撤销调整"
 
+same_type_menu:
+  everywhere:       "全部"
+  same_line:        "同一行"
+  window:           "窗口"
+
 selection_menu:
   select_all:       "选择标记…"
-  same_type:        "选择相同类型"
   goto_first:       "转到第一个选择"
   goto_next:        "下一个选择"
   goto_previous:    "上一个选择"

@@ -81,6 +81,7 @@ menu:
   input:            "입력"
   adjust:           "조정"
   selection:        "선택"
+  same_type:        "같은 유형 선택"
   window:           "윈도우"
   minimize:
     darwin:         "Dock으로 최소화"
@@ -166,9 +167,13 @@ adjust_menu:
   v:                "세로로"
   cancel:           "조정 실행 취소"
 
+same_type_menu:
+  everywhere:       "전체"
+  same_line:        "같은 줄"
+  window:           "창"
+
 selection_menu:
   select_all:       "표시 선택…"
-  same_type:        "같은 유형 선택"
   goto_first:       "첫 번째 선택으로 이동"
   goto_next:        "다음 선택"
   goto_previous:    "이전 선택"
