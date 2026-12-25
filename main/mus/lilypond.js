@@ -55,6 +55,10 @@ export function formateTune(str, format = 'with_key'){
   return format == 'with_key' ? `\\key ${note}${alte} \\${mode}` : `${note}${alte}`
 }
 
+// « x » d'un rythme (#540) : note sans hauteur, seul ou suivi de sa durée
+const RHYTHM_X     = /(?:^|[\s{(\[~])x(?=[\d.\s~\[\](){}*]|$)/
+const RHYTHM_X_ALL = /(?<avant>^|[\s{(\[~])x(?=[\d.\s~\[\](){}*]|$)/g
+
 export class Lilypond {
 
   constructor({chiffragePath} = {}){
@@ -345,6 +349,9 @@ rhMark = \\markup {
   }
 
   body(code, system){
+    // Rythme (#540) : option --rythme, ou lignes faites seulement de « x »
+    // (et de silences) ; une portée rythmique par ligne
+    if ( this.isRhythm(code) ) return this.systemForRhythm(code)
     if ( system === 1 ) system = 'solo'
     if ( system === 'piano' ) {
       const names = this.opt('staves_names')
@@ -355,6 +362,35 @@ rhMark = \\markup {
     if ( system === 'quatuor' ) return this.systemForQuatuor(code)
     if ( typeof system == 'number' ) return this.systemForXStaves(code)
     throw new Error(`La valeur '${system}' pour 'system' est intraitable… (inconnue)`)
+  }
+
+  /**
+   * Code de rythme (#540) : option --rythme, ou chaque ligne faite de
+   * « x » (avec durée, points, liaisons, ligatures), de silences et de
+   * barres, avec au moins un « x »
+   */
+  isRhythm(code){
+    if ( rt(this.opt('rythme')) ) return true
+    const lines = (Array.isArray(code) ? code : [code]).map(c => rubyToS(c)).filter(c => strip(c) !== '')
+    if ( !lines.length ) return false
+    const word = w => {
+      w = w.replace(/[\[\](){}~]/g, '')
+      return w === '' || /^\|+$/.test(w) || /^"[^"]*"$/.test(w) || /^\d+\.*$/.test(w) || /^\\[a-zA-Z]+$/.test(w) || /^\d+\/\d+$/.test(w) || /^[xrs](\d+\.*)?(\*\d+(\/\d+)?)?$/.test(w)
+    }
+    return lines.every(l => strip(l).split(/\s+/).every(word)) && lines.some(l => RHYTHM_X.test(l))
+  }
+
+  systemForRhythm(code){
+    const lines = (Array.isArray(code) ? code : [code]).map(c => rubyToS(c)).filter(c => strip(c) !== '')
+    const staff = line => `\\new RhythmicStaff {
+  ${this.optionNoTime()}
+  ${this.optionNumMesure()}
+  ${gsub(line, RHYTHM_X_ALL, g => g.avant + 'c')}
+}
+`
+    return `<<
+${lines.map(staff).join('')}>>
+`
   }
 
   systemForSolo(code, params){

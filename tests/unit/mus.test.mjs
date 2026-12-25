@@ -213,3 +213,32 @@ test('anacrouse : LilyPond place la première barre après l’anacrouse, sans a
     }
   } finally { fs.rmSync(dir, {recursive: true, force: true}) }
 })
+
+test('rythme (#540) : lignes de « x » (ou --rythme) → une portée rythmique par ligne', () => {
+  const ly = code => musToLilypond(code, {folder: DIR})[0].ly
+  const staves = code => (ly(code).match(/\\new RhythmicStaff/g) || []).length
+  const multi = ly('-> plusieurs-lignes\nx4 x x x x\nx8 x x x x x x x\nx1')
+  assert.equal((multi.match(/\\new RhythmicStaff/g) || []).length, 3, 'trois lignes : trois portées rythmiques')
+  assert.ok(!/\\new Staff\b|\\clef|\\relative/.test(multi), 'ni portée ordinaire, ni clé, ni hauteur relative')
+  assert.ok(/c4 c c c c\n[\s\S]*c8 c c c c c c c\n[\s\S]*c1\n/.test(multi), '« x » → note sans hauteur propre')
+  assert.equal(staves('x4 x8 x x4. x8 | x2 r4 x'), 1, 'une ligne, silences et barres')
+  assert.equal(staves('x4 x~ x [x8 x] x4'), 1, 'liaisons, ligatures')
+  assert.equal(staves('--rythme\n-> o\nc4 d e f'), 1, '--rythme : même avec des notes')
+  assert.equal(staves('-> n\nc4 d e f'), 0, 'notes : portée ordinaire')
+  assert.equal(staves('-> m\nx4 x c d'), 0, 'notes et « x » mêlés : portée ordinaire')
+  assert.ok(/\\time 3\/4/.test(ly('--time 3/4\n-> t\nx4 x x | x2.')), 'métrique')
+  assert.ok(/BarLine\.break-visibility/.test(ly('--barres OFF\n-> b\nx4 x x x | x1')), '--barres OFF')
+})
+
+test('rythme (#540) : LilyPond accepte le code produit', (t) => {
+  if ( spawnSync('lilypond', ['--version']).error ) return t.skip('LilyPond absent')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mus-rythme-'))
+  try {
+    for ( const code of ['-> r\nx4 x x x x\nx8 x x x x x x x\nx1', 'x4 x8 x x4. x8 | x2 r4 x', '--time 3/4\n-> t\nx4 x x | x2.', '--rythme\n-> o\nc4 d e f'] ) {
+      fs.writeFileSync(path.join(dir, 's.ly'), musToLilypond(code, {folder: DIR})[0].ly)
+      const out = spawnSync('lilypond', ['-dbackend=svg', '--loglevel=WARN', '-o', 's', 's.ly'], {cwd: dir, encoding: 'utf8'})
+      assert.equal(out.status, 0, `${code} : ${out.stderr}`)
+      assert.ok(!/error/i.test(out.stderr), `${code} : ${out.stderr}`)
+    }
+  } finally { fs.rmSync(dir, {recursive: true, force: true}) }
+})
