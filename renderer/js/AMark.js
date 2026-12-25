@@ -1449,10 +1449,13 @@ applyTextLayout(){
   L.font ? span.style.setProperty('font-family', `"${L.font}"`, 'important') : span.style.removeProperty('font-family')
   const pads = AMark.paddingsOf(L.padding)
   pads ? span.style.setProperty('padding', pads.map(v => px(v)).join(' ')) : span.style.removeProperty('padding')
-  const cols = Number(L.columns) > 1 ? Number(L.columns) : 0
-  this.obj.classList.toggle('txt-cols', !!cols)
-  cols ? span.style.setProperty('column-count', String(cols)) : span.style.removeProperty('column-count')
-  cols && null != L.gutter ? span.style.setProperty('column-gap', px(Number(L.gutter))) : span.style.removeProperty('column-gap')
+  // Colonnes : réglage propre (1 compris), sinon celui des préférences
+  // (textes longs, #531)
+  const own = Number(L.columns) >= 1
+  const n = own ? Number(L.columns) : (this.isLongText ? Number(pref('long_text_columns')) || 1 : 1)
+  this.obj.classList.toggle('txt-cols', n > 1)
+  own ? span.style.setProperty('column-count', String(n)) : span.style.removeProperty('column-count')
+  n > 1 && null != L.gutter ? span.style.setProperty('column-gap', px(Number(L.gutter))) : span.style.removeProperty('column-gap')
   // (colonnes visibles sur la table, #393)
   this.updateColumnGuides()
   this.obj.classList.toggle('full-width', !!L.full_width)

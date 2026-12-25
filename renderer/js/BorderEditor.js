@@ -432,8 +432,11 @@ class BorderEditorClass {
     const full = cb(B('full_width'), m0.isFullWidth, 'full-width')
     listen(full.input, 'change', () => each(m => m.previewTextLayout({full_width: full.input.checked})))
     // Colonnes et gouttière (px)
-    const columns = new RangeField({min: 1, max: 12, value: Number(m0.data.columns) || 1, slider: false, onInput: v => v >= 1 && each(m => m.previewTextLayout({columns: v}))})
-    const gutter  = new RangeField({min: 0, max: 200, value: null != m0.data.gutter ? Number(m0.data.gutter) : 20, slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({gutter: v}))})
+    // (valeurs affichées : réglage propre, sinon préférences des textes longs, #531)
+    const prefCols = () => m0.isLongText ? Number(Preferences.get('long_text_columns')) || 1 : 1
+    const prefGutter = () => m0.isLongText && null != Preferences.get('long_text_gutter') ? Number(Preferences.get('long_text_gutter')) : 20
+    const columns = new RangeField({min: 1, max: 12, value: Number(m0.data.columns) || prefCols(), slider: false, onInput: v => v >= 1 && each(m => m.previewTextLayout({columns: v}))})
+    const gutter  = new RangeField({min: 0, max: 200, value: null != m0.data.gutter ? Number(m0.data.gutter) : prefGutter(), slider: false, onInput: v => v >= 0 && each(m => m.previewTextLayout({gutter: v}))})
     // Traits : type, épaisseur (px), côtés
     const st = m0.border
     const line = DCreate('SELECT', {inner: LINE_TYPES.map(v => DCreate('OPTION', {value: v, text: t('ui.panels.liaison.lines')[v]}))})
@@ -481,7 +484,7 @@ class BorderEditorClass {
       radios.forEach(r => { const i = r.querySelector('input') ; i.checked = i.value == alignValue })
       { const c = getComputedStyle(m0.contentSpan) ; padding.values = ['Top', 'Right', 'Bottom', 'Left'].map(k => Math.round(parseFloat(c[`padding${k}`]) || 0)) }
       full.input.checked = !!(m0.isLongText && Preferences.get('long_text_full_width'))
-      columns.value = 1 ; gutter.value = 20
+      columns.value = prefCols() ; gutter.value = prefGutter()
       const b = m0.border ; line.value = b.line ; width.value = b.width
       sidesBox.refresh()
       picker.value = colorVal.value = '#000000'
