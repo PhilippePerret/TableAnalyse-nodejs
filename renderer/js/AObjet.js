@@ -138,7 +138,9 @@ export class AObjet {
    * 
    * Note : s'il y ait déjà, on ne l'ajoute pas deux fois
    */
-  static addToSelection(aobjet, {locked = false} = {}) {
+  // +single+ : la marque seule, même groupée (liste des marques, Alt +
+  // clic, #541)
+  static addToSelection(aobjet, {locked = false, single = false} = {}) {
     if ( undefined == this.selection ) {
       this.resetSelection()
     } else if ( this.selectionTbl[aobjet.id] ) {
@@ -152,7 +154,7 @@ export class AObjet {
       return this.setMenusState()
     }
     // Marque groupée : tout son groupe (le plus extérieur, cf. Groups.js)
-    this.groupOf(aobjet).forEach(ao => ao.isLocked || this.insertUniqObjectInSelection(ao))
+    ;(single ? [aobjet] : this.groupOf(aobjet)).forEach(ao => ao.isLocked || this.insertUniqObjectInSelection(ao))
     this.setMenusState()
   }
 
@@ -176,9 +178,9 @@ export class AObjet {
     aobjet.setSelected()
   }
 
-  static removeFromSelection(aobjet){
-    // Marque groupée : tout son groupe
-    this.groupOf(aobjet).forEach(ao => {
+  static removeFromSelection(aobjet, {single = false} = {}){
+    // Marque groupée : tout son groupe (+single+ : la marque seule, #541)
+    ;(single ? [aobjet] : this.groupOf(aobjet)).forEach(ao => {
       const dec = this.selectionIds.indexOf(ao.id)
       if ( dec < 0 ) return
       this.selection.splice(dec, 1)

@@ -39,3 +39,30 @@ T.test('Alt tenue + clic : ajoutée, puis retirée, les autres gardées (#535)',
   T.eq(AObjet.selection.map(m => m.id).sort(), [A.id, C.id].sort(), 'Alt + clic : B retirée, A et C gardées')
   T.no(rowOf(B).classList.contains('selected'), 'ligne de B sans surbrillance')
 })
+
+T.test('marque groupée : clic → tout le groupe ; Alt + clic → la marque seule, ajoutée puis retirée (#541)', async () => {
+  const { Groups } = await T.imp('Groups')
+  const sys = Systeme.all[2]
+  window.scrollTo({top: sys.top - 100, behavior: 'instant'})
+  const a = await T.mark({type: 'acc', content: 'Wa', top: sys.top - 40, left: 300})
+  const b = await T.mark({type: 'acc', content: 'Wb', top: sys.top - 40, left: 500})
+  const c = await T.mark({type: 'acc', content: 'Wc', top: sys.top - 40, left: 700})
+  const lone = await T.mark({type: 'har', content: 'Wd', top: sys.top + sys.height + 20, left: 900})
+  try {
+    Groups.group([a, b, c])
+    AObjet.deselectAll()
+    MarksListPanel.panel || AmarkMenu.onActivate_marksList()
+    await MarksListPanel.built
+    await T.until(() => rowOf(b), 'ligne de b')
+    await click(rowOf(b).querySelector('td.ml-mark'))
+    T.eq(AObjet.selection.map(m => m.id).sort(), [a.id, b.id, c.id].sort(), 'clic : tout le groupe')
+    AObjet.deselectAll()
+    await click(rowOf(lone).querySelector('td.ml-mark'))
+    await altClick(rowOf(b).querySelector('td.ml-mark'))
+    T.eq(AObjet.selection.map(m => m.id).sort(), [lone.id, b.id].sort(), 'Alt + clic : b seule ajoutée')
+    T.ok(!a.isSelected && !c.isSelected, 'reste du groupe non sélectionné')
+    AObjet.selectionTbl && AObjet.addToSelection(a, {single: true})
+    await altClick(rowOf(b).querySelector('td.ml-mark'))
+    T.eq(AObjet.selection.map(m => m.id).sort(), [lone.id, a.id].sort(), 'Alt + clic : b seule retirée, a gardée')
+  } finally { AObjet.deselectAll() ; [a, b, c, lone].forEach(m => AObjet.remove(m)) }
+})

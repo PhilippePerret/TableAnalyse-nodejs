@@ -10,7 +10,8 @@
  * marques… ».
  *
  *  - clic : la marque est sélectionnée et amenée dans la fenêtre ;
- *  - Alt + clic : ajoutée à la sélection (ou retirée) ;
+ *  - Alt + clic : ajoutée à la sélection (ou retirée), seule même si elle
+ *    est groupée (#541) ;
  *  - Maj + clic : sélection de la dernière marque sélectionnée jusqu'à
  *    celle-ci ;
  *  - Backspace / Delete : suppression de la sélection (comportement
@@ -325,9 +326,10 @@ class MarksListPanelClass {
 
   onClickRow(e, m){
     e.stopPropagation()
+    // (Alt + clic : la marque seule, même groupée, #541)
     if ( e.altKey ) {
-      if ( m.isSelected ) { AObjet.removeFromSelection(m) ; return this.markSelection() }
-      AObjet.addToSelection(m, {locked: true})
+      if ( m.isSelected ) { AObjet.removeFromSelection(m, {single: true}) ; return this.markSelection() }
+      AObjet.addToSelection(m, {locked: true, single: true})
     } else if ( e.shiftKey && this.anchor ) {
       const marks = this.rows.map(r => r.mark)
       const [a, b] = [marks.indexOf(this.anchor), marks.indexOf(m)].sort((x, y) => x - y)
