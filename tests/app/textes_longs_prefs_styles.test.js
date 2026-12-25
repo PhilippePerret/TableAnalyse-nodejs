@@ -17,8 +17,8 @@ const cs = m => getComputedStyle(span(m))
 const paint = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 100))))
 const center = el => { const r = el.getBoundingClientRect() ; return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)} }
 const prefsPanel = () => document.querySelector('#preferences-panel')
-const ltRowIn = () => [...document.querySelectorAll('#preferences-panel div.lt-row')].find(r => r.querySelector('label').textContent == 'Marges')
-const ltRow = label => [...prefsPanel().querySelectorAll('div.lt-row')].find(r => r.querySelector('label').textContent == label)
+const ltRowIn = () => [...document.querySelectorAll('#preferences-panel div.lt-block:not(.texts-block) div.lt-row')].find(r => r.querySelector('label').textContent == 'Marges')
+const ltRow = label => [...prefsPanel().querySelectorAll('div.lt-block:not(.texts-block) div.lt-row')].find(r => r.querySelector('label').textContent == label)
 // (ligne de l'alignement, sans libellé, #516)
 const alignRow = () => document.querySelector('input[name="pref-long_text_align"]').closest('div.lt-row')
 
@@ -28,7 +28,7 @@ T.test('préférences : section « Textes longs », lignes, sans curseur, cadena
     await T.until(() => prefsPanel() && !prefsPanel().classList.contains('hidden'), 'préférences ouvertes')
     const title = [...prefsPanel().querySelectorAll('div.pref-group')].find(g => g.textContent == 'Textes longs')
     T.ok(title, 'section « Textes longs »')
-    const labels = [...prefsPanel().querySelectorAll('div.lt-row > label:first-child')].map(l => l.textContent)
+    const labels = [...prefsPanel().querySelectorAll('div.lt-block:not(.texts-block) div.lt-row > label:first-child')].map(l => l.textContent)
     T.eq(labels, ['Police', '', '', 'Interlignage', 'Césures', 'Pleine largeur', 'Colonnes', 'Veuves', 'Marges', '', 'Intensité'], 'lignes, en trois groupes (#516)')
     T.eq([...prefsPanel().querySelectorAll('div.lt-block:not(.win-block) > div.lt-gname')].map(g => g.textContent), ['Texte', 'Mise en page', 'Traits'], 'groupes (#516, capitales #532)')
     T.no(prefsPanel().querySelector('div.lt-row input[type="range"]'), 'aucun curseur')
@@ -41,7 +41,7 @@ T.test('préférences : section « Textes longs », lignes, sans curseur, cadena
     T.eq(document.querySelector('#pref-long_text_gutter').closest('div.lt-row').querySelector('label.sub.inline').textContent, 'gouttière', 'gouttière : nommée, sur la ligne des colonnes')
     T.eq(document.querySelector('#pref-long_text_orphans').closest('div.lt-row').querySelector('label.sub').textContent, 'orphelines', 'orphelines : nommées, à la ligne')
     T.no(/lignes/.test(ltRow('Veuves').textContent), 'pas d’unité « lignes »')
-    T.eq(prefsPanel().querySelectorAll('div.lt-row label.pref-lock').length, 11, 'un cadenas par ligne')
+    T.eq(prefsPanel().querySelectorAll('div.lt-block:not(.texts-block):not(.win-block) div.lt-row label.pref-lock').length, 11, 'un cadenas par ligne')
     // Cadenas d'une ligne : son réglage fixé pour l'analyse
     const lock = ltRow('Colonnes').querySelector('input.lock-cb')
     lock.checked = true ; lock.dispatchEvent(new Event('change'))
@@ -52,7 +52,7 @@ T.test('préférences : section « Textes longs », lignes, sans curseur, cadena
 
 T.test('valeurs par défaut des textes longs : Times, justifié, marges 20 px ; réglages des préférences appliqués', async () => {
   const long = await T.mark({type: 'txt', subtype: 'long', content: 'Un texte long par défaut', top: 500, left: 300})
-  const court = await T.mark({type: 'txt', subtype: 'size2', content: 'Court', top: 700, left: 300})
+  const court = await T.mark({type: 'txt', subtype: 'size3', content: 'Court', top: 700, left: 300})
   try {
     T.includes(cs(long).fontFamily, 'Times', 'police : Times')
     T.eq(cs(long).textAlign, 'justify', 'justifié')

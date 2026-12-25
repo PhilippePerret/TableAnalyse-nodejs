@@ -184,7 +184,7 @@ T.test('polices du dossier « fonts » de l’analyse : menu, affichage, exports
   await Fonts.loadAnalyseFonts()
   T.eq(Fonts.analyse.map(f => f.family), ['MaPolice'], 'police de l’analyse chargée')
   T.ok([...document.fonts].some(f => f.family.replace(/"/g, '') == 'MaPolice' && f.status == 'loaded'), 'dans la page')
-  const txt = await T.mark({type: 'txt', subtype: 'size2', content: 'AvecMaPolice', top: 900, left: 300})
+  const txt = await T.mark({type: 'txt', subtype: 'size1', content: 'AvecMaPolice', top: 900, left: 300})
   try {
     AObjet.deselectAll()
     BorderEditor.open([txt])
@@ -277,6 +277,8 @@ T.test('intensité, rotation ; Valeurs par défaut ; Définir comme préférence
   } finally {
     BorderEditor.close()
     Preferences.set('marque_texte_size_2', pref0) ; Preferences.saveData('marque_texte_size_2', pref0)
+    // (« Moyen » identique aux textes longs, défini par la taille, #547)
+    Preferences.set('marque_texte_same_long', true) ; Preferences.saveData('marque_texte_same_long', true) ; (await T.imp('PreferencesPanel')).PreferencesPanel.updateStylesInHead()
     AObjet.remove(txt)
   }
 })

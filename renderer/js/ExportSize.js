@@ -44,5 +44,7 @@ export function fromExportPt(pt, unit = 'px'){
 export function fontSizeUnitOf(dp){
   if ( !dp ) return null
   if ( dp.id == 'long_text_size' ) return 'pt'
+  // (textes, section « Textes », #547)
+  if ( /^marque_texte_size_\d$/.test(dp.id) ) return 'px'
   return /font-size:__VALUE__/.test(dp.selector_value || '') ? (dp.unite || 'px') : null
 }

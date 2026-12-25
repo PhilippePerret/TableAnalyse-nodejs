@@ -55,7 +55,6 @@ const MARKS_KEYS = [
   , ['motif', 'marque_motif_size'], ['pedale', 'marque_pedale_size']
   , ['ntx_l', 'marque_ntx_l_size'], ['ntx_n', 'marque_ntx_n_size']
   , ['partie', 'marque_partie_size'], ['section', 'marque_section_size'], ['segment', 'marque_segment_size']
-  , ['texte_1', 'marque_texte_size_1'], ['texte_2', 'marque_texte_size_2'], ['texte_3', 'marque_texte_size_3'], ['texte_4', 'marque_texte_size_4']
 ]
 // Bornes du curseur des valeurs numériques (#281) ; sinon de 0 au triple
 // de la valeur par défaut
@@ -81,6 +80,14 @@ const LONG_TEXT_KEYS = ['font', 'size', 'style', 'leading', 'align', 'indent', '
 // à l'analyse (cadenas fermé, inactif)
 const WINDOW_OPEN_KEYS = ['window_width', 'window_height', 'last_scroll']
 
+// Textes (#547) : tailles de « Gros » (1) à « Mini » (4)
+const TEXT_SIZES = [1, 2, 3, 4]
+// Préférence +k+ (font, size, style, color, intensity) de la taille +n+
+const textKey = (n, k) => k == 'size' ? `marque_texte_size_${n}` : `marque_texte_${k}_${n}`
+// « Moyen » identique aux textes longs (#547)
+const TEXT_SAME_LONG = 'marque_texte_same_long'
+const TEXT_KEYS = [TEXT_SAME_LONG, ...TEXT_SIZES.flatMap(n => ['font', 'size', 'style', 'color', 'intensity'].map(k => textKey(n, k)))]
+
 const PREFS_GROUPS = [
     {id: 'general',  keys: ['autosave', 'theme', 'auto_update', 'help_format']}
   , {id: 'mark_values', keys: ['mark_creation_click', 'marks_suggestions']}
@@ -92,6 +99,7 @@ const PREFS_GROUPS = [
   , {id: 'systems',  keys: ['lock_systems', 'systeme_width', 'top_first_system', 'distance_systemes', 'max_table_blank', 'export_systems_gap']}
   , {id: 'marks',    keys: MARKS_KEYS.map(([, k]) => k)}
   , {id: 'form',     keys: ['form_height_1', 'form_height_2', 'form_height_3', 'form_position']}
+  , {id: 'texts',    keys: TEXT_KEYS}
   , {id: 'long_texts', keys: LONG_TEXT_KEYS}
   , {id: 'layout',   keys: [1, 2, 3].flatMap(n => ['font', 'size', 'before', 'after'].map(k => `layout_title_${n}_${k}`))}
   , {id: 'lines',    keys: LINES_KEYS.flatMap(([, k]) => [k, BORDER_INTENSITY[k]])}
@@ -422,7 +430,8 @@ buildSelectorsInHead(){
     if ( undefined == dp.selector ) return ;
     selectors.push(`${dp.selector} {${dp.selector_value.replace(/__VALUE__/g, Preferences.get(dp.id))}}`)
   })
-  // Textes longs : valeurs par défaut (#390)
+  // Textes (#547), textes longs : valeurs par défaut (#390)
+  selectors.push(textCss())
   selectors.push(longTextCss())
   // Notation des accords (police des marques)
   selectors.push(notationCss())
@@ -448,6 +457,7 @@ build(){
     if ( !prefs.length ) return
     o.appendChild(DCreate('DIV', {class:'pref-group', text: t(`ui.prefs_groups.${group.id}`)}))
     if ( group.id == 'layout' ) return this.buildLayoutRows(o)
+    if ( group.id == 'texts' ) return this.buildTextRows(o)
     if ( group.id == 'long_texts' ) return this.buildLongTextRows(o)
     if ( group.id == 'window' ) return this.buildWindowRows(o, prefs)
     if ( group.id == 'lines' )  return this.buildLinesRows(o)
@@ -596,6 +606,74 @@ subRow(o, key, main, sub){
 }
 
 /**
+ * Section « Textes » (#547) : une taille (« Gros » à « Mini ») par deux
+ * lignes : police, taille, style ; couleur, intensité. « Moyen » : case
+ * « Identique aux textes longs » (cochée : ses réglages inactifs).
+ */
+// Lignes « Textes » refaites (valeurs changées ailleurs, p.e. « Définir
+// comme préférence » d'un texte)
+refreshTextRows(){
+  const block = this.obj && this.obj.querySelector('div.texts-block')
+  if ( !block ) return
+  const box = DCreate('DIV')
+  this.buildTextRows(box)
+  block.replaceWith(box.children[0])
+}
+buildTextRows(o){
+  // (taille en pt d'export, enregistrée en px de la table, #413)
+  const sizeStep = (W, n) => {
+    const st = W.stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'px'), store: v => fromExportPt(v, 'px')}})
+    const f = st.querySelector('input')
+    f.dataset.fontSize = 'px' ; f.dataset.key = textKey(n, 'size')
+    return st
+  }
+  const block = DCreate('DIV', {class: 'lt-block texts-block'})
+  const box = DCreate('DIV', {class: 'lt-box'})
+  block.appendChild(box)
+  const R = (label, keys, items) => DCreate('DIV', {class: 'lt-row', inner: [
+      DCreate('LABEL', {class: 'lt-lab', text: label}), DCreate('SPAN', {class: 'pref-field lt-f', inner: items})
+    , this.buildLock(keys)
+  ]})
+  TEXT_SIZES.forEach(n => {
+    const set = (k, v) => {
+      const key = textKey(n, k)
+      Preferences.set(key, v)
+      Preferences.saveData(key, v)
+      this.updateStylesInHead()
+    }
+    const W = textWidgets(k => textKey(n, k), k => Preferences.get(textKey(n, k)), set)
+    const [picker, colorField] = W.color('color')
+    const rows = [
+        R(t(`ui.marks.texts.size${n}.name`), ['font', 'size', 'style'].map(k => textKey(n, k)), [W.font('font'), sizeStep(W, n), W.unit('pt'), W.style('style')])
+      , R('', ['color', 'intensity'].map(k => textKey(n, k)), [picker, colorField, DCreate('SPAN', {class: 'lt-named', inner: [W.inlineSub(t('ui.prefs_long_text.intensity_sub')), W.stepper('intensity', {max: 100, width: '2.4em'}), W.unit('%')]})])
+    ]
+    if ( n == 2 ) {
+      // « Identique aux textes longs » : cochée, réglages inactifs
+      const same = DCreate('INPUT', {type: 'checkbox', id: `pref-${TEXT_SAME_LONG}`})
+      same.checked = !!Preferences.get(TEXT_SAME_LONG)
+      const sameRow = R('', [TEXT_SAME_LONG], [W.inlineSub(t('ui.prefs_texts.same_long')), same])
+      const lock = () => rows.forEach(r => { r.classList.toggle('off', same.checked) ; r.querySelectorAll('span.lt-f input, span.lt-f select, span.lt-f button').forEach(el => el.disabled = same.checked) })
+      listen(same, 'change', () => {
+        Preferences.set(TEXT_SAME_LONG, same.checked)
+        Preferences.saveData(TEXT_SAME_LONG, same.checked)
+        this.updateStylesInHead()
+        lock()
+      })
+      lock()
+      rows[0].querySelector('label.lt-lab').textContent = ''
+      const lab = sameRow.querySelector('label.lt-lab')
+      lab.textContent = t(`ui.marks.texts.size${n}.name`)
+      // (explications, cf. applyTitles)
+      lab.dataset.titleKey = textKey(n, 'font')
+      sameRow.querySelector('label.inline').dataset.titleKey = TEXT_SAME_LONG
+      rows.unshift(sameRow)
+    }
+    rows.forEach(r => box.appendChild(r))
+  })
+  o.appendChild(block)
+}
+
+/**
  * Section « Textes longs » (#390) : réglages liés sur une même ligne,
  * sans curseur (charte des panneaux) ; chaque ligne fixable pour
  * l'analyse (cadenas, tous ses réglages). Effet immédiat (règles CSS,
@@ -605,7 +683,7 @@ subRow(o, key, main, sub){
 // « Définir comme préférence » d'un texte long)
 refreshLongTextRows(){
   if ( !this.obj ) return
-  const block = this.obj.querySelector('div.lt-block')
+  const block = this.obj.querySelector('div.lt-block.long-block')
   if ( !block ) return
   const box = DCreate('DIV')
   this.buildLongTextRows(box)
@@ -635,40 +713,9 @@ buildLongTextRows(o){
     // (colonnes visibles des textes longs, #393)
     AObjet.items.forEach(m => m.isLongText && m.updateColumnGuides && m.updateColumnGuides())
   }
-  const unit = u => DCreate('SPAN', {class: 'pref-unit', text: u})
-  // « < [valeur] > » sans curseur
-  // (+conv+ : valeur affichée ≠ valeur enregistrée, p.e. taille en pt
-  // d'export, #413)
-  const stepper = (k, {min = 0, max = 500, step = 1, width = '2.6em', conv} = {}) => {
-    const view = v => conv ? conv.view(v) : v, store = v => conv ? conv.store(v) : v
-    const field = DCreate('INPUT', {type: 'text', id: `pref-long_text_${k}`, class: 'range-value', value: decimal(view(P(k))), style: `width:${width}`})
-    const val = () => Number(String(field.value).replace(',', '.'))
-    listen(field, 'input', () => { const v = val() ; '' !== field.value && !isNaN(v) && set(k, store(v)) })
-    const btn = (text, d) => {
-      const b = DCreate('BUTTON', {class: 'pref-step range-step', text})
-      holdRepeat(b, () => {
-        const v = Math.max(min, Math.min(max, Math.round(((val() || 0) + d * step) * 1000) / 1000))
-        field.value = decimal(v) ; set(k, store(v))
-      })
-      return b
-    }
-    return DCreate('SPAN', {class: 'range-stepper', inner: [btn('<', -1), field, btn('>', +1)]})
-  }
-  // (nom d'un second réglage sur la ligne, sans largeur fixe, #507)
-  const inlineSub = n => DCreate('LABEL', {class: 'sub inline', text: n})
-  // Police
-  const font = DCreate('SELECT', {id: 'pref-long_text_font'})
-  const fillFonts = fams => {
-    const cur = P('font')
-    font.innerHTML = ''
-    const all = [...Fonts.analyse.map(f => f.family), ...fams]
-    all.includes(cur) || all.unshift(cur)
-    ;[...new Set(all)].forEach(f => font.appendChild(DCreate('OPTION', {value: f, text: f})))
-    font.value = cur
-  }
-  fillFonts([])
-  Fonts.systemFamilies().then(fillFonts)
-  listen(font, 'change', () => set('font', font.value))
+  const W = textWidgets(k => `long_text_${k}`, P, set)
+  const { unit, stepper, inlineSub } = W
+  const font = W.font('font')
   // Alignement : pictos
   const aligns = ['left', 'center', 'right', 'justify'].map(v => {
     const input = DCreate('INPUT', {type: 'radio', name: 'pref-long_text_align', value: v})
@@ -689,19 +736,9 @@ buildLongTextRows(o){
   line.value = P('line')
   listen(line, 'change', () => set('line', line.value))
   // Couleur
-  const hex = v => '#' + (String(v || '').replace(/^#/, '').match(/^[0-9a-f]{6}$/i) ? String(v).replace(/^#/, '') : '000000')
-  const picker = DCreate('INPUT', {type: 'color', class: 'pref-color', value: hex(P('color'))})
-  const colorField = DCreate('INPUT', {type: 'text', id: 'pref-long_text_color', value: String(P('color')).replace(/^#/, ''), style: 'width:5em;text-align:center'})
-  listen(picker, 'input', () => { colorField.value = picker.value.slice(1).toUpperCase() ; set('color', colorField.value) })
-  listen(colorField, 'input', () => { /^#?[0-9a-f]{6}$/i.test(colorField.value) && (picker.value = hex(colorField.value), set('color', colorField.value.replace(/^#/, ''))) })
+  const [picker, colorField] = W.color('color')
   // Style (gras, italique, souligné, #516)
-  const styleOf = () => String(P('style') || '').split(/\s+/).filter(Boolean)
-  const styleBox = DCreate('SPAN', {id: 'pref-long_text_style', class: 'lt-styles', inner: ['bold', 'italic', 'underline'].map(k => {
-    const input = DCreate('INPUT', {type: 'checkbox', value: k})
-    input.checked = styleOf().includes(k)
-    listen(input, 'change', () => set('style', [...styleBox.querySelectorAll('input:checked')].map(i => i.value).join(' ')))
-    return DCreate('LABEL', {class: 'align-choice lt-style', title: t(`ui.panels.border.style_${k}`), inner: [input, DCreate('SPAN', {class: `style-letter style-${k}`, text: t(`ui.panels.border.style_letter_${k}`)})]})
-  })})
+  const styleBox = W.style('style')
   // Pleine largeur (#516)
   const full = DCreate('INPUT', {type: 'checkbox', id: 'pref-long_text_full_width'})
   full.checked = !!P('full_width')
@@ -729,7 +766,7 @@ buildLongTextRows(o){
   ]})
   const group = (name, rows) => [DCreate('DIV', {class: 'lt-gname', text: name}), DCreate('DIV', {class: 'lt-box', inner: rows})]
   const sizeStep = stepper('size', {min: FONT_PT_MIN, max: FONT_PT_MAX, conv: {view: v => toExportPt(v, 'pt'), store: v => fromExportPt(v, 'pt')}})
-  o.appendChild(DCreate('DIV', {class: 'lt-block', inner: [
+  o.appendChild(DCreate('DIV', {class: 'lt-block long-block', inner: [
       ...group(L('group_text'), [
           R(L('font'), ['font', 'size', 'style'], [font, sizeStep, unit('pt'), styleBox])
         , R('', ['align'], aligns)
@@ -1269,6 +1306,90 @@ function colorAt(hex, intensity){
   const k = Math.max(0, Math.min(100, null == intensity || '' === intensity ? 100 : Number(intensity))) / 100
   const [r, g, b] = [0, 2, 4].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * k))
   return `rgb(${r}, ${g}, ${b})`
+}
+
+/**
+ * Réglages d'un texte (textes longs, #390 ; textes, #547) : +id+ (clé →
+ * préférence), +P+ (clé → valeur), +set+ (clé, valeur)
+ */
+function textWidgets(id, P, set){
+  const unit = u => DCreate('SPAN', {class: 'pref-unit', text: u})
+  // « < [valeur] > » sans curseur
+  // (+conv+ : valeur affichée ≠ valeur enregistrée, p.e. taille en pt
+  // d'export, #413)
+  const stepper = (k, {min = 0, max = 500, step = 1, width = '2.6em', conv} = {}) => {
+    const view = v => conv ? conv.view(v) : v, store = v => conv ? conv.store(v) : v
+    const field = DCreate('INPUT', {type: 'text', id: `pref-${id(k)}`, class: 'range-value', value: decimal(view(P(k))), style: `width:${width}`})
+    const val = () => Number(String(field.value).replace(',', '.'))
+    listen(field, 'input', () => { const v = val() ; '' !== field.value && !isNaN(v) && set(k, store(v)) })
+    const btn = (text, d) => {
+      const b = DCreate('BUTTON', {class: 'pref-step range-step', text})
+      holdRepeat(b, () => {
+        const v = Math.max(min, Math.min(max, Math.round(((val() || 0) + d * step) * 1000) / 1000))
+        field.value = decimal(v) ; set(k, store(v))
+      })
+      return b
+    }
+    return DCreate('SPAN', {class: 'range-stepper', inner: [btn('<', -1), field, btn('>', +1)]})
+  }
+  // (nom d'un second réglage sur la ligne, sans largeur fixe, #507)
+  const inlineSub = n => DCreate('LABEL', {class: 'sub inline', text: n})
+  // Police
+  const font = k => {
+    const sel = DCreate('SELECT', {id: `pref-${id(k)}`, class: 'pref-font'})
+    const fillFonts = fams => {
+      const cur = P(k)
+      sel.innerHTML = ''
+      const all = [...Fonts.analyse.map(f => f.family), ...fams]
+      all.includes(cur) || all.unshift(cur)
+      ;[...new Set(all)].forEach(f => sel.appendChild(DCreate('OPTION', {value: f, text: f})))
+      sel.value = cur
+    }
+    fillFonts([])
+    Fonts.systemFamilies().then(fillFonts)
+    listen(sel, 'change', () => set(k, sel.value))
+    return sel
+  }
+  // Couleur : pastille et code
+  const color = k => {
+    const hex = v => '#' + (String(v || '').replace(/^#/, '').match(/^[0-9a-f]{6}$/i) ? String(v).replace(/^#/, '') : '000000')
+    const picker = DCreate('INPUT', {type: 'color', class: 'pref-color', value: hex(P(k))})
+    const field = DCreate('INPUT', {type: 'text', id: `pref-${id(k)}`, value: String(P(k)).replace(/^#/, ''), style: 'width:5em;text-align:center'})
+    listen(picker, 'input', () => { field.value = picker.value.slice(1).toUpperCase() ; set(k, field.value) })
+    listen(field, 'input', () => { /^#?[0-9a-f]{6}$/i.test(field.value) && (picker.value = hex(field.value), set(k, field.value.replace(/^#/, ''))) })
+    return [picker, field]
+  }
+  // Style (gras, italique, souligné, #516)
+  const style = k => {
+    const styleOf = () => String(P(k) || '').split(/\s+/).filter(Boolean)
+    const box = DCreate('SPAN', {id: `pref-${id(k)}`, class: 'lt-styles', inner: ['bold', 'italic', 'underline'].map(st => {
+      const input = DCreate('INPUT', {type: 'checkbox', value: st})
+      input.checked = styleOf().includes(st)
+      listen(input, 'change', () => set(k, [...box.querySelectorAll('input:checked')].map(i => i.value).join(' ')))
+      return DCreate('LABEL', {class: 'align-choice lt-style', title: t(`ui.panels.border.style_${st}`), inner: [input, DCreate('SPAN', {class: `style-letter style-${st}`, text: t(`ui.panels.border.style_letter_${st}`)})]})
+    })})
+    return box
+  }
+  return {unit, stepper, inlineSub, font, color, style}
+}
+
+// Règles CSS des textes (#547) : police, taille, style, couleur de chaque
+// taille (« Moyen » identique aux textes longs : leurs réglages)
+export function textCss(){
+  return TEXT_SIZES.map(n => {
+    const same = n == 2 && !!Preferences.get(TEXT_SAME_LONG)
+    const P = k => same ? Preferences.get(`long_text_${k}`) : Preferences.get(textKey(n, k))
+    const st = String(P('style') || '').split(/\s+/)
+    const rules = [
+        `font-family:"${P('font')}"`
+      , same ? `font-size:${Number(P('size'))}pt` : `font-size:${Number(P('size'))}px`
+      , `color:${colorAt(hex6(P('color')), P('intensity'))}`
+      , `font-style:${st.includes('italic') ? 'italic' : 'normal'}`
+      , `font-weight:${st.includes('bold') ? 'bold' : 'normal'}`
+      , `text-decoration:${st.includes('underline') ? 'underline' : 'none'}`
+    ]
+    return `div.amark.txt.size${n} span.content {${rules.join(';')}}`
+  }).join('\n')
 }
 
 // Règles CSS des textes longs (valeurs par défaut, #390, #396)

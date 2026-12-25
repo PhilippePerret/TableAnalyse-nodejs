@@ -105,7 +105,7 @@ section#preferences-panel label.pref-lock.locked:hover { color: #a8385a; }
    « veuves »…), à 6 px du champ */
 section#preferences-panel span.lt-name { font-size: 15px; color: #444; margin-right: -4px; }
 section#preferences-panel span.lt-name:not(:first-child) { margin-left: 8px; }
-section#preferences-panel select#pref-long_text_font { width: 13em; }
+section#preferences-panel select#pref-long_text_font, section#preferences-panel select.pref-font { width: 13em; }
 /* Polices des titres (#507) : dans la largeur étalon, après « police » */
 section#preferences-panel select.pref-font-menu { width: 11em; }
 section#preferences-panel span.multi-field + span.pref-unit { align-self: flex-end; line-height: 30px; }
@@ -163,6 +163,8 @@ section#preferences-panel #div-scroll_fine_step label.sub.inline { width: auto; 
 section#preferences-panel div.lt-block > div.lt-box { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 12px; align-items: center; border: 1px solid #d6d6d6; border-radius: 8px; padding: 12px 14px; margin-right: -15px; }
 /* (cadenas alignés sur ceux des autres sections : groupe débordant à droite) */
 section#preferences-panel div.lt-row { display: contents; }
+/* Réglages inactifs (« Moyen » identique aux textes longs, #547) */
+section#preferences-panel div.lt-row.off > span.lt-f { opacity: .4; }
 section#preferences-panel div.lt-row > label.lt-lab { justify-self: end; white-space: nowrap; }
 section#preferences-panel div.lt-row > span.lt-f { gap: 14px; }
 section#preferences-panel div.lt-row > label.pref-lock { justify-self: end; }

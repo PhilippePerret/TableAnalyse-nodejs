@@ -574,12 +574,17 @@ class BorderEditorClass {
     }
     const keys = [...new Set(this.marks.map(m => /^size[1-4]$/.test(m.subtype) && `marque_texte_size_${m.subtype.slice(4)}`).filter(Boolean))]
     for ( const key of keys ) {
+      // (« Moyen » identique aux textes longs : sa taille propre, #547)
+      if ( key == 'marque_texte_size_2' && Preferences.get('marque_texte_same_long') ) { Preferences.set('marque_texte_same_long', false) ; Preferences.saveData('marque_texte_same_long', false) }
       const old = Preferences.get(key)
       const v = Math.round(sizePx * 100) / 100
       Preferences.set(key, v)
       Preferences.saveData(key, v)
       await PreferencesPanel.apply(key, old)
     }
+    // (règles des textes, section « Textes » des préférences, #547)
+    PreferencesPanel.updateStylesInHead()
+    PreferencesPanel.refreshTextRows()
     this.marks && this.marks.forEach(m => m.previewTextSize(null))
     panelMessage(this.panel, t('messages.text_size_to_prefs'))
   }

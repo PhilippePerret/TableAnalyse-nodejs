@@ -21,10 +21,8 @@ T.test('raccourcis des types de forme (#495)', async () => {
 
 T.test('libellés des tailles de texte dans les préférences (#496)', async () => {
   if ( !fr ) return
-  const labs = [1, 2, 3, 4].map(n => {
-    const el = document.querySelector(`#pref-marque_texte_size_${n}`)
-    const row = el && el.closest('.div-data')
-    return row ? row.querySelector('label span.main').textContent.trim() : null
-  })
-  T.eq(labs, ['Texte de taille “Gros”', 'Texte de taille “Moyen”', 'Texte de taille “Petit”', 'Texte de taille “Mini”'], 'libellés')
+  // (section « Textes », #547 : nom de la taille en libellé)
+  const block = document.querySelector('#preferences-panel div.texts-block')
+  T.ok([1, 2, 3, 4].every(n => block && block.contains(document.querySelector(`#pref-marque_texte_size_${n}`))), 'tailles dans la section « Textes »')
+  T.eq([...block.querySelectorAll('label.lt-lab')].map(l => l.textContent).filter(Boolean), ['Gros', 'Moyen', 'Petit', 'Mini'], 'libellés')
 })

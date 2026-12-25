@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "Cellules"
     motif: "Motifs"
     pedale: "Pédales"
-    texte_1: "Texte de taille “Gros”"
-    texte_2: "Texte de taille “Moyen”"
-    texte_3: "Texte de taille “Petit”"
-    texte_4: "Texte de taille “Mini”"
     partie: "Parties"
     section: "Sections"
     segment: "Segments"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "Commande vocale"
+  texts:                  "Textes"
   long_texts:             "Textes longs"
   animation:              "Animation"
   notation:               "Écriture des notes"
@@ -1120,6 +1117,10 @@ quick_keyboard:
   clear: "Vider la touche"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "Identique aux textes longs"
+
 prefs_long_text:
   font:             "Police"
   size:             "taille"
@@ -1304,6 +1305,15 @@ prefs_titles:
   form_height_2: "Hauteur par défaut des marques de sections"
   form_height_3: "Hauteur par défaut des marques de segments"
   form_position: "Forme construite avant ou après la partition"
+  marque_texte_font_1: "Police, taille et style des textes « Gros »"
+  marque_texte_intensity_1: "Intensité de la couleur des textes « Gros »"
+  marque_texte_font_2: "Police, taille et style des textes « Moyen »"
+  marque_texte_intensity_2: "Intensité de la couleur des textes « Moyen »"
+  marque_texte_font_3: "Police, taille et style des textes « Petit »"
+  marque_texte_intensity_3: "Intensité de la couleur des textes « Petit »"
+  marque_texte_font_4: "Police, taille et style des textes « Mini »"
+  marque_texte_intensity_4: "Intensité de la couleur des textes « Mini »"
+  marque_texte_same_long: "Textes « Moyen » : police, taille, style et couleur des textes longs"
   long_text_font: "Police par défaut des textes longs"
   long_text_size: "Taille par défaut des textes longs"
   long_text_leading: "Interligne des textes longs"

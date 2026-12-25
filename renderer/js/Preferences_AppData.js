@@ -66,17 +66,13 @@ export const PreferencesAppData = {
   , border_form             :{type:'inputtext'    ,typeV:'number'   ,default:4  ,unite:'px' ,selector:'div.amark.bbx.prt span.content, div.amark.bbx.prtz span.content, div.amark.bbx.sec span.content, div.amark.bbx.secz span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , border_measure          :{type:'inputtext'    ,typeV:'number'   ,default:1  ,unite:'px' ,selector:'div.amark.txt.mes.on-line span.content' ,selector_value:'border-width:__VALUE__px;' ,border:'width',apply:true}
   , marque_pedale_size      :{type:'inputtext'    ,typeV:'number'   ,default:40             ,unite:'px' ,selector:'div.aobj.ped span.content', selector_value:'font-size:__VALUE__px;width:calc(__VALUE__px / 2);height:calc(__VALUE__px / 2);line-height:calc(__VALUE__px / 2);' ,apply:true}
-  , marque_texte_size_1     :{type:'inputtext'    ,typeV:'number'   ,default:60         ,unite:'px' ,selector:'div.amark.txt.size1 span.content'    ,selector_value:'font-size:__VALUE__px;' ,apply:true}
-  , marque_texte_size_2     :{type:'inputtext'    ,typeV:'number'   ,default:40       ,unite:'px' ,selector:'div.amark.txt.size2 span.content'    ,selector_value:'font-size:__VALUE__px;' ,apply:true}
   , measure_line_offset     :{type:'inputtext'    ,typeV:'number'   ,default:150 ,unite:'px' ,apply:true}
   , distance_after_measure_line :{type:'inputtext' ,typeV:'number'  ,default:250, apply:true ,unite:'px'}
   , marque_measure          :{type:'inputtext'    ,typeV:'number'   ,default:24        ,unite:'px' ,selector:'div.amark.txt.mes span.content'    ,selector_value:'font-size:__VALUE__px;' ,apply:true}
-  , marque_texte_size_3     :{type:'inputtext'    ,typeV:'number'   ,default:24         ,unite:'px' ,selector:'div.amark.txt.size3 span.content'  ,selector_value:'font-size:__VALUE__px;' ,apply:true}
   // Parties, sections (cadres) et segments (#281)
   , marque_partie_size      :{type:'inputtext'    ,typeV:'number'   ,default:24     ,unite:'pt' ,selector:'div.amark.prt span.content, div.amark.prtz span.content'  ,selector_value:'font-size:__VALUE__pt;' ,apply:true}
   , marque_section_size     :{type:'inputtext'    ,typeV:'number'   ,default:18     ,unite:'pt' ,selector:'div.amark.sec span.content, div.amark.secz span.content'  ,selector_value:'font-size:__VALUE__pt;' ,apply:true}
   , marque_segment_size     :{type:'inputtext'    ,typeV:'number'   ,default:13     ,unite:'pt' ,selector:'div.amark.seg span.content'  ,selector_value:'font-size:__VALUE__pt;' ,apply:true}
-  , marque_texte_size_4     :{type:'inputtext'    ,typeV:'number'   ,default:16     ,unite:'px' ,selector:'div.amark.txt.size4 span.content'  ,selector_value:'font-size:__VALUE__px;' ,apply:true}
   
   // --- Mise en page : titres (espaces avant et après : à l'export) ---
   , layout_title_1_font    :{type:'inputtext'    ,typeV:'string'   ,default:'Arial Narrow' ,selector:'div.amark.lay.tit.t1 span.content, div.amark span.content span.txt-title.t1', selector_value:'font-family:"__VALUE__";' ,apply:true}
@@ -112,6 +108,30 @@ export const PreferencesAppData = {
   , export_no_num_toc       :{type:'checkbox'     ,typeV:'boolean'  ,default:true       ,hidden:true}
   // Réduction des systèmes (%) : système plus haut que la page (#474)
   , export_systems_reduction:{type:'inputtext'    ,typeV:'number'   ,default:100        ,hidden:true}
+  // Textes (#547, section « Textes », cf. PreferencesPanel.buildTextRows ;
+  // règles CSS, cf. textCss) : 1 « Gros », 2 « Moyen », 3 « Petit », 4
+  // « Mini »
+  , marque_texte_size_1     :{type:'custom'       ,typeV:'number'   ,default:60       ,unite:'px'}
+  , marque_texte_font_1     :{type:'custom'       ,typeV:'string'   ,default:'Arial Narrow'}
+  , marque_texte_style_1    :{type:'custom'       ,typeV:'string'   ,default:''}
+  , marque_texte_color_1    :{type:'custom'       ,typeV:'color'    ,default:'000000'}
+  , marque_texte_intensity_1:{type:'custom'       ,typeV:'number'   ,default:100}
+  , marque_texte_size_2     :{type:'custom'       ,typeV:'number'   ,default:40       ,unite:'px'}
+  , marque_texte_font_2     :{type:'custom'       ,typeV:'string'   ,default:'Arial Narrow'}
+  , marque_texte_style_2    :{type:'custom'       ,typeV:'string'   ,default:''}
+  , marque_texte_color_2    :{type:'custom'       ,typeV:'color'    ,default:'000000'}
+  , marque_texte_intensity_2:{type:'custom'       ,typeV:'number'   ,default:100}
+  , marque_texte_size_3     :{type:'custom'       ,typeV:'number'   ,default:24       ,unite:'px'}
+  , marque_texte_font_3     :{type:'custom'       ,typeV:'string'   ,default:'Arial Narrow'}
+  , marque_texte_style_3    :{type:'custom'       ,typeV:'string'   ,default:''}
+  , marque_texte_color_3    :{type:'custom'       ,typeV:'color'    ,default:'000000'}
+  , marque_texte_intensity_3:{type:'custom'       ,typeV:'number'   ,default:100}
+  , marque_texte_size_4     :{type:'custom'       ,typeV:'number'   ,default:16       ,unite:'px'}
+  , marque_texte_font_4     :{type:'custom'       ,typeV:'string'   ,default:'Arial Narrow'}
+  , marque_texte_style_4    :{type:'custom'       ,typeV:'string'   ,default:''}
+  , marque_texte_color_4    :{type:'custom'       ,typeV:'color'    ,default:'000000'}
+  , marque_texte_intensity_4:{type:'custom'       ,typeV:'number'   ,default:100}
+  , marque_texte_same_long  :{type:'custom'       ,typeV:'boolean'  ,default:true}
   // Textes longs (#390, #391, #396) : valeurs par défaut (section « Textes
   // longs », cf. PreferencesPanel.buildLongTextRows ; règles CSS, cf.
   // longTextCss)

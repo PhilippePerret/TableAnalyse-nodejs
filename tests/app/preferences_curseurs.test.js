@@ -11,7 +11,7 @@ const { Systeme } = await T.imp('Systeme')
 const panel = () => document.querySelector('#preferences-panel')
 const ctrl = key => {
   const f = panel().querySelector(`#pref-${key}`)
-  const s = f.closest('tr, .div-data').querySelector('span.pref-slider')
+  const s = f.closest('tr, .div-data, .lt-row').querySelector('span.pref-slider')
   return {field: f, slider: s && s.querySelector('input[type="range"]'), minus: s && s.querySelectorAll('button.pref-step')[0], plus: s && s.querySelectorAll('button.pref-step')[1]}
 }
 const ptToPx = pt => Math.round(pt * 96 / 72 * 100) / 100

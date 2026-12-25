@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "Cellule"
     motif: "Motivi"
     pedale: "Pedali"
-    texte_1: "Testi grandi"
-    texte_2: "Testi medi"
-    texte_3: "Testi piccoli"
-    texte_4: "Testi molto piccoli"
     partie: "Parti"
     section: "Sezioni"
     segment: "Segmenti"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "Comando vocale"
+  texts:                  "Testi"
   long_texts:             "Testi lunghi"
   animation:              "Animazione"
   notation:               "Scrittura delle note"
@@ -1119,6 +1116,10 @@ quick_keyboard:
   clear: "Svuota il tasto"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "Uguale ai testi lunghi"
+
 prefs_long_text:
   font:             "Carattere"
   size:             "dimensione"
@@ -1303,6 +1304,15 @@ prefs_titles:
   form_height_2: "Altezza predefinita dei segni di sezione"
   form_height_3: "Altezza predefinita dei segni di segmento"
   form_position: "Forma costruita prima o dopo la partitura"
+  marque_texte_font_1: "Carattere, dimensione e stile dei testi «Grande»"
+  marque_texte_intensity_1: "Intensità del colore dei testi «Grande»"
+  marque_texte_font_2: "Carattere, dimensione e stile dei testi «Medio»"
+  marque_texte_intensity_2: "Intensità del colore dei testi «Medio»"
+  marque_texte_font_3: "Carattere, dimensione e stile dei testi «Piccolo»"
+  marque_texte_intensity_3: "Intensità del colore dei testi «Piccolo»"
+  marque_texte_font_4: "Carattere, dimensione e stile dei testi «Mini»"
+  marque_texte_intensity_4: "Intensità del colore dei testi «Mini»"
+  marque_texte_same_long: "Testi «Medio»: carattere, dimensione, stile e colore dei testi lunghi"
   long_text_font: "Carattere predefinito dei testi lunghi"
   long_text_size: "Dimensione predefinita dei testi lunghi"
   long_text_leading: "Interlinea dei testi lunghi"

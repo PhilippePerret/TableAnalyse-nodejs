@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "Zellen"
     motif: "Motive"
     pedale: "Pedale"
-    texte_1: "Große Texte"
-    texte_2: "Mittlere Texte"
-    texte_3: "Kleine Texte"
-    texte_4: "Sehr kleine Texte"
     partie: "Teile"
     section: "Abschnitte"
     segment: "Segmente"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "Sprachsteuerung"
+  texts:                  "Texte"
   long_texts:             "Lange Texte"
   animation:              "Animation"
   notation:               "Notenschreibung"
@@ -1119,6 +1116,10 @@ quick_keyboard:
   clear: "Taste leeren"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "Wie lange Texte"
+
 prefs_long_text:
   font:             "Schrift"
   size:             "Größe"
@@ -1303,6 +1304,15 @@ prefs_titles:
   form_height_2: "Standardhöhe der Abschnittsmarkierungen"
   form_height_3: "Standardhöhe der Segmentmarkierungen"
   form_position: "Form vor oder nach der Partitur aufgebaut"
+  marque_texte_font_1: "Schrift, Größe und Stil der Texte „Groß“"
+  marque_texte_intensity_1: "Farbintensität der Texte „Groß“"
+  marque_texte_font_2: "Schrift, Größe und Stil der Texte „Mittel“"
+  marque_texte_intensity_2: "Farbintensität der Texte „Mittel“"
+  marque_texte_font_3: "Schrift, Größe und Stil der Texte „Klein“"
+  marque_texte_intensity_3: "Farbintensität der Texte „Klein“"
+  marque_texte_font_4: "Schrift, Größe und Stil der Texte „Mini“"
+  marque_texte_intensity_4: "Farbintensität der Texte „Mini“"
+  marque_texte_same_long: "Texte „Mittel“: Schrift, Größe, Stil und Farbe der langen Texte"
   long_text_font: "Standardschrift langer Texte"
   long_text_size: "Standardgröße langer Texte"
   long_text_leading: "Zeilenabstand langer Texte"

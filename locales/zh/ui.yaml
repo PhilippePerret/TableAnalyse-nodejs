@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "细胞"
     motif: "动机"
     pedale: "踏板"
-    texte_1: "大文本"
-    texte_2: "中文本"
-    texte_3: "小文本"
-    texte_4: "极小文本"
     partie: "部"
     section: "段"
     segment: "片段"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "语音命令"
+  texts:                  "文本"
   long_texts:             "长文本"
   animation:              "动画"
   notation:               "音符书写"
@@ -1118,6 +1115,10 @@ quick_keyboard:
   clear: "清空按键"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "与长文本相同"
+
 prefs_long_text:
   font:             "字体"
   size:             "大小"
@@ -1302,6 +1303,15 @@ prefs_titles:
   form_height_2: "段落标记的默认高度"
   form_height_3: "片段标记的默认高度"
   form_position: "在乐谱之前或之后构建的曲式"
+  marque_texte_font_1: "“大”文本的字体、字号和样式"
+  marque_texte_intensity_1: "“大”文本的颜色强度"
+  marque_texte_font_2: "“中”文本的字体、字号和样式"
+  marque_texte_intensity_2: "“中”文本的颜色强度"
+  marque_texte_font_3: "“小”文本的字体、字号和样式"
+  marque_texte_intensity_3: "“小”文本的颜色强度"
+  marque_texte_font_4: "“迷你”文本的字体、字号和样式"
+  marque_texte_intensity_4: "“迷你”文本的颜色强度"
+  marque_texte_same_long: "“中”文本：使用长文本的字体、字号、样式和颜色"
   long_text_font: "长文本的默认字体"
   long_text_size: "长文本的默认大小"
   long_text_leading: "长文本的行距"

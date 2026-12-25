@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "세포"
     motif: "동기"
     pedale: "페달"
-    texte_1: "큰 텍스트"
-    texte_2: "중간 텍스트"
-    texte_3: "작은 텍스트"
-    texte_4: "아주 작은 텍스트"
     partie: "부"
     section: "섹션"
     segment: "세그먼트"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "음성 명령"
+  texts:                  "텍스트"
   long_texts:             "긴 텍스트"
   animation:              "애니메이션"
   notation:               "음표 표기"
@@ -1118,6 +1115,10 @@ quick_keyboard:
   clear: "키 비우기"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "긴 텍스트와 동일"
+
 prefs_long_text:
   font:             "글꼴"
   size:             "크기"
@@ -1302,6 +1303,15 @@ prefs_titles:
   form_height_2: "섹션 표시의 기본 높이"
   form_height_3: "세그먼트 표시의 기본 높이"
   form_position: "악보 앞 또는 뒤에 만들어지는 형식"
+  marque_texte_font_1: "“크게” 텍스트의 글꼴, 크기, 스타일"
+  marque_texte_intensity_1: "“크게” 텍스트의 색 강도"
+  marque_texte_font_2: "“보통” 텍스트의 글꼴, 크기, 스타일"
+  marque_texte_intensity_2: "“보통” 텍스트의 색 강도"
+  marque_texte_font_3: "“작게” 텍스트의 글꼴, 크기, 스타일"
+  marque_texte_intensity_3: "“작게” 텍스트의 색 강도"
+  marque_texte_font_4: "“미니” 텍스트의 글꼴, 크기, 스타일"
+  marque_texte_intensity_4: "“미니” 텍스트의 색 강도"
+  marque_texte_same_long: "“보통” 텍스트: 긴 텍스트의 글꼴, 크기, 스타일, 색"
   long_text_font: "긴 텍스트의 기본 글꼴"
   long_text_size: "긴 텍스트의 기본 크기"
   long_text_leading: "긴 텍스트의 줄 간격"

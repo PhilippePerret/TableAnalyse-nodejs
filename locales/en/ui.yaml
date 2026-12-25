@@ -760,10 +760,6 @@ prefs_marks:
     cellule: "Cells"
     motif: "Motifs"
     pedale: "Pedals"
-    texte_1: "Large texts"
-    texte_2: "Medium texts"
-    texte_3: "Small texts"
-    texte_4: "Very small texts"
     partie: "Parts"
     section: "Sections"
     segment: "Segments"
@@ -826,6 +822,7 @@ reglette:
 
 prefs_groups:
   voice:                  "Voice command"
+  texts:                  "Texts"
   long_texts:             "Long texts"
   animation:              "Animation"
   notation:               "Note writing"
@@ -1119,6 +1116,10 @@ quick_keyboard:
   clear: "Clear key"
 
 # Section « Textes longs » des préférences (#390)
+# Section « Textes » des préférences (#547)
+prefs_texts:
+  same_long: "Same as long texts"
+
 prefs_long_text:
   font:             "Font"
   size:             "size"
@@ -1303,6 +1304,15 @@ prefs_titles:
   form_height_2: "Default height of the section marks"
   form_height_3: "Default height of the segment marks"
   form_position: "Form built before or after the score"
+  marque_texte_font_1: "Font, size and style of “Large” texts"
+  marque_texte_intensity_1: "Color intensity of “Large” texts"
+  marque_texte_font_2: "Font, size and style of “Medium” texts"
+  marque_texte_intensity_2: "Color intensity of “Medium” texts"
+  marque_texte_font_3: "Font, size and style of “Small” texts"
+  marque_texte_intensity_3: "Color intensity of “Small” texts"
+  marque_texte_font_4: "Font, size and style of “Mini” texts"
+  marque_texte_intensity_4: "Color intensity of “Mini” texts"
+  marque_texte_same_long: "“Medium” texts: font, size, style and color of long texts"
   long_text_font: "Default font of long texts"
   long_text_size: "Default size of long texts"
   long_text_leading: "Line spacing of long texts"

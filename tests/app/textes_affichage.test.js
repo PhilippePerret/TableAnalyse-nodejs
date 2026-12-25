@@ -28,7 +28,8 @@ T.test('« = » en tête de texte : affiché, taille du sous-type ; « = Titre =
   try {
     T.eq(m.obj.querySelector('span.content').textContent, '= mes. 11-13', '« = » affiché')
     T.no(m.obj.querySelector('span.txt-title'), 'pas un titre')
-    T.eq(sizeOf(m), `${Preferences.get('marque_texte_size_2')}px`, 'taille du sous-type')
+    // (« Moyen » identique aux textes longs par défaut, #547)
+    T.eq(sizeOf(m), `${Math.round(Number(Preferences.get('long_text_size')) * 96 / 72 * 100) / 100}px`, 'taille du sous-type')
     m.subtype = 'size4'
     T.eq(sizeOf(m), `${Preferences.get('marque_texte_size_4')}px`, 'sous-type changé : taille changée')
     const title = t.obj.querySelector('span.txt-title.t1')
