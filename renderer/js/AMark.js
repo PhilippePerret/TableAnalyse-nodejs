@@ -587,11 +587,13 @@ buildGetterTypeCadence(){
  * son système" dans le manuel de développement
  */
 associateWithSystem(){
-  this._sys = null
   this.system && this.system.addObjet(this)
 }
+// (calculé à chaque fois : gardé, il restait celui du chargement, quand
+// les images des systèmes n'avaient pas encore leur hauteur, ou d'avant
+// un déplacement de système)
 get system(){
-  return this._sys || (this._sys = Systeme.getSystemeAssociated(this))
+  return Systeme.getSystemeAssociated(this)
 }
 
 /**
