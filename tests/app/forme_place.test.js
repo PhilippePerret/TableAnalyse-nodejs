@@ -84,6 +84,29 @@ T.test('après la partition : analyse allongée (numéros de mesure descendus) :
   } finally { mes.top = mesTop0 }
 })
 
+T.test('après la partition, systèmes sous la forme : ni systèmes ni marques déplacés, forme après eux, stable à chaque ouverture', async () => {
+  resetStored() ; setPos('after')
+  FormeBuilder.remove()
+  T.ok(FormeBuilder.build(), 'première construction')
+  const h = box().bottom - box().top
+  // Forme enregistrée au-dessus des deux derniers systèmes
+  const n = Systeme.all.length
+  const under = Systeme.all.slice(n - 2)
+  const storedTop = under[0].top - h - 20
+  Preferences.saveData('form_top', storedTop) ; Preferences.saveData('form_height', h)
+  T.ok(storedTop > Systeme.all[0].top, "forme enregistrée au milieu de la partition")
+  const mark = await T.mark({type: 'acc', content: 'Gm', top: under[0].top - 40, left: 400})
+  marks.push(mark)
+  const tops0 = under.map(sys => sys.top), markTop0 = mark.top
+  for ( const pass of [1, 2, 3] ) {
+    FormeBuilder.remove()
+    T.ok(FormeBuilder.build(), `reconstruction ${pass}`)
+    T.eq(under.map(sys => sys.top), tops0, `${pass} : systèmes en place`)
+    T.eq(mark.top, markTop0, `${pass} : marque en place`)
+    T.ok(box().top > Systeme.last.top + Systeme.last.height, `${pass} : forme après le dernier système`)
+  }
+})
+
 T.test('avant la partition : reconstruction à la même place, partition décalée de la différence', async () => {
   resetStored() ; setPos('before')
   FormeBuilder.remove()

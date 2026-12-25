@@ -296,9 +296,12 @@ export class FormeBuilder {
     const same = pref('form_place') == o.dataset.position && null !== storedTop && null !== storedH
     if ( same && o.dataset.position == 'after' ) {
       // Après la partition : jamais sur l'analyse, qui a pu s'allonger
-      // depuis (#508) ; au nouveau bout si elle empiète
+      // depuis (#508) ; au nouveau bout si elle empiète. Systèmes sous
+      // l'ancienne place (et leurs marques) : laissés en place, ils font
+      // partie de l'analyse (décalés, ils se retrouvaient sous la forme,
+      // qui repartait plus bas à chaque ouverture)
       const end = this.analysisEnd(o, storedTop + storedH)
-      this.placeAt(o, end > storedTop ? end + GAP : storedTop, storedH, storedTop)
+      this.placeAt(o, end > storedTop ? end + GAP : storedTop, storedH, storedTop, {keepSystems: true})
     } else {
       same ? this.placeAt(o, storedTop, storedH) : this.placeFirst(o)
     }
@@ -310,16 +313,21 @@ export class FormeBuilder {
 
   // Forme placée en +top+ ; ce qui était sous l'ancienne (en +oldTop+,
   // hauteur +oldHeight+) décalé d'autant (espace après gardé)
-  static placeAt(o, top, oldHeight, oldTop = top){
+  // (+keepSystems+ : systèmes sous l'ancienne forme et leurs marques
+  // laissés en place)
+  static placeAt(o, top, oldHeight, oldTop = top, {keepSystems = false} = {}){
     o.style.top = px(top)
     const delta = top - oldTop + o.offsetHeight - oldHeight
     if ( !delta ) return
     const limit = oldTop + oldHeight
+    const kept = keepSystems ? new Set(Systeme.all.filter(sys => sys.top >= limit)) : new Set()
+    // (systèmes : décalés une seule fois, seuls, ci-dessous)
     AObjet.items.forEach(ao => {
-      if ( typeof ao.top != 'number' || (ao.data && ao.data.line) ) return
+      if ( ao.isSysteme || typeof ao.top != 'number' || (ao.data && ao.data.line) ) return
+      if ( kept.size && kept.has(Systeme.getSystemeAssociated(ao)) ) return
       ao.top >= limit && (ao.top = ao.top + delta)
     })
-    Systeme.all.forEach(sys => sys.top >= limit && sys.positionne(sys.top + delta, true))
+    Systeme.all.forEach(sys => !kept.has(sys) && sys.top >= limit && sys.positionne(sys.top + delta, true))
     setModified()
   }
 
