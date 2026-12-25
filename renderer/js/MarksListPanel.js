@@ -11,7 +11,8 @@
  *
  *  - clic : la marque est sélectionnée et amenée dans la fenêtre ;
  *  - Alt + clic : ajoutée à la sélection (ou retirée), seule même si elle
- *    est groupée (#541) ;
+ *    est groupée (#541) ; groupée, d'autres marques de son groupe
+ *    sélectionnées : elle seule du groupe reste sélectionnée (#545) ;
  *  - clic sur une marque de la table (verrouillée comprise) : sa ligne
  *    amenée dans la liste (#543) ;
  *  - Maj + clic : sélection de la dernière marque sélectionnée jusqu'à
@@ -385,10 +386,16 @@ class MarksListPanelClass {
 
   onClickRow(e, m){
     e.stopPropagation()
-    // (Alt + clic : la marque seule, même groupée, #541)
+    // (Alt + clic : la marque seule, même groupée, #541 ; groupée et
+    // d'autres marques de son groupe sélectionnées : elle seule du groupe
+    // reste sélectionnée, les marques hors du groupe gardées, #545)
     if ( e.altKey ) {
-      if ( m.isSelected ) { AObjet.removeFromSelection(m, {single: true}) ; return this.markSelection() }
-      AObjet.addToSelection(m, {locked: true, single: true})
+      const others = AObjet.groupOf(m).filter(mk => mk !== m && mk.isSelected)
+      if ( others.length ) {
+        others.forEach(mk => AObjet.removeFromSelection(mk, {single: true}))
+        m.isSelected || AObjet.addToSelection(m, {locked: true, single: true})
+      } else if ( m.isSelected ) { AObjet.removeFromSelection(m, {single: true}) ; return this.markSelection() }
+      else AObjet.addToSelection(m, {locked: true, single: true})
     } else if ( e.shiftKey && this.anchor ) {
       const marks = this.rows.map(r => r.mark)
       const [a, b] = [marks.indexOf(this.anchor), marks.indexOf(m)].sort((x, y) => x - y)
