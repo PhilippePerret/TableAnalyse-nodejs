@@ -1,6 +1,11 @@
 ////
 AJOUT MANUEL :
-  * plusieurs fenêtres
+  * Partition rapide : l'écriture d'un rythme ou de polyrythmie
+  * Sélection même type : sur la ligne, dans la fenêtre et partout
+  * Utilisation de la liste des marques (?)
+  
+TUTORIEL : Utilisation des aspects mémorisés
+  * définir un style pour des motifs rythmiques, des motifs rythmiques
   
 TUTORIEL : La notation des notes et accords
   * Batave ou Italien / saisie et écriture
