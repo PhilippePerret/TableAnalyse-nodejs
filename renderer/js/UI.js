@@ -149,8 +149,9 @@ export class UIClass {
    * messages n'en est pas un.
    */
   get hasOpenPanel(){
-    // (bandeau et notifications du partage : pas des panneaux)
-    return Array.from(document.querySelectorAll('.panneau-ui')).some(p => p.id != 'message' && !p.closest('#partage-bandeau, #partage-notifs, #partage-sidebar') && p.checkVisibility())
+    // (bandeau et notifications du partage : pas des panneaux ; liste des
+    // marques ouverte : tout reste possible sur la table, #538)
+    return Array.from(document.querySelectorAll('.panneau-ui')).some(p => p.id != 'message' && p.id != 'marks_list_panel' && !p.closest('#partage-bandeau, #partage-notifs, #partage-sidebar, #marks_list_panel') && p.checkVisibility())
   }
 
   /**
