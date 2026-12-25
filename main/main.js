@@ -1135,6 +1135,15 @@ function registerIpc(){
       wc.sendInputEvent({type: 'keyUp', keyCode: key, modifiers: mods})
       await new Promise(r => setTimeout(r, 150))
     })
+    // Touche « réelle » appuyée seule, puis relâchée seule (touche tenue)
+    handle('test:realKeyDown', async ({key, modifiers = []}) => {
+      W().window.webContents.sendInputEvent({type: 'keyDown', keyCode: key, modifiers})
+      await new Promise(r => setTimeout(r, 50))
+    })
+    handle('test:realKeyUp', async ({key, modifiers = []}) => {
+      W().window.webContents.sendInputEvent({type: 'keyUp', keyCode: key, modifiers})
+      await new Promise(r => setTimeout(r, 50))
+    })
     // Texte tapé (caractères), dans l'élément qui a le focus
     handle('test:realType', async ({text}) => {
       const wc = W().window.webContents

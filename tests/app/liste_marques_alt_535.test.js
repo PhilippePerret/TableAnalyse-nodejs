@@ -1,0 +1,41 @@
+// Liste des marques (#535) : Alt/Option + clic, touche réellement tenue
+// (appui, clic, relâchement) : marque ajoutée à la sélection ou retirée,
+// les autres sélections gardées, sur toutes les colonnes de la ligne
+const { AObjet } = await T.imp('AObjet')
+const { Systeme } = await T.imp('Systeme')
+const { MarksListPanel } = await T.imp('MarksListPanel')
+const { AmarkMenu } = await T.imp('MenuAMark')
+const P = () => document.querySelector('#marks_list_panel')
+const rowOf = m => [...P().querySelectorAll('tr.ml-row')].find(r => r.mark === m)
+const center = el => { el.scrollIntoView({block: 'center'}) ; const r = el.getBoundingClientRect() ; return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)} }
+const click = async (el, modifiers = []) => { await T.invoke('test:realClick', {...center(el), modifiers}) ; await T.wait(80) }
+const altClick = async (el) => {
+  const pos = center(el)
+  await T.invoke('test:realKeyDown', {key: 'Alt', modifiers: ['alt']})
+  await T.wait(200)
+  await T.invoke('test:realClick', {...pos, modifiers: ['alt']})
+  await T.wait(200)
+  await T.invoke('test:realKeyUp', {key: 'Alt'})
+  await T.wait(200)
+}
+
+T.test('Alt tenue + clic : ajoutée, puis retirée, les autres gardées (#535)', async () => {
+  const sys = Systeme.all[1]
+  window.scrollTo({top: sys.top - 100, behavior: 'instant'})
+  const A = await T.mark({type: 'acc', content: 'Yaa', top: sys.top - 40, left: 300})
+  const B = await T.mark({type: 'acc', content: 'Ybb', top: sys.top - 40, left: 500})
+  const C = await T.mark({type: 'har', content: 'Ycc', top: sys.top + sys.height + 20, left: 400})
+  AObjet.deselectAll()
+  AmarkMenu.onActivate_marksList()
+  await MarksListPanel.built
+  await click(rowOf(A).querySelector('td.ml-mark'))
+  T.eq(AObjet.selection.map(m => m.id), [A.id], 'clic : A seule')
+  for ( const [m, cell] of [[B, 'td.ml-mark'], [C, 'td.num']] ) {
+    await altClick(rowOf(m).querySelector(cell))
+  }
+  T.eq(AObjet.selection.map(m => m.id).sort(), [A.id, B.id, C.id].sort(), 'Alt + clic : B et C ajoutées, A gardée')
+  T.ok([A, B, C].every(m => rowOf(m).classList.contains('selected')), 'lignes en surbrillance')
+  await altClick(rowOf(B).querySelector('td.ml-type'))
+  T.eq(AObjet.selection.map(m => m.id).sort(), [A.id, C.id].sort(), 'Alt + clic : B retirée, A et C gardées')
+  T.no(rowOf(B).classList.contains('selected'), 'ligne de B sans surbrillance')
+})
