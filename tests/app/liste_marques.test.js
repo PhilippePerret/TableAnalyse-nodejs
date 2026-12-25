@@ -30,8 +30,11 @@ T.test('menu « Liste des marques… », ordre du système (#428)', async () => 
   await MarksListPanel.built
   const marks = [...P().querySelectorAll('tr.ml-row')].map(r => r.mark)
   const iA = marks.indexOf(A), iB = marks.indexOf(B), iC = marks.indexOf(C), iD = marks.indexOf(D)
-  T.ok(iC >= 0 && iC < iA && iA < iB && iB < iD, `ordre : gauche à droite, dessus puis dessous (${iC}, ${iA}, ${iB}, ${iD})`)
-  T.ok(B === marks[iA + 1], 'marque sous le système juste après celle du dessus, au même endroit')
+  // (ordre d'après le centre des marques, #536)
+  const cx = m => { const r = m.obj.getBoundingClientRect() ; return r.left + r.width / 2 }
+  const expected = [A, B, C, D].sort((a, b) => cx(a) - cx(b))
+  T.eq([iA, iB, iC, iD].every(i => i >= 0) && expected.map(m => marks.indexOf(m)).every((i, k, l) => !k || i > l[k - 1]), true, `ordre : centre de gauche à droite (${iC}, ${iA}, ${iB}, ${iD})`)
+  T.eq(Math.abs(iA - iB), 1, 'marque sous le système à côté de celle du dessus, au même endroit')
   const sysRow = [...P().querySelectorAll('tr.ml-sys')].find(r => r.textContent == 'Système 3')
   T.ok(sysRow, 'bande « Système 3 »')
   T.eq([...P().querySelectorAll('th')].map(th => th.textContent), ['Marque', 'Type', 'Mes.', ''], 'colonnes')
@@ -59,8 +62,11 @@ T.test('clic, Alt + clic, Maj + clic (#428)', async () => {
   T.eq(AObjet.selection.map(m => m.id).sort(), [B.id, C.id].sort(), 'Alt + clic : ajoutée')
   await click(rowOf(B).querySelector('td.ml-type'), ['alt'])
   T.eq(AObjet.selection.map(m => m.id), [C.id], 'Alt + clic : retirée')
-  await click(rowOf(B).querySelector('td.ml-type'), ['shift'])
-  T.eq(AObjet.selection.map(m => m.id).sort(), [A.id, B.id, C.id].sort(), 'Maj + clic : de la dernière à celle-ci')
+  await click(rowOf(D).querySelector('td.ml-type'), ['shift'])
+  const listed = [...P().querySelectorAll('tr.ml-row')].map(r => r.mark)
+  const range = listed.slice(listed.indexOf(C), listed.indexOf(D) + 1)
+  T.ok(range.length >= 3, 'plage de plusieurs marques')
+  T.eq(AObjet.selection.map(m => m.id).sort(), range.map(m => m.id).sort(), 'Maj + clic : de la dernière à celle-ci')
 })
 
 T.test('pictos : afficher, verrou, poubelle (#428)', async () => {

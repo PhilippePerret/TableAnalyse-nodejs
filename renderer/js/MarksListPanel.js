@@ -3,9 +3,11 @@
  * ------------------------
  * Tiroir sur le bord droit de la fenêtre, sur toute sa hauteur (sous la
  * bande du titre).
- * Toutes les marques de l'analyse, par système, dans l'ordre où elles
- * apparaissent sur le système (de gauche à droite ; au même endroit, de
- * haut en bas). Menu « Marque > Liste des marques… ».
+ * Toutes les marques de l'analyse, par système, de gauche à droite
+ * d'après le centre de leur surface (au même endroit, de haut en bas) ;
+ * marques dans la surface d'un cadre (ou d'une marque plus grande) juste
+ * sous lui (cf. orderBySurface, #536). Menu « Marque > Liste des
+ * marques… ».
  *
  *  - clic : la marque est sélectionnée et amenée dans la fenêtre ;
  *  - Alt + clic : ajoutée à la sélection (ou retirée) ;
@@ -32,6 +34,33 @@ import { invoke } from './api.js'
 import { t } from './i18n.js'
 
 const T = (k, p) => t(`ui.marks_list.${k}`, p)
+
+/**
+ * Marques d'un système dans l'ordre de la liste (#536) : de gauche à
+ * droite d'après le centre de leur surface (au même endroit : de haut en
+ * bas) ; toute marque dont le centre est dans la surface d'une marque
+ * plus grande (un cadre…) listée juste sous la plus petite de celles-ci,
+ * dans le même ordre
+ */
+export function orderBySurface(marks){
+  const R = new Map(marks.map(m => {
+    const r = m.obj.getBoundingClientRect()
+    return [m, {x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, area: r.width * r.height}]
+  }))
+  const inside = (a, b) => b.area > a.area && a.cx >= b.x && a.cx <= b.x + b.w && a.cy >= b.y && a.cy <= b.y + b.h
+  const parent = new Map()
+  marks.forEach(m => {
+    const r = R.get(m)
+    let best = null
+    marks.forEach(o => { if ( o !== m && inside(r, R.get(o)) && (!best || R.get(o).area < R.get(best).area) ) best = o })
+    parent.set(m, best)
+  })
+  const byCenter = (a, b) => R.get(a).cx - R.get(b).cx || R.get(a).cy - R.get(b).cy
+  const res = []
+  const walk = p => marks.filter(m => parent.get(m) === p).sort(byCenter).forEach(m => { res.push(m) ; walk(m) })
+  walk(null)
+  return res
+}
 const NS = 'http://www.w3.org/2000/svg'
 const S = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
 const PICTOS = {
@@ -211,7 +240,9 @@ class MarksListPanelClass {
   get marks(){
     const marks = AObjet.select(ao => !!(ao.isMark && ao.obj && ao.system && !(ao.type == 'txt' && ao.subtype == 'mes') && (!this.types.size || this.types.has(ao.type))))
     const idx = m => Systeme.all.indexOf(m.system)
-    return marks.sort((a, b) => idx(a) - idx(b) || a.left - b.left || a.top - b.top)
+    const bySys = new Map()
+    marks.forEach(m => bySys.has(m.system) ? bySys.get(m.system).push(m) : bySys.set(m.system, [m]))
+    return [...bySys.keys()].sort((a, b) => Systeme.all.indexOf(a) - Systeme.all.indexOf(b)).flatMap(sys => orderBySurface(bySys.get(sys)))
   }
 
   /**
