@@ -12,6 +12,8 @@
  *  - clic : la marque est sélectionnée et amenée dans la fenêtre ;
  *  - Alt + clic : ajoutée à la sélection (ou retirée), seule même si elle
  *    est groupée (#541) ;
+ *  - clic sur une marque de la table (verrouillée comprise) : sa ligne
+ *    amenée dans la liste (#543) ;
  *  - Maj + clic : sélection de la dernière marque sélectionnée jusqu'à
  *    celle-ci ;
  *  - Backspace / Delete : suppression de la sélection (comportement
@@ -175,6 +177,15 @@ class MarksListPanelClass {
       on('selection:changed', () => this.panel && this.markSelection())
       on('analyse:modified', () => this.panel && this.schedule())
       window.addEventListener('resize', () => this.panel && this.setTop())
+      // Clic sur une marque de la table (verrouillée comprise) : sa ligne
+      // amenée dans la liste (#543)
+      window.addEventListener('click', (e) => {
+        if ( !this.panel || !(e.target instanceof Element) ) return
+        const el = e.target.closest('div.amark')
+        if ( !el || el.closest('#marks_list_panel') ) return
+        const m = AObjet.items.find(ao => ao.obj === el)
+        m && this.revealRow(m)
+      }, true)
       // (zoom de l'interface changé après le redimensionnement, #473)
       new MutationObserver(() => this.panel && this.setTop()).observe(document.documentElement, {attributes: true, attributeFilter: ['style']})
     }
@@ -339,6 +350,19 @@ class MarksListPanelClass {
     }
     this.lastClicked = m
     this.markSelection()
+  }
+
+  // Ligne de la marque +m+ amenée au milieu de la liste si elle n'y est
+  // pas visible (#543)
+  revealRow(m){
+    const row = (this.rows || []).find(r => r.mark === m)
+    if ( !row ) return
+    const body = this.tbody.parentNode.parentNode
+    const head = this.tbody.parentNode.querySelector('thead')
+    const br = body.getBoundingClientRect(), rr = row.getBoundingClientRect()
+    const top = br.top + (head ? head.getBoundingClientRect().height : 0)
+    if ( rr.top >= top && rr.bottom <= br.bottom ) return
+    body.scrollTop += rr.top - top - Math.max(0, (br.bottom - top - rr.height) / 2)
   }
 
   // Point de départ de Maj + clic : dernière marque sélectionnée (encore
