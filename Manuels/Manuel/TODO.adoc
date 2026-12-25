@@ -2,7 +2,9 @@
 AJOUT MANUEL :
   * Partition rapide : l'écriture d'un rythme ou de polyrythmie
   * Sélection même type : sur la ligne, dans la fenêtre et partout
-  * Utilisation de la liste des marques (?)
+  * Utilisation de la liste des marques
+    - alt pour ajouter des marques (quand Maj sélectionne toutes les marques qui se suivent)
+    - alt pour choisir une marque particulière d'un groupe
   
 TUTORIEL : Utilisation des aspects mémorisés
   * définir un style pour des motifs rythmiques, des motifs rythmiques
