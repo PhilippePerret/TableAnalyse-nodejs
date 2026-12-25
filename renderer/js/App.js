@@ -55,6 +55,8 @@ class AppClass {
       Forme.detected = data.detected_measures || {}
       // Analyse suivie (partage) : lecture seule
       data.partage && Partage.enterSpectator(data.partage)
+      // Analyse ouverte d'abord dans une autre table : lecture seule (#534)
+      data.locked && !data.partage && Partage.enterSpectator({locked: true})
       Preferences.setValuesSaved(data.preferences)
       analyse.checkSystems()
       analyse.display()
@@ -62,12 +64,12 @@ class AppClass {
       analyse.scrollToLastPosition()
       PreferencesPanel.afterLoadingAnalyse()
       // Saisie rapide : clavier de l'analyse (#260)
-      data.partage || IS_MIRROR || QuickKeyboard.init()
+      data.partage || data.locked || IS_MIRROR || QuickKeyboard.init()
       // Réglette des accords et des harmonies (#309)
-      data.partage || IS_MIRROR || Reglette.init()
+      data.partage || data.locked || IS_MIRROR || Reglette.init()
       // « Animer l’animation à l’ouverture » : animation lancée une fois
       // les systèmes affichés
-      pref('animate') && !data.partage && once('systems:loaded', () => setTimeout(() => Animation.start(), 300))
+      pref('animate') && !data.partage && !data.locked && once('systems:loaded', () => setTimeout(() => Animation.start(), 300))
       // Numéros de mesure tout juste importés (découpe, numérotation) :
       // distance après leur ligne (distance_after_measure_line) appliquée
       // et enregistrée

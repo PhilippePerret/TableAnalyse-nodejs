@@ -72,6 +72,7 @@ class WinContext {
   constructor(){
     this.window       = null
     this.current      = null    // {Analyse} analyse de la fenêtre
+    this.openedSeq    = 0       // ordre d'ouverture de l'analyse (cf. lockedHere, #534)
     this.closeAllowed = false
     this.closeTimer   = null
     this.justCut      = false   // la partition vient d'être découpée (message au rechargement)
@@ -107,11 +108,24 @@ const inWin = (ctx, fn) => (...args) => winStore.run(ctx, () => fn(...args))
 function ctxOfSender(sender){
   return contexts.find(c => alive(c) && (c.window.webContents === sender || (c.split && (c.split.view.webContents === sender || c.split.bar.webContents === sender)))) || null
 }
-// Contexte d'une autre fenêtre où l'analyse de dossier +folder+ est ouverte
+// Contexte d'une autre fenêtre où l'analyse de dossier +folder+ est
+// ouverte (la première où elle l'a été)
 function ctxWithAnalyse(folder, except){
   const p = folder && path.resolve(folder)
-  return contexts.find(c => c !== except && alive(c) && c.current && path.resolve(c.current.path) == p) || null
+  const list = contexts.filter(c => c !== except && alive(c) && c.current && path.resolve(c.current.path) == p)
+  return list.sort((a, b) => a.openedSeq - b.openedSeq)[0] || null
 }
+// Analyse de la fenêtre +ctx+ ouverte d'abord dans une autre fenêtre
+// encore ouverte : lecture seule, rien d'enregistré (#534)
+function lockedHere(ctx = W()){
+  if ( !ctx || !ctx.current ) return false
+  const first = ctxWithAnalyse(ctx.current.path)
+  return !!first && first !== ctx && first.openedSeq < ctx.openedSeq
+}
+let openedSeq = 0
+// Requêtes qui écrivent dans le dossier de l'analyse : ignorées dans une
+// fenêtre en lecture seule (#534)
+const LOCKED_IGNORED = /^(analyse:save|analyse:chooseLogo|analyse:cutScore|history:append|history:save|extract:save)/
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'sa',
@@ -121,15 +135,11 @@ protocol.registerSchemesAsPrivileged([{
 /* --- Analyse courante --- */
 
 function setCurrent(folder){
-  // Analyse déjà ouverte dans une autre fenêtre : celle-ci passe devant
-  // (jamais deux fenêtres sur la même analyse, #515)
-  const other = folder && ctxWithAnalyse(folder, W())
-  if ( other ) {
-    other.window.show() ; other.window.focus()
-    throw new Error(t('errors.analyse_already_open', {path: folder}))
-  }
+  // (analyse déjà ouverte dans une autre fenêtre : lecture seule, #534)
   const wasPartage = inPartage()
+  const same = folder && W().current && path.resolve(W().current.path) == path.resolve(folder)
   W().current = folder ? new Analyse(folder) : null
+  same || (W().openedSeq = ++openedSeq)
   if ( W().current ) {
     AppPrefs.set({last_analyse_path: W().current.path})
     addRecentAnalyse(W().current.path)
@@ -828,7 +838,7 @@ function buildMenu(){
           ]}
         , {label: t('ui.menu.variable'),        submenu: variablesSubmenu()}
         , {label: t('ui.menu.partage'),         submenu: [
-              {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!W().current && !Partage.spectator, click: () => sendMenuCommand('partageInvite')}
+              {label: t('ui.menu.partage_invite'), id: 'partageInvite', enabled: !!W().current && !Partage.spectator && !lockedHere(), click: () => sendMenuCommand('partageInvite')}
             , {label: t('ui.menu.partage_stop'),   enabled: !!Partage.sharing, click: () => Partage.stop()}
             , {label: t('ui.menu.partage_takeback'), enabled: !!(Partage.sharing && Partage.sharing.given), click: () => Partage.takeback()}
             , {type: 'separator'}
@@ -932,7 +942,7 @@ function updateMenu(){
     if ( item ) item.enabled = !!W().current
   })
   const invite = menu.getMenuItemById('partageInvite')
-  if ( invite ) invite.enabled = !!W().current && !Partage.spectator
+  if ( invite ) invite.enabled = !!W().current && !Partage.spectator && !lockedHere()
   const pinned = !!W().current && isPinned(W().current.path)
   const pin = menu.getMenuItemById('pinAnalyse')
   if ( pin ) pin.enabled = !!W().current && !pinned
@@ -963,6 +973,7 @@ function handle(channel, method){
     try {
       // (contexte de la fenêtre qui envoie la requête, #515)
       const ctx = ctxOfSender(e.sender)
+      if ( LOCKED_IGNORED.test(channel) && lockedHere(ctx || W()) ) return {ok: true, data: null}
       return {ok: true, data: await (ctx ? winStore.run(ctx, () => method(args || {})) : method(args || {}))}
     } catch(err) {
       console.error(`[${channel}]`, err)
@@ -1211,10 +1222,12 @@ function registerIpc(){
     if ( !W().current ) { W().window && W().window.webContents.setZoomFactor(1) ; return null }
     // Instance vierge pour relire les fichiers (rechargement de la page)
     W().current = new Analyse(W().current.path)
-    W().current.makeBackup()
+    // Analyse ouverte d'abord dans une autre fenêtre : lecture seule (#534)
+    const locked = lockedHere()
+    locked || W().current.makeBackup()
     // (numéros importés : distance après leur ligne appliquée par le renderer)
-    const imported = W().current.importMeasures()
-    const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported})
+    const imported = locked ? false : W().current.importMeasures()
+    const data = Object.assign(W().current.allDataForClient(), {just_cut: W().justCut, measures_imported: imported, locked})
     W().justCut = false
     // Analyse suivie (spectateur d'un partage) : lecture seule
     data.partage = inPartage() ? Partage.readOnlyInfo : null

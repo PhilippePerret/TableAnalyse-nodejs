@@ -1006,6 +1006,7 @@ form_types:
 partage:
   banner_sharing: "In condivisione · %{connected} spettatore/i connesso/i su %{invited}"
   banner_following: "Analisi di %{pseudo} seguita · sola lettura"
+  banner_locked: "Analisi aperta in un'altra tavola · sola lettura"
   reconnecting: "Riconnessione…"
   owner_absent: "%{pseudo} è momentaneamente disconnesso/a"
   quit: "Esci"

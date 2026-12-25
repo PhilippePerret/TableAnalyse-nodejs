@@ -1005,6 +1005,7 @@ form_types:
 partage:
   banner_sharing: "共有中 · 視聴者 %{invited} 人中 %{connected} 人が接続中"
   banner_following: "%{pseudo} の分析を視聴中 · 読み取り専用"
+  banner_locked: "別のテーブルで開かれている分析 · 読み取り専用"
   reconnecting: "再接続中…"
   owner_absent: "%{pseudo} は一時的に切断されています"
   quit: "退出"

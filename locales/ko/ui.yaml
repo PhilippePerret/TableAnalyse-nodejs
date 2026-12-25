@@ -1005,6 +1005,7 @@ form_types:
 partage:
   banner_sharing: "공유 중 · 관람자 %{invited}명 중 %{connected}명 연결됨"
   banner_following: "%{pseudo}의 분석 관람 중 · 읽기 전용"
+  banner_locked: "다른 테이블에서 열린 분석 · 읽기 전용"
   reconnecting: "다시 연결하는 중…"
   owner_absent: "%{pseudo}의 연결이 잠시 끊겼습니다"
   quit: "나가기"

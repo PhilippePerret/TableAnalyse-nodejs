@@ -1005,6 +1005,7 @@ form_types:
 partage:
   banner_sharing: "共享中 · %{invited} 位观众中 %{connected} 位已连接"
   banner_following: "正在关注 %{pseudo} 的分析 · 只读"
+  banner_locked: "分析已在另一张桌上打开 · 只读"
   reconnecting: "正在重新连接…"
   owner_absent: "%{pseudo} 暂时断开连接"
   quit: "退出"

@@ -82,8 +82,9 @@ class PartageClass {
   updateBanner(){
     const s = this.state
     let banner = DGet('#partage-bandeau')
+    const locked = !!(this.spectator && this.spectator.locked)
     // (analyste : barre latérale, cf. updateSidebar)
-    if ( !s.following ) return banner && banner.remove()
+    if ( !s.following && !locked ) return banner && banner.remove()
     if ( !banner ) {
       banner = DCreate('DIV', {id: 'partage-bandeau', class: 'panneau-ui'})
       document.body.appendChild(banner)
@@ -94,6 +95,8 @@ class PartageClass {
       listen(btn, 'click', () => invoke(channel).catch(err => erreur(err.message)))
       return btn
     }
+    // Analyse ouverte d'abord dans une autre table (#534)
+    if ( locked ) return banner.appendChild(DCreate('SPAN', {text: T('banner_locked')}))
     const sep = ' · '
     const off = s.online ? '' : sep + T('reconnecting')
     if ( s.following ) {
@@ -288,7 +291,11 @@ class PartageClass {
     setSpectator(true)
     document.documentElement.classList.add('partage-spectateur')
     document.body.appendChild(DCreate('DIV', {id: 'partage-voile'}))
-    const allowed = (e) => e.target instanceof Element && e.target.closest('#partage-bandeau, #partage-notifs, #partage-sidebar, .panneau-ui')
+    // Analyse ouverte d'abord dans une autre table (#534) : défilement
+    // propre permis
+    const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' ']
+    const scrolling = (e) => info.locked && (e.type == 'wheel' || (e.type.startsWith('key') && SCROLL_KEYS.includes(e.key)))
+    const allowed = (e) => scrolling(e) || e.target instanceof Element && e.target.closest('#partage-bandeau, #partage-notifs, #partage-sidebar, .panneau-ui')
       // « Demander la main » : ⌘/Ctrl + Maj + P (#258)
       || (e.type.startsWith('key') && (e.metaKey || e.ctrlKey) && e.shiftKey && String(e.key).toLowerCase() == 'p')
       || (e.type == 'keyup' && ['Meta', 'Control'].includes(e.key))
@@ -308,6 +315,7 @@ class PartageClass {
     })
     // Menus qui agissent sur l'analyse : inactifs (#512)
     MenusBar.update()
+    if ( info.locked ) return this.updateBanner()
     this.updateBanner()
     invoke('partage:ready').catch(() => {})
   }

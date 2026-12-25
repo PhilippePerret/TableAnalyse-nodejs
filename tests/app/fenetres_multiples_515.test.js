@@ -1,7 +1,7 @@
 // Plusieurs fenêtres, chacune avec son analyse (#515) : menu « Analyse >
 // Nouvelle table d’analyse » (tout en haut, ⌘/Ctrl + Maj + N) ; chaque
-// fenêtre a son analyse (requêtes, fichiers) ; jamais deux fenêtres sur
-// la même analyse
+// fenêtre a son analyse (requêtes, fichiers) ; même analyse dans une
+// autre fenêtre : lecture seule (#534)
 const inWin = (host, js) => T.invoke('test:windowEval', {host, js})
 const readyIn = host => T.until(async () => await inWin(host, `!!(window.api && document.querySelector('section#content') && document.readyState == 'complete')`), `fenêtre ${host} chargée`, 15000)
 
@@ -28,15 +28,31 @@ T.test('deux, puis trois fenêtres, chacune son analyse', async () => {
     // Images des systèmes de la 2e fenêtre : servies depuis son dossier
     await T.until(async () => await inWin(host2, `[...document.querySelectorAll('img')].some(i => i.complete && i.naturalWidth > 0 && i.src.includes('/analyse/'))`), 'images de la 2e fenêtre chargées', 15000)
     T.ok(await inWin(host2, `[...document.querySelectorAll('img')].filter(i => i.src.includes('/analyse/')).every(i => i.src.startsWith('sa://${host2}/'))`), 'adresses propres à la 2e fenêtre')
-    // Même analyse dans une autre fenêtre : refusée
-    const res = await inWin(host2, `window.api.invoke('analyse:openRecent', {folder: ${JSON.stringify(path1)}})`)
-    T.no(res.ok, 'même analyse refusée')
-    T.includes(res.error, 'déjà ouverte dans une autre fenêtre', 'message')
-    T.eq((await T.invoke('test:windows')).map(w => w.path), [path1, path2, null], 'rien changé')
   } finally {
     await T.invoke('test:closeWindow', {host: host3})
     await T.invoke('test:closeWindow', {host: host2})
   }
   await T.until(async () => (await T.invoke('test:windows')).length == 1, 'autres fenêtres fermées')
   T.eq(await T.invoke('test:currentPath'), path1, 'la 1re fenêtre garde son analyse')
+})
+
+T.test('même analyse dans une deuxième table : lecture seule, rien enregistré (#534)', async () => {
+  const path1 = await T.invoke('test:currentPath')
+  const before = await T.readFile('analyse_tags.yaml')
+  const host2 = await T.invoke('test:newWindow', {folder: path1})
+  try {
+    T.eq((await T.invoke('test:windows')).map(w => w.path), [path1, path1], 'deux tables, même analyse')
+    await readyIn(host2)
+    await T.until(async () => await inWin(host2, `document.documentElement.classList.contains('partage-spectateur')`), 'deuxième table en lecture seule', 15000)
+    T.includes(await inWin(host2, `(document.querySelector('#partage-bandeau') || {}).textContent || ''`), 'Analyse ouverte dans une autre table · lecture seule', 'bandeau')
+    T.ok(await inWin(host2, `!!document.querySelector('#partage-voile')`), 'voile')
+    // Enregistrement demandé par la deuxième table : ignoré
+    await inWin(host2, `window.api.invoke('analyse:saveTags', {tags: []})`)
+    T.eq(await T.readFile('analyse_tags.yaml'), before, 'marques intactes')
+    // Première table : modifiable
+    T.no(document.documentElement.classList.contains('partage-spectateur'), 'première table modifiable')
+  } finally {
+    await T.invoke('test:closeWindow', {host: host2})
+  }
+  await T.until(async () => (await T.invoke('test:windows')).length == 1, 'deuxième table fermée')
 })
