@@ -531,7 +531,7 @@ ${chiffrage}
   layoutContextScore(){
     const o = this._options
     const lines = []
-    if ( this.opt('barres') === false ) lines.push('\\override BarLine.break-visibility = #all-invisible')
+    if ( this.opt('barres') === false ) lines.push('\\hide BarLine')
     if ( rt(this.opt('proximity')) ) lines.push(fmt(OVERRIDE_PROXIMITY, this.opt('proximity')))
     if ( this.opt('mesures') === false || this.opt('mesure') === false ) {
       lines.push('\\omit BarNumber')
